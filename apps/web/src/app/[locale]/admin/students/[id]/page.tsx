@@ -6,6 +6,8 @@ import { GraduationCap, TrendingUp, Trophy, ClipboardList, BookHeart } from "luc
 import { Link } from "@/i18n/routing";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { CareInfoSection } from "@/components/CareInfoSection";
+import { getCareInfo } from "@/lib/care-info-data";
 import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
 import { HifzProgressMap } from "@/components/HifzProgressMap";
@@ -156,6 +158,8 @@ export default async function StudentDetailPage({ params }: PageProps) {
   }));
 
 
+  const careInfo = await getCareInfo(supabase, studentId);
+
   return (
     <div className="space-y-8 max-w-4xl">
       <PageHeader
@@ -187,6 +191,8 @@ export default async function StudentDetailPage({ params }: PageProps) {
           Inactive
         </span>
       ) : null}
+
+      <CareInfoSection studentId={studentId} info={careInfo} editable />
 
       <section className="space-y-2">
         <h2 className="text-base font-semibold tracking-tight">{t("enrolledGroups")}</h2>

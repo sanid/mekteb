@@ -38,6 +38,7 @@ import { TeacherCreateParentForm } from "./TeacherCreateParentForm";
 import { TeacherCreateStudentForm } from "./TeacherCreateStudentForm";
 import { BulkExamForm } from "./BulkExamForm";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
+import { careFlagsFor } from "@/lib/care-info-data";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -180,7 +181,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
 
   const studentIds = (enrollments ?? []).map((e: { student_profile_id: string }) => e.student_profile_id);
 
-  const [{ data: parentLinks }, reportedAbsences] = await Promise.all([
+  const [{ data: parentLinks }, reportedAbsences, careFlags] = await Promise.all([
     studentIds.length > 0
       ? supabase
           .from("parent_student_links")
@@ -188,6 +189,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           .in("student_profile_id", studentIds)
       : Promise.resolve({ data: [] }),
     reportedAbsencesOn(supabase, studentIds, attendanceDate),
+    careFlagsFor(supabase, studentIds),
   ]);
 
   const enrolledStudentsAll = (enrollments ?? []).map((e) => ({
@@ -366,6 +368,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           students={enrolledStudents.map((s) => ({ id: s.studentId, name: s.name }))}
           initialStatuses={currentStatuses}
           reportedAbsences={reportedAbsences}
+          careFlags={careFlags}
           setAction={setAttendanceAction}
           markAllPresentAction={markAllPresent.bind(null, groupId)}
           labels={{

@@ -86,6 +86,18 @@ export async function buildUserExport(userId: string) {
           Promise.resolve({ data: [] as never[] }),
         ]);
 
+  // Care info the user can speak for: their own (as a student) and their
+  // children's (as a parent, who entered it).
+  const careStudentIds = Array.from(
+    new Set([
+      ...studentIds,
+      ...((childLinks.data ?? []) as { student_profile_id: string }[]).map((l) => l.student_profile_id),
+    ]),
+  );
+  const careInfo = careStudentIds.length > 0
+    ? await admin.from("student_care_info").select("*").in("student_profile_id", careStudentIds)
+    : { data: [] as never[] };
+
   return {
     generated_at: generatedAt,
     user_id: userId,
@@ -115,6 +127,7 @@ export async function buildUserExport(userId: string) {
     homework_submissions: homeworkSubmissions.data ?? [],
     progress_notes: progressNotes.data ?? [],
     lesson_completions: lessonCompletions.data ?? [],
+    student_care_info: careInfo.data ?? [],
     message_participations: messageParticipations.data ?? [],
     messages_authored: messagesAuthored.data ?? [],
     notifications: notifications.data ?? [],

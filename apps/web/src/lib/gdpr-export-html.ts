@@ -29,6 +29,7 @@ export function renderUserExportHtml(data: UserExport): string {
   ${data.homework_submissions.length ? section("Hausaufgaben-Abgaben", submissionsTable(data.homework_submissions)) : ""}
   ${data.progress_notes.length ? section("Fortschrittsnotizen", notesTable(data.progress_notes)) : ""}
   ${data.lesson_completions.length ? section("Abgeschlossene Lektionen", completionsTable(data.lesson_completions)) : ""}
+  ${data.student_care_info.length ? section("Notfallkontakte, Gesundheit & Fotoeinwilligung", careTable(data.student_care_info)) : ""}
   ${data.message_participations.length ? section("Konversationen, an denen Sie teilnehmen", participationsTable(data.message_participations)) : ""}
   ${data.messages_authored.length ? section("Von Ihnen gesendete Nachrichten", messagesTable(data.messages_authored)) : ""}
   ${data.notifications.length ? section("Benachrichtigungen", notificationsTable(data.notifications)) : ""}
@@ -408,6 +409,34 @@ type Completion = {
   completed_at?: string | null;
   created_at?: string | null;
 };
+function careTable(
+  rows: Array<{
+    student_profile_id: string;
+    emergency_contacts: unknown;
+    allergies: string | null;
+    medical_notes: string | null;
+    photo_consent: boolean | null;
+    photo_consent_set_at: string | null;
+  }>,
+): string {
+  return `<table>
+    <thead><tr><th>Schüler</th><th>Notfallkontakte</th><th>Allergien</th><th>Medizinische Hinweise</th><th>Fotoeinwilligung</th></tr></thead>
+    <tbody>${rows
+      .map((r) => {
+        const contacts = (Array.isArray(r.emergency_contacts) ? r.emergency_contacts : []) as Array<{ name?: string; relation?: string; phone?: string }>;
+        const consent = r.photo_consent === null ? "—" : `${r.photo_consent ? "Ja" : "Nein"} (${fmtDate(r.photo_consent_set_at)})`;
+        return `<tr>
+        <td class="mono">${esc(r.student_profile_id)}</td>
+        <td>${contacts.map((c) => esc([c.name, c.relation, c.phone].filter(Boolean).join(", "))).join("<br>") || "—"}</td>
+        <td>${esc(r.allergies ?? "—")}</td>
+        <td>${esc(r.medical_notes ?? "—")}</td>
+        <td>${esc(consent)}</td>
+      </tr>`;
+      })
+      .join("")}</tbody>
+  </table>`;
+}
+
 function completionsTable(rows: Completion[]): string {
   return `<table>
     <thead><tr><th>Lektion</th><th>Schüler</th><th>Abgeschlossen am</th></tr></thead>

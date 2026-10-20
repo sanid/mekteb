@@ -3117,6 +3117,69 @@ export type Database = {
         }
         Relationships: []
       }
+      student_care_info: {
+        Row: {
+          allergies: string | null
+          created_at: string
+          created_by: string | null
+          emergency_contacts: Json
+          id: string
+          medical_notes: string | null
+          mosque_id: string
+          photo_consent: boolean | null
+          photo_consent_set_at: string | null
+          photo_consent_set_by: string | null
+          student_profile_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          allergies?: string | null
+          created_at?: string
+          created_by?: string | null
+          emergency_contacts?: Json
+          id?: string
+          medical_notes?: string | null
+          mosque_id: string
+          photo_consent?: boolean | null
+          photo_consent_set_at?: string | null
+          photo_consent_set_by?: string | null
+          student_profile_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          allergies?: string | null
+          created_at?: string
+          created_by?: string | null
+          emergency_contacts?: Json
+          id?: string
+          medical_notes?: string | null
+          mosque_id?: string
+          photo_consent?: boolean | null
+          photo_consent_set_at?: string | null
+          photo_consent_set_by?: string | null
+          student_profile_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_care_info_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_care_info_student_profile_id_fkey"
+            columns: ["student_profile_id"]
+            isOneToOne: true
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_profiles: {
         Row: {
           created_at: string

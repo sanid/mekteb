@@ -2,7 +2,7 @@
 
 import { useOptimistic, useState, useTransition, useRef } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { Check, CheckCheck, X, Clock, Shield, Loader2, CalendarX } from "lucide-react";
+import { Check, CheckCheck, X, Clock, Shield, Loader2, CalendarX, HeartPulse } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -19,6 +19,8 @@ type Props = {
   initialStatuses: Record<string, AttendanceStatus>;
   /** Parent absence reports covering `date`: student id → reason (or null). */
   reportedAbsences?: Record<string, string | null>;
+  /** Allergies / medical notes per student, shown as a warning icon. */
+  careFlags?: Record<string, string>;
   labels: {
     sessionDate: string;
     present: string;
@@ -81,6 +83,7 @@ export function AttendanceTaker({
   students,
   initialStatuses,
   reportedAbsences = {},
+  careFlags = {},
   labels,
   setAction,
   markAllPresentAction,
@@ -200,6 +203,12 @@ export function AttendanceTaker({
                     {s.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
                   </span>
                   <span className="min-w-0 truncate text-sm font-medium">{s.name}</span>
+                  {careFlags[s.id] ? (
+                    <span title={careFlags[s.id]} className="shrink-0 text-danger-fg">
+                      <HeartPulse className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">{careFlags[s.id]}</span>
+                    </span>
+                  ) : null}
                   {saving && (
                     <Loader2
                       className="h-3 w-3 animate-spin text-muted"

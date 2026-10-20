@@ -5,6 +5,8 @@ import { Heart, BookHeart, CalendarX } from "lucide-react";
 
 import { requireParent } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { CareInfoSection } from "@/components/CareInfoSection";
+import { getCareInfo } from "@/lib/care-info-data";
 import { ActionForm } from "@/components/ActionForm";
 import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid";
 import { PageHeader } from "@/components/PageHeader";
@@ -222,6 +224,7 @@ export default async function ParentChildDetail({ params }: PageProps) {
   const statsAttended = statsPresent + statsLate;
   const statsRate = statsTotal > 0 ? Math.round((statsAttended / statsTotal) * 100) : null;
 
+  const careInfo = await getCareInfo(supabase, studentId);
   const todayStr = new Date().toISOString().slice(0, 10);
   const reportAbsenceAction = reportAbsence.bind(null, studentId);
 
@@ -318,6 +321,8 @@ export default async function ParentChildDetail({ params }: PageProps) {
           </ul>
         ) : null}
       </section>
+
+      <CareInfoSection studentId={studentId} info={careInfo} editable />
 
       {/* Homework */}
       <section className="space-y-3">

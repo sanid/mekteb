@@ -4,6 +4,8 @@ import { GraduationCap, CalendarCheck, BookOpen, FileText, BookHeart, Users } fr
 
 import { requireTeacher } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { CareInfoSection } from "@/components/CareInfoSection";
+import { getCareInfo } from "@/lib/care-info-data";
 import { PageHeader } from "@/components/PageHeader";
 import { HifzProgressMap } from "@/components/HifzProgressMap";
 import { formatDate } from "@/lib/format";
@@ -136,6 +138,8 @@ export default async function TeacherStudentDetailPage({ params }: PageProps) {
     ? Math.round((presentCount / (attendance ?? []).length) * 100)
     : null;
 
+  const careInfo = await getCareInfo(supabase, studentProfileId);
+
   return (
     <div className="space-y-8 max-w-4xl">
       <PageHeader
@@ -149,6 +153,8 @@ export default async function TeacherStudentDetailPage({ params }: PageProps) {
           { label: student.full_name },
         ]}
       />
+
+      <CareInfoSection studentId={studentProfileId} info={careInfo} editable={false} />
 
       {/* Parents — contact details now readable via the teacher branch of
           profiles RLS (see 20260809120000_teacher_reads_parent_contacts). */}
