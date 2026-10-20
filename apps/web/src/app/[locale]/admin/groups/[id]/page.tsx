@@ -23,6 +23,7 @@ import {
   upsertHifzProgress,
 } from "./actions";
 import { GroupActions } from "./GroupActions";
+import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
 import { getMosqueConfig } from "@/lib/mosque-config";
 import { RosterSectionClient } from "./RosterSectionClient";
@@ -131,7 +132,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
   const today = new Date().toISOString().slice(0, 10);
   const attendanceDate = dateParam || today;
-  const [activePlugins, { data: hifzRows }, { schoolYearStart: since }, { data: currentSession }, { data: scheduleRows }] = await Promise.all([
+  const [activePlugins, { data: hifzRows }, { schoolYearStart: since }, { data: currentSession }, { data: scheduleRows }, reportedAbsences] = await Promise.all([
     getActivePlugins(ctx.mosqueId),
     isHifzGroup && enrolledStudents.length > 0
       ? supabase
@@ -151,6 +152,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
       .from("teaching_schedules")
       .select("day_of_week, start_time, end_time")
       .eq("group_id", groupId),
+    reportedAbsencesOn(supabase, enrolledStudents.map((s) => s.studentId), attendanceDate),
   ]);
   const hifzPluginActive = activePlugins.has("quran_hifz");
   const showHifz = isHifzGroup && hifzPluginActive;
@@ -321,6 +323,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
           date={attendanceDate}
           students={enrolledStudents.map((s) => ({ id: s.studentId, name: s.name }))}
           initialStatuses={currentStatuses}
+          reportedAbsences={reportedAbsences}
           setAction={setAttendanceAction}
           labels={{
             sessionDate: t("sessionDate"),
@@ -331,6 +334,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             notSet: t("attendanceNotSet"),
             saveError: t("attendanceSaveError"),
             enrollFirst: t("enrollFirstAttendance"),
+            reportedAbsent: t("reportedAbsent"),
           }}
         />
 

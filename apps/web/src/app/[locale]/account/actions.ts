@@ -21,7 +21,8 @@ export type NotificationType =
   | "announcement"
   | "homework"
   | "attendance_absent"
-  | "lesson_cancelled";
+  | "lesson_cancelled"
+  | "absence_reported";
 
 export type NotificationPrefs = {
   mosqueId: string;
@@ -36,6 +37,7 @@ const TYPES: NotificationType[] = [
   "homework",
   "attendance_absent",
   "lesson_cancelled",
+  "absence_reported",
 ];
 
 /** The user's active mosque: cookie preference, else first membership. */

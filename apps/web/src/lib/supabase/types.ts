@@ -34,6 +34,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      absence_reports: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          end_date: string
+          id: string
+          mosque_id: string
+          reason: string | null
+          start_date: string
+          student_profile_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          end_date: string
+          id?: string
+          mosque_id: string
+          reason?: string | null
+          start_date: string
+          student_profile_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          end_date?: string
+          id?: string
+          mosque_id?: string
+          reason?: string | null
+          start_date?: string
+          student_profile_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "absence_reports_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absence_reports_student_profile_id_fkey"
+            columns: ["student_profile_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       announcements: {
         Row: {
           audience: "mosque" | "group"
@@ -2155,6 +2209,7 @@ export type Database = {
             | "homework"
             | "attendance_absent"
             | "lesson_cancelled"
+            | "absence_reported"
           updated_at: string
         }
         Insert: {
@@ -2168,6 +2223,7 @@ export type Database = {
             | "homework"
             | "attendance_absent"
             | "lesson_cancelled"
+            | "absence_reported"
           updated_at?: string
         }
         Update: {
@@ -2181,6 +2237,7 @@ export type Database = {
             | "homework"
             | "attendance_absent"
             | "lesson_cancelled"
+            | "absence_reported"
           updated_at?: string
         }
         Relationships: [

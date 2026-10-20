@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { Heart, BookHeart } from "lucide-react";
+import { Heart, BookHeart, CalendarX } from "lucide-react";
 
 import { requireParent } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -10,9 +10,11 @@ import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid"
 import { PageHeader } from "@/components/PageHeader";
 import { HifzProgressMap } from "@/components/HifzProgressMap";
 
-import { acknowledgeHomework } from "./actions";
+import { acknowledgeHomework, reportAbsence, withdrawAbsenceReport } from "./actions";
 import { acceptExamSchedule, counterExamSchedule, cancelExamSession } from "../../../exam-actions";
 import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 
@@ -26,6 +28,10 @@ function homeworkUrgency(dueDate: string | null): "overdue" | "soon" | "later" |
   if (diff < 0) return "overdue";
   if (diff < 3 * 24 * 60 * 60 * 1000) return "soon";
   return "later";
+}
+
+function isoDaysAgo(days: number): string {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 const URGENCY_BADGE: Record<string, string> = {
@@ -74,6 +80,7 @@ export default async function ParentChildDetail({ params }: PageProps) {
     { data: attendanceStatsRaw },
     { data: individualTargets },
     { data: notes },
+    { data: absenceReports },
   ] = await Promise.all([
     supabase
       .from("group_enrollments")
@@ -102,6 +109,14 @@ export default async function ParentChildDetail({ params }: PageProps) {
       .eq("visible_to_parents", true)
       .order("created_at", { ascending: false })
       .limit(30),
+    // Current and upcoming reports, plus the last few weeks for context.
+    supabase
+      .from("absence_reports")
+      .select("id, start_date, end_date, reason, created_by")
+      .eq("student_profile_id", studentId)
+      .gte("end_date", isoDaysAgo(28))
+      .order("start_date", { ascending: false })
+      .limit(10),
   ]);
 
   const groups = (enrollments ?? [])
@@ -207,6 +222,9 @@ export default async function ParentChildDetail({ params }: PageProps) {
   const statsAttended = statsPresent + statsLate;
   const statsRate = statsTotal > 0 ? Math.round((statsAttended / statsTotal) * 100) : null;
 
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const reportAbsenceAction = reportAbsence.bind(null, studentId);
+
   return (
     <div className="space-y-8 max-w-4xl">
       <PageHeader
@@ -232,6 +250,74 @@ export default async function ParentChildDetail({ params }: PageProps) {
           </div>
         </section>
       ) : null}
+
+      {/* Absence reports */}
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-base font-semibold tracking-tight flex items-center gap-2">
+            <CalendarX className="h-4 w-4 text-muted" />
+            {t("reportAbsence")}
+          </h2>
+          <p className="text-sm text-muted">{t("reportAbsenceHint", { name: student.full_name })}</p>
+        </div>
+        <ActionForm
+          action={reportAbsenceAction}
+          successMessage={t("absenceReported")}
+          className="space-y-3 rounded-xl border border-card-border bg-card p-4"
+        >
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">{t("absenceFrom")}</span>
+              <Input type="date" name="start_date" required defaultValue={todayStr} />
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">{t("absenceUntil")}</span>
+              <Input type="date" name="end_date" />
+              <span className="block text-xs text-muted">{t("absenceUntilHint")}</span>
+            </label>
+          </div>
+          <label className="block space-y-1 text-sm">
+            <span className="font-medium">{t("absenceReason")}</span>
+            <Textarea name="reason" maxLength={500} placeholder={t("absenceReasonPlaceholder")} />
+          </label>
+          <button type="submit" className={buttonVariants({ size: "sm" })}>
+            {t("reportAbsenceSubmit")}
+          </button>
+        </ActionForm>
+        {(absenceReports ?? []).length > 0 ? (
+          <ul className={listCard}>
+            {(absenceReports ?? []).map((r) => {
+              const range =
+                r.start_date === r.end_date
+                  ? formatDate(r.start_date, locale, { weekday: "short", month: "short", day: "numeric" })
+                  : `${formatDate(r.start_date, locale, { month: "short", day: "numeric" })} – ${formatDate(r.end_date, locale, { month: "short", day: "numeric" })}`;
+              const canWithdraw = r.end_date >= todayStr && r.created_by === ctx.userId;
+              return (
+                <li key={r.id} className="flex items-center justify-between gap-4 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium">{range}</div>
+                    {r.reason ? <div className="text-xs text-muted mt-0.5 whitespace-pre-wrap">{r.reason}</div> : null}
+                  </div>
+                  {canWithdraw ? (
+                    <ActionForm
+                      action={withdrawAbsenceReport.bind(null, studentId, r.id)}
+                      successMessage={t("absenceWithdrawn")}
+                    >
+                      <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                        {t("withdrawAbsence")}
+                      </button>
+                    </ActionForm>
+                  ) : (
+                    <span className="shrink-0 rounded-full bg-info-subtle px-2.5 py-0.5 text-xs font-semibold text-info-fg">
+                      {tAdmin("excused")}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+      </section>
 
       {/* Homework */}
       <section className="space-y-3">

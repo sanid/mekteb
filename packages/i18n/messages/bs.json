@@ -1102,7 +1102,8 @@
     "publicLibrarySubdomainInvalid": "Poddomena mora imati 3–63 znaka: mala slova, brojevi i crtice, bez crtice na početku ili kraju.",
     "publicLibrarySubdomainTaken": "Ova poddomena nije dostupna. Molimo odaberite drugu.",
     "publicLibraryBaseLocale": "Jezik originalnih lekcija",
-    "publicLibraryBaseLocaleHint": "Posjetioci mogu odabrati ovaj jezik i svaki jezik na koji ste preveli lekcije."
+    "publicLibraryBaseLocaleHint": "Posjetioci mogu odabrati ovaj jezik i svaki jezik na koji ste preveli lekcije.",
+    "reportedAbsent": "Roditelj prijavio odsustvo"
   },
   "Teacher": {
     "teacher": "Muallim",
@@ -1413,7 +1414,18 @@
     "statsLate": "Zakasnio",
     "statsAbsent": "Odsutan",
     "statsExcused": "Opravdan",
-    "statsRate": "{rate}% prisustva"
+    "statsRate": "{rate}% prisustva",
+    "reportAbsence": "Prijavi odsustvo",
+    "reportAbsenceHint": "Obavijestite nastavnike da {name} neće prisustvovati nastavi. Ti dani se bilježe kao opravdani.",
+    "absenceFrom": "Od",
+    "absenceUntil": "Do",
+    "absenceUntilHint": "Ostavite prazno za jedan dan.",
+    "absenceReason": "Razlog (opcionalno)",
+    "absenceReasonPlaceholder": "npr. bolest, porodično putovanje",
+    "reportAbsenceSubmit": "Prijavi odsustvo",
+    "absenceReported": "Odsustvo prijavljeno. Nastavnici su obaviješteni.",
+    "absenceWithdrawn": "Prijava odsustva povučena.",
+    "withdrawAbsence": "Povuci"
   },
   "Messaging": {
     "messages": "Poruke",
@@ -1461,7 +1473,11 @@
     "tplLessonCancelledReason": " Razlog: {reason}",
     "tplLessonCancelledNoGroup": "tvoj razred",
     "tplWrittenTestSubject": "Novi pismeni test: {title}",
-    "tplWrittenTestBody": "Otvori ga u aplikaciji prije nego što ga propustiš."
+    "tplWrittenTestBody": "Otvori ga u aplikaciji prije nego što ga propustiš.",
+    "tplAStudent": "Učenik",
+    "tplAbsenceReportedSubject": "{student} će odsustvovati",
+    "tplAbsenceReportedDay": "Roditelj je prijavio odsustvo za {student} dana {date}.",
+    "tplAbsenceReportedRange": "Roditelj je prijavio odsustvo za {student} od {from} do {until}."
   },
   "Student": {
     "student": "Učenik",
@@ -1689,7 +1705,9 @@
     "prefAttendanceAbsent": "Dojave o izostanku",
     "prefAttendanceAbsentDesc": "Kada je dijete označeno kao odsutno",
     "prefLessonCancelled": "Otkazani časovi",
-    "prefLessonCancelledDesc": "Kada se otkaže čas koji tvoje dijete pohađa"
+    "prefLessonCancelledDesc": "Kada se otkaže čas koji tvoje dijete pohađa",
+    "prefAbsenceReported": "Prijave odsustva",
+    "prefAbsenceReportedDesc": "Kada roditelj prijavi odsustvo učenika iz vaše grupe"
   },
   "Demo": {
     "admin": "Administrator",
@@ -2114,7 +2132,8 @@
     "email_send_failed": "Nismo mogli poslati e-poštu za potvrdu. Molimo pokušajte ponovo.",
     "onboarding_throttled": "Previše prijava s ove adrese. Molimo pokušajte ponovo kasnije.",
     "lesson_not_in_mosque": "Ova lekcija ne pripada ovoj džamiji.",
-    "account_already_exists_appoint_instead": "Za ovu e-mail adresu već postoji račun. Umjesto toga ga imenujte."
+    "account_already_exists_appoint_instead": "Za ovu e-mail adresu već postoji račun. Umjesto toga ga imenujte.",
+    "absence_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, prijava obuhvata najviše 60 dana i može početi najviše 7 dana unazad."
   },
   "Mobile": {
     "signInTitle": "Prijavi se za nastavak",

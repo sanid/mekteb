@@ -67,6 +67,7 @@ export function NotificationPreferences() {
     { key: "homework", title: t("prefHomework"), desc: t("prefHomeworkDesc") },
     { key: "attendance_absent", title: t("prefAttendanceAbsent"), desc: t("prefAttendanceAbsentDesc") },
     { key: "lesson_cancelled", title: t("prefLessonCancelled"), desc: t("prefLessonCancelledDesc") },
+    { key: "absence_reported", title: t("prefAbsenceReported"), desc: t("prefAbsenceReportedDesc") },
   ];
 
   const toggle = (key: NotificationType, enabled: boolean) => {

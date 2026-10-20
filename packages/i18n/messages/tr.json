@@ -1102,7 +1102,8 @@
     "publicLibrarySubdomainInvalid": "Alt alan adı 3–63 karakter olmalı: küçük harf, rakam ve tire; tire ile başlayamaz veya bitemez.",
     "publicLibrarySubdomainTaken": "Bu alt alan adı kullanılamıyor. Lütfen başka birini seçin.",
     "publicLibraryBaseLocale": "Orijinal derslerin dili",
-    "publicLibraryBaseLocaleHint": "Ziyaretçiler bu dili ve dersleri çevirdiğiniz her dili seçebilir."
+    "publicLibraryBaseLocaleHint": "Ziyaretçiler bu dili ve dersleri çevirdiğiniz her dili seçebilir.",
+    "reportedAbsent": "Veli devamsızlık bildirdi"
   },
   "Teacher": {
     "teacher": "Öğretmen",
@@ -1413,7 +1414,18 @@
     "statsLate": "Geç",
     "statsAbsent": "Devamsız",
     "statsExcused": "Mazeretli",
-    "statsRate": "%{rate} devam"
+    "statsRate": "%{rate} devam",
+    "reportAbsence": "Devamsızlık bildir",
+    "reportAbsenceHint": "Öğretmenlere {name} adlı öğrencinin derse katılmayacağını bildirin. Bu günler mazeretli olarak kaydedilir.",
+    "absenceFrom": "Başlangıç",
+    "absenceUntil": "Bitiş",
+    "absenceUntilHint": "Tek bir gün için boş bırakın.",
+    "absenceReason": "Sebep (isteğe bağlı)",
+    "absenceReasonPlaceholder": "ör. hastalık, aile seyahati",
+    "reportAbsenceSubmit": "Devamsızlığı bildir",
+    "absenceReported": "Devamsızlık bildirildi. Öğretmenler bilgilendirildi.",
+    "absenceWithdrawn": "Devamsızlık bildirimi geri çekildi.",
+    "withdrawAbsence": "Geri çek"
   },
   "Messaging": {
     "messages": "Mesajlar",
@@ -1461,7 +1473,11 @@
     "tplLessonCancelledReason": " Sebep: {reason}",
     "tplLessonCancelledNoGroup": "sınıfın",
     "tplWrittenTestSubject": "Yeni yazılı test: {title}",
-    "tplWrittenTestBody": "Kaçırmadan önce uygulamada açın."
+    "tplWrittenTestBody": "Kaçırmadan önce uygulamada açın.",
+    "tplAStudent": "Bir öğrenci",
+    "tplAbsenceReportedSubject": "{student} derse katılmayacak",
+    "tplAbsenceReportedDay": "Bir veli, {student} için {date} tarihinde devamsızlık bildirdi.",
+    "tplAbsenceReportedRange": "Bir veli, {student} için {from} – {until} arasında devamsızlık bildirdi."
   },
   "Student": {
     "student": "Öğrenci",
@@ -1689,7 +1705,9 @@
     "prefAttendanceAbsent": "Devamsızlık bildirimleri",
     "prefAttendanceAbsentDesc": "Bir çocuk devamsız işaretlendiğinde",
     "prefLessonCancelled": "İptal edilen dersler",
-    "prefLessonCancelledDesc": "Çocuğunuzun katıldığı bir ders iptal edildiğinde"
+    "prefLessonCancelledDesc": "Çocuğunuzun katıldığı bir ders iptal edildiğinde",
+    "prefAbsenceReported": "Devamsızlık bildirimleri",
+    "prefAbsenceReportedDesc": "Bir veli, grubunuzdaki bir öğrenci için devamsızlık bildirdiğinde"
   },
   "Demo": {
     "admin": "Yönetici",
@@ -2114,7 +2132,8 @@
     "email_send_failed": "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin.",
     "onboarding_throttled": "Bu adresten çok fazla kayıt denemesi yapıldı. Lütfen daha sonra tekrar deneyin.",
     "lesson_not_in_mosque": "Bu ders bu camiye ait değil.",
-    "account_already_exists_appoint_instead": "Bu e-posta adresi için zaten bir hesap var. Bunun yerine onu atayın."
+    "account_already_exists_appoint_instead": "Bu e-posta adresi için zaten bir hesap var. Bunun yerine onu atayın.",
+    "absence_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz, bir bildirim en fazla 60 günü kapsar ve en fazla 7 gün önce başlayabilir."
   },
   "Mobile": {
     "signInTitle": "Devam etmek için giriş yap",

@@ -1102,7 +1102,8 @@
     "publicLibrarySubdomainInvalid": "Subdomain must be 3–63 characters: lowercase letters, numbers and hyphens, not starting or ending with a hyphen.",
     "publicLibrarySubdomainTaken": "This subdomain is not available. Please choose another one.",
     "publicLibraryBaseLocale": "Language of the original lessons",
-    "publicLibraryBaseLocaleHint": "Visitors can choose this language plus every language you've added translations for."
+    "publicLibraryBaseLocaleHint": "Visitors can choose this language plus every language you've added translations for.",
+    "reportedAbsent": "Reported absent by parent"
   },
   "Teacher": {
     "teacher": "Teacher",
@@ -1413,7 +1414,18 @@
     "statsLate": "Late",
     "statsAbsent": "Absent",
     "statsExcused": "Excused",
-    "statsRate": "{rate}% attendance"
+    "statsRate": "{rate}% attendance",
+    "reportAbsence": "Report an absence",
+    "reportAbsenceHint": "Let the teachers know {name} will miss class. The days are recorded as excused.",
+    "absenceFrom": "From",
+    "absenceUntil": "Until",
+    "absenceUntilHint": "Leave empty for a single day.",
+    "absenceReason": "Reason (optional)",
+    "absenceReasonPlaceholder": "e.g. sick, family trip",
+    "reportAbsenceSubmit": "Report absence",
+    "absenceReported": "Absence reported. The teachers have been notified.",
+    "absenceWithdrawn": "Absence report withdrawn.",
+    "withdrawAbsence": "Withdraw"
   },
   "Messaging": {
     "messages": "Messages",
@@ -1461,7 +1473,11 @@
     "tplLessonCancelledReason": " Reason: {reason}",
     "tplLessonCancelledNoGroup": "your class",
     "tplWrittenTestSubject": "New written test: {title}",
-    "tplWrittenTestBody": "Open it in the app before you miss it."
+    "tplWrittenTestBody": "Open it in the app before you miss it.",
+    "tplAStudent": "A student",
+    "tplAbsenceReportedSubject": "{student} will be absent",
+    "tplAbsenceReportedDay": "A parent reported {student} absent on {date}.",
+    "tplAbsenceReportedRange": "A parent reported {student} absent from {from} to {until}."
   },
   "Student": {
     "student": "Student",
@@ -1689,7 +1705,9 @@
     "prefAttendanceAbsent": "Absence notices",
     "prefAttendanceAbsentDesc": "When a child is marked absent",
     "prefLessonCancelled": "Cancelled lessons",
-    "prefLessonCancelledDesc": "When a lesson your child attends is cancelled"
+    "prefLessonCancelledDesc": "When a lesson your child attends is cancelled",
+    "prefAbsenceReported": "Absence reports",
+    "prefAbsenceReportedDesc": "When a parent reports a student in your group absent"
   },
   "Demo": {
     "admin": "Admin",
@@ -2114,7 +2132,8 @@
     "email_send_failed": "We couldn't send the confirmation email. Please try again.",
     "onboarding_throttled": "Too many sign-ups from this address. Please try again later.",
     "lesson_not_in_mosque": "This lesson does not belong to this mosque.",
-    "account_already_exists_appoint_instead": "An account already exists for that email address. Appoint it instead."
+    "account_already_exists_appoint_instead": "An account already exists for that email address. Appoint it instead.",
+    "absence_dates_invalid": "Check the dates: the end can't be before the start, a report covers at most 60 days, and it can start at most 7 days ago."
   },
   "Mobile": {
     "signInTitle": "Sign in to continue",

@@ -92,6 +92,22 @@ export function notificationText(
       };
     }
 
+    case "absence.reported": {
+      const student = str(params, "student") ?? t("tplAStudent");
+      const startDate = str(params, "startDate");
+      const endDate = str(params, "endDate");
+      const reason = str(params, "reason");
+      const from = day(startDate ?? n.created_at);
+      return {
+        subject: t("tplAbsenceReportedSubject", { student }),
+        body:
+          (endDate && endDate !== startDate
+            ? t("tplAbsenceReportedRange", { student, from, until: day(endDate) })
+            : t("tplAbsenceReportedDay", { student, date: from })) +
+          (reason ? t("tplLessonCancelledReason", { reason }) : ""),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

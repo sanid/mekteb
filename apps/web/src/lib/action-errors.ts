@@ -16,6 +16,7 @@ import { getTranslations } from "next-intl/server";
  * `Errors` (CI's `check:i18n` enforces this), then use it via `actionError`.
  */
 export type ErrorCode =
+  | "absence_dates_invalid"
   | "audio_missing_parameters"
   | "account_already_exists_appoint_instead"
   | "already_admin_for_mosque"

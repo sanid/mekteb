@@ -2,7 +2,7 @@
 
 import { useOptimistic, useState, useTransition, useRef } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { Check, X, Clock, Shield, Loader2 } from "lucide-react";
+import { Check, X, Clock, Shield, Loader2, CalendarX } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -17,6 +17,8 @@ type Props = {
   date: string;
   students: { id: string; name: string }[];
   initialStatuses: Record<string, AttendanceStatus>;
+  /** Parent absence reports covering `date`: student id → reason (or null). */
+  reportedAbsences?: Record<string, string | null>;
   labels: {
     sessionDate: string;
     present: string;
@@ -26,6 +28,7 @@ type Props = {
     notSet: string;
     saveError: string;
     enrollFirst: string;
+    reportedAbsent?: string;
   };
   setAction: (input: {
     date: string;
@@ -74,6 +77,7 @@ export function AttendanceTaker({
   date,
   students,
   initialStatuses,
+  reportedAbsences = {},
   labels,
   setAction,
 }: Props) {
@@ -101,7 +105,11 @@ export function AttendanceTaker({
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }
 
-  function setStatus(studentId: string, status: AttendanceStatus) {
+  function setStatus(studentId: string, requested: AttendanceStatus) {
+    // The database stores `absent` as `excused` on a day the parent reported
+    // (see the absence_reports migration); show what will actually be saved.
+    const status: AttendanceStatus =
+      requested === "absent" && studentId in reportedAbsences ? "excused" : requested;
     setSavingId(studentId);
     startTransition(async () => {
       setOptimistic({ id: studentId, status });
@@ -159,8 +167,20 @@ export function AttendanceTaker({
                       aria-hidden="true"
                     />
                   )}
-                  {!current && !saving && (
+                  {!current && !saving && !(s.id in reportedAbsences) && (
                     <span className="shrink-0 whitespace-nowrap text-xs text-muted">{labels.notSet}</span>
+                  )}
+                  {s.id in reportedAbsences && (
+                    <span
+                      className="inline-flex min-w-0 items-center gap-1 rounded-full bg-info-subtle px-2 py-0.5 text-xs font-medium text-info-fg"
+                      title={reportedAbsences[s.id] ?? undefined}
+                    >
+                      <CalendarX className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span className="truncate">
+                        {labels.reportedAbsent}
+                        {reportedAbsences[s.id] ? `: ${reportedAbsences[s.id]}` : ""}
+                      </span>
+                    </span>
                   )}
                 </div>
                 <div

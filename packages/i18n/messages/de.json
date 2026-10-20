@@ -1102,7 +1102,8 @@
     "publicLibrarySubdomainInvalid": "Die Subdomain muss 3–63 Zeichen lang sein: Kleinbuchstaben, Zahlen und Bindestriche, nicht am Anfang oder Ende.",
     "publicLibrarySubdomainTaken": "Diese Subdomain ist nicht verfügbar. Bitte wähle eine andere.",
     "publicLibraryBaseLocale": "Sprache der Original-Lektionen",
-    "publicLibraryBaseLocaleHint": "Besucher können diese Sprache wählen sowie jede Sprache, in die ihr Lektionen übersetzt habt."
+    "publicLibraryBaseLocaleHint": "Besucher können diese Sprache wählen sowie jede Sprache, in die ihr Lektionen übersetzt habt.",
+    "reportedAbsent": "Von Eltern abgemeldet"
   },
   "Teacher": {
     "teacher": "Lehrer",
@@ -1413,7 +1414,18 @@
     "statsLate": "Zu spät",
     "statsAbsent": "Abwesend",
     "statsExcused": "Entschuldigt",
-    "statsRate": "{rate}% Anwesenheit"
+    "statsRate": "{rate}% Anwesenheit",
+    "reportAbsence": "Abwesenheit melden",
+    "reportAbsenceHint": "Teilen Sie den Lehrkräften mit, dass {name} nicht am Unterricht teilnimmt. Die Tage werden als entschuldigt erfasst.",
+    "absenceFrom": "Von",
+    "absenceUntil": "Bis",
+    "absenceUntilHint": "Für einen einzelnen Tag leer lassen.",
+    "absenceReason": "Grund (optional)",
+    "absenceReasonPlaceholder": "z. B. krank, Familienreise",
+    "reportAbsenceSubmit": "Abwesenheit melden",
+    "absenceReported": "Abwesenheit gemeldet. Die Lehrkräfte wurden benachrichtigt.",
+    "absenceWithdrawn": "Abwesenheitsmeldung zurückgezogen.",
+    "withdrawAbsence": "Zurückziehen"
   },
   "Messaging": {
     "messages": "Nachrichten",
@@ -1461,7 +1473,11 @@
     "tplLessonCancelledReason": " Grund: {reason}",
     "tplLessonCancelledNoGroup": "deine Klasse",
     "tplWrittenTestSubject": "Neuer schriftlicher Test: {title}",
-    "tplWrittenTestBody": "Öffne ihn in der App, bevor du ihn verpasst."
+    "tplWrittenTestBody": "Öffne ihn in der App, bevor du ihn verpasst.",
+    "tplAStudent": "Ein Kind",
+    "tplAbsenceReportedSubject": "{student} wird fehlen",
+    "tplAbsenceReportedDay": "Ein Elternteil hat {student} für den {date} abgemeldet.",
+    "tplAbsenceReportedRange": "Ein Elternteil hat {student} vom {from} bis {until} abgemeldet."
   },
   "Student": {
     "student": "Schüler",
@@ -1689,7 +1705,9 @@
     "prefAttendanceAbsent": "Abwesenheitsmeldungen",
     "prefAttendanceAbsentDesc": "Wenn ein Kind als abwesend markiert wird",
     "prefLessonCancelled": "Abgesagte Unterrichte",
-    "prefLessonCancelledDesc": "Wenn eine Unterrichtsstunde deines Kindes abgesagt wird"
+    "prefLessonCancelledDesc": "Wenn eine Unterrichtsstunde deines Kindes abgesagt wird",
+    "prefAbsenceReported": "Abwesenheitsmeldungen",
+    "prefAbsenceReportedDesc": "Wenn Eltern ein Kind Ihrer Gruppe abmelden"
   },
   "Demo": {
     "admin": "Admin",
@@ -2114,7 +2132,8 @@
     "email_send_failed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "onboarding_throttled": "Zu viele Anmeldungen von dieser Adresse. Bitte versuche es später erneut.",
     "lesson_not_in_mosque": "Die Lektion gehört nicht zu dieser Moschee.",
-    "account_already_exists_appoint_instead": "Für diese E-Mail-Adresse existiert bereits ein Konto. Ernennen Sie es stattdessen."
+    "account_already_exists_appoint_instead": "Für diese E-Mail-Adresse existiert bereits ein Konto. Ernennen Sie es stattdessen.",
+    "absence_dates_invalid": "Bitte prüfen Sie die Daten: Das Ende darf nicht vor dem Beginn liegen, eine Meldung umfasst höchstens 60 Tage und darf höchstens 7 Tage zurückliegen."
   },
   "Mobile": {
     "signInTitle": "Zum Fortfahren anmelden",

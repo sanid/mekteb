@@ -36,6 +36,7 @@ import { CheckinPanel } from "@/components/CheckinPanel";
 import { TeacherCreateParentForm } from "./TeacherCreateParentForm";
 import { TeacherCreateStudentForm } from "./TeacherCreateStudentForm";
 import { BulkExamForm } from "./BulkExamForm";
+import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -178,12 +179,15 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
 
   const studentIds = (enrollments ?? []).map((e: { student_profile_id: string }) => e.student_profile_id);
 
-  const { data: parentLinks } = studentIds.length > 0
-    ? await supabase
-        .from("parent_student_links")
-        .select("parent_profile_id, student_profile_id, parent_profiles(id, profiles(full_name, display_name, phone)), student_profiles(full_name)")
-        .in("student_profile_id", studentIds)
-    : { data: [] };
+  const [{ data: parentLinks }, reportedAbsences] = await Promise.all([
+    studentIds.length > 0
+      ? supabase
+          .from("parent_student_links")
+          .select("parent_profile_id, student_profile_id, parent_profiles(id, profiles(full_name, display_name, phone)), student_profiles(full_name)")
+          .in("student_profile_id", studentIds)
+      : Promise.resolve({ data: [] }),
+    reportedAbsencesOn(supabase, studentIds, attendanceDate),
+  ]);
 
   const enrolledStudentsAll = (enrollments ?? []).map((e) => ({
     enrollmentId: e.id,
@@ -360,6 +364,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           date={attendanceDate}
           students={enrolledStudents.map((s) => ({ id: s.studentId, name: s.name }))}
           initialStatuses={currentStatuses}
+          reportedAbsences={reportedAbsences}
           setAction={setAttendanceAction}
           labels={{
             sessionDate: tAdmin("sessionDate"),
@@ -370,6 +375,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
             notSet: tAdmin("attendanceNotSet"),
             saveError: tAdmin("attendanceSaveError"),
             enrollFirst: tAdmin("enrollFirstAttendance"),
+            reportedAbsent: tAdmin("reportedAbsent"),
           }}
         />
 
