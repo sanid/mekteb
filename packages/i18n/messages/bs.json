@@ -1320,7 +1320,20 @@
     "addNote": "Dodaj bilješku",
     "writeWeeklyNote": "Napiši sedmični izvještaj",
     "takeAttendance": "Evidentiraj prisustvo",
-    "noNextLesson": "Nije zakazano"
+    "noNextLesson": "Nije zakazano",
+    "handoverTitle": "Zamjenski nastavnik",
+    "handoverHint": "Predajte ovu grupu kolegi na nekoliko dana. Pristup važi samo u tom periodu.",
+    "handoverTo": "Zamjena",
+    "handoverFrom": "Od",
+    "handoverUntil": "Do",
+    "handoverNote": "Napomena za predaju",
+    "handoverNotePlaceholder": "Gdje ste stali, na šta obratiti pažnju…",
+    "handoverSubmit": "Predaj",
+    "handoverSaved": "Zamjena postavljena i obaviještena.",
+    "handoverEnd": "Završi",
+    "handoverEnded": "Zamjena završena.",
+    "substituteBanner": "Mijenjate u ovoj grupi do {until}.",
+    "substituteUntil": "Zamjena do {date}"
   },
   "Diploma": {
     "title": "Diploma o završetku",
@@ -1580,7 +1593,10 @@
     "tplEventSubject": "Novi događaj: {title}",
     "tplEventBody": "{title}, {date} u {time}.",
     "tplEventLocation": " Lokacija: {location}.",
-    "tplEventRsvp": " Molimo javite da li dolazite."
+    "tplEventRsvp": " Molimo javite da li dolazite.",
+    "tplSubstituteSubject": "Mijenjate u grupi {group}",
+    "tplSubstituteBody": "Predajete grupi {group} od {from} do {until}.",
+    "tplSubstituteBy": " Predao/la: {by}."
   },
   "Student": {
     "student": "Učenik",
@@ -1814,7 +1830,9 @@
     "prefAbsenceStreak": "Ponovljeni izostanci",
     "prefAbsenceStreakDesc": "Kada učenik izostane s više časova zaredom",
     "prefEvent": "Događaji",
-    "prefEventDesc": "Kada džemat najavi novi događaj"
+    "prefEventDesc": "Kada džemat najavi novi događaj",
+    "prefSubstitution": "Zamjene",
+    "prefSubstitutionDesc": "Kada vam kolega preda grupu"
   },
   "Demo": {
     "admin": "Administrator",
@@ -2243,7 +2261,8 @@
     "absence_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, prijava obuhvata najviše 60 dana i može početi najviše 7 dana unazad.",
     "db_group_full": "Ova grupa je puna. Povećajte kapacitet ili koristite listu čekanja.",
     "db_rsvp_closed": "Za ovaj događaj nije moguće potvrditi dolazak.",
-    "db_slot_full": "Ovaj volonterski zadatak je već popunjen."
+    "db_slot_full": "Ovaj volonterski zadatak je već popunjen.",
+    "substitute_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, a zamjena traje najviše 180 dana."
   },
   "Mobile": {
     "signInTitle": "Prijavi se za nastavak",

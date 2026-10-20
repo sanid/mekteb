@@ -1320,7 +1320,20 @@
     "addNote": "Not ekle",
     "writeWeeklyNote": "Haftalık özet yaz",
     "takeAttendance": "Yoklama al",
-    "noNextLesson": "Planlanmadı"
+    "noNextLesson": "Planlanmadı",
+    "handoverTitle": "Vekil öğretmen",
+    "handoverHint": "Bu grubu birkaç günlüğüne bir meslektaşınıza devredin. Erişim yalnızca bu süre boyunca geçerlidir.",
+    "handoverTo": "Vekil",
+    "handoverFrom": "Başlangıç",
+    "handoverUntil": "Bitiş",
+    "handoverNote": "Devir notu",
+    "handoverNotePlaceholder": "Nerede kaldınız, nelere dikkat edilmeli…",
+    "handoverSubmit": "Devret",
+    "handoverSaved": "Vekil atandı ve bilgilendirildi.",
+    "handoverEnd": "Bitir",
+    "handoverEnded": "Vekillik sona erdi.",
+    "substituteBanner": "{until} tarihine kadar bu grupta vekilsiniz.",
+    "substituteUntil": "{date} tarihine kadar vekil"
   },
   "Diploma": {
     "title": "Bitirme Belgesi",
@@ -1580,7 +1593,10 @@
     "tplEventSubject": "Yeni etkinlik: {title}",
     "tplEventBody": "{title}, {date} saat {time}.",
     "tplEventLocation": " Yer: {location}.",
-    "tplEventRsvp": " Lütfen katılıp katılmayacağınızı bildirin."
+    "tplEventRsvp": " Lütfen katılıp katılmayacağınızı bildirin.",
+    "tplSubstituteSubject": "{group} grubunda vekilsiniz",
+    "tplSubstituteBody": "{from} – {until} arasında {group} grubunda ders veriyorsunuz.",
+    "tplSubstituteBy": " Devreden: {by}."
   },
   "Student": {
     "student": "Öğrenci",
@@ -1814,7 +1830,9 @@
     "prefAbsenceStreak": "Tekrarlanan devamsızlıklar",
     "prefAbsenceStreakDesc": "Bir öğrenci art arda birkaç dersi kaçırdığında",
     "prefEvent": "Etkinlikler",
-    "prefEventDesc": "Cami yeni bir etkinlik duyurduğunda"
+    "prefEventDesc": "Cami yeni bir etkinlik duyurduğunda",
+    "prefSubstitution": "Vekillikler",
+    "prefSubstitutionDesc": "Bir meslektaşınız size grup devrettiğinde"
   },
   "Demo": {
     "admin": "Yönetici",
@@ -2243,7 +2261,8 @@
     "absence_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz, bir bildirim en fazla 60 günü kapsar ve en fazla 7 gün önce başlayabilir.",
     "db_group_full": "Bu grup dolu. Kapasiteyi artırın veya bekleme listesini kullanın.",
     "db_rsvp_closed": "Bu etkinlik katılım yanıtı almıyor.",
-    "db_slot_full": "Bu gönüllü görevi zaten dolu."
+    "db_slot_full": "Bu gönüllü görevi zaten dolu.",
+    "substitute_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz ve vekillik en fazla 180 gün sürer."
   },
   "Mobile": {
     "signInTitle": "Devam etmek için giriş yap",

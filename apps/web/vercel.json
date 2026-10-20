@@ -19,6 +19,10 @@
     {
       "path": "/api/reports/send-cards",
       "schedule": "0 8 1 1,4,7,10 *"
+    },
+    {
+      "path": "/api/cron/daily",
+      "schedule": "15 0 * * *"
     }
   ]
 }

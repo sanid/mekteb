@@ -112,6 +112,7 @@ export type ErrorCode =
   | "student_required"
   | "students_none_valid_in_mosque"
   | "subscription_already_canceled"
+  | "substitute_dates_invalid"
   | "summary_empty"
   | "target_group_not_found"
   | "teacher_not_found"

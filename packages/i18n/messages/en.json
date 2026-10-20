@@ -1320,7 +1320,20 @@
     "addNote": "Add note",
     "writeWeeklyNote": "Write weekly summary",
     "takeAttendance": "Take attendance",
-    "noNextLesson": "None scheduled"
+    "noNextLesson": "None scheduled",
+    "handoverTitle": "Substitute teacher",
+    "handoverHint": "Hand this group to a colleague for a few days. They get full access only in that period.",
+    "handoverTo": "Substitute",
+    "handoverFrom": "From",
+    "handoverUntil": "Until",
+    "handoverNote": "Handover note",
+    "handoverNotePlaceholder": "Where you left off, what to watch out for…",
+    "handoverSubmit": "Hand over",
+    "handoverSaved": "Substitute set. They have been notified.",
+    "handoverEnd": "End",
+    "handoverEnded": "Substitution ended.",
+    "substituteBanner": "You are substituting in this group until {until}.",
+    "substituteUntil": "Substitute until {date}"
   },
   "Diploma": {
     "title": "Certificate of Completion",
@@ -1580,7 +1593,10 @@
     "tplEventSubject": "New event: {title}",
     "tplEventBody": "{title} on {date} at {time}.",
     "tplEventLocation": " Location: {location}.",
-    "tplEventRsvp": " Please let us know if you are coming."
+    "tplEventRsvp": " Please let us know if you are coming.",
+    "tplSubstituteSubject": "You are substituting in {group}",
+    "tplSubstituteBody": "You teach {group} from {from} to {until}.",
+    "tplSubstituteBy": " Handed over by {by}."
   },
   "Student": {
     "student": "Student",
@@ -1814,7 +1830,9 @@
     "prefAbsenceStreak": "Repeated absences",
     "prefAbsenceStreakDesc": "When a student misses several lessons in a row",
     "prefEvent": "Events",
-    "prefEventDesc": "When the mosque announces a new event"
+    "prefEventDesc": "When the mosque announces a new event",
+    "prefSubstitution": "Substitutions",
+    "prefSubstitutionDesc": "When a colleague hands you a group"
   },
   "Demo": {
     "admin": "Admin",
@@ -2243,7 +2261,8 @@
     "absence_dates_invalid": "Check the dates: the end can't be before the start, a report covers at most 60 days, and it can start at most 7 days ago.",
     "db_group_full": "This group is full. Raise its capacity or use the waitlist.",
     "db_rsvp_closed": "This event does not take RSVPs.",
-    "db_slot_full": "This volunteer task is already full."
+    "db_slot_full": "This volunteer task is already full.",
+    "substitute_dates_invalid": "Check the dates: the end can't be before the start, and a substitution lasts at most 180 days."
   },
   "Mobile": {
     "signInTitle": "Sign in to continue",

@@ -133,6 +133,21 @@ export function notificationText(
       };
     }
 
+    case "group.substitute": {
+      const group = str(params, "group") ?? t("tplYourClass");
+      const from = str(params, "from");
+      const until = str(params, "until");
+      const by = str(params, "by");
+      const note = str(params, "note");
+      return {
+        subject: t("tplSubstituteSubject", { group }),
+        body:
+          t("tplSubstituteBody", { group, from: day(from ?? n.created_at), until: day(until ?? n.created_at) }) +
+          (by ? t("tplSubstituteBy", { by }) : "") +
+          (note ? t("tplLessonCancelledReason", { reason: note }) : ""),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

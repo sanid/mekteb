@@ -135,6 +135,21 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    case "group.substitute": {
+      const group = str(params, "group") ?? tn("tplYourClass");
+      const from = str(params, "from");
+      const until = str(params, "until");
+      const by = str(params, "by");
+      const note = str(params, "note");
+      return {
+        subject: tn("tplSubstituteSubject", { group }),
+        body:
+          tn("tplSubstituteBody", { group, from: formatDate(from ?? n.created_at, { day: "numeric", month: "long" }), until: formatDate(until ?? n.created_at, { day: "numeric", month: "long" }) }) +
+          (by ? tn("tplSubstituteBy", { by }) : "") +
+          (note ? tn("tplLessonCancelledReason", { reason: note }) : ""),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

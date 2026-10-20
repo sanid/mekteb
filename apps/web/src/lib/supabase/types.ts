@@ -2409,6 +2409,7 @@ export type Database = {
             | "absence_reported"
             | "absence_streak"
             | "event"
+            | "substitution"
           updated_at: string
         }
         Insert: {
@@ -2425,6 +2426,7 @@ export type Database = {
             | "absence_reported"
             | "absence_streak"
             | "event"
+            | "substitution"
           updated_at?: string
         }
         Update: {
@@ -2441,6 +2443,7 @@ export type Database = {
             | "absence_reported"
             | "absence_streak"
             | "event"
+            | "substitution"
           updated_at?: string
         }
         Relationships: [
@@ -3245,9 +3248,13 @@ export type Database = {
           created_at: string
           created_by: string | null
           group_id: string
+          handed_over_by: string | null
+          handover_note: string | null
           id: string
           is_active: boolean
           mosque_id: string
+          substitute_from: string | null
+          substitute_until: string | null
           teacher_profile_id: string
           updated_at: string
           updated_by: string | null
@@ -3256,9 +3263,13 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           group_id: string
+          handed_over_by?: string | null
+          handover_note?: string | null
           id?: string
           is_active?: boolean
           mosque_id: string
+          substitute_from?: string | null
+          substitute_until?: string | null
           teacher_profile_id: string
           updated_at?: string
           updated_by?: string | null
@@ -3267,9 +3278,13 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           group_id?: string
+          handed_over_by?: string | null
+          handover_note?: string | null
           id?: string
           is_active?: boolean
           mosque_id?: string
+          substitute_from?: string | null
+          substitute_until?: string | null
           teacher_profile_id?: string
           updated_at?: string
           updated_by?: string | null
@@ -3877,6 +3892,7 @@ export type Database = {
         Args: { target_email: string; target_user_id: string }
         Returns: undefined
       }
+      refresh_substitutions: { Args: never; Returns: number }
       resolve_library_subdomain: {
         Args: { p_subdomain: string }
         Returns: string

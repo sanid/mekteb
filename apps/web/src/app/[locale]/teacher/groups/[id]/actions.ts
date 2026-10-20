@@ -31,12 +31,123 @@ async function assertTeacherOfGroup(
   const supabase = await createClient();
   const { data } = await supabase
     .from("teacher_group_links")
-    .select("id")
+    .select("id, substitute_from, substitute_until")
     .eq("teacher_profile_id", teacherProfileId)
     .eq("group_id", groupId)
     .eq("is_active", true)
     .maybeSingle();
-  return Boolean(data);
+  return Boolean(data) && linkInForce(data);
+}
+
+/** Regular links always; substitutions only within their date range. */
+function linkInForce(link: { substitute_from: string | null; substitute_until: string | null } | null): boolean {
+  if (!link?.substitute_until) return true;
+  const today = new Date().toISOString().slice(0, 10);
+  return link.substitute_from! <= today && today <= link.substitute_until;
+}
+
+/**
+ * Hands the group to a colleague for a date range. Only the group's regular
+ * teachers can do this (a substitute cannot pass the group on). The link is
+ * written with the service role because `teacher_group_links` is admin-write
+ * under RLS; the checks here are the authorisation.
+ */
+export async function handOverGroup(groupId: string, formData: FormData): Promise<ActionResult> {
+  const ctx = await requireTeacher();
+  const substituteId = String(formData.get("teacher_profile_id") ?? "");
+  const from = String(formData.get("from") ?? "");
+  const until = String(formData.get("until") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  if (!substituteId) return await actionError("no_teacher_selected");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(until) || until < from) {
+    return await actionError("substitute_dates_invalid");
+  }
+  if (substituteId === ctx.teacherProfileId) return await actionError("not_allowed");
+
+  const admin = createAdminClient();
+  const { data: own } = await admin
+    .from("teacher_group_links")
+    .select("id")
+    .eq("teacher_profile_id", ctx.teacherProfileId)
+    .eq("group_id", groupId)
+    .eq("is_active", true)
+    .is("substitute_until", null)
+    .maybeSingle();
+  if (!own) return await actionError("not_authorised_for_group");
+
+  const { data: colleague } = await admin
+    .from("teacher_profiles")
+    .select("id")
+    .eq("id", substituteId)
+    .eq("mosque_id", ctx.mosqueId)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (!colleague) return await actionError("teacher_not_found");
+
+  const { data: existing } = await admin
+    .from("teacher_group_links")
+    .select("id, substitute_until")
+    .eq("teacher_profile_id", substituteId)
+    .eq("group_id", groupId)
+    .maybeSingle();
+  if (existing && !existing.substitute_until) return await actionError("already_linked");
+
+  const row = {
+    mosque_id: ctx.mosqueId,
+    teacher_profile_id: substituteId,
+    group_id: groupId,
+    substitute_from: from,
+    substitute_until: until,
+    handover_note: note,
+    handed_over_by: ctx.userId,
+    updated_by: ctx.userId,
+  };
+  const { error } = existing
+    ? await admin.from("teacher_group_links").update(row).eq("id", existing.id)
+    : await admin.from("teacher_group_links").insert({ ...row, created_by: ctx.userId });
+  if (error) {
+    if (/teacher_group_links_substitute_range/.test(error.message)) return await actionError("substitute_dates_invalid");
+    return await dbActionErr(error.message, "handOverGroup");
+  }
+
+  await writeAuditLog({
+    mosqueId: ctx.mosqueId, actorUserId: ctx.userId,
+    action: "group.handed_over", targetTable: "teacher_group_links", targetId: null,
+    metadata: { group_id: groupId, substitute_teacher_profile_id: substituteId, from, until },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Ends (removes) a substitution of this group early. */
+export async function endSubstitution(groupId: string, linkId: string): Promise<ActionResult> {
+  const ctx = await requireTeacher();
+  const admin = createAdminClient();
+  const { data: own } = await admin
+    .from("teacher_group_links")
+    .select("id")
+    .eq("teacher_profile_id", ctx.teacherProfileId)
+    .eq("group_id", groupId)
+    .eq("is_active", true)
+    .is("substitute_until", null)
+    .maybeSingle();
+  if (!own) return await actionError("not_authorised_for_group");
+
+  const { error } = await admin
+    .from("teacher_group_links")
+    .delete()
+    .eq("id", linkId)
+    .eq("group_id", groupId)
+    .not("substitute_until", "is", null);
+  if (error) return await dbActionErr(error.message, "endSubstitution");
+
+  await writeAuditLog({
+    mosqueId: ctx.mosqueId, actorUserId: ctx.userId,
+    action: "group.substitution_ended", targetTable: "teacher_group_links", targetId: linkId,
+    metadata: { group_id: groupId },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true };
 }
 
 export async function setAttendance(

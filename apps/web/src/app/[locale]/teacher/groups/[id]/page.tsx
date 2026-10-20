@@ -37,6 +37,7 @@ import { CheckinPanel } from "@/components/CheckinPanel";
 import { TeacherCreateParentForm } from "./TeacherCreateParentForm";
 import { TeacherCreateStudentForm } from "./TeacherCreateStudentForm";
 import { BulkExamForm } from "./BulkExamForm";
+import { SubstitutionSection } from "./SubstitutionSection";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { careFlagsFor } from "@/lib/care-info-data";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
@@ -72,7 +73,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
 
   const [activePlugins, { data: link }] = await Promise.all([activePluginsPromise, supabase
     .from("teacher_group_links")
-    .select("group_id, groups(id, name, description, category_id, group_categories(id, name, color, is_hifz))")
+    .select("group_id, substitute_from, substitute_until, handover_note, groups(id, name, description, category_id, group_categories(id, name, color, is_hifz))")
     .eq("teacher_profile_id", ctx.teacherProfileId)
     .eq("group_id", groupId)
     .eq("is_active", true)
@@ -82,6 +83,11 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
     | { id: string; name: string; description: string | null; category_id: string | null; group_categories: { id: string; name: string; color: string; is_hifz: boolean } | null }
     | null;
   if (!link || !group) notFound();
+  // A substitution that has ended (but the daily refresh hasn't caught up)
+  // no longer grants the page.
+  const todayIso = new Date().toISOString().slice(0, 10);
+  if (link.substitute_until && (todayIso < link.substitute_from! || todayIso > link.substitute_until)) notFound();
+  const isSubstitute = Boolean(link.substitute_until);
   const qrEnabled = activePlugins.has("qr_self_signup");
 
   // Local date for "upcoming lessons" — the same UTC-slice the attendance
@@ -338,6 +344,15 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
         </div>
       </div>
 
+      {isSubstitute ? (
+        <div className="rounded-xl border border-info/40 bg-info-subtle px-4 py-3 text-sm text-info-fg">
+          <div className="font-semibold">
+            {t("substituteBanner", { until: formatDate(link.substitute_until!, locale, { day: "numeric", month: "long" }) })}
+          </div>
+          {link.handover_note ? <p className="mt-1 whitespace-pre-wrap">{link.handover_note}</p> : null}
+        </div>
+      ) : null}
+
       <PageTabs tabs={tabs} active={activeTab} basePath={`/teacher/groups/${groupId}`} label={group.name} />
 
       {activeTab === "attendance" ? (<>
@@ -584,6 +599,9 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
         </div>
       </section>
 
+      {!isSubstitute ? (
+        <SubstitutionSection groupId={groupId} mosqueId={ctx.mosqueId} teacherProfileId={ctx.teacherProfileId} />
+      ) : null}
       </>) : null}
 
       {activeTab === "hifz" ? (<>

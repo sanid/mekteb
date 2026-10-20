@@ -1320,7 +1320,20 @@
     "addNote": "Notiz hinzufügen",
     "writeWeeklyNote": "Wochenbericht schreiben",
     "takeAttendance": "Anwesenheit erfassen",
-    "noNextLesson": "Keine geplant"
+    "noNextLesson": "Keine geplant",
+    "handoverTitle": "Vertretung",
+    "handoverHint": "Übergeben Sie diese Gruppe für einige Tage an eine Kollegin oder einen Kollegen. Der Zugriff gilt nur in diesem Zeitraum.",
+    "handoverTo": "Vertretung durch",
+    "handoverFrom": "Von",
+    "handoverUntil": "Bis",
+    "handoverNote": "Übergabenotiz",
+    "handoverNotePlaceholder": "Wo Sie stehen geblieben sind, worauf zu achten ist …",
+    "handoverSubmit": "Übergeben",
+    "handoverSaved": "Vertretung eingetragen und benachrichtigt.",
+    "handoverEnd": "Beenden",
+    "handoverEnded": "Vertretung beendet.",
+    "substituteBanner": "Sie vertreten in dieser Gruppe bis {until}.",
+    "substituteUntil": "Vertretung bis {date}"
   },
   "Diploma": {
     "title": "Abschlusszeugnis",
@@ -1580,7 +1593,10 @@
     "tplEventSubject": "Neue Veranstaltung: {title}",
     "tplEventBody": "{title} am {date} um {time} Uhr.",
     "tplEventLocation": " Ort: {location}.",
-    "tplEventRsvp": " Bitte geben Sie Bescheid, ob Sie kommen."
+    "tplEventRsvp": " Bitte geben Sie Bescheid, ob Sie kommen.",
+    "tplSubstituteSubject": "Sie vertreten in {group}",
+    "tplSubstituteBody": "Sie unterrichten {group} vom {from} bis {until}.",
+    "tplSubstituteBy": " Übergeben von {by}."
   },
   "Student": {
     "student": "Schüler",
@@ -1814,7 +1830,9 @@
     "prefAbsenceStreak": "Wiederholte Fehlzeiten",
     "prefAbsenceStreakDesc": "Wenn ein Kind mehrere Stunden in Folge fehlt",
     "prefEvent": "Veranstaltungen",
-    "prefEventDesc": "Wenn die Moschee eine neue Veranstaltung ankündigt"
+    "prefEventDesc": "Wenn die Moschee eine neue Veranstaltung ankündigt",
+    "prefSubstitution": "Vertretungen",
+    "prefSubstitutionDesc": "Wenn Ihnen eine Gruppe zur Vertretung übergeben wird"
   },
   "Demo": {
     "admin": "Admin",
@@ -2243,7 +2261,8 @@
     "absence_dates_invalid": "Bitte prüfen Sie die Daten: Das Ende darf nicht vor dem Beginn liegen, eine Meldung umfasst höchstens 60 Tage und darf höchstens 7 Tage zurückliegen.",
     "db_group_full": "Diese Gruppe ist voll. Erhöhen Sie die Kapazität oder nutzen Sie die Warteliste.",
     "db_rsvp_closed": "Für diese Veranstaltung sind keine Zusagen möglich.",
-    "db_slot_full": "Diese Helferaufgabe ist bereits voll."
+    "db_slot_full": "Diese Helferaufgabe ist bereits voll.",
+    "substitute_dates_invalid": "Bitte Daten prüfen: Das Ende darf nicht vor dem Beginn liegen, eine Vertretung dauert höchstens 180 Tage."
   },
   "Mobile": {
     "signInTitle": "Zum Fortfahren anmelden",

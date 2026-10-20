@@ -70,6 +70,7 @@ export function NotificationPreferences() {
     { key: "absence_reported", title: t("prefAbsenceReported"), desc: t("prefAbsenceReportedDesc") },
     { key: "absence_streak", title: t("prefAbsenceStreak"), desc: t("prefAbsenceStreakDesc") },
     { key: "event", title: t("prefEvent"), desc: t("prefEventDesc") },
+    { key: "substitution", title: t("prefSubstitution"), desc: t("prefSubstitutionDesc") },
   ];
 
   const toggle = (key: NotificationType, enabled: boolean) => {
