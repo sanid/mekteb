@@ -23,6 +23,7 @@ import {
   deleteHomework,
   deleteNote,
   setAttendance,
+  markAllPresent,
   toggleLessonCancelled,
   updateHomework,
   updateNote,
@@ -366,6 +367,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           initialStatuses={currentStatuses}
           reportedAbsences={reportedAbsences}
           setAction={setAttendanceAction}
+          markAllPresentAction={markAllPresent.bind(null, groupId)}
           labels={{
             sessionDate: tAdmin("sessionDate"),
             present: tAdmin("present"),
@@ -376,6 +378,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
             saveError: tAdmin("attendanceSaveError"),
             enrollFirst: tAdmin("enrollFirstAttendance"),
             reportedAbsent: tAdmin("reportedAbsent"),
+            markAllPresent: tAdmin("markAllPresent"),
           }}
         />
 

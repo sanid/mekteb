@@ -1139,7 +1139,10 @@
     "importNote_parent_link_failed": "Verknüpfung mit Elternteil fehlgeschlagen",
     "importError_empty": "Die Datei enthält keine Datenzeilen.",
     "importError_no_name_column": "Keine Spalte für den Schülernamen gefunden. Bitte die Kopfzeile der Vorlage verwenden.",
-    "importError_too_many_rows": "Höchstens 500 Zeilen pro Import."
+    "importError_too_many_rows": "Höchstens 500 Zeilen pro Import.",
+    "absenceAlertThreshold": "Fehlzeiten-Warnung nach … Fehlstunden in Folge",
+    "absenceAlertThresholdHint": "Lehrkräfte und Eltern werden einmal benachrichtigt, wenn ein Schüler so viele Stunden einer Gruppe in Folge unentschuldigt fehlt. 0 schaltet die Warnung ab.",
+    "markAllPresent": "Alle übrigen anwesend"
   },
   "Teacher": {
     "teacher": "Lehrer",
@@ -1513,7 +1516,9 @@
     "tplAStudent": "Ein Kind",
     "tplAbsenceReportedSubject": "{student} wird fehlen",
     "tplAbsenceReportedDay": "Ein Elternteil hat {student} für den {date} abgemeldet.",
-    "tplAbsenceReportedRange": "Ein Elternteil hat {student} vom {from} bis {until} abgemeldet."
+    "tplAbsenceReportedRange": "Ein Elternteil hat {student} vom {from} bis {until} abgemeldet.",
+    "tplAbsenceStreakSubject": "{student} hat {count} Stunden in Folge gefehlt",
+    "tplAbsenceStreakBody": "{student} hat in {group} {count}-mal in Folge gefehlt, zuletzt am {date}."
   },
   "Student": {
     "student": "Schüler",
@@ -1743,7 +1748,9 @@
     "prefLessonCancelled": "Abgesagte Unterrichte",
     "prefLessonCancelledDesc": "Wenn eine Unterrichtsstunde deines Kindes abgesagt wird",
     "prefAbsenceReported": "Abwesenheitsmeldungen",
-    "prefAbsenceReportedDesc": "Wenn Eltern ein Kind Ihrer Gruppe abmelden"
+    "prefAbsenceReportedDesc": "Wenn Eltern ein Kind Ihrer Gruppe abmelden",
+    "prefAbsenceStreak": "Wiederholte Fehlzeiten",
+    "prefAbsenceStreakDesc": "Wenn ein Kind mehrere Stunden in Folge fehlt"
   },
   "Demo": {
     "admin": "Admin",

@@ -2142,6 +2142,7 @@ export type Database = {
       }
       mosques: {
         Row: {
+          absence_alert_threshold: number
           created_at: string
           created_by: string | null
           id: string
@@ -2160,6 +2161,7 @@ export type Database = {
           updated_by: string | null
         }
         Insert: {
+          absence_alert_threshold?: number
           created_at?: string
           created_by?: string | null
           id?: string
@@ -2178,6 +2180,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          absence_alert_threshold?: number
           created_at?: string
           created_by?: string | null
           id?: string
@@ -2210,6 +2213,7 @@ export type Database = {
             | "attendance_absent"
             | "lesson_cancelled"
             | "absence_reported"
+            | "absence_streak"
           updated_at: string
         }
         Insert: {
@@ -2224,6 +2228,7 @@ export type Database = {
             | "attendance_absent"
             | "lesson_cancelled"
             | "absence_reported"
+            | "absence_streak"
           updated_at?: string
         }
         Update: {
@@ -2238,6 +2243,7 @@ export type Database = {
             | "attendance_absent"
             | "lesson_cancelled"
             | "absence_reported"
+            | "absence_streak"
           updated_at?: string
         }
         Relationships: [

@@ -68,6 +68,10 @@ export async function GeneralTab() {
             <select name="state" defaultValue={(mosque as { state?: string | null } | null)?.state ?? "Berlin"} className={field}>{GERMAN_STATES.map((st) => <option key={st} value={st}>{st}</option>)}</select>
             <span className="text-xs text-muted mt-1 block">{t("bundeslandHint")}</span>
           </label>
+          <label className="block"><span className="text-sm font-medium">{t("absenceAlertThreshold")}</span>
+            <input type="number" name="absence_alert_threshold" min={0} max={20} defaultValue={(mosque as { absence_alert_threshold?: number } | null)?.absence_alert_threshold ?? 3} className={field} />
+            <span className="text-xs text-muted mt-1 block">{t("absenceAlertThresholdHint")}</span>
+          </label>
           <div className="text-xs text-muted font-mono">{t("slug")}: {mosque?.slug}</div>
           <SubmitButton className="self-start">{t("save")}</SubmitButton>
         </ActionForm>

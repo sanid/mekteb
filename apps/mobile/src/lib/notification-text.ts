@@ -110,6 +110,17 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    case "attendance.streak": {
+      const student = str(params, "student") ?? tn("tplAStudent");
+      const group = str(params, "group") ?? tn("tplYourClass");
+      const count = Number(params.count) || 0;
+      const date = str(params, "date");
+      return {
+        subject: tn("tplAbsenceStreakSubject", { student, count }),
+        body: tn("tplAbsenceStreakBody", { student, group, count, date: formatDate(date ?? n.created_at, { day: "numeric", month: "long" }) }),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

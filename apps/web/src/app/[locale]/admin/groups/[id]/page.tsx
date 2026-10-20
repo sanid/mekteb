@@ -19,6 +19,7 @@ import {
 import {
   createHomework,
   setAttendance,
+  markAllPresent,
   toggleHomeworkPublished,
   upsertHifzProgress,
 } from "./actions";
@@ -325,6 +326,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
           initialStatuses={currentStatuses}
           reportedAbsences={reportedAbsences}
           setAction={setAttendanceAction}
+          markAllPresentAction={markAllPresent.bind(null, groupId)}
           labels={{
             sessionDate: t("sessionDate"),
             present: t("present"),
@@ -335,6 +337,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             saveError: t("attendanceSaveError"),
             enrollFirst: t("enrollFirstAttendance"),
             reportedAbsent: t("reportedAbsent"),
+            markAllPresent: t("markAllPresent"),
           }}
         />
 

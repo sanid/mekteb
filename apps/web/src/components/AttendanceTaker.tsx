@@ -2,7 +2,7 @@
 
 import { useOptimistic, useState, useTransition, useRef } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { Check, X, Clock, Shield, Loader2, CalendarX } from "lucide-react";
+import { Check, CheckCheck, X, Clock, Shield, Loader2, CalendarX } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -29,12 +29,15 @@ type Props = {
     saveError: string;
     enrollFirst: string;
     reportedAbsent?: string;
+    markAllPresent?: string;
   };
   setAction: (input: {
     date: string;
     studentId: string;
     status: AttendanceStatus;
   }) => Promise<Result>;
+  /** Marks every listed student present where no status is set yet. */
+  markAllPresentAction?: (input: { date: string; studentIds: string[] }) => Promise<Result>;
 };
 
 const STATUS_META: Record<
@@ -80,6 +83,7 @@ export function AttendanceTaker({
   reportedAbsences = {},
   labels,
   setAction,
+  markAllPresentAction,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -123,6 +127,30 @@ export function AttendanceTaker({
     });
   }
 
+  // Reported-absent students are left for the teacher to confirm.
+  const unset = students.filter((s) => !optimistic[s.id] && !(s.id in reportedAbsences));
+  const [bulkSaving, setBulkSaving] = useState(false);
+
+  function markAllPresent() {
+    if (!markAllPresentAction || unset.length === 0) return;
+    const ids = unset.map((s) => s.id);
+    setBulkSaving(true);
+    startTransition(async () => {
+      for (const id of ids) setOptimistic({ id, status: "present" });
+      const result = await markAllPresentAction({ date, studentIds: ids });
+      if ("error" in result) {
+        toast.error(`${labels.saveError}: ${result.error}`);
+      } else {
+        setActual((prev) => {
+          const next = { ...prev };
+          for (const id of ids) next[id] ??= "present";
+          return next;
+        });
+      }
+      setBulkSaving(false);
+    });
+  }
+
   const labelFor: Record<AttendanceStatus, string> = {
     present: labels.present,
     absent: labels.absent,
@@ -142,6 +170,17 @@ export function AttendanceTaker({
             className="w-auto"
           />
         </label>
+        {markAllPresentAction && labels.markAllPresent && unset.length > 0 ? (
+          <button
+            type="button"
+            onClick={markAllPresent}
+            disabled={bulkSaving}
+            className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border border-card-border bg-card px-3 text-sm font-medium text-success-fg transition-colors hover:bg-success-subtle disabled:opacity-50"
+          >
+            {bulkSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCheck className="h-4 w-4" />}
+            {labels.markAllPresent} ({unset.length})
+          </button>
+        ) : null}
       </div>
 
       {students.length === 0 ? (

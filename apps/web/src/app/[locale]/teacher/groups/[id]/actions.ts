@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { requireTeacher } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
+import { markPresentWhereUnset } from "@/lib/attendance-bulk";
 import { generateTempPassword, otpExpiresAt } from "@/lib/onboarding";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -85,6 +86,27 @@ export async function setAttendance(
     metadata: { session_id: session.id, student_profile_id: input.studentId, status: input.status, date: input.date },
   });
 
+  revalidatePath(`/[locale]/teacher/groups/${groupId}`, "page");
+  return { ok: true };
+}
+
+export async function markAllPresent(
+  groupId: string,
+  input: { date: string; studentIds: string[] },
+): Promise<ActionResult> {
+  const ctx = await requireTeacher();
+  if (!(await assertTeacherOfGroup(ctx.teacherProfileId, groupId)))
+    return await actionError("not_authorised_for_group");
+  if (!input.date || input.studentIds.length === 0) return await actionError("missing_fields");
+
+  const supabase = await createClient();
+  const { error, count } = await markPresentWhereUnset(supabase, ctx, groupId, input.date, input.studentIds);
+  if (error) return await dbActionErr(error, "markAllPresent");
+  await writeAuditLog({
+    mosqueId: ctx.mosqueId, actorUserId: ctx.userId,
+    action: "attendance.all_present", targetTable: "attendance_records", targetId: null,
+    metadata: { group_id: groupId, date: input.date, count },
+  });
   revalidatePath(`/[locale]/teacher/groups/${groupId}`, "page");
   return { ok: true };
 }

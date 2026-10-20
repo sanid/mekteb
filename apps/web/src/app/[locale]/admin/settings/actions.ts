@@ -126,6 +126,9 @@ export async function saveMosqueInfo(formData: FormData): Promise<ActionResult> 
   const locale = String(formData.get("locale") ?? "").trim() || null;
   const school_year_start = String(formData.get("school_year_start") ?? "").trim() || null;
   const state = String(formData.get("state") ?? "").trim() || null;
+  const thresholdRaw = String(formData.get("absence_alert_threshold") ?? "").trim();
+  const absence_alert_threshold =
+    thresholdRaw === "" ? null : Math.min(20, Math.max(0, Math.trunc(Number(thresholdRaw)) || 0));
   if (!name) return await actionError("name_required");
 
   const supabase = await createClient();
@@ -137,6 +140,7 @@ export async function saveMosqueInfo(formData: FormData): Promise<ActionResult> 
       ...(locale ? { locale } : {}),
       ...(school_year_start ? { school_year_start } : {}),
       ...(state ? { state } : {}),
+      ...(absence_alert_threshold !== null ? { absence_alert_threshold } : {}),
       updated_at: new Date().toISOString(),
     } as never)
     .eq("id", ctx.mosqueId);

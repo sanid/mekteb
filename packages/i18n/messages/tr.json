@@ -1139,7 +1139,10 @@
     "importNote_parent_link_failed": "veli bağlantısı başarısız",
     "importError_empty": "Dosyada veri satırı yok.",
     "importError_no_name_column": "Öğrenci adı sütunu bulunamadı. Şablondaki başlıkları kullanın.",
-    "importError_too_many_rows": "İçe aktarma başına en fazla 500 satır."
+    "importError_too_many_rows": "İçe aktarma başına en fazla 500 satır.",
+    "absenceAlertThreshold": "Art arda … devamsızlıktan sonra uyarı",
+    "absenceAlertThresholdHint": "Bir öğrenci bir grubun bu kadar dersini art arda mazeretsiz kaçırdığında öğretmenler ve veliler bir kez bilgilendirilir. 0 uyarıları kapatır.",
+    "markAllPresent": "Diğer herkes var"
   },
   "Teacher": {
     "teacher": "Öğretmen",
@@ -1513,7 +1516,9 @@
     "tplAStudent": "Bir öğrenci",
     "tplAbsenceReportedSubject": "{student} derse katılmayacak",
     "tplAbsenceReportedDay": "Bir veli, {student} için {date} tarihinde devamsızlık bildirdi.",
-    "tplAbsenceReportedRange": "Bir veli, {student} için {from} – {until} arasında devamsızlık bildirdi."
+    "tplAbsenceReportedRange": "Bir veli, {student} için {from} – {until} arasında devamsızlık bildirdi.",
+    "tplAbsenceStreakSubject": "{student} art arda {count} dersi kaçırdı",
+    "tplAbsenceStreakBody": "{student}, {group} grubunda art arda {count} kez devamsızlık yaptı, en son {date} tarihinde."
   },
   "Student": {
     "student": "Öğrenci",
@@ -1743,7 +1748,9 @@
     "prefLessonCancelled": "İptal edilen dersler",
     "prefLessonCancelledDesc": "Çocuğunuzun katıldığı bir ders iptal edildiğinde",
     "prefAbsenceReported": "Devamsızlık bildirimleri",
-    "prefAbsenceReportedDesc": "Bir veli, grubunuzdaki bir öğrenci için devamsızlık bildirdiğinde"
+    "prefAbsenceReportedDesc": "Bir veli, grubunuzdaki bir öğrenci için devamsızlık bildirdiğinde",
+    "prefAbsenceStreak": "Tekrarlanan devamsızlıklar",
+    "prefAbsenceStreakDesc": "Bir öğrenci art arda birkaç dersi kaçırdığında"
   },
   "Demo": {
     "admin": "Yönetici",

@@ -1139,7 +1139,10 @@
     "importNote_parent_link_failed": "povezivanje s roditeljem nije uspjelo",
     "importError_empty": "Datoteka nema redova s podacima.",
     "importError_no_name_column": "Nije pronađena kolona s imenom učenika. Koristite zaglavlja iz predloška.",
-    "importError_too_many_rows": "Najviše 500 redova po uvozu."
+    "importError_too_many_rows": "Najviše 500 redova po uvozu.",
+    "absenceAlertThreshold": "Upozorenje nakon … uzastopnih izostanaka",
+    "absenceAlertThresholdHint": "Nastavnici i roditelji dobijaju jedno obavještenje kada učenik neopravdano izostane ovoliko časova grupe zaredom. 0 isključuje upozorenja.",
+    "markAllPresent": "Svi ostali prisutni"
   },
   "Teacher": {
     "teacher": "Muallim",
@@ -1513,7 +1516,9 @@
     "tplAStudent": "Učenik",
     "tplAbsenceReportedSubject": "{student} će odsustvovati",
     "tplAbsenceReportedDay": "Roditelj je prijavio odsustvo za {student} dana {date}.",
-    "tplAbsenceReportedRange": "Roditelj je prijavio odsustvo za {student} od {from} do {until}."
+    "tplAbsenceReportedRange": "Roditelj je prijavio odsustvo za {student} od {from} do {until}.",
+    "tplAbsenceStreakSubject": "{student} je izostao/la {count} časova zaredom",
+    "tplAbsenceStreakBody": "{student} je izostao/la iz grupe {group} {count} puta zaredom, posljednji put {date}."
   },
   "Student": {
     "student": "Učenik",
@@ -1743,7 +1748,9 @@
     "prefLessonCancelled": "Otkazani časovi",
     "prefLessonCancelledDesc": "Kada se otkaže čas koji tvoje dijete pohađa",
     "prefAbsenceReported": "Prijave odsustva",
-    "prefAbsenceReportedDesc": "Kada roditelj prijavi odsustvo učenika iz vaše grupe"
+    "prefAbsenceReportedDesc": "Kada roditelj prijavi odsustvo učenika iz vaše grupe",
+    "prefAbsenceStreak": "Ponovljeni izostanci",
+    "prefAbsenceStreakDesc": "Kada učenik izostane s više časova zaredom"
   },
   "Demo": {
     "admin": "Administrator",

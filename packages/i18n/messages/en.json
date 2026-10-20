@@ -1139,7 +1139,10 @@
     "importNote_parent_link_failed": "parent link failed",
     "importError_empty": "The file has no data rows.",
     "importError_no_name_column": "No student name column found. Use the template's headers.",
-    "importError_too_many_rows": "At most 500 rows per import."
+    "importError_too_many_rows": "At most 500 rows per import.",
+    "absenceAlertThreshold": "Absence alert after … missed lessons in a row",
+    "absenceAlertThresholdHint": "Teachers and parents are notified once when a student misses this many lessons of a group in a row (excused absences don't count). 0 turns alerts off.",
+    "markAllPresent": "Everyone else present"
   },
   "Teacher": {
     "teacher": "Teacher",
@@ -1513,7 +1516,9 @@
     "tplAStudent": "A student",
     "tplAbsenceReportedSubject": "{student} will be absent",
     "tplAbsenceReportedDay": "A parent reported {student} absent on {date}.",
-    "tplAbsenceReportedRange": "A parent reported {student} absent from {from} to {until}."
+    "tplAbsenceReportedRange": "A parent reported {student} absent from {from} to {until}.",
+    "tplAbsenceStreakSubject": "{student} missed {count} lessons in a row",
+    "tplAbsenceStreakBody": "{student} has been absent from {group} {count} times in a row, most recently on {date}."
   },
   "Student": {
     "student": "Student",
@@ -1743,7 +1748,9 @@
     "prefLessonCancelled": "Cancelled lessons",
     "prefLessonCancelledDesc": "When a lesson your child attends is cancelled",
     "prefAbsenceReported": "Absence reports",
-    "prefAbsenceReportedDesc": "When a parent reports a student in your group absent"
+    "prefAbsenceReportedDesc": "When a parent reports a student in your group absent",
+    "prefAbsenceStreak": "Repeated absences",
+    "prefAbsenceStreakDesc": "When a student misses several lessons in a row"
   },
   "Demo": {
     "admin": "Admin",
