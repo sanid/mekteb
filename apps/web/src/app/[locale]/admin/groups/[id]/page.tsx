@@ -28,6 +28,8 @@ import {
 import { GroupActions } from "./GroupActions";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { careFlagsFor } from "@/lib/care-info-data";
+import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
+import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
 import { getMosqueConfig } from "@/lib/mosque-config";
 import { RosterSectionClient } from "./RosterSectionClient";
@@ -42,14 +44,15 @@ import { listCard } from "@/components/ui/surfaces";
 import { PageTabs, resolveTab, type PageTab } from "@/components/PageTabs";
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ date?: string; tab?: string }>;
+  searchParams: Promise<{ date?: string; tab?: string; topic?: string }>;
 };
 
 export default async function GroupDetailPage({ params, searchParams }: PageProps) {
   const { id: groupId } = await params;
-  const { date: dateParam, tab: tabParam } = await searchParams;
+  const { date: dateParam, tab: tabParam, topic: topicParam } = await searchParams;
   const ctx = await requireAdmin();
   const t = await getTranslations("Admin");
+  const tTeacher = await getTranslations("Teacher");
   const locale = await getLocale();
   const supabase = await createClient();
 
@@ -734,6 +737,15 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
       </>) : null}
 
       {activeTab === "progress" ? (<>
+      <section className="space-y-3">
+        <h2 className="text-base font-semibold tracking-tight">{tTeacher("curriculum")}</h2>
+        <CurriculumHeatmap
+          grid={await loadGroupCurriculum(supabase, ctx.mosqueId, groupId, enrolledStudents.map((s) => s.studentId), topicParam)}
+          students={enrolledStudents.map((s) => ({ id: s.studentId, name: s.name }))}
+          topicHref={(id) => `/admin/groups/${groupId}?tab=progress&topic=${id}`}
+          editable
+        />
+      </section>
       {/* ── Group Progress ─────────────────────────────────────────── */}
       {enrolledStudents.length > 0 && (
         <section className="space-y-4">

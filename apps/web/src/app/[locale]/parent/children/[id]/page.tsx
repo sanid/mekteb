@@ -8,6 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 import { CareInfoSection } from "@/components/CareInfoSection";
 import { getCareInfo } from "@/lib/care-info-data";
 import { RubricScores } from "@/components/RubricScores";
+import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
+import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { ActionForm } from "@/components/ActionForm";
 import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid";
 import { PageHeader } from "@/components/PageHeader";
@@ -23,6 +25,7 @@ import { listCard } from "@/components/ui/surfaces";
 
 type PageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ topic?: string }>;
 };
 
 function homeworkUrgency(dueDate: string | null): "overdue" | "soon" | "later" | "none" {
@@ -44,7 +47,8 @@ const URGENCY_BADGE: Record<string, string> = {
   none:    "bg-card-border text-muted",
 };
 
-export default async function ParentChildDetail({ params }: PageProps) {
+export default async function ParentChildDetail({ params, searchParams }: PageProps) {
+  const { topic: topicParam } = await searchParams;
   const locale = await getLocale();
   const { id: studentId } = await params;
   const ctx = await requireParent();
@@ -525,6 +529,18 @@ export default async function ParentChildDetail({ params }: PageProps) {
           </ul>
         </section>
       )}
+
+      {groups.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold tracking-tight">{tTeacher("curriculum")}</h2>
+          <CurriculumHeatmap
+            grid={await loadGroupCurriculum(supabase, ctx.mosqueId, groups[0].id, [studentId], topicParam)}
+            students={[{ id: studentId, name: student.full_name }]}
+            topicHref={(id) => `/parent/children/${studentId}?topic=${id}`}
+            editable={false}
+          />
+        </section>
+      ) : null}
 
       {/* Attendance */}
       <section className="space-y-3">

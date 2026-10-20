@@ -1347,7 +1347,15 @@
     "rubricComment": "Yorum (isteğe bağlı)",
     "rubricLevel1": "Çalışmalı",
     "rubricLevel2": "İyi",
-    "rubricLevel3": "Mükemmel"
+    "rubricLevel3": "Mükemmel",
+    "curriculum": "Müfredat",
+    "curriculumEmpty": "Bu konuda henüz ders yok.",
+    "curriculumStudent": "Öğrenci",
+    "curriculumDone": "Tamamlandı",
+    "curriculumStarted": "Ödev verildi",
+    "curriculumNotStarted": "Başlanmadı",
+    "curriculumEditHint": "Bir dersi tamamlandı olarak işaretlemek veya geri almak için kareye tıklayın.",
+    "curriculumSaved": "Güncellendi."
   },
   "Diploma": {
     "title": "Bitirme Belgesi",

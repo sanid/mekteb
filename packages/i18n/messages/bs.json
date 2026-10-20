@@ -1347,7 +1347,15 @@
     "rubricComment": "Komentar (opcionalno)",
     "rubricLevel1": "Treba vježbati",
     "rubricLevel2": "Dobro",
-    "rubricLevel3": "Odlično"
+    "rubricLevel3": "Odlično",
+    "curriculum": "Nastavni plan",
+    "curriculumEmpty": "Još nema lekcija u ovoj temi.",
+    "curriculumStudent": "Učenik",
+    "curriculumDone": "Završeno",
+    "curriculumStarted": "Zadana zadaća",
+    "curriculumNotStarted": "Nije započeto",
+    "curriculumEditHint": "Kliknite kvadratić da označite lekciju završenom ili poništite.",
+    "curriculumSaved": "Ažurirano."
   },
   "Diploma": {
     "title": "Diploma o završetku",

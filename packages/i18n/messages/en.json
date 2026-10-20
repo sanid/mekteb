@@ -1347,7 +1347,15 @@
     "rubricComment": "Comment (optional)",
     "rubricLevel1": "Needs practice",
     "rubricLevel2": "Good",
-    "rubricLevel3": "Excellent"
+    "rubricLevel3": "Excellent",
+    "curriculum": "Curriculum",
+    "curriculumEmpty": "No lessons in this topic yet.",
+    "curriculumStudent": "Student",
+    "curriculumDone": "Completed",
+    "curriculumStarted": "Homework given",
+    "curriculumNotStarted": "Not started",
+    "curriculumEditHint": "Click a square to mark a lesson done or undo it.",
+    "curriculumSaved": "Updated."
   },
   "Diploma": {
     "title": "Certificate of Completion",

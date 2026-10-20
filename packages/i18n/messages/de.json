@@ -1347,7 +1347,15 @@
     "rubricComment": "Kommentar (optional)",
     "rubricLevel1": "Noch üben",
     "rubricLevel2": "Gut",
-    "rubricLevel3": "Ausgezeichnet"
+    "rubricLevel3": "Ausgezeichnet",
+    "curriculum": "Lehrplan",
+    "curriculumEmpty": "Noch keine Lektionen in diesem Thema.",
+    "curriculumStudent": "Schüler",
+    "curriculumDone": "Abgeschlossen",
+    "curriculumStarted": "Hausaufgabe gegeben",
+    "curriculumNotStarted": "Nicht begonnen",
+    "curriculumEditHint": "Auf ein Kästchen klicken, um eine Lektion abzuhaken oder zurückzusetzen.",
+    "curriculumSaved": "Aktualisiert."
   },
   "Diploma": {
     "title": "Abschlusszeugnis",

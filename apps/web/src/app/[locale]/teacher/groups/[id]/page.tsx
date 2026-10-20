@@ -41,6 +41,8 @@ import { TeacherCreateParentForm } from "./TeacherCreateParentForm";
 import { TeacherCreateStudentForm } from "./TeacherCreateStudentForm";
 import { BulkExamForm } from "./BulkExamForm";
 import { SubstitutionSection } from "./SubstitutionSection";
+import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
+import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { careFlagsFor } from "@/lib/care-info-data";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
@@ -53,12 +55,12 @@ import { inputCls } from "@/components/FormField";
 import { PageTabs, resolveTab } from "@/components/PageTabs";
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ date?: string; tab?: string; template?: string }>;
+  searchParams: Promise<{ date?: string; tab?: string; template?: string; topic?: string }>;
 };
 
 export default async function TeacherGroupDetailPage({ params, searchParams }: PageProps) {
   const { id: groupId } = await params;
-  const { date: dateParam, tab: tabParam, template: templateParam } = await searchParams;
+  const { date: dateParam, tab: tabParam, template: templateParam, topic: topicParam } = await searchParams;
   const ctx = await requireTeacher();
   const locale = await getLocale();
   // QR-Selbstanmeldung plugin gate: controls the scan-to-login QR shown after
@@ -294,6 +296,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
     ...(isHifzGroup ? [{ key: "hifz", label: t("hifzProgress"), count: null }] : []),
     { key: "homework", label: tAdmin("homework"), count: openHomeworkCount || null },
     { key: "notes", label: t("tabNotes"), count: null },
+    { key: "curriculum", label: t("curriculum"), count: null },
     { key: "lessons", label: t("upcomingLessons"), count: null },
   ];
   const activeTab = resolveTab(tabs, tabParam);
@@ -494,6 +497,15 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
       </section>
 
       </>) : null}
+
+      {activeTab === "curriculum" ? (
+        <CurriculumHeatmap
+          grid={await loadGroupCurriculum(supabase, ctx.mosqueId, groupId, enrolledStudents.map((s) => s.studentId), topicParam)}
+          students={enrolledStudents.map((s) => ({ id: s.studentId, name: s.name }))}
+          topicHref={(id) => `/teacher/groups/${groupId}?tab=curriculum&topic=${id}`}
+          editable
+        />
+      ) : null}
 
       {activeTab === "students" ? (<>
       {/* ------------------------------------------------------------ Roster */}
