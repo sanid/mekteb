@@ -23,6 +23,10 @@
     {
       "path": "/api/cron/daily",
       "schedule": "15 0 * * *"
+    },
+    {
+      "path": "/api/cron/reminders",
+      "schedule": "0 15 * * *"
     }
   ]
 }

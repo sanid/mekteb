@@ -72,6 +72,8 @@ export function NotificationPreferences() {
     { key: "event", title: t("prefEvent"), desc: t("prefEventDesc") },
     { key: "substitution", title: t("prefSubstitution"), desc: t("prefSubstitutionDesc") },
     { key: "group_post", title: t("prefGroupPost"), desc: t("prefGroupPostDesc") },
+    { key: "reminder", title: t("prefReminder"), desc: t("prefReminderDesc") },
+    { key: "weekly_digest", title: t("prefWeeklyDigest"), desc: t("prefWeeklyDigestDesc") },
   ];
 
   const toggle = (key: NotificationType, enabled: boolean) => {

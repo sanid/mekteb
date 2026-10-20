@@ -1577,7 +1577,12 @@
     "absenceReported": "Absence reported. The teachers have been notified.",
     "absenceWithdrawn": "Absence report withdrawn.",
     "withdrawAbsence": "Withdraw",
-    "quranPractice": "Quran practice"
+    "quranPractice": "Quran practice",
+    "examPassed": "Passed",
+    "examFailed": "Not passed",
+    "examOral": "Oral",
+    "examWritten": "Written",
+    "downloadDiploma": "Diploma (PDF)"
   },
   "Messaging": {
     "messages": "Messages",
@@ -1655,7 +1660,13 @@
     "tplSubstituteBody": "You teach {group} from {from} to {until}.",
     "tplSubstituteBy": " Handed over by {by}.",
     "tplGroupPostSubject": "New post in {group}",
-    "tplGroupPostBody": "{author}: {excerpt}"
+    "tplGroupPostBody": "{author}: {excerpt}",
+    "tplReminderHomeworkSubject": "Due tomorrow: {title}",
+    "tplReminderHomeworkBody": "{student}: \"{title}\" in {group} is due tomorrow.",
+    "tplReminderExamSubject": "Exam tomorrow",
+    "tplReminderExamBody": "{student}'s exam is tomorrow. Good luck!",
+    "tplDigestSubject": "This week: {student}",
+    "tplDigestBody": "Last 7 days: attended {attended}, absent {absent}. Homework due this week: {homework}. New teacher notes: {notes}."
   },
   "Student": {
     "student": "Student",
@@ -1893,7 +1904,11 @@
     "prefSubstitution": "Substitutions",
     "prefSubstitutionDesc": "When a colleague hands you a group",
     "prefGroupPost": "Group channel",
-    "prefGroupPostDesc": "When a teacher posts in a group channel"
+    "prefGroupPostDesc": "When a teacher posts in a group channel",
+    "prefReminder": "Reminders",
+    "prefReminderDesc": "The day before homework is due or an exam",
+    "prefWeeklyDigest": "Weekly summary",
+    "prefWeeklyDigestDesc": "A Sunday summary of your child's week"
   },
   "Demo": {
     "admin": "Admin",

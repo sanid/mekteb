@@ -2645,6 +2645,8 @@ export type Database = {
             | "event"
             | "substitution"
             | "group_post"
+            | "reminder"
+            | "weekly_digest"
           updated_at: string
         }
         Insert: {
@@ -2663,6 +2665,8 @@ export type Database = {
             | "event"
             | "substitution"
             | "group_post"
+            | "reminder"
+            | "weekly_digest"
           updated_at?: string
         }
         Update: {
@@ -2681,6 +2685,8 @@ export type Database = {
             | "event"
             | "substitution"
             | "group_post"
+            | "reminder"
+            | "weekly_digest"
           updated_at?: string
         }
         Relationships: [
@@ -4199,6 +4205,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      send_due_reminders: { Args: never; Returns: number }
+      send_weekly_digest: { Args: never; Returns: number }
       thread_participant_names: {
         Args: { p_thread_ids: string[] }
         Returns: {

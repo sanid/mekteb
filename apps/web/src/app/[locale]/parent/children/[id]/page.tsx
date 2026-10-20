@@ -179,7 +179,7 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
       .order("created_at", { ascending: false }),
     supabase
     .from("exam_sessions")
-    .select("id, status, exam_date, summary")
+    .select("id, status, exam_date, summary, oral_required, oral_passed, written_required, written_passed, diploma_generated_at, exam_lesson_results(passed, lessons(title))")
     .eq("student_profile_id", studentId)
     .in("status", ["passed", "failed", "cancelled"])
     .order("created_at", { ascending: false })
@@ -214,6 +214,12 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
     status: string;
     exam_date: string;
     summary: string | null;
+    oral_required: boolean;
+    oral_passed: boolean | null;
+    written_required: boolean;
+    written_passed: boolean | null;
+    diploma_generated_at: string | null;
+    exam_lesson_results: Array<{ passed: boolean; lessons: { title: string } | null }> | null;
   }>;
 
   // Attendance dots for the visual grid
@@ -523,12 +529,48 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                     }`}
                   >
                     {es.status === "passed"
-                      ? "✔"
+                      ? t("examPassed")
                       : es.status === "cancelled"
                       ? t("examCancelled")
-                      : "✗"}
+                      : t("examFailed")}
                   </span>
+                  {es.status === "passed" && es.diploma_generated_at ? (
+                    <a
+                      href={`/${locale}/parent/children/${studentId}/diploma/${es.id}`}
+                      target="_blank"
+                      rel="noopener"
+                      className="ml-auto text-xs font-semibold text-accent hover:underline"
+                    >
+                      {t("downloadDiploma")}
+                    </a>
+                  ) : null}
                 </div>
+                {es.status !== "cancelled" && (es.oral_required || es.written_required) ? (
+                  <div className="mt-1.5 flex flex-wrap gap-2 text-xs">
+                    {es.oral_required ? (
+                      <span className="text-muted">
+                        {t("examOral")}: {es.oral_passed === null ? "—" : es.oral_passed ? t("examPassed") : t("examFailed")}
+                      </span>
+                    ) : null}
+                    {es.written_required ? (
+                      <span className="text-muted">
+                        {t("examWritten")}: {es.written_passed === null ? "—" : es.written_passed ? t("examPassed") : t("examFailed")}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+                {(es.exam_lesson_results ?? []).length > 0 ? (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {(es.exam_lesson_results ?? []).map((r, i) => (
+                      <span
+                        key={i}
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${r.passed ? "bg-success-subtle text-success-fg" : "bg-danger-subtle text-danger-fg"}`}
+                      >
+                        {r.lessons?.title ?? "—"}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
                 {es.summary ? (
                   <p className="text-xs text-muted mt-1 whitespace-pre-wrap">{es.summary}</p>
                 ) : null}

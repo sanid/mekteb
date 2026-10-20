@@ -1577,7 +1577,12 @@
     "absenceReported": "Devamsızlık bildirildi. Öğretmenler bilgilendirildi.",
     "absenceWithdrawn": "Devamsızlık bildirimi geri çekildi.",
     "withdrawAbsence": "Geri çek",
-    "quranPractice": "Kur'an çalışması"
+    "quranPractice": "Kur'an çalışması",
+    "examPassed": "Geçti",
+    "examFailed": "Geçemedi",
+    "examOral": "Sözlü",
+    "examWritten": "Yazılı",
+    "downloadDiploma": "Diploma (PDF)"
   },
   "Messaging": {
     "messages": "Mesajlar",
@@ -1655,7 +1660,13 @@
     "tplSubstituteBody": "{from} – {until} arasında {group} grubunda ders veriyorsunuz.",
     "tplSubstituteBy": " Devreden: {by}.",
     "tplGroupPostSubject": "{group} grubunda yeni gönderi",
-    "tplGroupPostBody": "{author}: {excerpt}"
+    "tplGroupPostBody": "{author}: {excerpt}",
+    "tplReminderHomeworkSubject": "Yarın teslim: {title}",
+    "tplReminderHomeworkBody": "{student}: {group} grubundaki \"{title}\" yarın teslim edilmeli.",
+    "tplReminderExamSubject": "Sınav yarın",
+    "tplReminderExamBody": "{student} için sınav yarın. Başarılar!",
+    "tplDigestSubject": "Bu hafta: {student}",
+    "tplDigestBody": "Son 7 gün: katıldı {attended}, gelmedi {absent}. Bu hafta teslim edilecek ödev: {homework}. Yeni öğretmen notu: {notes}."
   },
   "Student": {
     "student": "Öğrenci",
@@ -1893,7 +1904,11 @@
     "prefSubstitution": "Vekillikler",
     "prefSubstitutionDesc": "Bir meslektaşınız size grup devrettiğinde",
     "prefGroupPost": "Grup kanalı",
-    "prefGroupPostDesc": "Bir öğretmen grup kanalında paylaşım yaptığında"
+    "prefGroupPostDesc": "Bir öğretmen grup kanalında paylaşım yaptığında",
+    "prefReminder": "Hatırlatmalar",
+    "prefReminderDesc": "Ödev teslimi veya sınavdan bir gün önce",
+    "prefWeeklyDigest": "Haftalık özet",
+    "prefWeeklyDigestDesc": "Çocuğunuzun haftasının pazar günü özeti"
   },
   "Demo": {
     "admin": "Yönetici",

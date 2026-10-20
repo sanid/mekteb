@@ -1577,7 +1577,12 @@
     "absenceReported": "Abwesenheit gemeldet. Die Lehrkräfte wurden benachrichtigt.",
     "absenceWithdrawn": "Abwesenheitsmeldung zurückgezogen.",
     "withdrawAbsence": "Zurückziehen",
-    "quranPractice": "Koran-Übung"
+    "quranPractice": "Koran-Übung",
+    "examPassed": "Bestanden",
+    "examFailed": "Nicht bestanden",
+    "examOral": "Mündlich",
+    "examWritten": "Schriftlich",
+    "downloadDiploma": "Urkunde (PDF)"
   },
   "Messaging": {
     "messages": "Nachrichten",
@@ -1655,7 +1660,13 @@
     "tplSubstituteBody": "Sie unterrichten {group} vom {from} bis {until}.",
     "tplSubstituteBy": " Übergeben von {by}.",
     "tplGroupPostSubject": "Neuer Beitrag in {group}",
-    "tplGroupPostBody": "{author}: {excerpt}"
+    "tplGroupPostBody": "{author}: {excerpt}",
+    "tplReminderHomeworkSubject": "Morgen fällig: {title}",
+    "tplReminderHomeworkBody": "{student}: „{title}“ in {group} ist morgen fällig.",
+    "tplReminderExamSubject": "Prüfung morgen",
+    "tplReminderExamBody": "Die Prüfung von {student} ist morgen. Viel Erfolg!",
+    "tplDigestSubject": "Wochenrückblick: {student}",
+    "tplDigestBody": "Letzte 7 Tage: anwesend {attended}, abwesend {absent}. Diese Woche fällige Hausaufgaben: {homework}. Neue Notizen der Lehrkräfte: {notes}."
   },
   "Student": {
     "student": "Schüler",
@@ -1893,7 +1904,11 @@
     "prefSubstitution": "Vertretungen",
     "prefSubstitutionDesc": "Wenn Ihnen eine Gruppe zur Vertretung übergeben wird",
     "prefGroupPost": "Gruppenkanal",
-    "prefGroupPostDesc": "Wenn eine Lehrkraft im Gruppenkanal schreibt"
+    "prefGroupPostDesc": "Wenn eine Lehrkraft im Gruppenkanal schreibt",
+    "prefReminder": "Erinnerungen",
+    "prefReminderDesc": "Am Tag vor einer Abgabe oder Prüfung",
+    "prefWeeklyDigest": "Wochenrückblick",
+    "prefWeeklyDigestDesc": "Sonntags eine Zusammenfassung der Woche Ihres Kindes"
   },
   "Demo": {
     "admin": "Admin",

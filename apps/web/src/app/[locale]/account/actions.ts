@@ -26,7 +26,9 @@ export type NotificationType =
   | "absence_streak"
   | "event"
   | "substitution"
-  | "group_post";
+  | "group_post"
+  | "reminder"
+  | "weekly_digest";
 
 export type NotificationPrefs = {
   mosqueId: string;
@@ -46,6 +48,8 @@ const TYPES: NotificationType[] = [
   "event",
   "substitution",
   "group_post",
+  "reminder",
+  "weekly_digest",
 ];
 
 /** The user's active mosque: cookie preference, else first membership. */

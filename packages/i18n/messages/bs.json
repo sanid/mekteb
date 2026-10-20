@@ -1577,7 +1577,12 @@
     "absenceReported": "Odsustvo prijavljeno. Nastavnici su obaviješteni.",
     "absenceWithdrawn": "Prijava odsustva povučena.",
     "withdrawAbsence": "Povuci",
-    "quranPractice": "Vježba Kur'ana"
+    "quranPractice": "Vježba Kur'ana",
+    "examPassed": "Položeno",
+    "examFailed": "Nije položeno",
+    "examOral": "Usmeni",
+    "examWritten": "Pismeni",
+    "downloadDiploma": "Diploma (PDF)"
   },
   "Messaging": {
     "messages": "Poruke",
@@ -1655,7 +1660,13 @@
     "tplSubstituteBody": "Predajete grupi {group} od {from} do {until}.",
     "tplSubstituteBy": " Predao/la: {by}.",
     "tplGroupPostSubject": "Nova objava u grupi {group}",
-    "tplGroupPostBody": "{author}: {excerpt}"
+    "tplGroupPostBody": "{author}: {excerpt}",
+    "tplReminderHomeworkSubject": "Rok sutra: {title}",
+    "tplReminderHomeworkBody": "{student}: „{title}“ u grupi {group} ima rok sutra.",
+    "tplReminderExamSubject": "Ispit sutra",
+    "tplReminderExamBody": "Ispit za {student} je sutra. Sretno!",
+    "tplDigestSubject": "Sedmični pregled: {student}",
+    "tplDigestBody": "Zadnjih 7 dana: prisutan/na {attended}, odsutan/na {absent}. Zadaće ove sedmice: {homework}. Nove bilješke nastavnika: {notes}."
   },
   "Student": {
     "student": "Učenik",
@@ -1893,7 +1904,11 @@
     "prefSubstitution": "Zamjene",
     "prefSubstitutionDesc": "Kada vam kolega preda grupu",
     "prefGroupPost": "Kanal grupe",
-    "prefGroupPostDesc": "Kada nastavnik objavi u kanalu grupe"
+    "prefGroupPostDesc": "Kada nastavnik objavi u kanalu grupe",
+    "prefReminder": "Podsjetnici",
+    "prefReminderDesc": "Dan prije roka za zadaću ili ispita",
+    "prefWeeklyDigest": "Sedmični pregled",
+    "prefWeeklyDigestDesc": "Nedjeljni pregled sedmice vašeg djeteta"
   },
   "Demo": {
     "admin": "Administrator",

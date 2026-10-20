@@ -160,6 +160,38 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    case "reminder.homework": {
+      const title = str(params, "title") ?? "";
+      const group = str(params, "group") ?? tn("tplYourClass");
+      const student = str(params, "student") ?? tn("tplYourChild");
+      return {
+        subject: tn("tplReminderHomeworkSubject", { title }),
+        body: tn("tplReminderHomeworkBody", { student, title, group }),
+      };
+    }
+
+    case "reminder.exam": {
+      const student = str(params, "student") ?? tn("tplYourChild");
+      return {
+        subject: tn("tplReminderExamSubject"),
+        body: tn("tplReminderExamBody", { student }),
+      };
+    }
+
+    case "digest.weekly": {
+      const student = str(params, "student") ?? tn("tplYourChild");
+      const num = (k: string) => Number(params[k]) || 0;
+      return {
+        subject: tn("tplDigestSubject", { student }),
+        body: tn("tplDigestBody", {
+          attended: num("attended"),
+          absent: num("absent"),
+          homework: num("homeworkDue"),
+          notes: num("notes"),
+        }),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {
