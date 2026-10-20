@@ -23,6 +23,7 @@ export type DbErrorCode =
   | "confirm_email_first"
   | "data_validation_failed"
   | "email_rate_limited"
+  | "group_full"
   | "invalid_credentials"
   | "password_requirements"
   | "permission_denied"
@@ -32,6 +33,8 @@ export type DbErrorCode =
   | "value_already_in_use";
 
 const KNOWN_PATTERNS: [RegExp, DbErrorCode][] = [
+  // Raised by app.check_group_capacity(); must win over the generic check rule.
+  [/\bgroup_full\b/, "group_full"],
   // Order matters: the email-specific unique violation must be tested before
   // the general one. Postgres names the constraint in the message, e.g.
   // `unique constraint "profiles_email_key"`, so we match on that rather than
@@ -58,6 +61,7 @@ const KNOWN_PATTERNS: [RegExp, DbErrorCode][] = [
 const ENGLISH: Record<DbErrorCode, string> = {
   account_email_exists: "An account with this email already exists.",
   confirm_email_first: "Please confirm your email before signing in.",
+  group_full: "This group is full.",
   data_validation_failed: "Data validation failed.",
   email_rate_limited: "Too many emails sent. Please try again later.",
   invalid_credentials: "The email address or password isn't right. Please check both and try again.",

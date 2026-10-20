@@ -1167,7 +1167,17 @@
     "csvDueDate": "Fällig am",
     "csvPublished": "Veröffentlicht",
     "csvAcknowledged": "Bestätigt",
-    "csvSummary": "Zusammenfassung"
+    "csvSummary": "Zusammenfassung",
+    "capacityTitle": "Kapazität & Warteliste",
+    "capacitySeats": "{used} von {capacity} Plätzen belegt",
+    "capacityUnlimited": "Keine Platzbegrenzung. Legen Sie eine fest, um eine Warteliste zu nutzen.",
+    "capacityLabel": "Plätze",
+    "waitlistPromote": "In Gruppe aufnehmen",
+    "waitlistPromoted": "Kind in die Gruppe aufgenommen. Das Elternkonto über die Anmeldeanfrage anlegen.",
+    "waitlistNextUp": "Als Nächstes, sobald ein Platz frei wird",
+    "waitlistFor": "Warteliste für",
+    "waitlistNone": "— keine Warteliste —",
+    "waitlistPosition": "Platz {position} auf der Warteliste für {group}"
   },
   "Teacher": {
     "teacher": "Lehrer",
@@ -2201,7 +2211,8 @@
     "onboarding_throttled": "Zu viele Anmeldungen von dieser Adresse. Bitte versuche es später erneut.",
     "lesson_not_in_mosque": "Die Lektion gehört nicht zu dieser Moschee.",
     "account_already_exists_appoint_instead": "Für diese E-Mail-Adresse existiert bereits ein Konto. Ernennen Sie es stattdessen.",
-    "absence_dates_invalid": "Bitte prüfen Sie die Daten: Das Ende darf nicht vor dem Beginn liegen, eine Meldung umfasst höchstens 60 Tage und darf höchstens 7 Tage zurückliegen."
+    "absence_dates_invalid": "Bitte prüfen Sie die Daten: Das Ende darf nicht vor dem Beginn liegen, eine Meldung umfasst höchstens 60 Tage und darf höchstens 7 Tage zurückliegen.",
+    "db_group_full": "Diese Gruppe ist voll. Erhöhen Sie die Kapazität oder nutzen Sie die Warteliste."
   },
   "Mobile": {
     "signInTitle": "Zum Fortfahren anmelden",

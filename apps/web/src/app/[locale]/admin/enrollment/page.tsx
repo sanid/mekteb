@@ -15,9 +15,25 @@ export default async function AdminEnrollmentPage() {
 
   const { data } = await supabase
     .from("enrollment_requests")
-    .select("id, parent_name, parent_email, parent_phone, child_name, child_birth_year, message, status, created_at")
+    .select("id, parent_name, parent_email, parent_phone, child_name, child_birth_year, message, status, created_at, waitlist_group_id")
     .eq("mosque_id", ctx.mosqueId)
     .order("created_at", { ascending: false });
+  const { data: groups } = await supabase
+    .from("groups")
+    .select("id, name")
+    .eq("mosque_id", ctx.mosqueId)
+    .eq("is_active", true)
+    .order("name");
+
+  // Queue position per waitlisted pending request: first come, first served.
+  const queues = new Map<string, number>();
+  const waitlistPosition: Record<string, number> = {};
+  for (const r of [...(data ?? [])].reverse()) {
+    if (r.status !== "pending" || !r.waitlist_group_id) continue;
+    const n = (queues.get(r.waitlist_group_id) ?? 0) + 1;
+    queues.set(r.waitlist_group_id, n);
+    waitlistPosition[r.id] = n;
+  }
 
   const requests = (data ?? []) as unknown as EnrollmentRequest[];
 
@@ -35,6 +51,8 @@ export default async function AdminEnrollmentPage() {
 
       <EnrollmentListClient
         requests={requests}
+        groups={groups ?? []}
+        waitlistPosition={waitlistPosition}
         labels={{
           empty: t("enrollmentEmpty"),
           pending: t("enrollmentStatusPending"),
@@ -47,6 +65,10 @@ export default async function AdminEnrollmentPage() {
           born: t("enrollmentBorn"),
           filterAll: t("enrollmentFilterAll"),
           filterPending: t("enrollmentFilterPending"),
+          waitlistFor: t("waitlistFor"),
+          noWaitlist: t("waitlistNone"),
+          waitlistPosition: t.raw("waitlistPosition") as string,
+          saved: t("settingsSaved"),
         }}
       />
     </div>

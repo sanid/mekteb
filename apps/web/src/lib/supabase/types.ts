@@ -502,6 +502,7 @@ export type Database = {
           reviewed_by: string | null
           status: "pending" | "approved" | "rejected"
           updated_at: string
+          waitlist_group_id: string | null
         }
         Insert: {
           child_birth_year?: number | null
@@ -517,6 +518,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: "pending" | "approved" | "rejected"
           updated_at?: string
+          waitlist_group_id?: string | null
         }
         Update: {
           child_birth_year?: number | null
@@ -532,6 +534,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: "pending" | "approved" | "rejected"
           updated_at?: string
+          waitlist_group_id?: string | null
         }
         Relationships: [
           {
@@ -539,6 +542,20 @@ export type Database = {
             columns: ["mosque_id"]
             isOneToOne: false
             referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollment_requests_waitlist_group_id_fkey"
+            columns: ["waitlist_group_id"]
+            isOneToOne: false
+            referencedRelation: "group_directory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollment_requests_waitlist_group_id_fkey"
+            columns: ["waitlist_group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
             referencedColumns: ["id"]
           },
         ]
@@ -1105,6 +1122,7 @@ export type Database = {
       }
       groups: {
         Row: {
+          capacity: number | null
           category_id: string | null
           created_at: string
           created_by: string | null
@@ -1118,6 +1136,7 @@ export type Database = {
           updated_by: string | null
         }
         Insert: {
+          capacity?: number | null
           category_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -1131,6 +1150,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          capacity?: number | null
           category_id?: string | null
           created_at?: string
           created_by?: string | null

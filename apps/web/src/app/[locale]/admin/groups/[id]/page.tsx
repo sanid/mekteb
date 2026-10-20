@@ -22,6 +22,8 @@ import {
   markAllPresent,
   toggleHomeworkPublished,
   upsertHifzProgress,
+  setGroupCapacity,
+  promoteFromWaitlist,
 } from "./actions";
 import { GroupActions } from "./GroupActions";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
@@ -52,7 +54,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
   const { data: group } = await supabase
     .from("groups")
-    .select("id, name, description, room, category_id, group_categories(id, name, color, is_hifz)")
+    .select("id, name, description, room, capacity, category_id, group_categories(id, name, color, is_hifz)")
     .eq("id", groupId)
     .eq("mosque_id", ctx.mosqueId)
     .maybeSingle();
@@ -67,6 +69,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
     { data: lessons },
     { data: sessions },
     { data: categories },
+    { data: waitlist },
   ] = await Promise.all([
     supabase
       .from("group_enrollments")
@@ -111,6 +114,12 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
       .select("id, name, color")
       .eq("mosque_id", ctx.mosqueId)
       .order("name"),
+    supabase
+      .from("enrollment_requests")
+      .select("id, child_name, parent_name, created_at")
+      .eq("waitlist_group_id", groupId)
+      .eq("status", "pending")
+      .order("created_at"),
   ]);
 
   const enrolledStudentsAll = (enrollments ?? []).map((e) => ({
@@ -421,6 +430,72 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
       {activeTab === "people" ? (
         <div className="space-y-10">
+      {/* ── Capacity & waitlist ────────────────────────────────────────── */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold tracking-tight">{t("capacityTitle")}</h2>
+            <p className="text-sm text-muted">
+              {group.capacity
+                ? t("capacitySeats", { used: enrolledStudents.length, capacity: group.capacity })
+                : t("capacityUnlimited")}
+            </p>
+          </div>
+          <ActionForm
+            action={setGroupCapacity.bind(null, groupId)}
+            successMessage={t("settingsSaved")}
+            resetOnSuccess={false}
+            className="flex items-end gap-2"
+          >
+            <label className="block text-xs">
+              <span className="text-muted">{t("capacityLabel")}</span>
+              <input
+                type="number"
+                name="capacity"
+                min={1}
+                defaultValue={group.capacity ?? ""}
+                placeholder="∞"
+                className={`${inputCls} w-24`}
+              />
+            </label>
+            <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              {t("save")}
+            </button>
+          </ActionForm>
+        </div>
+        {(waitlist ?? []).length > 0 ? (
+          <ol className={listCard}>
+            {(waitlist ?? []).map((w, i) => {
+              const seatFree = !group.capacity || enrolledStudents.length < group.capacity;
+              return (
+                <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium">
+                      <span className="tabular-nums text-muted">{i + 1}.</span> {w.child_name}
+                    </div>
+                    <div className="text-xs text-muted">
+                      {w.parent_name} · {formatDate(w.created_at, locale, { day: "numeric", month: "short", year: "numeric" })}
+                    </div>
+                  </div>
+                  {i === 0 && seatFree ? (
+                    <ActionForm
+                      action={promoteFromWaitlist.bind(null, groupId, w.id)}
+                      successMessage={t("waitlistPromoted")}
+                    >
+                      <button type="submit" className={buttonVariants({ size: "sm" })}>
+                        {t("waitlistPromote")}
+                      </button>
+                    </ActionForm>
+                  ) : i === 0 ? (
+                    <span className="shrink-0 text-xs text-muted">{t("waitlistNextUp")}</span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+        ) : null}
+      </section>
+
       {/* ── Roster ─────────────────────────────────────────────────────── */}
       <RosterSectionClient
         groupId={groupId}

@@ -1167,7 +1167,17 @@
     "csvDueDate": "Teslim tarihi",
     "csvPublished": "Yayınlandı",
     "csvAcknowledged": "Onaylanan",
-    "csvSummary": "Özet"
+    "csvSummary": "Özet",
+    "capacityTitle": "Kapasite ve bekleme listesi",
+    "capacitySeats": "{capacity} yerden {used} tanesi dolu",
+    "capacityUnlimited": "Yer sınırı yok. Bekleme listesi kullanmak için bir sınır belirleyin.",
+    "capacityLabel": "Yer",
+    "waitlistPromote": "Gruba al",
+    "waitlistPromoted": "Çocuk gruba eklendi. Veli hesabını kayıt talebinden oluşturun.",
+    "waitlistNextUp": "Bir yer boşalınca sıradaki",
+    "waitlistFor": "Bekleme listesi",
+    "waitlistNone": "— listede değil —",
+    "waitlistPosition": "{group} bekleme listesinde {position}. sırada"
   },
   "Teacher": {
     "teacher": "Öğretmen",
@@ -2201,7 +2211,8 @@
     "onboarding_throttled": "Bu adresten çok fazla kayıt denemesi yapıldı. Lütfen daha sonra tekrar deneyin.",
     "lesson_not_in_mosque": "Bu ders bu camiye ait değil.",
     "account_already_exists_appoint_instead": "Bu e-posta adresi için zaten bir hesap var. Bunun yerine onu atayın.",
-    "absence_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz, bir bildirim en fazla 60 günü kapsar ve en fazla 7 gün önce başlayabilir."
+    "absence_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz, bir bildirim en fazla 60 günü kapsar ve en fazla 7 gün önce başlayabilir.",
+    "db_group_full": "Bu grup dolu. Kapasiteyi artırın veya bekleme listesini kullanın."
   },
   "Mobile": {
     "signInTitle": "Devam etmek için giriş yap",

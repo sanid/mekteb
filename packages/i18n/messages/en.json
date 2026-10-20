@@ -1167,7 +1167,17 @@
     "csvDueDate": "Due date",
     "csvPublished": "Published",
     "csvAcknowledged": "Acknowledged",
-    "csvSummary": "Summary"
+    "csvSummary": "Summary",
+    "capacityTitle": "Capacity & waitlist",
+    "capacitySeats": "{used} of {capacity} seats taken",
+    "capacityUnlimited": "No seat limit. Set one to use a waitlist.",
+    "capacityLabel": "Seats",
+    "waitlistPromote": "Take into group",
+    "waitlistPromoted": "Child added to the group. Create the parent account from the enrollment request.",
+    "waitlistNextUp": "Next when a seat frees up",
+    "waitlistFor": "Waitlist for",
+    "waitlistNone": "— not waitlisted —",
+    "waitlistPosition": "#{position} on the waitlist for {group}"
   },
   "Teacher": {
     "teacher": "Teacher",
@@ -2201,7 +2211,8 @@
     "onboarding_throttled": "Too many sign-ups from this address. Please try again later.",
     "lesson_not_in_mosque": "This lesson does not belong to this mosque.",
     "account_already_exists_appoint_instead": "An account already exists for that email address. Appoint it instead.",
-    "absence_dates_invalid": "Check the dates: the end can't be before the start, a report covers at most 60 days, and it can start at most 7 days ago."
+    "absence_dates_invalid": "Check the dates: the end can't be before the start, a report covers at most 60 days, and it can start at most 7 days ago.",
+    "db_group_full": "This group is full. Raise its capacity or use the waitlist."
   },
   "Mobile": {
     "signInTitle": "Sign in to continue",

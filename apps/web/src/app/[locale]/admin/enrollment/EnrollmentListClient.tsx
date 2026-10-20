@@ -5,7 +5,7 @@ import { Check, X, Trash2, Mail, Phone, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 
 import { Link } from "@/i18n/routing";
-import { approveEnrollment, rejectEnrollment, deleteEnrollment } from "./actions";
+import { approveEnrollment, rejectEnrollment, deleteEnrollment, setWaitlistGroup } from "./actions";
 
 import { buttonVariants } from "@/components/ui/button";
 export type EnrollmentRequest = {
@@ -18,6 +18,7 @@ export type EnrollmentRequest = {
   message: string | null;
   status: "pending" | "approved" | "rejected";
   created_at: string;
+  waitlist_group_id: string | null;
 };
 
 type Labels = {
@@ -32,6 +33,11 @@ type Labels = {
   born: string;
   filterAll: string;
   filterPending: string;
+  waitlistFor: string;
+  noWaitlist: string;
+  /** ICU-free template with `{position}` and `{group}`. */
+  waitlistPosition: string;
+  saved: string;
 };
 
 const STATUS_BADGE: Record<EnrollmentRequest["status"], string> = {
@@ -42,11 +48,16 @@ const STATUS_BADGE: Record<EnrollmentRequest["status"], string> = {
 
 export function EnrollmentListClient({
   requests,
+  groups,
+  waitlistPosition,
   labels,
 }: {
   requests: EnrollmentRequest[];
+  groups: { id: string; name: string }[];
+  waitlistPosition: Record<string, number>;
   labels: Labels;
 }) {
+  const groupName = new Map(groups.map((g) => [g.id, g.name]));
   const [pending, startTransition] = useTransition();
   const [onlyPending, setOnlyPending] = useState(true);
 
@@ -119,6 +130,31 @@ export function EnrollmentListClient({
                     )}
                   </div>
                   {r.message && <p className="text-sm whitespace-pre-wrap pt-1">{r.message}</p>}
+                  {r.status === "pending" && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                      <label className="flex items-center gap-1.5">
+                        <span className="text-muted">{labels.waitlistFor}</span>
+                        <select
+                          value={r.waitlist_group_id ?? ""}
+                          disabled={pending}
+                          onChange={(e) => run(() => setWaitlistGroup(r.id, e.target.value || null), labels.saved)}
+                          className="rounded-lg border border-card-border bg-background px-2 py-1"
+                        >
+                          <option value="">{labels.noWaitlist}</option>
+                          {groups.map((g) => (
+                            <option key={g.id} value={g.id}>{g.name}</option>
+                          ))}
+                        </select>
+                      </label>
+                      {r.waitlist_group_id && waitlistPosition[r.id] ? (
+                        <span className="rounded-full bg-info-subtle px-2 py-0.5 font-semibold text-info-fg">
+                          {labels.waitlistPosition
+                            .replace("{position}", String(waitlistPosition[r.id]))
+                            .replace("{group}", groupName.get(r.waitlist_group_id) ?? "")}
+                        </span>
+                      ) : null}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { requireAdmin } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
+import { checkStudentLimit } from "@/lib/student-limit";
 import { markPresentWhereUnset } from "@/lib/attendance-bulk";
 import { createClient } from "@/lib/supabase/server";
 import { toLocalDateStr, dayOfWeekFromDateStr } from "@/lib/date-utils";
@@ -703,4 +704,82 @@ async function regenerateGroupSessions(
     if (delErr) return delErr.message;
   }
   return null;
+}
+
+export async function setGroupCapacity(groupId: string, formData: FormData): Promise<ActionResult> {
+  const ctx = await requireAdmin();
+  const raw = String(formData.get("capacity") ?? "").trim();
+  const capacity = raw === "" ? null : Math.trunc(Number(raw));
+  if (capacity !== null && (!Number.isFinite(capacity) || capacity < 1)) return await actionError("missing_fields");
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("groups")
+    .update({ capacity, updated_by: ctx.userId, updated_at: new Date().toISOString() })
+    .eq("id", groupId)
+    .eq("mosque_id", ctx.mosqueId);
+  if (error) return await dbActionErr(error.message, "setGroupCapacity");
+  await writeAuditLog({
+    mosqueId: ctx.mosqueId, actorUserId: ctx.userId,
+    action: "group.capacity_set", targetTable: "groups", targetId: groupId,
+    metadata: { capacity },
+  });
+  revalidatePath(`/[locale]/admin/groups/${groupId}`, "page");
+  return { ok: true };
+}
+
+/**
+ * Takes a waitlisted enrollment request into the group: creates the child as
+ * a student (no login yet, like "Add student"), enrols them — the capacity
+ * trigger refuses if the group is still full — and marks the request
+ * approved. The parent account is still created by hand from the request.
+ */
+export async function promoteFromWaitlist(groupId: string, requestId: string): Promise<ActionResult> {
+  const ctx = await requireAdmin();
+  const supabase = await createClient();
+
+  const { data: request } = await supabase
+    .from("enrollment_requests")
+    .select("id, child_name, status, waitlist_group_id")
+    .eq("id", requestId)
+    .eq("mosque_id", ctx.mosqueId)
+    .maybeSingle();
+  if (!request || request.status !== "pending" || request.waitlist_group_id !== groupId) {
+    return await actionError("request_not_found_or_processed");
+  }
+
+  const limitError = await checkStudentLimit(ctx.mosqueId);
+  if (limitError) return { error: limitError };
+
+  const { data: student, error: studentErr } = await supabase
+    .from("student_profiles")
+    .insert({ mosque_id: ctx.mosqueId, full_name: request.child_name, created_by: ctx.userId, updated_by: ctx.userId })
+    .select("id")
+    .single();
+  if (studentErr || !student) return await dbActionErr(studentErr?.message, "promoteFromWaitlist");
+
+  const { error: enrollErr } = await supabase.from("group_enrollments").insert({
+    mosque_id: ctx.mosqueId,
+    group_id: groupId,
+    student_profile_id: student.id,
+    created_by: ctx.userId,
+    updated_by: ctx.userId,
+  });
+  if (enrollErr) {
+    await supabase.from("student_profiles").delete().eq("id", student.id);
+    return await dbActionErr(enrollErr.message, "promoteFromWaitlist");
+  }
+
+  await supabase
+    .from("enrollment_requests")
+    .update({ status: "approved", reviewed_by: ctx.userId, reviewed_at: new Date().toISOString() })
+    .eq("id", requestId);
+
+  await writeAuditLog({
+    mosqueId: ctx.mosqueId, actorUserId: ctx.userId,
+    action: "enrollment.promoted_from_waitlist", targetTable: "enrollment_requests", targetId: requestId,
+    metadata: { group_id: groupId, student_profile_id: student.id },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

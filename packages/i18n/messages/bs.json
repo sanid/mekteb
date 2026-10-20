@@ -1167,7 +1167,17 @@
     "csvDueDate": "Rok",
     "csvPublished": "Objavljeno",
     "csvAcknowledged": "Potvrđeno",
-    "csvSummary": "Sažetak"
+    "csvSummary": "Sažetak",
+    "capacityTitle": "Kapacitet i lista čekanja",
+    "capacitySeats": "Zauzeto {used} od {capacity} mjesta",
+    "capacityUnlimited": "Bez ograničenja mjesta. Postavite ga za korištenje liste čekanja.",
+    "capacityLabel": "Mjesta",
+    "waitlistPromote": "Primi u grupu",
+    "waitlistPromoted": "Dijete dodano u grupu. Račun roditelja kreirajte iz zahtjeva za upis.",
+    "waitlistNextUp": "Sljedeći kad se mjesto oslobodi",
+    "waitlistFor": "Lista čekanja za",
+    "waitlistNone": "— nije na listi —",
+    "waitlistPosition": "#{position} na listi čekanja za {group}"
   },
   "Teacher": {
     "teacher": "Muallim",
@@ -2201,7 +2211,8 @@
     "onboarding_throttled": "Previše prijava s ove adrese. Molimo pokušajte ponovo kasnije.",
     "lesson_not_in_mosque": "Ova lekcija ne pripada ovoj džamiji.",
     "account_already_exists_appoint_instead": "Za ovu e-mail adresu već postoji račun. Umjesto toga ga imenujte.",
-    "absence_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, prijava obuhvata najviše 60 dana i može početi najviše 7 dana unazad."
+    "absence_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, prijava obuhvata najviše 60 dana i može početi najviše 7 dana unazad.",
+    "db_group_full": "Ova grupa je puna. Povećajte kapacitet ili koristite listu čekanja."
   },
   "Mobile": {
     "signInTitle": "Prijavi se za nastavak",
