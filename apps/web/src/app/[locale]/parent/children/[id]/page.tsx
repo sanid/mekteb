@@ -7,6 +7,7 @@ import { requireParent } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { CareInfoSection } from "@/components/CareInfoSection";
 import { getCareInfo } from "@/lib/care-info-data";
+import { RubricScores } from "@/components/RubricScores";
 import { ActionForm } from "@/components/ActionForm";
 import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid";
 import { PageHeader } from "@/components/PageHeader";
@@ -83,6 +84,7 @@ export default async function ParentChildDetail({ params }: PageProps) {
     { data: individualTargets },
     { data: notes },
     { data: absenceReports },
+    { data: rubricScores },
   ] = await Promise.all([
     supabase
       .from("group_enrollments")
@@ -102,7 +104,7 @@ export default async function ParentChildDetail({ params }: PageProps) {
       .eq("student_profile_id", studentId),
     supabase
       .from("homework_targets")
-      .select("homework_id, homework_assignments(id, title, body, due_date, audience, group_id, is_published, groups(name))")
+      .select("homework_id, homework_assignments(id, title, body, due_date, audience, group_id, is_published, rubric, groups(name))")
       .eq("student_profile_id", studentId),
     supabase
       .from("progress_notes")
@@ -119,6 +121,10 @@ export default async function ParentChildDetail({ params }: PageProps) {
       .gte("end_date", isoDaysAgo(28))
       .order("start_date", { ascending: false })
       .limit(10),
+    supabase
+      .from("homework_rubric_scores")
+      .select("homework_id, scores, comment")
+      .eq("student_profile_id", studentId),
   ]);
 
   const groups = (enrollments ?? [])
@@ -147,13 +153,13 @@ export default async function ParentChildDetail({ params }: PageProps) {
     groupIds.length
     ? supabase
         .from("homework_assignments")
-        .select("id, title, body, due_date, audience, group_id, groups(name)")
+        .select("id, title, body, due_date, audience, group_id, rubric, groups(name)")
         .in("group_id", groupIds)
         .eq("is_published", true)
         .eq("audience", "group")
         .order("due_date", { ascending: false, nullsFirst: false })
         .limit(30)
-    : { data: [] as Array<{ id: string; title: string; body: string | null; due_date: string | null; audience: string; group_id: string; groups: { name: string } | null }> },
+    : { data: [] as Array<{ id: string; title: string; body: string | null; due_date: string | null; audience: string; group_id: string; rubric: string[]; groups: { name: string } | null }> },
     supabase
       .from("homework_submissions")
       .select("homework_id, acknowledged_at")
@@ -174,7 +180,7 @@ export default async function ParentChildDetail({ params }: PageProps) {
   ]);
 
   const individualHomework = (individualTargets ?? [])
-    .map((t) => t.homework_assignments as { id: string; title: string; body: string | null; due_date: string | null; audience: string; group_id: string; is_published: boolean; groups: { name: string } | null } | null)
+    .map((t) => t.homework_assignments as { id: string; title: string; body: string | null; due_date: string | null; audience: string; group_id: string; is_published: boolean; rubric: string[]; groups: { name: string } | null } | null)
     .filter((h): h is NonNullable<typeof h> => h !== null && h.is_published);
 
   const homework = [...(groupHomework ?? []), ...individualHomework].sort((a, b) => {
@@ -225,6 +231,9 @@ export default async function ParentChildDetail({ params }: PageProps) {
   const statsRate = statsTotal > 0 ? Math.round((statsAttended / statsTotal) * 100) : null;
 
   const careInfo = await getCareInfo(supabase, studentId);
+  const scoreBy = new Map((rubricScores ?? []).map((r) => [r.homework_id, r]));
+  const tTeacher = await getTranslations("Teacher");
+  const levelLabels: [string, string, string] = [tTeacher("rubricLevel1"), tTeacher("rubricLevel2"), tTeacher("rubricLevel3")];
   const todayStr = new Date().toISOString().slice(0, 10);
   const reportAbsenceAction = reportAbsence.bind(null, studentId);
 
@@ -349,6 +358,9 @@ export default async function ParentChildDetail({ params }: PageProps) {
                   </div>
                   {h.body ? (
                     <p className="text-sm text-muted whitespace-pre-wrap">{h.body}</p>
+                  ) : null}
+                  {scoreBy.get(h.id) && (h.rubric ?? []).length > 0 ? (
+                    <RubricScores rubric={h.rubric} scores={scoreBy.get(h.id)!.scores} comment={scoreBy.get(h.id)!.comment} levelLabels={levelLabels} />
                   ) : null}
                   <div className="flex items-center justify-between gap-3">
                     <div className="text-xs text-muted">

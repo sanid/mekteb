@@ -1333,7 +1333,21 @@
     "handoverEnd": "Završi",
     "handoverEnded": "Zamjena završena.",
     "substituteBanner": "Mijenjate u ovoj grupi do {until}.",
-    "substituteUntil": "Zamjena do {date}"
+    "substituteUntil": "Zamjena do {date}",
+    "useTemplate": "Iz predloška:",
+    "deleteTemplate": "Obriši predložak",
+    "templateDeleted": "Predložak obrisan.",
+    "saveAsTemplate": "Sačuvaj kao predložak",
+    "templateSaved": "Sačuvano kao predložak za cijeli džemat.",
+    "rubricCriteria": "Kriteriji ocjenjivanja (opcionalno)",
+    "rubricCriteriaPlaceholder": "Jedan kriterij po redu, npr.\nTedžvid\nTečnost",
+    "rubricCriteriaHint": "Svaki kriterij se ocjenjuje 1–3. Do 8.",
+    "rubricScore": "Ocjene",
+    "rubricSaved": "Ocjena sačuvana.",
+    "rubricComment": "Komentar (opcionalno)",
+    "rubricLevel1": "Treba vježbati",
+    "rubricLevel2": "Dobro",
+    "rubricLevel3": "Odlično"
   },
   "Diploma": {
     "title": "Diploma o završetku",

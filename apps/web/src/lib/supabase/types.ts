@@ -1434,6 +1434,7 @@ export type Database = {
           is_published: boolean
           lesson_id: string | null
           mosque_id: string
+          rubric: string[]
           title: string
           updated_at: string
           updated_by: string | null
@@ -1449,6 +1450,7 @@ export type Database = {
           is_published?: boolean
           lesson_id?: string | null
           mosque_id: string
+          rubric?: string[]
           title: string
           updated_at?: string
           updated_by?: string | null
@@ -1464,6 +1466,7 @@ export type Database = {
           is_published?: boolean
           lesson_id?: string | null
           mosque_id?: string
+          rubric?: string[]
           title?: string
           updated_at?: string
           updated_by?: string | null
@@ -1495,6 +1498,67 @@ export type Database = {
             columns: ["mosque_id"]
             isOneToOne: false
             referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      homework_rubric_scores: {
+        Row: {
+          comment: string | null
+          created_at: string
+          created_by: string | null
+          homework_id: string
+          id: string
+          mosque_id: string
+          scores: number[]
+          student_profile_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          created_by?: string | null
+          homework_id: string
+          id?: string
+          mosque_id: string
+          scores: number[]
+          student_profile_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          created_by?: string | null
+          homework_id?: string
+          id?: string
+          mosque_id?: string
+          scores?: number[]
+          student_profile_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "homework_rubric_scores_homework_id_fkey"
+            columns: ["homework_id"]
+            isOneToOne: false
+            referencedRelation: "homework_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_rubric_scores_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_rubric_scores_student_profile_id_fkey"
+            columns: ["student_profile_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1611,6 +1675,60 @@ export type Database = {
             columns: ["student_profile_id"]
             isOneToOne: false
             referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      homework_templates: {
+        Row: {
+          body: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lesson_id: string | null
+          mosque_id: string
+          rubric: string[]
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lesson_id?: string | null
+          mosque_id: string
+          rubric?: string[]
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lesson_id?: string | null
+          mosque_id?: string
+          rubric?: string[]
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "homework_templates_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_templates_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
             referencedColumns: ["id"]
           },
         ]

@@ -45,7 +45,8 @@ SELECT is(
 
 SELECT is(
   (SELECT count(*)::int FROM public.notification_queue
-    WHERE recipient_profile_id = '00000000-0000-0000-0000-000000000004' AND template_key = 'group.substitute'),
+    WHERE recipient_profile_id = '00000000-0000-0000-0000-000000000004' AND template_key = 'group.substitute'
+      AND created_at >= now()),
   1,
   'the substitute is notified'
 );

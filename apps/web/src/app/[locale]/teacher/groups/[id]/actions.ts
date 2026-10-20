@@ -390,6 +390,7 @@ export async function createHomework(
   const due_date = dueRaw === "" ? null : dueRaw;
   const audience = String(formData.get("audience") ?? "group") as AudienceChoice;
   const targets = formData.getAll("student_ids").map(String).filter(Boolean);
+  const rubric = parseRubric(formData.get("rubric"));
 
   if (!title) return await actionError("title_required");
   if (audience === "individual" && targets.length === 0)
@@ -406,6 +407,7 @@ export async function createHomework(
       body,
       due_date,
       audience,
+      rubric,
       created_by: ctx.userId,
       updated_by: ctx.userId,
     })
@@ -1123,5 +1125,92 @@ export async function upsertHifzProgressTeacher(
     metadata: { group_id: groupId, student_profile_id: studentProfileId, pages: pagesMemorized },
   });
   revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Rubric criteria from a textarea: one per line, at most 8, 60 chars each. */
+function parseRubric(raw: FormDataEntryValue | null): string[] {
+  return String(raw ?? "")
+    .split("\n")
+    .map((l) => l.trim().slice(0, 60))
+    .filter(Boolean)
+    .slice(0, 8);
+}
+
+export async function saveHomeworkAsTemplate(groupId: string, homeworkId: string): Promise<ActionResult> {
+  const ctx = await requireTeacher();
+  if (!(await assertTeacherOfGroup(ctx.teacherProfileId, groupId)))
+    return await actionError("not_authorised_for_group");
+
+  const supabase = await createClient();
+  const { data: hw } = await supabase
+    .from("homework_assignments")
+    .select("title, body, lesson_id, rubric")
+    .eq("id", homeworkId)
+    .eq("group_id", groupId)
+    .maybeSingle();
+  if (!hw) return await actionError("homework_not_found");
+
+  const { error } = await supabase.from("homework_templates").insert({
+    mosque_id: ctx.mosqueId,
+    title: hw.title,
+    body: hw.body,
+    lesson_id: hw.lesson_id,
+    rubric: hw.rubric,
+    created_by: ctx.userId,
+    updated_by: ctx.userId,
+  });
+  if (error) return await dbActionErr(error.message, "saveHomeworkAsTemplate");
+  revalidatePath(`/[locale]/teacher/groups/${groupId}`, "page");
+  return { ok: true };
+}
+
+export async function deleteHomeworkTemplate(groupId: string, templateId: string): Promise<ActionResult> {
+  await requireTeacher();
+  const supabase = await createClient();
+  // RLS: only the author (or an admin) can delete.
+  const { data, error } = await supabase.from("homework_templates").delete().eq("id", templateId).select("id");
+  if (error) return await dbActionErr(error.message, "deleteHomeworkTemplate");
+  if (!data?.length) return await actionError("not_allowed");
+  revalidatePath(`/[locale]/teacher/groups/${groupId}`, "page");
+  return { ok: true };
+}
+
+export async function scoreHomework(
+  groupId: string,
+  homeworkId: string,
+  studentId: string,
+  formData: FormData,
+): Promise<ActionResult> {
+  const ctx = await requireTeacher();
+  if (!(await assertTeacherOfGroup(ctx.teacherProfileId, groupId)))
+    return await actionError("not_authorised_for_group");
+
+  const supabase = await createClient();
+  const { data: hw } = await supabase
+    .from("homework_assignments")
+    .select("rubric")
+    .eq("id", homeworkId)
+    .eq("group_id", groupId)
+    .maybeSingle();
+  if (!hw || hw.rubric.length === 0) return await actionError("homework_not_found");
+
+  const scores = hw.rubric.map((_, i) => Math.min(3, Math.max(1, Number(formData.get(`c${i}`)) || 1)));
+  const comment = String(formData.get("comment") ?? "").trim().slice(0, 500) || null;
+
+  const { error } = await supabase.from("homework_rubric_scores").upsert(
+    {
+      mosque_id: ctx.mosqueId,
+      homework_id: homeworkId,
+      student_profile_id: studentId,
+      scores,
+      comment,
+      created_by: ctx.userId,
+      updated_by: ctx.userId,
+    },
+    { onConflict: "homework_id,student_profile_id" },
+  );
+  if (error) return await dbActionErr(error.message, "scoreHomework");
+  revalidatePath(`/[locale]/teacher/groups/${groupId}`, "page");
   return { ok: true };
 }

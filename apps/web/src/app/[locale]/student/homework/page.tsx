@@ -3,6 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 
 import { requireStudent } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { RubricScores } from "@/components/RubricScores";
 import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
 
@@ -25,10 +26,10 @@ export default async function StudentHomeworkPage() {
   const t = await getTranslations("Student");
   const supabase = await createClient();
 
-  const [{ data: homework }, { data: submissions }] = await Promise.all([
+  const [{ data: homework }, { data: submissions }, { data: rubricScores }] = await Promise.all([
     supabase
       .from("homework_assignments")
-      .select("id, title, body, due_date, audience, is_published, groups(name), homework_targets(student_profile_id)")
+      .select("id, title, body, due_date, audience, is_published, rubric, groups(name), homework_targets(student_profile_id)")
       .eq("mosque_id", ctx.mosqueId)
       .eq("is_published", true)
       .order("due_date", { ascending: true, nullsFirst: false }),
@@ -37,7 +38,14 @@ export default async function StudentHomeworkPage() {
       .select("homework_id, acknowledged_at")
       .eq("student_profile_id", ctx.studentProfileId)
       .eq("mosque_id", ctx.mosqueId),
+    supabase
+      .from("homework_rubric_scores")
+      .select("homework_id, scores, comment")
+      .eq("student_profile_id", ctx.studentProfileId),
   ]);
+  const scoreBy = new Map((rubricScores ?? []).map((r) => [r.homework_id, r]));
+  const tTeacher = await getTranslations("Teacher");
+  const levelLabels: [string, string, string] = [tTeacher("rubricLevel1"), tTeacher("rubricLevel2"), tTeacher("rubricLevel3")];
 
   // Filter to homework visible to this student
   const visibleHomework = (homework ?? []).filter((h) => {
@@ -77,6 +85,9 @@ export default async function StudentHomeworkPage() {
         </div>
         {h.body ? (
           <p className="text-sm text-muted whitespace-pre-wrap">{h.body}</p>
+        ) : null}
+        {scoreBy.get(h.id) && h.rubric.length > 0 ? (
+          <RubricScores rubric={h.rubric} scores={scoreBy.get(h.id)!.scores} comment={scoreBy.get(h.id)!.comment} levelLabels={levelLabels} />
         ) : null}
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-muted">

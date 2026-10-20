@@ -1333,7 +1333,21 @@
     "handoverEnd": "Bitir",
     "handoverEnded": "Vekillik sona erdi.",
     "substituteBanner": "{until} tarihine kadar bu grupta vekilsiniz.",
-    "substituteUntil": "{date} tarihine kadar vekil"
+    "substituteUntil": "{date} tarihine kadar vekil",
+    "useTemplate": "Şablondan:",
+    "deleteTemplate": "Şablonu sil",
+    "templateDeleted": "Şablon silindi.",
+    "saveAsTemplate": "Şablon olarak kaydet",
+    "templateSaved": "Tüm cami için şablon olarak kaydedildi.",
+    "rubricCriteria": "Değerlendirme ölçütleri (isteğe bağlı)",
+    "rubricCriteriaPlaceholder": "Her satıra bir ölçüt, ör.\nTecvid\nAkıcılık",
+    "rubricCriteriaHint": "Her ölçüt 1–3 arası puanlanır. En fazla 8.",
+    "rubricScore": "Puanlar",
+    "rubricSaved": "Puan kaydedildi.",
+    "rubricComment": "Yorum (isteğe bağlı)",
+    "rubricLevel1": "Çalışmalı",
+    "rubricLevel2": "İyi",
+    "rubricLevel3": "Mükemmel"
   },
   "Diploma": {
     "title": "Bitirme Belgesi",

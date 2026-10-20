@@ -1333,7 +1333,21 @@
     "handoverEnd": "End",
     "handoverEnded": "Substitution ended.",
     "substituteBanner": "You are substituting in this group until {until}.",
-    "substituteUntil": "Substitute until {date}"
+    "substituteUntil": "Substitute until {date}",
+    "useTemplate": "From template:",
+    "deleteTemplate": "Delete template",
+    "templateDeleted": "Template deleted.",
+    "saveAsTemplate": "Save as template",
+    "templateSaved": "Saved as a template for the whole mosque.",
+    "rubricCriteria": "Rubric (optional)",
+    "rubricCriteriaPlaceholder": "One criterion per line, e.g.\nTajweed\nFluency",
+    "rubricCriteriaHint": "Each criterion is scored 1–3. Up to 8.",
+    "rubricScore": "Scores",
+    "rubricSaved": "Score saved.",
+    "rubricComment": "Comment (optional)",
+    "rubricLevel1": "Needs practice",
+    "rubricLevel2": "Good",
+    "rubricLevel3": "Excellent"
   },
   "Diploma": {
     "title": "Certificate of Completion",

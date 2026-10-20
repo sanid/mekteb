@@ -1333,7 +1333,21 @@
     "handoverEnd": "Beenden",
     "handoverEnded": "Vertretung beendet.",
     "substituteBanner": "Sie vertreten in dieser Gruppe bis {until}.",
-    "substituteUntil": "Vertretung bis {date}"
+    "substituteUntil": "Vertretung bis {date}",
+    "useTemplate": "Aus Vorlage:",
+    "deleteTemplate": "Vorlage löschen",
+    "templateDeleted": "Vorlage gelöscht.",
+    "saveAsTemplate": "Als Vorlage speichern",
+    "templateSaved": "Als Vorlage für die ganze Moschee gespeichert.",
+    "rubricCriteria": "Bewertungskriterien (optional)",
+    "rubricCriteriaPlaceholder": "Ein Kriterium pro Zeile, z. B.\nTajwid\nFlüssigkeit",
+    "rubricCriteriaHint": "Jedes Kriterium wird mit 1–3 bewertet. Bis zu 8.",
+    "rubricScore": "Bewertung",
+    "rubricSaved": "Bewertung gespeichert.",
+    "rubricComment": "Kommentar (optional)",
+    "rubricLevel1": "Noch üben",
+    "rubricLevel2": "Gut",
+    "rubricLevel3": "Ausgezeichnet"
   },
   "Diploma": {
     "title": "Abschlusszeugnis",

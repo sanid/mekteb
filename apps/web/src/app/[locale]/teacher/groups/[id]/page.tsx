@@ -28,6 +28,9 @@ import {
   updateHomework,
   updateNote,
   upsertWeeklyNote,
+  saveHomeworkAsTemplate,
+  deleteHomeworkTemplate,
+  scoreHomework,
   upsertHifzProgressTeacher,
   openCheckin,
   closeCheckin,
@@ -50,12 +53,12 @@ import { inputCls } from "@/components/FormField";
 import { PageTabs, resolveTab } from "@/components/PageTabs";
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ date?: string; tab?: string }>;
+  searchParams: Promise<{ date?: string; tab?: string; template?: string }>;
 };
 
 export default async function TeacherGroupDetailPage({ params, searchParams }: PageProps) {
   const { id: groupId } = await params;
-  const { date: dateParam, tab: tabParam } = await searchParams;
+  const { date: dateParam, tab: tabParam, template: templateParam } = await searchParams;
   const ctx = await requireTeacher();
   const locale = await getLocale();
   // QR-Selbstanmeldung plugin gate: controls the scan-to-login QR shown after
@@ -118,7 +121,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
     supabase
       .from("homework_assignments")
       .select(
-        "id, title, body, due_date, audience, lesson_id, lessons(title), homework_targets(student_profile_id, student_profiles(full_name)), homework_submissions(id, student_profile_id)",
+        "id, title, body, due_date, audience, lesson_id, rubric, lessons(title), homework_targets(student_profile_id, student_profiles(full_name)), homework_submissions(id, student_profile_id), homework_rubric_scores(student_profile_id, scores, comment)",
       )
       .eq("group_id", groupId)
       .order("created_at", { ascending: false })
@@ -186,6 +189,13 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
   ]);
 
   const studentIds = (enrollments ?? []).map((e: { student_profile_id: string }) => e.student_profile_id);
+
+  const { data: templates } = await supabase
+    .from("homework_templates")
+    .select("id, title, body, lesson_id, rubric, created_by")
+    .eq("mosque_id", ctx.mosqueId)
+    .order("title");
+  const template = (templates ?? []).find((tpl) => tpl.id === templateParam) ?? null;
 
   const [{ data: parentLinks }, reportedAbsences, careFlags] = await Promise.all([
     studentIds.length > 0
@@ -636,8 +646,32 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
       {activeTab === "homework" ? (<>
       {/* ----------------------------------------------------------- Homework */}
       <section className="space-y-4">
-        <CollapsibleAddCard buttonLabel={tAdmin("newHomework")}>
+        <CollapsibleAddCard buttonLabel={tAdmin("newHomework")} defaultOpen={Boolean(template)}>
+        {(templates ?? []).length > 0 ? (
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted">{t("useTemplate")}</span>
+            {(templates ?? []).map((tpl) => (
+              <span key={tpl.id} className="inline-flex items-center gap-1">
+                <Link
+                  href={`/teacher/groups/${groupId}?tab=homework&template=${tpl.id}`}
+                  className={cn(
+                    "rounded-full border px-2.5 py-0.5 text-xs font-medium",
+                    tpl.id === template?.id ? "border-accent bg-accent-subtle text-accent" : "border-card-border hover:border-accent/40",
+                  )}
+                >
+                  {tpl.title}
+                </Link>
+                {tpl.created_by === ctx.userId ? (
+                  <ActionForm action={deleteHomeworkTemplate.bind(null, groupId, tpl.id)} successMessage={t("templateDeleted")}>
+                    <button type="submit" aria-label={t("deleteTemplate")} className="text-xs text-muted hover:text-danger-fg">×</button>
+                  </ActionForm>
+                ) : null}
+              </span>
+            ))}
+          </div>
+        ) : null}
         <ActionForm
+          key={template?.id ?? "blank"}
           action={homeworkAction}
           successMessage={tAdmin("homeworkPublished")}
           className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5"
@@ -646,6 +680,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
             <input
               name="title"
               required
+              defaultValue={template?.title ?? ""}
               placeholder={tAdmin("title")}
               className={inputCls}
             />
@@ -659,14 +694,26 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           <textarea
             name="body"
             rows={3}
+            defaultValue={template?.body ?? ""}
             placeholder={tAdmin("instructionsOpt")}
             className={inputCls}
           />
           <label className="block">
+            <span className="text-sm font-medium">{t("rubricCriteria")}</span>
+            <textarea
+              name="rubric"
+              rows={2}
+              defaultValue={(template?.rubric ?? []).join("\n")}
+              placeholder={t("rubricCriteriaPlaceholder")}
+              className={cn(inputCls, "mt-1")}
+            />
+            <span className="mt-1 block text-xs text-muted">{t("rubricCriteriaHint")}</span>
+          </label>
+          <label className="block">
             <span className="text-sm font-medium">{tAdmin("relatedLessonOpt")}</span>
             <select
               name="lesson_id"
-              defaultValue=""
+              defaultValue={template?.lesson_id ?? ""}
               className={cn(inputCls, "mt-1")}
             >
               <option value="">{tAdmin("noneFreeForm")}</option>
@@ -790,6 +837,69 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                     <div className="text-xs text-muted">
                       {t("notYetAcknowledged")}: {notDone.map((s) => s.name).join(", ")}
                     </div>
+                  );
+                })() : null}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <ActionForm action={saveHomeworkAsTemplate.bind(null, groupId, h.id)} successMessage={t("templateSaved")}>
+                    <button type="submit" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-muted")}>
+                      {t("saveAsTemplate")}
+                    </button>
+                  </ActionForm>
+                </div>
+
+                {(h.rubric ?? []).length > 0 ? (() => {
+                  const rubric = h.rubric as string[];
+                  const scoreBy = new Map(
+                    ((h.homework_rubric_scores ?? []) as Array<{ student_profile_id: string; scores: number[]; comment: string | null }>)
+                      .map((sc) => [sc.student_profile_id, sc]),
+                  );
+                  const relevant = h.audience === "group"
+                    ? enrolledStudents
+                    : enrolledStudents.filter((s) => targets.some((tg) => tg.student_profile_id === s.studentId));
+                  return (
+                    <details className="text-sm">
+                      <summary className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "w-fit list-none text-muted [&::-webkit-details-marker]:hidden")}>
+                        {t("rubricScore")} ({scoreBy.size}/{relevant.length})
+                      </summary>
+                      <ul className="mt-2 space-y-2">
+                        {relevant.map((s) => {
+                          const existing = scoreBy.get(s.studentId);
+                          return (
+                            <li key={s.studentId}>
+                              <ActionForm
+                                action={scoreHomework.bind(null, groupId, h.id, s.studentId)}
+                                successMessage={t("rubricSaved")}
+                                resetOnSuccess={false}
+                                className="flex flex-wrap items-end gap-2 rounded-lg border border-card-border p-2"
+                              >
+                                <span className="w-full text-xs font-medium sm:w-32">{s.name}</span>
+                                {rubric.map((criterion, i) => (
+                                  <label key={i} className="text-xs">
+                                    <span className="block text-muted">{criterion}</span>
+                                    <select name={`c${i}`} defaultValue={existing?.scores[i] ?? 2} className="rounded-md border border-card-border bg-background px-1.5 py-1">
+                                      <option value={1}>1 · {t("rubricLevel1")}</option>
+                                      <option value={2}>2 · {t("rubricLevel2")}</option>
+                                      <option value={3}>3 · {t("rubricLevel3")}</option>
+                                    </select>
+                                  </label>
+                                ))}
+                                <input
+                                  name="comment"
+                                  defaultValue={existing?.comment ?? ""}
+                                  maxLength={500}
+                                  placeholder={t("rubricComment")}
+                                  className="min-w-0 flex-1 rounded-md border border-card-border bg-background px-2 py-1 text-xs"
+                                />
+                                <button type="submit" className={buttonVariants({ size: "sm", variant: existing ? "outline" : "default" })}>
+                                  {tAdmin("save")}
+                                </button>
+                              </ActionForm>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
                   );
                 })() : null}
 
