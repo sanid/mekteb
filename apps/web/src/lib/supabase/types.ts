@@ -3109,13 +3109,66 @@ export type Database = {
           },
         ]
       }
+      quran_practice_log: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          mosque_id: string
+          practiced_on: string
+          source: string
+          student_profile_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mosque_id: string
+          practiced_on?: string
+          source?: string
+          student_profile_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mosque_id?: string
+          practiced_on?: string
+          source?: string
+          student_profile_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quran_practice_log_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quran_practice_log_student_profile_id_fkey"
+            columns: ["student_profile_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quran_saved_ayahs: {
         Row: {
           arabic_text: string
           ayah_number: number
           created_at: string
           id: string
+          next_review_on: string
           note: string | null
+          review_count: number
           surah_name: string
           surah_number: number
           translation_edition: string | null
@@ -3128,7 +3181,9 @@ export type Database = {
           ayah_number: number
           created_at?: string
           id?: string
+          next_review_on?: string
           note?: string | null
+          review_count?: number
           surah_name: string
           surah_number: number
           translation_edition?: string | null
@@ -3141,7 +3196,9 @@ export type Database = {
           ayah_number?: number
           created_at?: string
           id?: string
+          next_review_on?: string
           note?: string | null
+          review_count?: number
           surah_name?: string
           surah_number?: number
           translation_edition?: string | null

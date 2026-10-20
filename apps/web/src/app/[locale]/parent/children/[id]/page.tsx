@@ -9,6 +9,8 @@ import { CareInfoSection } from "@/components/CareInfoSection";
 import { getCareInfo } from "@/lib/care-info-data";
 import { RubricScores } from "@/components/RubricScores";
 import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
+import { HifzMotivationCard } from "@/components/HifzMotivationCard";
+import { getActivePlugins } from "@/lib/plugins";
 import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { ActionForm } from "@/components/ActionForm";
 import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid";
@@ -529,6 +531,13 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
           </ul>
         </section>
       )}
+
+      {(await getActivePlugins(ctx.mosqueId)).has("quran_hifz") ? (
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold tracking-tight">{t("quranPractice")}</h2>
+          <HifzMotivationCard studentProfileId={studentId} asStudent={false} />
+        </section>
+      ) : null}
 
       {groups.length > 0 ? (
         <section className="space-y-3">

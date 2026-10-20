@@ -33,7 +33,26 @@
     "savedAyahs": "Kayıtlı ayetler",
     "ayah": "Ayet",
     "noSaved": "Henüz kayıtlı ayet yok.",
-    "removeSaved": "Kaldır"
+    "removeSaved": "Kaldır",
+    "streakDays": "{count, plural, =0 {Henüz seri yok} other {# günlük seri}}",
+    "streakLongest": "En uzun: {count} gün",
+    "practisedToday": "Bugün çalışıldı ✓",
+    "logPractice": "Bugün çalıştım",
+    "practiceLogged": "Aferin! Böyle devam.",
+    "reviseToday": "Bugün tekrar et",
+    "revisePages": "Ezberlenen sayfalar {from}–{to}",
+    "markRevised": "Tekrarlandı",
+    "revisedSaved": "Sonraki tekrar planlandı.",
+    "badge_firstPage": "İlk sayfa",
+    "badge_pages5": "5 sayfa",
+    "badge_pages10": "10 sayfa",
+    "badge_juz1": "İlk cüz",
+    "badge_juz5": "5 cüz",
+    "badge_juz10": "10 cüz",
+    "badge_hafiz": "Hafız",
+    "badge_streak7": "7 günlük seri",
+    "badge_streak30": "30 günlük seri",
+    "badge_streak100": "100 günlük seri"
   },
   "Checkin": {
     "title": "Yoklama",
@@ -1557,7 +1576,8 @@
     "reportAbsenceSubmit": "Devamsızlığı bildir",
     "absenceReported": "Devamsızlık bildirildi. Öğretmenler bilgilendirildi.",
     "absenceWithdrawn": "Devamsızlık bildirimi geri çekildi.",
-    "withdrawAbsence": "Geri çek"
+    "withdrawAbsence": "Geri çek",
+    "quranPractice": "Kur'an çalışması"
   },
   "Messaging": {
     "messages": "Mesajlar",

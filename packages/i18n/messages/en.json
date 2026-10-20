@@ -33,7 +33,26 @@
     "savedAyahs": "Saved Ayahs",
     "ayah": "Ayah",
     "noSaved": "No saved ayahs yet.",
-    "removeSaved": "Remove"
+    "removeSaved": "Remove",
+    "streakDays": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}",
+    "streakLongest": "Longest: {count, plural, one {# day} other {# days}}",
+    "practisedToday": "Practised today ✓",
+    "logPractice": "I practised today",
+    "practiceLogged": "Well done! Keep it up.",
+    "reviseToday": "Revise today",
+    "revisePages": "Memorised pages {from}–{to}",
+    "markRevised": "Revised",
+    "revisedSaved": "Next revision scheduled.",
+    "badge_firstPage": "First page",
+    "badge_pages5": "5 pages",
+    "badge_pages10": "10 pages",
+    "badge_juz1": "First juz",
+    "badge_juz5": "5 juz",
+    "badge_juz10": "10 juz",
+    "badge_hafiz": "Hafiz",
+    "badge_streak7": "7-day streak",
+    "badge_streak30": "30-day streak",
+    "badge_streak100": "100-day streak"
   },
   "Checkin": {
     "title": "Check-in",
@@ -1557,7 +1576,8 @@
     "reportAbsenceSubmit": "Report absence",
     "absenceReported": "Absence reported. The teachers have been notified.",
     "absenceWithdrawn": "Absence report withdrawn.",
-    "withdrawAbsence": "Withdraw"
+    "withdrawAbsence": "Withdraw",
+    "quranPractice": "Quran practice"
   },
   "Messaging": {
     "messages": "Messages",

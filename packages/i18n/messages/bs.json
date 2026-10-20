@@ -33,7 +33,26 @@
     "savedAyahs": "Spremljeni ajeti",
     "ayah": "Ajet",
     "noSaved": "Još nema spremljenih ajeta.",
-    "removeSaved": "Ukloni"
+    "removeSaved": "Ukloni",
+    "streakDays": "{count, plural, =0 {Još nema niza} one {# dan zaredom} few {# dana zaredom} other {# dana zaredom}}",
+    "streakLongest": "Najduži: {count, plural, one {# dan} few {# dana} other {# dana}}",
+    "practisedToday": "Danas vježbano ✓",
+    "logPractice": "Danas sam vježbao/la",
+    "practiceLogged": "Bravo! Samo nastavi.",
+    "reviseToday": "Danas ponoviti",
+    "revisePages": "Naučene stranice {from}–{to}",
+    "markRevised": "Ponovljeno",
+    "revisedSaved": "Sljedeće ponavljanje zakazano.",
+    "badge_firstPage": "Prva stranica",
+    "badge_pages5": "5 stranica",
+    "badge_pages10": "10 stranica",
+    "badge_juz1": "Prvi džuz",
+    "badge_juz5": "5 džuzeva",
+    "badge_juz10": "10 džuzeva",
+    "badge_hafiz": "Hafiz",
+    "badge_streak7": "7 dana zaredom",
+    "badge_streak30": "30 dana zaredom",
+    "badge_streak100": "100 dana zaredom"
   },
   "Checkin": {
     "title": "Prijava prisustva",
@@ -1557,7 +1576,8 @@
     "reportAbsenceSubmit": "Prijavi odsustvo",
     "absenceReported": "Odsustvo prijavljeno. Nastavnici su obaviješteni.",
     "absenceWithdrawn": "Prijava odsustva povučena.",
-    "withdrawAbsence": "Povuci"
+    "withdrawAbsence": "Povuci",
+    "quranPractice": "Vježba Kur'ana"
   },
   "Messaging": {
     "messages": "Poruke",

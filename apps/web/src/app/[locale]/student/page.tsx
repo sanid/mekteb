@@ -9,6 +9,8 @@ import { DashboardCalendar } from "@/components/DashboardCalendar";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 import { PrayerTimesSection } from "@/components/PrayerTimesSection";
+import { HifzMotivationCard } from "@/components/HifzMotivationCard";
+import { getActivePlugins } from "@/lib/plugins";
 
 function urgencyBadge(dueDate: string | null) {
   if (!dueDate) return null;
@@ -144,6 +146,10 @@ export default async function StudentDashboardPage() {
           {branding.contact_website && <a href={branding.contact_website} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{branding.contact_website.replace(/^https?:\/\//, "")}</a>}
         </div>
       )}
+
+      {(await getActivePlugins(ctx.mosqueId)).has("quran_hifz") ? (
+        <HifzMotivationCard studentProfileId={ctx.studentProfileId} asStudent quranBasePath="/student/quran" />
+      ) : null}
 
       {confirmedExam ? (
         <div className="rounded-xl border border-card-border bg-card p-4 text-sm">

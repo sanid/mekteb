@@ -33,7 +33,26 @@
     "savedAyahs": "Gespeicherte Verse",
     "ayah": "Vers",
     "noSaved": "Noch keine gespeicherten Verse.",
-    "removeSaved": "Entfernen"
+    "removeSaved": "Entfernen",
+    "streakDays": "{count, plural, =0 {Noch keine Serie} one {# Tag in Folge} other {# Tage in Folge}}",
+    "streakLongest": "Längste: {count, plural, one {# Tag} other {# Tage}}",
+    "practisedToday": "Heute geübt ✓",
+    "logPractice": "Ich habe heute geübt",
+    "practiceLogged": "Gut gemacht! Weiter so.",
+    "reviseToday": "Heute wiederholen",
+    "revisePages": "Auswendig gelernte Seiten {from}–{to}",
+    "markRevised": "Wiederholt",
+    "revisedSaved": "Nächste Wiederholung geplant.",
+    "badge_firstPage": "Erste Seite",
+    "badge_pages5": "5 Seiten",
+    "badge_pages10": "10 Seiten",
+    "badge_juz1": "Erster Juz",
+    "badge_juz5": "5 Juz",
+    "badge_juz10": "10 Juz",
+    "badge_hafiz": "Hafiz",
+    "badge_streak7": "7 Tage in Folge",
+    "badge_streak30": "30 Tage in Folge",
+    "badge_streak100": "100 Tage in Folge"
   },
   "Checkin": {
     "title": "Anwesenheit",
@@ -1557,7 +1576,8 @@
     "reportAbsenceSubmit": "Abwesenheit melden",
     "absenceReported": "Abwesenheit gemeldet. Die Lehrkräfte wurden benachrichtigt.",
     "absenceWithdrawn": "Abwesenheitsmeldung zurückgezogen.",
-    "withdrawAbsence": "Zurückziehen"
+    "withdrawAbsence": "Zurückziehen",
+    "quranPractice": "Koran-Übung"
   },
   "Messaging": {
     "messages": "Nachrichten",
