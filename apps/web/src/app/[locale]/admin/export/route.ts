@@ -2,6 +2,16 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 
+/** HTML-escapes a value for the export document (names come from user input). */
+function esc(v: unknown): string {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function GET() {
   const ctx = await requireAdmin();
   const supabase = createAdminClient();
@@ -39,7 +49,7 @@ export async function GET() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Datenexport — ${mosque?.name ?? "Moschee"}</title>
+<title>Datenexport — ${esc(mosque?.name ?? "Moschee")}</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: #111; background: #fff; margin: 0; padding: 32px 48px; }
@@ -75,13 +85,13 @@ export async function GET() {
 </head>
 <body>
 
-<h1>📋 Datenexport — ${mosque?.name ?? "Moschee"}</h1>
+<h1>📋 Datenexport — ${esc(mosque?.name ?? "Moschee")}</h1>
 <div class="meta">
   Exportiert am ${exportedAt} &nbsp;·&nbsp;
-  Slug: <code>${mosque?.slug ?? ""}</code> &nbsp;·&nbsp;
-  Sprache: ${mosque?.locale ?? "de"} &nbsp;·&nbsp;
-  Zeitzone: ${mosque?.timezone ?? "Europe/Berlin"}
-  ${mosque?.state ? `&nbsp;·&nbsp; Bundesland: ${mosque.state}` : ""}
+  Slug: <code>${esc(mosque?.slug ?? "")}</code> &nbsp;·&nbsp;
+  Sprache: ${esc(mosque?.locale ?? "de")} &nbsp;·&nbsp;
+  Zeitzone: ${esc(mosque?.timezone ?? "Europe/Berlin")}
+  ${mosque?.state ? `&nbsp;·&nbsp; Bundesland: ${esc(mosque.state)}` : ""}
 </div>
 
 <div class="toc">
@@ -120,9 +130,9 @@ ${groups && groups.length > 0 ? `
         ? scheds.map((s) => `${DAYS[s.day_of_week] ?? s.day_of_week} ${s.start_time.slice(0,5)}–${s.end_time.slice(0,5)}`).join(", ")
         : "—";
       return `<tr>
-        <td><strong>${g.name}</strong></td>
-        <td>${cat ? `<span class="color-dot" style="background:${cat.color}"></span>${cat.name}` : "—"}</td>
-        <td>${schedStr}</td>
+        <td><strong>${esc(g.name)}</strong></td>
+        <td>${cat ? `<span class="color-dot" style="background:${esc(cat.color)}"></span>${esc(cat.name)}` : "—"}</td>
+        <td>${esc(schedStr)}</td>
         <td><span class="badge ${g.is_active ? "badge-green" : "badge-gray"}">${g.is_active ? "Aktiv" : "Inaktiv"}</span></td>
       </tr>`;
     }).join("")}
@@ -136,8 +146,8 @@ ${students && students.length > 0 ? `
   <tbody>
     ${students.map((s, i) => `<tr>
       <td>${i + 1}</td>
-      <td><strong>${s.full_name}</strong></td>
-      <td>${s.date_of_birth ?? "—"}</td>
+      <td><strong>${esc(s.full_name)}</strong></td>
+      <td>${esc(s.date_of_birth ?? "—")}</td>
       <td>${new Date(s.created_at).toLocaleDateString("de-DE")}</td>
     </tr>`).join("")}
   </tbody>
@@ -152,9 +162,9 @@ ${teachers && teachers.length > 0 ? `
       const profile = t.profiles as { full_name: string | null; phone: string | null } | null;
       return `<tr>
         <td>${i + 1}</td>
-        <td><strong>${profile?.full_name ?? "—"}</strong></td>
-        <td>${profile?.phone ?? "—"}</td>
-        <td>${t.bio ?? "—"}</td>
+        <td><strong>${esc(profile?.full_name ?? "—")}</strong></td>
+        <td>${esc(profile?.phone ?? "—")}</td>
+        <td>${esc(t.bio ?? "—")}</td>
         <td><span class="badge ${t.is_active ? "badge-green" : "badge-gray"}">${t.is_active ? "Aktiv" : "Inaktiv"}</span></td>
         <td>${new Date(t.created_at).toLocaleDateString("de-DE")}</td>
       </tr>`;
@@ -173,10 +183,10 @@ ${parents && parents.length > 0 ? `
       const childNames = links.map((l) => l.student_profiles?.full_name).filter(Boolean).join(", ") || "—";
       return `<tr>
         <td>${i + 1}</td>
-        <td><strong>${profile?.full_name ?? "—"}</strong></td>
-        <td>${profile?.phone ?? "—"}</td>
-        <td>${p.relation ?? "—"}</td>
-        <td>${childNames}</td>
+        <td><strong>${esc(profile?.full_name ?? "—")}</strong></td>
+        <td>${esc(profile?.phone ?? "—")}</td>
+        <td>${esc(p.relation ?? "—")}</td>
+        <td>${esc(childNames)}</td>
         <td>${new Date(p.created_at).toLocaleDateString("de-DE")}</td>
       </tr>`;
     }).join("")}
@@ -192,8 +202,8 @@ ${lessons && lessons.length > 0 ? `
       const topic = l.topics as { title: string } | null;
       return `<tr>
         <td>${i + 1}</td>
-        <td><strong>${l.title}</strong></td>
-        <td>${topic?.title ?? "—"}</td>
+        <td><strong>${esc(l.title)}</strong></td>
+        <td>${esc(topic?.title ?? "—")}</td>
         <td><span class="badge ${l.is_published ? "badge-green" : "badge-gray"}">${l.is_published ? "Veröffentlicht" : "Entwurf"}</span></td>
         <td>${new Date(l.created_at).toLocaleDateString("de-DE")}</td>
       </tr>`;
@@ -210,8 +220,8 @@ ${homework && homework.length > 0 ? `
       const grp = h.groups as { name: string } | null;
       return `<tr>
         <td>${i + 1}</td>
-        <td><strong>${h.title}</strong></td>
-        <td>${grp?.name ?? "—"}</td>
+        <td><strong>${esc(h.title)}</strong></td>
+        <td>${esc(grp?.name ?? "—")}</td>
         <td>${h.due_date ? new Date(h.due_date).toLocaleDateString("de-DE") : "—"}</td>
         <td>${new Date(h.created_at).toLocaleDateString("de-DE")}</td>
       </tr>`;
@@ -232,9 +242,9 @@ ${attendance && attendance.length > 0 ? `
       const statusBadge: Record<string, string> = { present: "badge-green", absent: "badge-red", late: "badge-blue", excused: "badge-gray" };
       return records.map((r) => `<tr>
         <td>${new Date(session.session_date).toLocaleDateString("de-DE")}</td>
-        <td>${grp?.name ?? "—"}</td>
-        <td>${r.student_profiles?.full_name ?? "—"}</td>
-        <td><span class="badge ${statusBadge[r.status] ?? "badge-gray"}">${statusMap[r.status] ?? r.status}</span></td>
+        <td>${esc(grp?.name ?? "—")}</td>
+        <td>${esc(r.student_profiles?.full_name ?? "—")}</td>
+        <td><span class="badge ${statusBadge[r.status] ?? "badge-gray"}">${esc(statusMap[r.status] ?? r.status)}</span></td>
       </tr>`);
     }).join("")}
   </tbody>
@@ -252,10 +262,10 @@ ${exams && exams.length > 0 ? `
       const statusBadge: Record<string, string> = { scheduled: "badge-blue", in_progress: "badge-blue", passed: "badge-green", failed: "badge-red" };
       return `<tr>
         <td>${e.exam_date ? new Date(e.exam_date).toLocaleDateString("de-DE") : "—"}</td>
-        <td>${student?.full_name ?? "—"}</td>
-        <td>${grp?.name ?? "—"}</td>
-        <td><span class="badge ${statusBadge[e.status] ?? "badge-gray"}">${statusMap[e.status] ?? e.status}</span></td>
-        <td>${e.summary ?? "—"}</td>
+        <td>${esc(student?.full_name ?? "—")}</td>
+        <td>${esc(grp?.name ?? "—")}</td>
+        <td><span class="badge ${statusBadge[e.status] ?? "badge-gray"}">${esc(statusMap[e.status] ?? e.status)}</span></td>
+        <td>${esc(e.summary ?? "—")}</td>
       </tr>`;
     }).join("")}
   </tbody>
@@ -268,16 +278,16 @@ ${events && events.length > 0 ? `
   <tbody>
     ${events.map((e) => `<tr>
       <td>${new Date(e.date).toLocaleDateString("de-DE")}</td>
-      <td><strong>${e.title}</strong></td>
+      <td><strong>${esc(e.title)}</strong></td>
       <td>${e.start_time.slice(0,5)} – ${e.end_time.slice(0,5)}</td>
-      <td><span class="badge badge-gray">${e.visibility === "all" ? "Alle" : e.visibility}</span></td>
+      <td><span class="badge badge-gray">${esc(e.visibility === "all" ? "Alle" : e.visibility)}</span></td>
     </tr>`).join("")}
   </tbody>
 </table>` : "<p>Keine Events vorhanden.</p>"}
 
 <hr style="margin:40px 0;border:none;border-top:1px solid #e5e7eb;">
 <p style="color:#9ca3af;font-size:11px;text-align:center;">
-  Generiert von Mekteb &nbsp;·&nbsp; ${exportedAt} &nbsp;·&nbsp; ${mosque?.name ?? ""}
+  Generiert von Mekteb &nbsp;·&nbsp; ${exportedAt} &nbsp;·&nbsp; ${esc(mosque?.name ?? "")}
 </p>
 
 </body>

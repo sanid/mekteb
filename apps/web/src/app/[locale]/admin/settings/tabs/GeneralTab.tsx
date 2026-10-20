@@ -185,6 +185,24 @@ export async function GeneralTab() {
             {t("dataExportBtn")}
           </a>
         </div>
+        <div className="rounded-xl border border-card-border bg-card p-5 space-y-3">
+          <div className="space-y-1">
+            <p className="text-sm font-medium">{t("csvExportTitle")}</p>
+            <p className="text-xs text-muted">{t("csvExportDesc")}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(["students", "homework", "exams"] as const).map((d) => (
+              <a key={d} href={`/admin/export/csv/${d}`} download className={buttonVariants({ variant: "outline", size: "sm" })}>
+                {t(`csvDataset_${d}`)}
+              </a>
+            ))}
+          </div>
+          <form method="get" action="/admin/export/csv/attendance" className="flex flex-wrap items-end gap-2">
+            <label className="block"><span className="text-xs text-muted">{t("csvFrom")}</span><input type="date" name="from" className={field} /></label>
+            <label className="block"><span className="text-xs text-muted">{t("csvTo")}</span><input type="date" name="to" className={field} /></label>
+            <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("csvDataset_attendance")}</button>
+          </form>
+        </div>
       </section>
 
       {/* Reports & compliance */}
