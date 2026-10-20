@@ -11,7 +11,7 @@ import { dbActionErr } from "@/lib/action-result";
 import { actionErrorState } from "@/lib/action-errors";
 
 export type OnboardingResult =
-  | { ok: true; email: string; full_name: string; tempPassword: string; expires_at: string; username?: string }
+  | { ok: true; userId: string; email: string; full_name: string; tempPassword: string; expires_at: string; username?: string }
   | { ok: false; error: string };
 
 type Role = "teacher" | "parent" | "student";
@@ -179,7 +179,7 @@ async function createPersonAccount(
 
   revalidatePath("/", "layout");
 
-  return { ok: true, email: authEmail, full_name, tempPassword, expires_at, ...(loginId ? { username: loginId } : {}) };
+  return { ok: true, userId: newUserId, email: authEmail, full_name, tempPassword, expires_at, ...(loginId ? { username: loginId } : {}) };
 }
 
 export async function createTeacherAccount(

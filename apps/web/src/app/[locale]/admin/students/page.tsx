@@ -53,12 +53,20 @@ export default async function StudentsPage() {
           { label: t("students") },
         ]}
         actions={
-          <Link
-            href="/admin/students/new"
-            className={buttonVariants({ size: "xl" })}
-          >
-            {t("addStudentWithLogin")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/admin/students/import"
+              className={buttonVariants({ size: "xl", variant: "outline" })}
+            >
+              {t("importCsv")}
+            </Link>
+            <Link
+              href="/admin/students/new"
+              className={buttonVariants({ size: "xl" })}
+            >
+              {t("addStudentWithLogin")}
+            </Link>
+          </div>
         }
       />
 
