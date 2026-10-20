@@ -1177,7 +1177,13 @@
     "waitlistNextUp": "Sljedeći kad se mjesto oslobodi",
     "waitlistFor": "Lista čekanja za",
     "waitlistNone": "— nije na listi —",
-    "waitlistPosition": "#{position} na listi čekanja za {group}"
+    "waitlistPosition": "#{position} na listi čekanja za {group}",
+    "eventDetails": "Odgovori i volonteri →",
+    "eventLocation": "Lokacija",
+    "eventRsvpEnabled": "Traži potvrdu dolaska",
+    "eventAnnounce": "Obavijesti sve koji ga vide",
+    "eventVolunteerSlots": "Volonterski zadaci (opcionalno)",
+    "eventVolunteerSlotsPlaceholder": "Jedan po redu, npr.\nPostavljanje stolova | 4\nKuhanje | 3"
   },
   "Teacher": {
     "teacher": "Muallim",
@@ -1553,7 +1559,11 @@
     "tplAbsenceReportedDay": "Roditelj je prijavio odsustvo za {student} dana {date}.",
     "tplAbsenceReportedRange": "Roditelj je prijavio odsustvo za {student} od {from} do {until}.",
     "tplAbsenceStreakSubject": "{student} je izostao/la {count} časova zaredom",
-    "tplAbsenceStreakBody": "{student} je izostao/la iz grupe {group} {count} puta zaredom, posljednji put {date}."
+    "tplAbsenceStreakBody": "{student} je izostao/la iz grupe {group} {count} puta zaredom, posljednji put {date}.",
+    "tplEventSubject": "Novi događaj: {title}",
+    "tplEventBody": "{title}, {date} u {time}.",
+    "tplEventLocation": " Lokacija: {location}.",
+    "tplEventRsvp": " Molimo javite da li dolazite."
   },
   "Student": {
     "student": "Učenik",
@@ -1785,7 +1795,9 @@
     "prefAbsenceReported": "Prijave odsustva",
     "prefAbsenceReportedDesc": "Kada roditelj prijavi odsustvo učenika iz vaše grupe",
     "prefAbsenceStreak": "Ponovljeni izostanci",
-    "prefAbsenceStreakDesc": "Kada učenik izostane s više časova zaredom"
+    "prefAbsenceStreakDesc": "Kada učenik izostane s više časova zaredom",
+    "prefEvent": "Događaji",
+    "prefEventDesc": "Kada džemat najavi novi događaj"
   },
   "Demo": {
     "admin": "Administrator",
@@ -2212,7 +2224,9 @@
     "lesson_not_in_mosque": "Ova lekcija ne pripada ovoj džamiji.",
     "account_already_exists_appoint_instead": "Za ovu e-mail adresu već postoji račun. Umjesto toga ga imenujte.",
     "absence_dates_invalid": "Provjerite datume: kraj ne može biti prije početka, prijava obuhvata najviše 60 dana i može početi najviše 7 dana unazad.",
-    "db_group_full": "Ova grupa je puna. Povećajte kapacitet ili koristite listu čekanja."
+    "db_group_full": "Ova grupa je puna. Povećajte kapacitet ili koristite listu čekanja.",
+    "db_rsvp_closed": "Za ovaj događaj nije moguće potvrditi dolazak.",
+    "db_slot_full": "Ovaj volonterski zadatak je već popunjen."
   },
   "Mobile": {
     "signInTitle": "Prijavi se za nastavak",
@@ -2764,7 +2778,34 @@
     "wholeMosque": "Cijela džamija",
     "nothingScheduled": "Nema termina",
     "cancelled": "Otkazano",
-    "lesson": "Nastava"
+    "lesson": "Nastava",
+    "eventsTitle": "Događaji",
+    "eventsDesc": "Predstojeći događaji u džematu.",
+    "eventsEmpty": "Nema predstojećih događaja.",
+    "rsvpOpen": "Molimo odgovorite",
+    "rsvpTitle": "Dolazite li?",
+    "rsvp_yes": "Dolazim",
+    "rsvp_maybe": "Možda",
+    "rsvp_no": "Ne dolazim",
+    "rsvpGuests": "Dodatni gosti",
+    "rsvpNotePlaceholder": "Napomena (opcionalno)",
+    "rsvpSubmit": "Pošalji odgovor",
+    "rsvpUpdate": "Promijeni odgovor",
+    "rsvpSaved": "Odgovor sačuvan.",
+    "rsvpHeadcount": "Očekivano osoba",
+    "rsvpNone": "Još nema odgovora.",
+    "volunteerTitle": "Volonterski zadaci",
+    "volunteerTaken": "{taken} od {capacity} volontera",
+    "volunteerJoin": "Pomoći ću",
+    "volunteerLeave": "Povuci",
+    "volunteerFull": "Popunjeno",
+    "volunteerJoined": "Hvala na pomoći!",
+    "volunteerLeft": "Više niste prijavljeni.",
+    "volunteerSlotTitle": "Zadatak",
+    "volunteerSlotCapacity": "Potrebno volontera",
+    "volunteerSlotAdd": "Dodaj zadatak",
+    "volunteerSlotAdded": "Zadatak dodan.",
+    "volunteerSlotDeleted": "Zadatak uklonjen."
   },
   "PublicLibrary": {
     "eyebrow": "Biblioteka lekcija",

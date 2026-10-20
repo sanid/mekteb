@@ -24,6 +24,8 @@ export type DbErrorCode =
   | "data_validation_failed"
   | "email_rate_limited"
   | "group_full"
+  | "rsvp_closed"
+  | "slot_full"
   | "invalid_credentials"
   | "password_requirements"
   | "permission_denied"
@@ -35,6 +37,8 @@ export type DbErrorCode =
 const KNOWN_PATTERNS: [RegExp, DbErrorCode][] = [
   // Raised by app.check_group_capacity(); must win over the generic check rule.
   [/\bgroup_full\b/, "group_full"],
+  [/\bslot_full\b/, "slot_full"],
+  [/\brsvp_closed\b/, "rsvp_closed"],
   // Order matters: the email-specific unique violation must be tested before
   // the general one. Postgres names the constraint in the message, e.g.
   // `unique constraint "profiles_email_key"`, so we match on that rather than
@@ -62,6 +66,8 @@ const ENGLISH: Record<DbErrorCode, string> = {
   account_email_exists: "An account with this email already exists.",
   confirm_email_first: "Please confirm your email before signing in.",
   group_full: "This group is full.",
+  rsvp_closed: "This event does not take RSVPs.",
+  slot_full: "This volunteer task is already full.",
   data_validation_failed: "Data validation failed.",
   email_rate_limited: "Too many emails sent. Please try again later.",
   invalid_credentials: "The email address or password isn't right. Please check both and try again.",

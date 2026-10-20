@@ -1177,7 +1177,13 @@
     "waitlistNextUp": "Bir yer boşalınca sıradaki",
     "waitlistFor": "Bekleme listesi",
     "waitlistNone": "— listede değil —",
-    "waitlistPosition": "{group} bekleme listesinde {position}. sırada"
+    "waitlistPosition": "{group} bekleme listesinde {position}. sırada",
+    "eventDetails": "Yanıtlar ve gönüllüler →",
+    "eventLocation": "Yer",
+    "eventRsvpEnabled": "Katılım yanıtı iste",
+    "eventAnnounce": "Görebilen herkesi bilgilendir",
+    "eventVolunteerSlots": "Gönüllü görevleri (isteğe bağlı)",
+    "eventVolunteerSlotsPlaceholder": "Her satıra bir tane, ör.\nMasaları kurmak | 4\nYemek | 3"
   },
   "Teacher": {
     "teacher": "Öğretmen",
@@ -1553,7 +1559,11 @@
     "tplAbsenceReportedDay": "Bir veli, {student} için {date} tarihinde devamsızlık bildirdi.",
     "tplAbsenceReportedRange": "Bir veli, {student} için {from} – {until} arasında devamsızlık bildirdi.",
     "tplAbsenceStreakSubject": "{student} art arda {count} dersi kaçırdı",
-    "tplAbsenceStreakBody": "{student}, {group} grubunda art arda {count} kez devamsızlık yaptı, en son {date} tarihinde."
+    "tplAbsenceStreakBody": "{student}, {group} grubunda art arda {count} kez devamsızlık yaptı, en son {date} tarihinde.",
+    "tplEventSubject": "Yeni etkinlik: {title}",
+    "tplEventBody": "{title}, {date} saat {time}.",
+    "tplEventLocation": " Yer: {location}.",
+    "tplEventRsvp": " Lütfen katılıp katılmayacağınızı bildirin."
   },
   "Student": {
     "student": "Öğrenci",
@@ -1785,7 +1795,9 @@
     "prefAbsenceReported": "Devamsızlık bildirimleri",
     "prefAbsenceReportedDesc": "Bir veli, grubunuzdaki bir öğrenci için devamsızlık bildirdiğinde",
     "prefAbsenceStreak": "Tekrarlanan devamsızlıklar",
-    "prefAbsenceStreakDesc": "Bir öğrenci art arda birkaç dersi kaçırdığında"
+    "prefAbsenceStreakDesc": "Bir öğrenci art arda birkaç dersi kaçırdığında",
+    "prefEvent": "Etkinlikler",
+    "prefEventDesc": "Cami yeni bir etkinlik duyurduğunda"
   },
   "Demo": {
     "admin": "Yönetici",
@@ -2212,7 +2224,9 @@
     "lesson_not_in_mosque": "Bu ders bu camiye ait değil.",
     "account_already_exists_appoint_instead": "Bu e-posta adresi için zaten bir hesap var. Bunun yerine onu atayın.",
     "absence_dates_invalid": "Tarihleri kontrol edin: bitiş başlangıçtan önce olamaz, bir bildirim en fazla 60 günü kapsar ve en fazla 7 gün önce başlayabilir.",
-    "db_group_full": "Bu grup dolu. Kapasiteyi artırın veya bekleme listesini kullanın."
+    "db_group_full": "Bu grup dolu. Kapasiteyi artırın veya bekleme listesini kullanın.",
+    "db_rsvp_closed": "Bu etkinlik katılım yanıtı almıyor.",
+    "db_slot_full": "Bu gönüllü görevi zaten dolu."
   },
   "Mobile": {
     "signInTitle": "Devam etmek için giriş yap",
@@ -2764,7 +2778,34 @@
     "wholeMosque": "Tüm cami",
     "nothingScheduled": "Planlanmış bir şey yok",
     "cancelled": "İptal edildi",
-    "lesson": "Ders"
+    "lesson": "Ders",
+    "eventsTitle": "Etkinlikler",
+    "eventsDesc": "Camideki yaklaşan etkinlikler.",
+    "eventsEmpty": "Yaklaşan etkinlik yok.",
+    "rsvpOpen": "Lütfen yanıt verin",
+    "rsvpTitle": "Katılacak mısınız?",
+    "rsvp_yes": "Katılıyorum",
+    "rsvp_maybe": "Belki",
+    "rsvp_no": "Katılmıyorum",
+    "rsvpGuests": "Ek misafir",
+    "rsvpNotePlaceholder": "Not (isteğe bağlı)",
+    "rsvpSubmit": "Yanıtı gönder",
+    "rsvpUpdate": "Yanıtı güncelle",
+    "rsvpSaved": "Yanıt kaydedildi.",
+    "rsvpHeadcount": "Beklenen kişi",
+    "rsvpNone": "Henüz yanıt yok.",
+    "volunteerTitle": "Gönüllü görevleri",
+    "volunteerTaken": "{capacity} gönüllüden {taken}",
+    "volunteerJoin": "Yardım ederim",
+    "volunteerLeave": "Geri çekil",
+    "volunteerFull": "Dolu",
+    "volunteerJoined": "Yardımınız için teşekkürler!",
+    "volunteerLeft": "Artık kayıtlı değilsiniz.",
+    "volunteerSlotTitle": "Görev",
+    "volunteerSlotCapacity": "Gereken gönüllü",
+    "volunteerSlotAdd": "Görev ekle",
+    "volunteerSlotAdded": "Görev eklendi.",
+    "volunteerSlotDeleted": "Görev kaldırıldı."
   },
   "PublicLibrary": {
     "eyebrow": "Ders kütüphanesi",

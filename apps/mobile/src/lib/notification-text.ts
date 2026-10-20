@@ -121,6 +121,20 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    case "event.new": {
+      const title = str(params, "title") ?? "";
+      const date = str(params, "date");
+      const startTime = str(params, "startTime") ?? "";
+      const location = str(params, "location");
+      return {
+        subject: tn("tplEventSubject", { title }),
+        body:
+          tn("tplEventBody", { title, date: formatDate(date ?? n.created_at, { day: "numeric", month: "long" }), time: startTime }) +
+          (location ? tn("tplEventLocation", { location }) : "") +
+          (params.rsvp === true ? tn("tplEventRsvp") : ""),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

@@ -10,6 +10,7 @@ import {
   BookMarked,
   ClipboardCheck,
   BookOpen,
+  CalendarHeart,
 } from "lucide-react";
 
 import { requireTeacher } from "@/lib/auth";
@@ -22,11 +23,13 @@ export default async function TeacherLayout({
 }) {
   const ctx = await requireTeacher();
   const t = await getTranslations("Teacher");
+  const tCal = await getTranslations("Calendar");
 
   const nav: PortalNavItem[] = [
     { href: "/teacher", label: t("overview"), icon: <LayoutDashboard className="h-4 w-4 shrink-0" /> },
     { href: "/teacher/groups", label: t("myGroups"), icon: <Users className="h-4 w-4 shrink-0" /> },
     { href: "/teacher/calendar", label: t("calendar"), icon: <CalendarRange className="h-4 w-4 shrink-0" />, plugin: "calendar" },
+    { href: "/teacher/events", label: tCal("eventsTitle"), icon: <CalendarHeart className="h-4 w-4 shrink-0" /> },
     { href: "/teacher/lessons", label: t("lessonLibrary"), icon: <BookMarked className="h-4 w-4 shrink-0" />, plugin: "lesson_library" },
     { href: "/teacher/exams", label: t("recentExamResults"), icon: <ClipboardCheck className="h-4 w-4 shrink-0" />, plugin: "exam_system" },
     { href: "/teacher/notes", label: t("allNotes"), icon: <FileText className="h-4 w-4 shrink-0" /> },

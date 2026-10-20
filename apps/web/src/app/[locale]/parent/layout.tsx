@@ -8,6 +8,7 @@ import {
   Bell,
   Calendar,
   BookOpen,
+  CalendarHeart,
 } from "lucide-react";
 
 import { requireParent } from "@/lib/auth";
@@ -20,11 +21,13 @@ export default async function ParentLayout({
 }) {
   const ctx = await requireParent();
   const t = await getTranslations("Parent");
+  const tCal = await getTranslations("Calendar");
 
   const nav: PortalNavItem[] = [
     { href: "/parent", label: t("overview"), icon: <LayoutDashboard className="h-4 w-4 shrink-0" /> },
     { href: "/parent/children", label: t("myChildren"), icon: <Heart className="h-4 w-4 shrink-0" /> },
     { href: "/parent/calendar", label: t("calendar"), icon: <Calendar className="h-4 w-4 shrink-0" />, plugin: "calendar" },
+    { href: "/parent/events", label: tCal("eventsTitle"), icon: <CalendarHeart className="h-4 w-4 shrink-0" /> },
     { href: "/parent/lessons", label: t("lessonLibrary"), icon: <BookMarked className="h-4 w-4 shrink-0" />, plugin: "lesson_library" },
     { href: "/parent/messages", label: t("messages"), icon: <MessageSquare className="h-4 w-4 shrink-0" />, badgeKey: "messages" as const, plugin: "messaging" },
     { href: "/parent/notifications", label: t("notifications"), icon: <Bell className="h-4 w-4 shrink-0" />, badgeKey: "notifications" as const, plugin: "notifications" },

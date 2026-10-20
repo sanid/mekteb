@@ -278,11 +278,15 @@ export async function saveCalendarEvent(event: {
   start_time: string;
   end_time: string;
   visibility: string;
+  location?: string | null;
+  rsvp_enabled?: boolean;
+  announce?: boolean;
+  slots?: { title: string; capacity: number }[];
 }) {
   const ctx = await requireAdmin();
   const supabase = await createClient();
 
-  const { error } = await supabase
+  const { data: created, error } = await supabase
     .from("calendar_events")
     .insert({
       mosque_id: ctx.mosqueId,
@@ -292,16 +296,33 @@ export async function saveCalendarEvent(event: {
       start_time: event.start_time,
       end_time: event.end_time,
       visibility: event.visibility,
-    });
+      location: event.location?.trim() || null,
+      rsvp_enabled: Boolean(event.rsvp_enabled),
+      announce: Boolean(event.announce),
+      created_by: ctx.userId,
+      updated_by: ctx.userId,
+    })
+    .select("id")
+    .single();
 
-  if (error) return await dbActionErr(error.message, "saveCalendarEvent");
+  if (error || !created) return await dbActionErr(error?.message, "saveCalendarEvent");
+
+  const slots = (event.slots ?? [])
+    .map((s, i) => ({ title: s.title.trim().slice(0, 120), capacity: Math.min(500, Math.max(1, Math.trunc(s.capacity) || 1)), sort_order: i }))
+    .filter((s) => s.title);
+  if (slots.length > 0) {
+    const { error: slotErr } = await supabase.from("event_volunteer_slots").insert(
+      slots.map((s) => ({ ...s, mosque_id: ctx.mosqueId, event_id: created.id, created_by: ctx.userId, updated_by: ctx.userId })),
+    );
+    if (slotErr) return await dbActionErr(slotErr.message, "saveCalendarEvent");
+  }
 
   await writeAuditLog({
     mosqueId: ctx.mosqueId,
     actorUserId: ctx.userId,
     action: "calendar.event_created",
     targetTable: "calendar_events",
-    targetId: null,
+    targetId: created.id,
   });
 
   revalidatePath("/", "layout");

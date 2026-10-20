@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { toggleOrSaveGroupSession, deleteSessionsForDates, deleteSessionsDuringHolidays, saveCalendarEvent, deleteCalendarEvent } from "./actions";
 import { GroupScheduleModal } from "./GroupScheduleModal";
+import { Link } from "@/i18n/routing";
 
 type Category = {
   id: string;
@@ -109,6 +110,11 @@ export function CalendarClient({
     end_time: "12:00",
     visibilityType: "all",
     visibleRoles: [] as string[],
+    location: "",
+    rsvp_enabled: false,
+    announce: false,
+    /** One volunteer task per line, optionally "Task | capacity". */
+    slots: "",
   });
 
   // Re-sync local events when the server sends a fresh list (after a
@@ -333,6 +339,17 @@ export function CalendarClient({
         start_time: `${newEvent.start_time}:00`,
         end_time: `${newEvent.end_time}:00`,
         visibility,
+        location: newEvent.location || null,
+        rsvp_enabled: newEvent.rsvp_enabled,
+        announce: newEvent.announce,
+        slots: newEvent.slots
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const [title, cap] = line.split("|").map((p) => p.trim());
+            return { title, capacity: Math.max(1, Number.parseInt(cap ?? "1", 10) || 1) };
+          }),
       });
 
       if ("error" in res) {
@@ -346,6 +363,10 @@ export function CalendarClient({
           end_time: "12:00",
           visibilityType: "all",
           visibleRoles: [],
+          location: "",
+          rsvp_enabled: false,
+          announce: false,
+          slots: "",
         });
         router.refresh();
       }
@@ -1022,6 +1043,9 @@ export function CalendarClient({
                       {ev.description && (
                         <p className="text-xs text-muted-foreground leading-relaxed">{ev.description}</p>
                       )}
+                      <Link href={`/admin/calendar/events/${ev.id}`} className="inline-block text-xs font-semibold text-accent hover:underline">
+                        {t("eventDetails")}
+                      </Link>
                       <div className="flex items-center justify-between text-[11px] text-muted pt-1 border-t border-card-border/40">
                         <span>Zeit: {ev.start_time.slice(0, 5)} - {ev.end_time.slice(0, 5)}</span>
                         <span className="bg-accent-subtle/50 text-accent px-2 py-0.5 rounded-full font-semibold">
@@ -1109,6 +1133,42 @@ export function CalendarClient({
                       </label>
                     </div>
                   </div>
+
+                  <FormField label={t("eventLocation")}>
+                    <input
+                      type="text"
+                      value={newEvent.location}
+                      onChange={(e) => setNewEvent((prev) => ({ ...prev, location: e.target.value }))}
+                      className={inputCls}
+                    />
+                  </FormField>
+                  <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={newEvent.rsvp_enabled}
+                      onChange={(e) => setNewEvent((prev) => ({ ...prev, rsvp_enabled: e.target.checked }))}
+                      className="rounded border-card-border accent-accent"
+                    />
+                    {t("eventRsvpEnabled")}
+                  </label>
+                  <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={newEvent.announce}
+                      onChange={(e) => setNewEvent((prev) => ({ ...prev, announce: e.target.checked }))}
+                      className="rounded border-card-border accent-accent"
+                    />
+                    {t("eventAnnounce")}
+                  </label>
+                  <FormField label={t("eventVolunteerSlots")}>
+                    <textarea
+                      rows={3}
+                      value={newEvent.slots}
+                      onChange={(e) => setNewEvent((prev) => ({ ...prev, slots: e.target.value }))}
+                      placeholder={t("eventVolunteerSlotsPlaceholder")}
+                      className={inputCls}
+                    />
+                  </FormField>
 
                   {newEvent.visibilityType === "roles" && (
                     <div className="space-y-1.5 bg-background border border-card-border rounded-lg p-3">

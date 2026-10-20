@@ -336,39 +336,54 @@ export type Database = {
       }
       calendar_events: {
         Row: {
+          announce: boolean
           created_at: string
+          created_by: string | null
           date: string
           description: string | null
           end_time: string
           id: string
+          location: string | null
           mosque_id: string
+          rsvp_enabled: boolean
           start_time: string
           title: string
           updated_at: string
+          updated_by: string | null
           visibility: string
         }
         Insert: {
+          announce?: boolean
           created_at?: string
+          created_by?: string | null
           date: string
           description?: string | null
           end_time?: string
           id?: string
+          location?: string | null
           mosque_id: string
+          rsvp_enabled?: boolean
           start_time?: string
           title: string
           updated_at?: string
+          updated_by?: string | null
           visibility?: string
         }
         Update: {
+          announce?: boolean
           created_at?: string
+          created_by?: string | null
           date?: string
           description?: string | null
           end_time?: string
           id?: string
+          location?: string | null
           mosque_id?: string
+          rsvp_enabled?: boolean
           start_time?: string
           title?: string
           updated_at?: string
+          updated_by?: string | null
           visibility?: string
         }
         Relationships: [
@@ -556,6 +571,165 @@ export type Database = {
             columns: ["waitlist_group_id"]
             isOneToOne: false
             referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_rsvps: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          event_id: string
+          guests: number
+          id: string
+          mosque_id: string
+          note: string | null
+          profile_id: string
+          response: "yes" | "no" | "maybe"
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          event_id: string
+          guests?: number
+          id?: string
+          mosque_id: string
+          note?: string | null
+          profile_id?: string
+          response: "yes" | "no" | "maybe"
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          event_id?: string
+          guests?: number
+          id?: string
+          mosque_id?: string
+          note?: string | null
+          profile_id?: string
+          response?: "yes" | "no" | "maybe"
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_rsvps_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "calendar_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_rsvps_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_volunteer_signups: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          mosque_id: string
+          profile_id: string
+          slot_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mosque_id: string
+          profile_id?: string
+          slot_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mosque_id?: string
+          profile_id?: string
+          slot_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_volunteer_signups_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_volunteer_signups_slot_id_fkey"
+            columns: ["slot_id"]
+            isOneToOne: false
+            referencedRelation: "event_volunteer_slots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_volunteer_slots: {
+        Row: {
+          capacity: number
+          created_at: string
+          created_by: string | null
+          event_id: string
+          id: string
+          mosque_id: string
+          sort_order: number
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          capacity?: number
+          created_at?: string
+          created_by?: string | null
+          event_id: string
+          id?: string
+          mosque_id: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          capacity?: number
+          created_at?: string
+          created_by?: string | null
+          event_id?: string
+          id?: string
+          mosque_id?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_volunteer_slots_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "calendar_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_volunteer_slots_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
             referencedColumns: ["id"]
           },
         ]
@@ -2234,6 +2408,7 @@ export type Database = {
             | "lesson_cancelled"
             | "absence_reported"
             | "absence_streak"
+            | "event"
           updated_at: string
         }
         Insert: {
@@ -2249,6 +2424,7 @@ export type Database = {
             | "lesson_cancelled"
             | "absence_reported"
             | "absence_streak"
+            | "event"
           updated_at?: string
         }
         Update: {
@@ -2264,6 +2440,7 @@ export type Database = {
             | "lesson_cancelled"
             | "absence_reported"
             | "absence_streak"
+            | "event"
           updated_at?: string
         }
         Relationships: [
@@ -3617,6 +3794,13 @@ export type Database = {
       cancel_exam_session: {
         Args: { p_session_id: string }
         Returns: undefined
+      }
+      event_volunteer_counts: {
+        Args: { p_event_id: string }
+        Returns: {
+          slot_id: string
+          taken: number
+        }[]
       }
       messaging_contacts: {
         Args: { p_mosque_id: string }

@@ -1177,7 +1177,13 @@
     "waitlistNextUp": "Next when a seat frees up",
     "waitlistFor": "Waitlist for",
     "waitlistNone": "— not waitlisted —",
-    "waitlistPosition": "#{position} on the waitlist for {group}"
+    "waitlistPosition": "#{position} on the waitlist for {group}",
+    "eventDetails": "Responses & helpers →",
+    "eventLocation": "Location",
+    "eventRsvpEnabled": "Ask for RSVPs",
+    "eventAnnounce": "Notify everyone who can see it",
+    "eventVolunteerSlots": "Volunteer tasks (optional)",
+    "eventVolunteerSlotsPlaceholder": "One per line, e.g.\nSet up tables | 4\nCooking | 3"
   },
   "Teacher": {
     "teacher": "Teacher",
@@ -1553,7 +1559,11 @@
     "tplAbsenceReportedDay": "A parent reported {student} absent on {date}.",
     "tplAbsenceReportedRange": "A parent reported {student} absent from {from} to {until}.",
     "tplAbsenceStreakSubject": "{student} missed {count} lessons in a row",
-    "tplAbsenceStreakBody": "{student} has been absent from {group} {count} times in a row, most recently on {date}."
+    "tplAbsenceStreakBody": "{student} has been absent from {group} {count} times in a row, most recently on {date}.",
+    "tplEventSubject": "New event: {title}",
+    "tplEventBody": "{title} on {date} at {time}.",
+    "tplEventLocation": " Location: {location}.",
+    "tplEventRsvp": " Please let us know if you are coming."
   },
   "Student": {
     "student": "Student",
@@ -1785,7 +1795,9 @@
     "prefAbsenceReported": "Absence reports",
     "prefAbsenceReportedDesc": "When a parent reports a student in your group absent",
     "prefAbsenceStreak": "Repeated absences",
-    "prefAbsenceStreakDesc": "When a student misses several lessons in a row"
+    "prefAbsenceStreakDesc": "When a student misses several lessons in a row",
+    "prefEvent": "Events",
+    "prefEventDesc": "When the mosque announces a new event"
   },
   "Demo": {
     "admin": "Admin",
@@ -2212,7 +2224,9 @@
     "lesson_not_in_mosque": "This lesson does not belong to this mosque.",
     "account_already_exists_appoint_instead": "An account already exists for that email address. Appoint it instead.",
     "absence_dates_invalid": "Check the dates: the end can't be before the start, a report covers at most 60 days, and it can start at most 7 days ago.",
-    "db_group_full": "This group is full. Raise its capacity or use the waitlist."
+    "db_group_full": "This group is full. Raise its capacity or use the waitlist.",
+    "db_rsvp_closed": "This event does not take RSVPs.",
+    "db_slot_full": "This volunteer task is already full."
   },
   "Mobile": {
     "signInTitle": "Sign in to continue",
@@ -2764,7 +2778,34 @@
     "wholeMosque": "Whole mosque",
     "nothingScheduled": "Nothing scheduled",
     "cancelled": "Cancelled",
-    "lesson": "Lesson"
+    "lesson": "Lesson",
+    "eventsTitle": "Events",
+    "eventsDesc": "Upcoming events at the mosque.",
+    "eventsEmpty": "No upcoming events.",
+    "rsvpOpen": "Please respond",
+    "rsvpTitle": "Will you come?",
+    "rsvp_yes": "Coming",
+    "rsvp_maybe": "Maybe",
+    "rsvp_no": "Not coming",
+    "rsvpGuests": "Additional guests",
+    "rsvpNotePlaceholder": "Note (optional)",
+    "rsvpSubmit": "Send response",
+    "rsvpUpdate": "Update response",
+    "rsvpSaved": "Response saved.",
+    "rsvpHeadcount": "Expected people",
+    "rsvpNone": "No responses yet.",
+    "volunteerTitle": "Volunteer tasks",
+    "volunteerTaken": "{taken} of {capacity} helpers",
+    "volunteerJoin": "I'll help",
+    "volunteerLeave": "Withdraw",
+    "volunteerFull": "Full",
+    "volunteerJoined": "Thank you for helping!",
+    "volunteerLeft": "You are no longer signed up.",
+    "volunteerSlotTitle": "Task",
+    "volunteerSlotCapacity": "Helpers needed",
+    "volunteerSlotAdd": "Add task",
+    "volunteerSlotAdded": "Task added.",
+    "volunteerSlotDeleted": "Task removed."
   },
   "PublicLibrary": {
     "eyebrow": "Lesson library",

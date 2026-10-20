@@ -1177,7 +1177,13 @@
     "waitlistNextUp": "Als Nächstes, sobald ein Platz frei wird",
     "waitlistFor": "Warteliste für",
     "waitlistNone": "— keine Warteliste —",
-    "waitlistPosition": "Platz {position} auf der Warteliste für {group}"
+    "waitlistPosition": "Platz {position} auf der Warteliste für {group}",
+    "eventDetails": "Antworten & Helfer →",
+    "eventLocation": "Ort",
+    "eventRsvpEnabled": "Zu-/Absagen erfragen",
+    "eventAnnounce": "Alle Berechtigten benachrichtigen",
+    "eventVolunteerSlots": "Helferaufgaben (optional)",
+    "eventVolunteerSlotsPlaceholder": "Eine pro Zeile, z. B.\nTische aufbauen | 4\nKochen | 3"
   },
   "Teacher": {
     "teacher": "Lehrer",
@@ -1553,7 +1559,11 @@
     "tplAbsenceReportedDay": "Ein Elternteil hat {student} für den {date} abgemeldet.",
     "tplAbsenceReportedRange": "Ein Elternteil hat {student} vom {from} bis {until} abgemeldet.",
     "tplAbsenceStreakSubject": "{student} hat {count} Stunden in Folge gefehlt",
-    "tplAbsenceStreakBody": "{student} hat in {group} {count}-mal in Folge gefehlt, zuletzt am {date}."
+    "tplAbsenceStreakBody": "{student} hat in {group} {count}-mal in Folge gefehlt, zuletzt am {date}.",
+    "tplEventSubject": "Neue Veranstaltung: {title}",
+    "tplEventBody": "{title} am {date} um {time} Uhr.",
+    "tplEventLocation": " Ort: {location}.",
+    "tplEventRsvp": " Bitte geben Sie Bescheid, ob Sie kommen."
   },
   "Student": {
     "student": "Schüler",
@@ -1785,7 +1795,9 @@
     "prefAbsenceReported": "Abwesenheitsmeldungen",
     "prefAbsenceReportedDesc": "Wenn Eltern ein Kind Ihrer Gruppe abmelden",
     "prefAbsenceStreak": "Wiederholte Fehlzeiten",
-    "prefAbsenceStreakDesc": "Wenn ein Kind mehrere Stunden in Folge fehlt"
+    "prefAbsenceStreakDesc": "Wenn ein Kind mehrere Stunden in Folge fehlt",
+    "prefEvent": "Veranstaltungen",
+    "prefEventDesc": "Wenn die Moschee eine neue Veranstaltung ankündigt"
   },
   "Demo": {
     "admin": "Admin",
@@ -2212,7 +2224,9 @@
     "lesson_not_in_mosque": "Die Lektion gehört nicht zu dieser Moschee.",
     "account_already_exists_appoint_instead": "Für diese E-Mail-Adresse existiert bereits ein Konto. Ernennen Sie es stattdessen.",
     "absence_dates_invalid": "Bitte prüfen Sie die Daten: Das Ende darf nicht vor dem Beginn liegen, eine Meldung umfasst höchstens 60 Tage und darf höchstens 7 Tage zurückliegen.",
-    "db_group_full": "Diese Gruppe ist voll. Erhöhen Sie die Kapazität oder nutzen Sie die Warteliste."
+    "db_group_full": "Diese Gruppe ist voll. Erhöhen Sie die Kapazität oder nutzen Sie die Warteliste.",
+    "db_rsvp_closed": "Für diese Veranstaltung sind keine Zusagen möglich.",
+    "db_slot_full": "Diese Helferaufgabe ist bereits voll."
   },
   "Mobile": {
     "signInTitle": "Zum Fortfahren anmelden",
@@ -2764,7 +2778,34 @@
     "wholeMosque": "Ganze Moschee",
     "nothingScheduled": "Keine Termine",
     "cancelled": "Abgesagt",
-    "lesson": "Unterricht"
+    "lesson": "Unterricht",
+    "eventsTitle": "Veranstaltungen",
+    "eventsDesc": "Kommende Veranstaltungen der Moschee.",
+    "eventsEmpty": "Keine anstehenden Veranstaltungen.",
+    "rsvpOpen": "Bitte zu- oder absagen",
+    "rsvpTitle": "Kommen Sie?",
+    "rsvp_yes": "Zusage",
+    "rsvp_maybe": "Vielleicht",
+    "rsvp_no": "Absage",
+    "rsvpGuests": "Weitere Gäste",
+    "rsvpNotePlaceholder": "Notiz (optional)",
+    "rsvpSubmit": "Antwort senden",
+    "rsvpUpdate": "Antwort ändern",
+    "rsvpSaved": "Antwort gespeichert.",
+    "rsvpHeadcount": "Erwartete Personen",
+    "rsvpNone": "Noch keine Antworten.",
+    "volunteerTitle": "Helferaufgaben",
+    "volunteerTaken": "{taken} von {capacity} Helfern",
+    "volunteerJoin": "Ich helfe",
+    "volunteerLeave": "Zurückziehen",
+    "volunteerFull": "Voll",
+    "volunteerJoined": "Danke für Ihre Hilfe!",
+    "volunteerLeft": "Sie sind nicht mehr eingetragen.",
+    "volunteerSlotTitle": "Aufgabe",
+    "volunteerSlotCapacity": "Benötigte Helfer",
+    "volunteerSlotAdd": "Aufgabe hinzufügen",
+    "volunteerSlotAdded": "Aufgabe hinzugefügt.",
+    "volunteerSlotDeleted": "Aufgabe entfernt."
   },
   "PublicLibrary": {
     "eyebrow": "Lektionsbibliothek",

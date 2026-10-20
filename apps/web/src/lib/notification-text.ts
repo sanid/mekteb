@@ -119,6 +119,20 @@ export function notificationText(
       };
     }
 
+    case "event.new": {
+      const title = str(params, "title") ?? "";
+      const date = str(params, "date");
+      const startTime = str(params, "startTime") ?? "";
+      const location = str(params, "location");
+      return {
+        subject: t("tplEventSubject", { title }),
+        body:
+          t("tplEventBody", { title, date: day(date ?? n.created_at), time: startTime }) +
+          (location ? t("tplEventLocation", { location }) : "") +
+          (params.rsvp === true ? t("tplEventRsvp") : ""),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {
