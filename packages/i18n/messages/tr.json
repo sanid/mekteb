@@ -1604,7 +1604,22 @@
     "today": "Bugün",
     "yesterday": "Dün",
     "now": "şimdi",
-    "deletedUser": "silindi"
+    "deletedUser": "silindi",
+    "channelTitle": "Grup kanalı",
+    "channelStudentDesc": "Öğretmenlerinden gruplarına mesajlar.",
+    "channelReadOnly": "Buraya yalnızca öğretmenler yazabilir.",
+    "channelPlaceholder": "Tüm gruba yazın (öğrenciler ve veliler)…",
+    "channelLinkPlaceholder": "Bağlantı (isteğe bağlı), https://…",
+    "channelPost": "Paylaş",
+    "channelPosted": "Paylaşıldı. Öğrenciler ve veliler bilgilendirildi.",
+    "channelEmpty": "Henüz gönderi yok.",
+    "channelEdited": "düzenlendi",
+    "channelNew": "Yeni",
+    "channelEdit": "Düzenle",
+    "channelSave": "Kaydet",
+    "channelSaved": "Gönderi güncellendi.",
+    "channelDelete": "Gönderiyi sil",
+    "channelDeleted": "Gönderi silindi."
   },
   "Notifications": {
     "notifications": "Bildirimler",
@@ -1638,7 +1653,9 @@
     "tplEventRsvp": " Lütfen katılıp katılmayacağınızı bildirin.",
     "tplSubstituteSubject": "{group} grubunda vekilsiniz",
     "tplSubstituteBody": "{from} – {until} arasında {group} grubunda ders veriyorsunuz.",
-    "tplSubstituteBy": " Devreden: {by}."
+    "tplSubstituteBy": " Devreden: {by}.",
+    "tplGroupPostSubject": "{group} grubunda yeni gönderi",
+    "tplGroupPostBody": "{author}: {excerpt}"
   },
   "Student": {
     "student": "Öğrenci",
@@ -1874,7 +1891,9 @@
     "prefEvent": "Etkinlikler",
     "prefEventDesc": "Cami yeni bir etkinlik duyurduğunda",
     "prefSubstitution": "Vekillikler",
-    "prefSubstitutionDesc": "Bir meslektaşınız size grup devrettiğinde"
+    "prefSubstitutionDesc": "Bir meslektaşınız size grup devrettiğinde",
+    "prefGroupPost": "Grup kanalı",
+    "prefGroupPostDesc": "Bir öğretmen grup kanalında paylaşım yaptığında"
   },
   "Demo": {
     "admin": "Yönetici",

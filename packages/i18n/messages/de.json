@@ -1604,7 +1604,22 @@
     "today": "Heute",
     "yesterday": "Gestern",
     "now": "jetzt",
-    "deletedUser": "gelöscht"
+    "deletedUser": "gelöscht",
+    "channelTitle": "Gruppenkanal",
+    "channelStudentDesc": "Nachrichten deiner Lehrkräfte an deine Gruppen.",
+    "channelReadOnly": "Nur Lehrkräfte können hier schreiben.",
+    "channelPlaceholder": "An die ganze Gruppe schreiben (Schüler und Eltern) …",
+    "channelLinkPlaceholder": "Link (optional), https://…",
+    "channelPost": "Veröffentlichen",
+    "channelPosted": "Veröffentlicht. Schüler und Eltern wurden benachrichtigt.",
+    "channelEmpty": "Noch keine Beiträge.",
+    "channelEdited": "bearbeitet",
+    "channelNew": "Neu",
+    "channelEdit": "Bearbeiten",
+    "channelSave": "Speichern",
+    "channelSaved": "Beitrag aktualisiert.",
+    "channelDelete": "Beitrag löschen",
+    "channelDeleted": "Beitrag gelöscht."
   },
   "Notifications": {
     "notifications": "Benachrichtigungen",
@@ -1638,7 +1653,9 @@
     "tplEventRsvp": " Bitte geben Sie Bescheid, ob Sie kommen.",
     "tplSubstituteSubject": "Sie vertreten in {group}",
     "tplSubstituteBody": "Sie unterrichten {group} vom {from} bis {until}.",
-    "tplSubstituteBy": " Übergeben von {by}."
+    "tplSubstituteBy": " Übergeben von {by}.",
+    "tplGroupPostSubject": "Neuer Beitrag in {group}",
+    "tplGroupPostBody": "{author}: {excerpt}"
   },
   "Student": {
     "student": "Schüler",
@@ -1874,7 +1891,9 @@
     "prefEvent": "Veranstaltungen",
     "prefEventDesc": "Wenn die Moschee eine neue Veranstaltung ankündigt",
     "prefSubstitution": "Vertretungen",
-    "prefSubstitutionDesc": "Wenn Ihnen eine Gruppe zur Vertretung übergeben wird"
+    "prefSubstitutionDesc": "Wenn Ihnen eine Gruppe zur Vertretung übergeben wird",
+    "prefGroupPost": "Gruppenkanal",
+    "prefGroupPostDesc": "Wenn eine Lehrkraft im Gruppenkanal schreibt"
   },
   "Demo": {
     "admin": "Admin",

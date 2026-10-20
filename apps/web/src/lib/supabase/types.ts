@@ -1223,6 +1223,122 @@ export type Database = {
           },
         ]
       }
+      group_channel_posts: {
+        Row: {
+          author_id: string
+          author_name: string | null
+          body: string
+          created_at: string
+          created_by: string | null
+          edited_at: string | null
+          group_id: string
+          id: string
+          link_url: string | null
+          mosque_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          author_id?: string
+          author_name?: string | null
+          body: string
+          created_at?: string
+          created_by?: string | null
+          edited_at?: string | null
+          group_id: string
+          id?: string
+          link_url?: string | null
+          mosque_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          author_id?: string
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          edited_at?: string | null
+          group_id?: string
+          id?: string
+          link_url?: string | null
+          mosque_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_channel_posts_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_directory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_channel_posts_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_channel_posts_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_channel_reads: {
+        Row: {
+          created_at: string
+          group_id: string
+          last_read_at: string
+          mosque_id: string
+          profile_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          group_id: string
+          last_read_at?: string
+          mosque_id: string
+          profile_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          last_read_at?: string
+          mosque_id?: string
+          profile_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_channel_reads_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_directory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_channel_reads_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_channel_reads_mosque_id_fkey"
+            columns: ["mosque_id"]
+            isOneToOne: false
+            referencedRelation: "mosques"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_enrollments: {
         Row: {
           created_at: string
@@ -2528,6 +2644,7 @@ export type Database = {
             | "absence_streak"
             | "event"
             | "substitution"
+            | "group_post"
           updated_at: string
         }
         Insert: {
@@ -2545,6 +2662,7 @@ export type Database = {
             | "absence_streak"
             | "event"
             | "substitution"
+            | "group_post"
           updated_at?: string
         }
         Update: {
@@ -2562,6 +2680,7 @@ export type Database = {
             | "absence_streak"
             | "event"
             | "substitution"
+            | "group_post"
           updated_at?: string
         }
         Relationships: [

@@ -150,6 +150,16 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    case "group.post": {
+      const group = str(params, "group") ?? tn("tplYourClass");
+      const author = str(params, "author") ?? tn("tplSomeone");
+      const excerpt = str(params, "excerpt") ?? "";
+      return {
+        subject: tn("tplGroupPostSubject", { group }),
+        body: tn("tplGroupPostBody", { author, excerpt }),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

@@ -10,6 +10,7 @@ import {
   Bell,
   NotebookPen,
   CalendarHeart,
+  MessagesSquare,
 } from "lucide-react";
 
 import { requireStudent } from "@/lib/auth";
@@ -23,6 +24,7 @@ export default async function StudentLayout({
   const ctx = await requireStudent();
   const t = await getTranslations("Student");
   const tCal = await getTranslations("Calendar");
+  const tMsg = await getTranslations("Messaging");
 
   const nav: PortalNavItem[] = [
     { href: "/student", label: t("overview"), icon: <LayoutDashboard className="h-4 w-4 shrink-0" /> },
@@ -30,6 +32,7 @@ export default async function StudentLayout({
     { href: "/student/attendance", label: t("attendance"), icon: <CalendarCheck className="h-4 w-4 shrink-0" /> },
     { href: "/student/calendar", label: t("calendar"), icon: <CalendarRange className="h-4 w-4 shrink-0" />, plugin: "calendar" },
     { href: "/student/events", label: tCal("eventsTitle"), icon: <CalendarHeart className="h-4 w-4 shrink-0" /> },
+    { href: "/student/messages", label: tMsg("channelTitle"), icon: <MessagesSquare className="h-4 w-4 shrink-0" /> },
     { href: "/student/exams", label: t("upcomingExams"), icon: <ClipboardCheck className="h-4 w-4 shrink-0" />, plugin: "exam_system" },
     { href: "/student/lessons", label: t("lessonLibrary"), icon: <BookMarked className="h-4 w-4 shrink-0" />, plugin: "lesson_library" },
     { href: "/student/announcements", label: t("announcements"), icon: <Megaphone className="h-4 w-4 shrink-0" />, plugin: "announcements" },

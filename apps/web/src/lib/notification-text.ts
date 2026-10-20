@@ -148,6 +148,16 @@ export function notificationText(
       };
     }
 
+    case "group.post": {
+      const group = str(params, "group") ?? t("tplYourClass");
+      const author = str(params, "author") ?? t("tplSomeone");
+      const excerpt = str(params, "excerpt") ?? "";
+      return {
+        subject: t("tplGroupPostSubject", { group }),
+        body: t("tplGroupPostBody", { author, excerpt }),
+      };
+    }
+
     case "written_test.new": {
       const title = str(params, "title") ?? "";
       return {

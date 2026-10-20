@@ -42,6 +42,7 @@ import { TeacherCreateStudentForm } from "./TeacherCreateStudentForm";
 import { BulkExamForm } from "./BulkExamForm";
 import { SubstitutionSection } from "./SubstitutionSection";
 import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
+import { GroupChannel } from "@/components/GroupChannel";
 import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { careFlagsFor } from "@/lib/care-info-data";
@@ -74,6 +75,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
   const baseUrl = host ? `${proto}://${host}` : (process.env.NEXT_PUBLIC_SITE_URL ?? "");
   const t = await getTranslations("Teacher");
   const tAdmin = await getTranslations("Admin");
+  const tMsg = await getTranslations("Messaging");
   const supabase = await createClient();
 
   const [activePlugins, { data: link }] = await Promise.all([activePluginsPromise, supabase
@@ -297,6 +299,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
     { key: "homework", label: tAdmin("homework"), count: openHomeworkCount || null },
     { key: "notes", label: t("tabNotes"), count: null },
     { key: "curriculum", label: t("curriculum"), count: null },
+    { key: "channel", label: tMsg("channelTitle"), count: null },
     { key: "lessons", label: t("upcomingLessons"), count: null },
   ];
   const activeTab = resolveTab(tabs, tabParam);
@@ -497,6 +500,10 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
       </section>
 
       </>) : null}
+
+      {activeTab === "channel" ? (
+        <GroupChannel groupId={groupId} viewerId={ctx.userId} canPost />
+      ) : null}
 
       {activeTab === "curriculum" ? (
         <CurriculumHeatmap

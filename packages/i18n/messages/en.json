@@ -1604,7 +1604,22 @@
     "today": "Today",
     "yesterday": "Yesterday",
     "now": "now",
-    "deletedUser": "deleted"
+    "deletedUser": "deleted",
+    "channelTitle": "Group channel",
+    "channelStudentDesc": "Messages from your teachers to your groups.",
+    "channelReadOnly": "Only teachers can post here.",
+    "channelPlaceholder": "Write to the whole group (students and parents)…",
+    "channelLinkPlaceholder": "Link (optional), https://…",
+    "channelPost": "Post",
+    "channelPosted": "Posted. Students and parents have been notified.",
+    "channelEmpty": "No posts yet.",
+    "channelEdited": "edited",
+    "channelNew": "New",
+    "channelEdit": "Edit",
+    "channelSave": "Save",
+    "channelSaved": "Post updated.",
+    "channelDelete": "Delete post",
+    "channelDeleted": "Post deleted."
   },
   "Notifications": {
     "notifications": "Notifications",
@@ -1638,7 +1653,9 @@
     "tplEventRsvp": " Please let us know if you are coming.",
     "tplSubstituteSubject": "You are substituting in {group}",
     "tplSubstituteBody": "You teach {group} from {from} to {until}.",
-    "tplSubstituteBy": " Handed over by {by}."
+    "tplSubstituteBy": " Handed over by {by}.",
+    "tplGroupPostSubject": "New post in {group}",
+    "tplGroupPostBody": "{author}: {excerpt}"
   },
   "Student": {
     "student": "Student",
@@ -1874,7 +1891,9 @@
     "prefEvent": "Events",
     "prefEventDesc": "When the mosque announces a new event",
     "prefSubstitution": "Substitutions",
-    "prefSubstitutionDesc": "When a colleague hands you a group"
+    "prefSubstitutionDesc": "When a colleague hands you a group",
+    "prefGroupPost": "Group channel",
+    "prefGroupPostDesc": "When a teacher posts in a group channel"
   },
   "Demo": {
     "admin": "Admin",

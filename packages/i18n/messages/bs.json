@@ -1604,7 +1604,22 @@
     "today": "Danas",
     "yesterday": "Jučer",
     "now": "sad",
-    "deletedUser": "obrisano"
+    "deletedUser": "obrisano",
+    "channelTitle": "Kanal grupe",
+    "channelStudentDesc": "Poruke tvojih nastavnika tvojim grupama.",
+    "channelReadOnly": "Ovdje mogu pisati samo nastavnici.",
+    "channelPlaceholder": "Pišite cijeloj grupi (učenicima i roditeljima)…",
+    "channelLinkPlaceholder": "Link (opcionalno), https://…",
+    "channelPost": "Objavi",
+    "channelPosted": "Objavljeno. Učenici i roditelji su obaviješteni.",
+    "channelEmpty": "Još nema objava.",
+    "channelEdited": "uređeno",
+    "channelNew": "Novo",
+    "channelEdit": "Uredi",
+    "channelSave": "Sačuvaj",
+    "channelSaved": "Objava ažurirana.",
+    "channelDelete": "Obriši objavu",
+    "channelDeleted": "Objava obrisana."
   },
   "Notifications": {
     "notifications": "Obavještenja",
@@ -1638,7 +1653,9 @@
     "tplEventRsvp": " Molimo javite da li dolazite.",
     "tplSubstituteSubject": "Mijenjate u grupi {group}",
     "tplSubstituteBody": "Predajete grupi {group} od {from} do {until}.",
-    "tplSubstituteBy": " Predao/la: {by}."
+    "tplSubstituteBy": " Predao/la: {by}.",
+    "tplGroupPostSubject": "Nova objava u grupi {group}",
+    "tplGroupPostBody": "{author}: {excerpt}"
   },
   "Student": {
     "student": "Učenik",
@@ -1874,7 +1891,9 @@
     "prefEvent": "Događaji",
     "prefEventDesc": "Kada džemat najavi novi događaj",
     "prefSubstitution": "Zamjene",
-    "prefSubstitutionDesc": "Kada vam kolega preda grupu"
+    "prefSubstitutionDesc": "Kada vam kolega preda grupu",
+    "prefGroupPost": "Kanal grupe",
+    "prefGroupPostDesc": "Kada nastavnik objavi u kanalu grupe"
   },
   "Demo": {
     "admin": "Administrator",

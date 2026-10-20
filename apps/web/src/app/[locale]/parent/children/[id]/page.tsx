@@ -10,6 +10,7 @@ import { getCareInfo } from "@/lib/care-info-data";
 import { RubricScores } from "@/components/RubricScores";
 import { CurriculumHeatmap } from "@/components/CurriculumHeatmap";
 import { HifzMotivationCard } from "@/components/HifzMotivationCard";
+import { GroupChannel } from "@/components/GroupChannel";
 import { getActivePlugins } from "@/lib/plugins";
 import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { ActionForm } from "@/components/ActionForm";
@@ -239,6 +240,7 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
   const careInfo = await getCareInfo(supabase, studentId);
   const scoreBy = new Map((rubricScores ?? []).map((r) => [r.homework_id, r]));
   const tTeacher = await getTranslations("Teacher");
+  const tMsg = await getTranslations("Messaging");
   const levelLabels: [string, string, string] = [tTeacher("rubricLevel1"), tTeacher("rubricLevel2"), tTeacher("rubricLevel3")];
   const todayStr = new Date().toISOString().slice(0, 10);
   const reportAbsenceAction = reportAbsence.bind(null, studentId);
@@ -338,6 +340,10 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
       </section>
 
       <CareInfoSection studentId={studentId} info={careInfo} editable />
+
+      {groups.map((g) => (
+        <GroupChannel key={g.id} groupId={g.id} viewerId={ctx.userId} canPost={false} title={`${g.name} · ${tMsg("channelTitle")}`} limit={5} />
+      ))}
 
       {/* Homework */}
       <section className="space-y-3">
