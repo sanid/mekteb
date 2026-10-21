@@ -45,7 +45,9 @@ function loadConfig(): ApnsConfig | null {
     keyId,
     teamId,
     privateKey,
-    topic: process.env.APNS_BUNDLE ?? "de.mekteb.app",
+    // `||`, not `??`: a variable that exists but is empty must fall back too,
+    // or every push is addressed to no app at all.
+    topic: process.env.APNS_BUNDLE || "de.mekteb.app",
     host: process.env.APNS_ENV === "sandbox" ? SANDBOX_HOST : PRODUCTION_HOST,
   };
 }

@@ -32,7 +32,12 @@ type Assignment = {
   studentName?: string;
 };
 
-type NextLesson = { date: string; startTime: string | null; groupName: string | null };
+type NextLesson = {
+  date: string;
+  startTime: string | null;
+  endTime: string | null;
+  groupName: string | null;
+};
 
 export async function GET(request: NextRequest) {
   const user = await extractUser(request);
@@ -46,26 +51,30 @@ export async function GET(request: NextRequest) {
   const today = new Date();
   const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-  /** The next class meeting for a set of groups, cancellations excluded. */
-  async function nextLesson(groupIds: string[]): Promise<NextLesson | null> {
-    if (groupIds.length === 0) return null;
+  /**
+   * The next few class meetings for a set of groups, cancellations excluded.
+   * Several, not one: "today" here is the server's (UTC) day and a lesson
+   * from earlier today may already be over, so the app picks the first one
+   * that hasn't ended by the reader's clock.
+   */
+  async function upcomingLessons(groupIds: string[]): Promise<NextLesson[]> {
+    if (groupIds.length === 0) return [];
     const { data } = await supabase
       .from("teaching_sessions")
-      .select("date, start_time, group_id, groups(name)")
+      .select("date, start_time, end_time, group_id, groups(name)")
       .in("group_id", groupIds)
       .gte("date", todayIso)
       .eq("is_cancelled", false)
       .order("date", { ascending: true })
       .order("start_time", { ascending: true })
-      .limit(1);
+      .limit(5);
 
-    const row = data?.[0];
-    if (!row) return null;
-    return {
+    return (data ?? []).map((row) => ({
       date: row.date,
       startTime: row.start_time,
+      endTime: row.end_time,
       groupName: (row.groups as { name: string } | null)?.name ?? null,
-    };
+    }));
   }
 
   /** Unacknowledged homework for one student, soonest due first. */
@@ -138,7 +147,7 @@ export async function GET(request: NextRequest) {
     const groupIds = await activeGroupIds(profile.id);
     const [assignments, lesson, hifz, plugins] = await Promise.all([
       openHomework(profile.id, groupIds, 1),
-      nextLesson(groupIds),
+      upcomingLessons(groupIds),
       supabase
         .from("hifz_progress")
         .select("pages_memorized")
@@ -158,7 +167,8 @@ export async function GET(request: NextRequest) {
     return okNoStore({
       role: "student",
       assignments,
-      nextLesson: lesson,
+      nextLesson: lesson[0] ?? null,
+      upcomingLessons: lesson,
       hifz: hifzRows.length ? { pagesMemorized: pages, pagesTotal: 604 } : null,
     });
   }
@@ -195,12 +205,14 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    const lessons = await upcomingLessons([...allGroupIds]);
     return okNoStore({
       role: "parent",
       assignments: assignments
         .sort((a, b) => (a.dueDate ?? "9999").localeCompare(b.dueDate ?? "9999"))
         .slice(0, 3),
-      nextLesson: await nextLesson([...allGroupIds]),
+      nextLesson: lessons[0] ?? null,
+      upcomingLessons: lessons,
       hifz: null,
     });
   }
@@ -221,10 +233,12 @@ export async function GET(request: NextRequest) {
     groupIds = (links ?? []).map((l) => l.group_id);
   }
 
+  const lessons = await upcomingLessons(groupIds);
   return okNoStore({
     role: role ?? "member",
     assignments: [],
-    nextLesson: await nextLesson(groupIds),
+    nextLesson: lessons[0] ?? null,
+    upcomingLessons: lessons,
     hifz: null,
   });
 }

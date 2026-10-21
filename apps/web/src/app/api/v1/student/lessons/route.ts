@@ -85,6 +85,15 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // Lessons a teacher has ticked off. For a student that is their own row;
+  // for a parent, a lesson counts once every linked child has it. Staff have
+  // no students of their own here, so nothing is marked for them.
+  const completed = await completedLessonIds(
+    supabase,
+    ctx.userId,
+    (lessons ?? []).map((l) => l.id),
+  );
+
   const byTopic = new Map<string | null, Array<Record<string, unknown>>>();
   for (const lesson of lessons ?? []) {
     const key = lesson.topic_id ?? null;
@@ -94,6 +103,7 @@ export async function GET(request: NextRequest) {
       title: translations.get(lesson.id) ?? lesson.title,
       sortOrder: lesson.sort_order,
       updatedAt: lesson.updated_at,
+      completed: completed.has(lesson.id),
     });
   }
 
@@ -121,4 +131,45 @@ export async function GET(request: NextRequest) {
   }
 
   return ok(grouped);
+}
+
+async function completedLessonIds(
+  supabase: Awaited<ReturnType<typeof createSupabaseForUser>>,
+  userId: string,
+  lessonIds: string[],
+): Promise<Set<string>> {
+  if (lessonIds.length === 0) return new Set();
+
+  const { data: own } = await supabase
+    .from("student_profiles")
+    .select("id")
+    .eq("profile_id", userId)
+    .eq("is_active", true);
+  let studentIds = (own ?? []).map((s) => s.id);
+
+  if (studentIds.length === 0) {
+    const { data: parent } = await supabase
+      .from("parent_profiles")
+      .select("id")
+      .eq("profile_id", userId)
+      .maybeSingle();
+    if (parent) {
+      const { data: links } = await supabase
+        .from("parent_student_links")
+        .select("student_profile_id")
+        .eq("parent_profile_id", parent.id);
+      studentIds = (links ?? []).map((l) => l.student_profile_id);
+    }
+  }
+  if (studentIds.length === 0) return new Set();
+
+  const { data: rows } = await supabase
+    .from("lesson_completions")
+    .select("student_profile_id, lesson_id")
+    .in("student_profile_id", studentIds)
+    .in("lesson_id", lessonIds);
+
+  const count = new Map<string, number>();
+  for (const r of rows ?? []) count.set(r.lesson_id, (count.get(r.lesson_id) ?? 0) + 1);
+  return new Set([...count].filter(([, n]) => n >= studentIds.length).map(([id]) => id));
 }
