@@ -23,7 +23,7 @@ export async function GET(
   const { data: parent } = await supabase
     .from("parent_profiles")
     .select(
-      "id, relation, is_active, created_at, updated_at, profiles(id, full_name, display_name, phone, email)",
+      "id, relation, is_active, created_at, updated_at, profiles(id, full_name, display_name, phone)",
     )
     .eq("id", id)
     .eq("mosque_id", adminCtx.mosqueId)
@@ -31,7 +31,15 @@ export async function GET(
 
   if (!parent) return notFound("Parent not found.");
 
-  return ok(parent);
+  // `profiles` has no email column — the address lives on the auth user, so
+  // it is looked up with the service role. (Selecting `profiles(email)` made
+  // PostgREST reject the whole query, and this route answered 404.)
+  const profile = parent.profiles as { id: string } | null;
+  const email = profile
+    ? (await createSupabaseAdmin().auth.admin.getUserById(profile.id)).data.user?.email ?? null
+    : null;
+
+  return ok({ ...parent, profiles: profile ? { ...profile, email } : null });
 }
 
 export async function PUT(

@@ -7,21 +7,8 @@ import {
 } from "@/app/api/v1/helpers/api-auth";
 import { ok, err, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
 import { generateTempPassword, otpExpiresAt } from "@/lib/onboarding";
+import { isTeacherOfGroup as assertTeacherOfGroup } from "@/app/api/v1/helpers/teacher-group";
 
-async function assertTeacherOfGroup(
-  supabase: Awaited<ReturnType<typeof createSupabaseForUser>>,
-  teacherProfileId: string,
-  groupId: string,
-): Promise<boolean> {
-  const { data } = await supabase
-    .from("teacher_group_links")
-    .select("id")
-    .eq("teacher_profile_id", teacherProfileId)
-    .eq("group_id", groupId)
-    .eq("is_active", true)
-    .maybeSingle();
-  return Boolean(data);
-}
 
 export async function POST(
   request: NextRequest,

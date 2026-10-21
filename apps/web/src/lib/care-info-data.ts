@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { writeAuditLog } from "@/lib/audit";
+import { fail, failDb, succeed, type ServiceResult } from "@/lib/service-result";
 import type { Database } from "@/lib/supabase/types";
 
 export type EmergencyContact = { name: string; relation: string; phone: string };
@@ -44,4 +46,66 @@ export async function careFlagsFor(
     if (text) flags[r.student_profile_id] = text;
   }
   return flags;
+}
+
+export type CareInfoInput = {
+  emergency_contacts: { name?: string | null; relation?: string | null; phone?: string | null }[];
+  allergies?: string | null;
+  medical_notes?: string | null;
+  /** `true` / `false`, or `null` for "not answered yet". */
+  photo_consent: boolean | null;
+};
+
+/** Trims and caps the input to what the table accepts; at most three contacts. */
+export function normaliseCareInfo(input: CareInfoInput) {
+  const contacts = (input.emergency_contacts ?? [])
+    .slice(0, 3)
+    .map((c) => ({
+      name: (c.name ?? "").trim().slice(0, 100),
+      relation: (c.relation ?? "").trim().slice(0, 50),
+      phone: (c.phone ?? "").trim().slice(0, 40),
+    }))
+    .filter((c) => c.name || c.phone);
+  return {
+    emergency_contacts: contacts,
+    allergies: (input.allergies ?? "").trim().slice(0, 500) || null,
+    medical_notes: (input.medical_notes ?? "").trim().slice(0, 1000) || null,
+    photo_consent: input.photo_consent,
+  };
+}
+
+/**
+ * Saves a student's care info. Who may write is decided by RLS on
+ * `student_care_info` (the student's parents and admins). The audit entry
+ * records that care info changed, never its content.
+ */
+export async function saveCareInfoCore(
+  supabase: SupabaseClient<Database>,
+  userId: string,
+  studentId: string,
+  input: CareInfoInput,
+): Promise<ServiceResult> {
+  const { data: student } = await supabase
+    .from("student_profiles")
+    .select("mosque_id")
+    .eq("id", studentId)
+    .maybeSingle();
+  if (!student) return fail("student_not_found");
+
+  const info = normaliseCareInfo(input);
+  const { error } = await supabase.from("student_care_info").upsert(
+    { mosque_id: student.mosque_id, student_profile_id: studentId, ...info, updated_by: userId },
+    { onConflict: "student_profile_id" },
+  );
+  if (error) return failDb(error.message);
+
+  await writeAuditLog({
+    mosqueId: student.mosque_id,
+    actorUserId: userId,
+    action: "student.care_info_saved",
+    targetTable: "student_care_info",
+    targetId: studentId,
+    metadata: { photo_consent: info.photo_consent, contacts: info.emergency_contacts.length },
+  });
+  return succeed();
 }

@@ -17,21 +17,9 @@ import {
 } from "@/app/api/v1/helpers/response";
 import { parseJson } from "@/app/api/v1/helpers/validate";
 import { writeAuditLog } from "@/lib/audit";
+import { isTeacherOfGroup as assertTeacherOfGroup } from "@/app/api/v1/helpers/teacher-group";
+import { normaliseRubric } from "@/lib/homework-rubrics";
 
-async function assertTeacherOfGroup(
-  supabase: ReturnType<typeof createSupabaseForUser>,
-  teacherProfileId: string,
-  groupId: string,
-): Promise<boolean> {
-  const { data } = await supabase
-    .from("teacher_group_links")
-    .select("id")
-    .eq("teacher_profile_id", teacherProfileId)
-    .eq("group_id", groupId)
-    .eq("is_active", true)
-    .maybeSingle();
-  return Boolean(data);
-}
 
 const postSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
@@ -40,6 +28,8 @@ const postSchema = z.object({
   due_date: z.string().optional().nullable(),
   audience: z.enum(["group", "individual"]).default("group"),
   student_ids: z.array(z.guid()).default([]),
+  /** Up to 8 criteria the teacher can later score 1–3 per student. */
+  rubric: z.array(z.string()).max(20).default([]),
 });
 
 export async function GET(
@@ -77,7 +67,7 @@ export async function GET(
   const { data: homework, error } = await supabase
     .from("homework_assignments")
     .select(
-      "id, title, body, due_date, audience, lesson_id, created_at, updated_at, homework_targets(student_profile_id)",
+      "id, title, body, due_date, audience, lesson_id, rubric, created_at, updated_at, homework_targets(student_profile_id), homework_rubric_scores(student_profile_id)",
     )
     .eq("group_id", groupId)
     .order("created_at", { ascending: false });
@@ -144,6 +134,7 @@ export async function POST(
       body: hwBody?.trim() || null,
       due_date: due_date?.trim() || null,
       audience,
+      rubric: normaliseRubric(parsed.data.rubric),
       created_by: userId,
       updated_by: userId,
     })

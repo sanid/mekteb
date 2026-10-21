@@ -9,6 +9,7 @@ import { examPaths } from "./paths/exams";
 import { messagingPaths } from "./paths/messaging";
 import { miscPaths } from "./paths/misc";
 import { internalPaths } from "./paths/internal";
+import { communityPaths } from "./paths/community";
 
 export const openapiSpec: Json = {
   openapi: "3.1.0",
@@ -49,6 +50,9 @@ export const openapiSpec: Json = {
     { name: "Admin · Security", description: "The tenant audit log." },
     { name: "Admin · GDPR", description: "Handling data-subject requests, including executing deletions." },
     { name: "Teacher", description: "A teacher's own groups, students, notes and announcements." },
+    { name: "Events", description: "Mosque events: RSVPs and volunteer sign-ups." },
+    { name: "Admin · Events", description: "Creating events, volunteer tasks and seeing who is coming." },
+    { name: "Students", description: "Per-student data shared by parents, teachers and admins: care info and curriculum progress." },
     { name: "Parent", description: "A parent's children and homework acknowledgements." },
     { name: "Student", description: "The signed-in student's own profile, groups, attendance, homework and exams." },
     { name: "Student · Lessons", description: "Lesson listings and content for the signed-in student." },
@@ -79,6 +83,7 @@ export const openapiSpec: Json = {
     ...examPaths,
     ...messagingPaths,
     ...miscPaths,
+    ...communityPaths,
     ...internalPaths,
   },
   components: {

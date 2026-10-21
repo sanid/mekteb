@@ -6,6 +6,8 @@ import { requireAdmin } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
 import { createClient } from "@/lib/supabase/server";
 import { dbActionErr, type ActionResult } from "@/lib/action-result";
+import { serviceActionError } from "@/lib/service-action";
+import { setWaitlistGroupCore } from "@/lib/waitlist";
 
 
 async function setStatus(
@@ -70,21 +72,11 @@ export async function deleteEnrollment(requestId: string): Promise<ActionResult>
 
 export async function setWaitlistGroup(requestId: string, groupId: string | null): Promise<ActionResult> {
   const ctx = await requireAdmin();
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("enrollment_requests")
-    .update({ waitlist_group_id: groupId, updated_at: new Date().toISOString() })
-    .eq("id", requestId)
-    .eq("mosque_id", ctx.mosqueId);
-  if (error) return await dbActionErr(error.message, "setWaitlistGroup");
-  await writeAuditLog({
-    mosqueId: ctx.mosqueId,
-    actorUserId: ctx.userId,
-    action: "enrollment.waitlisted",
-    targetTable: "enrollment_requests",
-    targetId: requestId,
-    metadata: { group_id: groupId },
-  });
+  const failure = await serviceActionError(
+    await setWaitlistGroupCore(await createClient(), ctx, requestId, groupId),
+    "setWaitlistGroup",
+  );
+  if (failure) return failure;
   revalidatePath("/", "layout");
   return { ok: true };
 }

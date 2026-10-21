@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   const { data: hw, error } = await supabase
     .from("homework_assignments")
     .select(
-      "id, title, body, due_date, group_id, audience, created_at, groups(name), homework_targets(student_profile_id), homework_submissions(student_profile_id, acknowledged_at)",
+      "id, title, body, due_date, group_id, audience, rubric, created_at, groups(name), homework_targets(student_profile_id), homework_submissions(student_profile_id, acknowledged_at), homework_rubric_scores(student_profile_id, scores, comment)",
     )
     .in("group_id", groupIds)
     .order("created_at", { ascending: false })
@@ -40,8 +40,10 @@ export async function GET(request: NextRequest) {
     due_date: string | null;
     group_id: string;
     audience: string;
+    rubric: string[];
     created_at: string;
     groups: { name: string } | null;
+    homework_rubric_scores: Array<{ student_profile_id: string; scores: number[]; comment: string | null }>;
     homework_targets: Array<{ student_profile_id: string }>;
     homework_submissions: Array<{
       student_profile_id: string;
@@ -67,6 +69,12 @@ export async function GET(request: NextRequest) {
         h.homework_submissions.find(
           (a) => a.student_profile_id === ctx.studentProfileId,
         )?.acknowledged_at ?? null,
+      rubric: h.rubric ?? [],
+      /** The teacher's 1–3 score per rubric criterion, once given. */
+      rubricScore: (() => {
+        const s = h.homework_rubric_scores?.find((r) => r.student_profile_id === ctx.studentProfileId);
+        return s ? { scores: s.scores, comment: s.comment } : null;
+      })(),
     })),
   );
 }

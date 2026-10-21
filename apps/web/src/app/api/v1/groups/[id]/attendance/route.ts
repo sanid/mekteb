@@ -11,6 +11,7 @@ import {
 import { ok, err, dbErr, unauthorized, forbidden } from "@/app/api/v1/helpers/response";
 import { parseJson } from "@/app/api/v1/helpers/validate";
 import { writeAuditLog } from "@/lib/audit";
+import { isTeacherOfGroup as assertTeacherOfGroup } from "@/app/api/v1/helpers/teacher-group";
 
 const attendanceStatus = z.enum(["present", "absent", "late", "excused"]);
 const postSchema = z.object({
@@ -25,20 +26,6 @@ const postSchema = z.object({
     .min(1, "No attendance records provided"),
 });
 
-async function assertTeacherOfGroup(
-  supabase: Awaited<ReturnType<typeof createSupabaseForUser>>,
-  teacherProfileId: string,
-  groupId: string,
-): Promise<boolean> {
-  const { data } = await supabase
-    .from("teacher_group_links")
-    .select("id")
-    .eq("teacher_profile_id", teacherProfileId)
-    .eq("group_id", groupId)
-    .eq("is_active", true)
-    .maybeSingle();
-  return Boolean(data);
-}
 
 export async function GET(
   request: NextRequest,

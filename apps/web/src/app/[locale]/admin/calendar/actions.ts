@@ -6,6 +6,8 @@ import { writeAuditLog } from "@/lib/audit";
 import { createClient } from "@/lib/supabase/server";
 import { getMosqueConfig } from "@/lib/mosque-config";
 import { dbActionErr } from "@/lib/action-result";
+import { createCalendarEventCore, deleteCalendarEventCore } from "@/lib/events";
+import { serviceActionError } from "@/lib/service-action";
 import { actionError } from "@/lib/action-errors";
 
 type WeeklyScheduleInput = {
@@ -284,71 +286,22 @@ export async function saveCalendarEvent(event: {
   slots?: { title: string; capacity: number }[];
 }) {
   const ctx = await requireAdmin();
-  const supabase = await createClient();
-
-  const { data: created, error } = await supabase
-    .from("calendar_events")
-    .insert({
-      mosque_id: ctx.mosqueId,
-      title: event.title.trim(),
-      description: event.description?.trim() || null,
-      date: event.date,
-      start_time: event.start_time,
-      end_time: event.end_time,
-      visibility: event.visibility,
-      location: event.location?.trim() || null,
-      rsvp_enabled: Boolean(event.rsvp_enabled),
-      announce: Boolean(event.announce),
-      created_by: ctx.userId,
-      updated_by: ctx.userId,
-    })
-    .select("id")
-    .single();
-
-  if (error || !created) return await dbActionErr(error?.message, "saveCalendarEvent");
-
-  const slots = (event.slots ?? [])
-    .map((s, i) => ({ title: s.title.trim().slice(0, 120), capacity: Math.min(500, Math.max(1, Math.trunc(s.capacity) || 1)), sort_order: i }))
-    .filter((s) => s.title);
-  if (slots.length > 0) {
-    const { error: slotErr } = await supabase.from("event_volunteer_slots").insert(
-      slots.map((s) => ({ ...s, mosque_id: ctx.mosqueId, event_id: created.id, created_by: ctx.userId, updated_by: ctx.userId })),
-    );
-    if (slotErr) return await dbActionErr(slotErr.message, "saveCalendarEvent");
-  }
-
-  await writeAuditLog({
-    mosqueId: ctx.mosqueId,
-    actorUserId: ctx.userId,
-    action: "calendar.event_created",
-    targetTable: "calendar_events",
-    targetId: created.id,
-  });
-
+  const failure = await serviceActionError(
+    await createCalendarEventCore(await createClient(), ctx, event),
+    "saveCalendarEvent",
+  );
+  if (failure) return failure;
   revalidatePath("/", "layout");
   return { ok: true };
 }
 
 export async function deleteCalendarEvent(eventId: string) {
   const ctx = await requireAdmin();
-  const supabase = await createClient();
-
-  const { error } = await supabase
-    .from("calendar_events")
-    .delete()
-    .eq("id", eventId)
-    .eq("mosque_id", ctx.mosqueId);
-
-  if (error) return await dbActionErr(error.message, "deleteCalendarEvent");
-
-  await writeAuditLog({
-    mosqueId: ctx.mosqueId,
-    actorUserId: ctx.userId,
-    action: "calendar.event_deleted",
-    targetTable: "calendar_events",
-    targetId: eventId,
-  });
-
+  const failure = await serviceActionError(
+    await deleteCalendarEventCore(await createClient(), ctx, eventId),
+    "deleteCalendarEvent",
+  );
+  if (failure) return failure;
   revalidatePath("/", "layout");
   return { ok: true };
 }

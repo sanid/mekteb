@@ -78,6 +78,8 @@ export async function GET(
     dueDate: string | null;
     groupId: string;
     acknowledgedAt: string | null;
+    rubric: string[];
+    rubricScore: { scores: number[]; comment: string | null } | null;
   }> = [];
 
   let attendance: Array<{
@@ -96,7 +98,7 @@ export async function GET(
     const { data: hw, error: hwError } = await supabase
       .from("homework_assignments")
       .select(
-        "id, title, body, due_date, group_id, audience, homework_targets(student_profile_id), homework_submissions(student_profile_id, acknowledged_at)",
+        "id, title, body, due_date, group_id, audience, rubric, homework_targets(student_profile_id), homework_submissions(student_profile_id, acknowledged_at), homework_rubric_scores(student_profile_id, scores, comment)",
       )
       .in("group_id", groupIds)
       .order("created_at", { ascending: false })
@@ -110,6 +112,8 @@ export async function GET(
       due_date: string | null;
       group_id: string;
       audience: string;
+      rubric: string[];
+      homework_rubric_scores: Array<{ student_profile_id: string; scores: number[]; comment: string | null }>;
       homework_targets: Array<{ student_profile_id: string }>;
       homework_submissions: Array<{
         student_profile_id: string;
@@ -132,6 +136,11 @@ export async function GET(
           h.homework_submissions.find(
             (a) => a.student_profile_id === studentProfileId,
           )?.acknowledged_at ?? null,
+        rubric: h.rubric ?? [],
+        rubricScore: (() => {
+          const s = h.homework_rubric_scores?.find((r) => r.student_profile_id === studentProfileId);
+          return s ? { scores: s.scores, comment: s.comment } : null;
+        })(),
       }));
 
     const { data: records } = await supabase

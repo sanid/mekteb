@@ -16,7 +16,7 @@ export async function GET(
 
   const { data, error } = await supabase
     .from("groups")
-    .select("id, name, description, is_active, created_at, updated_at")
+    .select("id, name, description, is_active, capacity, created_at, updated_at")
     .eq("id", id)
     .eq("mosque_id", ctx.mosqueId)
     .single();

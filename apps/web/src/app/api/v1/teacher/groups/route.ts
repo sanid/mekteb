@@ -5,6 +5,7 @@ import {
   createSupabaseForUser,
 } from "@/app/api/v1/helpers/api-auth";
 import { ok, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
+import { linkInForce } from "@/app/api/v1/helpers/teacher-group";
 
 export async function GET(request: NextRequest) {
   const ctx = await requireApiTeacher(request);
@@ -14,14 +15,17 @@ export async function GET(request: NextRequest) {
 
   const { data: links, error: linksErr } = await supabase
     .from("teacher_group_links")
-    .select("group_id")
+    .select("group_id, substitute_from, substitute_until")
     .eq("teacher_profile_id", ctx.teacherProfileId)
     .eq("mosque_id", ctx.mosqueId)
     .eq("is_active", true);
 
   if (linksErr) return dbErr(linksErr.message);
 
-  const groupIds = (links ?? []).map((l) => l.group_id);
+  // Substitutions count only while they are in force.
+  const inForce = (links ?? []).filter((l) => linkInForce(l));
+  const substituteUntil = new Map(inForce.map((l) => [l.group_id, l.substitute_until]));
+  const groupIds = inForce.map((l) => l.group_id);
   if (groupIds.length === 0) return ok([]);
 
   const { data, error } = await supabase
@@ -51,6 +55,8 @@ export async function GET(request: NextRequest) {
     updated_at: g.updated_at,
     student_count: g.group_enrollments?.filter((e) => e.is_active).length ?? 0,
     teacher_count: g.teacher_group_links?.length ?? 0,
+    /** Set when the caller covers this group as a substitute: the last day. */
+    substitute_until: substituteUntil.get(g.id) ?? null,
   }));
 
   return ok(mapped);

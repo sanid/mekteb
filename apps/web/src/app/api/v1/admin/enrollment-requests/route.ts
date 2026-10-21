@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   let q = supabase
     .from("enrollment_requests")
     .select(
-      "id, parent_name, parent_email, parent_phone, child_name, child_birth_year, message, status, created_at",
+      "id, parent_name, parent_email, parent_phone, child_name, child_birth_year, message, status, created_at, waitlist_group_id",
     )
     .eq("mosque_id", ctx.mosqueId)
     .order("created_at", { ascending: false })

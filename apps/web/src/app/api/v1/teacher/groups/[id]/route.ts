@@ -5,6 +5,7 @@ import {
   createSupabaseForUser,
 } from "@/app/api/v1/helpers/api-auth";
 import { ok, unauthorized, notFound, err } from "@/app/api/v1/helpers/response";
+import { teacherGroupLink } from "@/app/api/v1/helpers/teacher-group";
 
 export async function GET(
   request: NextRequest,
@@ -16,14 +17,7 @@ export async function GET(
   const { id } = await params;
   const supabase = await createSupabaseForUser(request);
 
-  const { data: link } = await supabase
-    .from("teacher_group_links")
-    .select("id")
-    .eq("teacher_profile_id", ctx.teacherProfileId)
-    .eq("group_id", id)
-    .eq("mosque_id", ctx.mosqueId)
-    .eq("is_active", true)
-    .maybeSingle();
+  const link = await teacherGroupLink(supabase, ctx.teacherProfileId, id);
   if (!link) return err("Not authorized for this group", 403);
 
   const { data, error } = await supabase
@@ -80,5 +74,13 @@ export async function GET(
         t.teacher_profiles?.profiles?.full_name ??
         "",
     })),
+    /**
+     * Present when the caller covers this group as a substitute: the last
+     * day and the regular teacher's handover note. A substitute cannot hand
+     * the group on.
+     */
+    substitution: link.substitute_until
+      ? { from: link.substitute_from, until: link.substitute_until, note: link.handover_note }
+      : null,
   });
 }

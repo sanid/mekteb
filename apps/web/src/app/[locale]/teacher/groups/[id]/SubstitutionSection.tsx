@@ -7,6 +7,7 @@ import { listCard } from "@/components/ui/surfaces";
 import { inputCls } from "@/components/FormField";
 import { formatDate } from "@/lib/format";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { loadSubstitutionPanel } from "@/lib/substitutions";
 
 import { endSubstitution, handOverGroup } from "./actions";
 
@@ -27,30 +28,13 @@ export async function SubstitutionSection({
 }) {
   const t = await getTranslations("Teacher");
   const locale = await getLocale();
-  const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
-
-  const [{ data: colleagues }, { data: links }] = await Promise.all([
-    admin
-      .from("teacher_profiles")
-      .select("id, profiles(full_name, display_name)")
-      .eq("mosque_id", mosqueId)
-      .eq("is_active", true)
-      .neq("id", teacherProfileId),
-    admin
-      .from("teacher_group_links")
-      .select("id, teacher_profile_id, substitute_from, substitute_until, handover_note")
-      .eq("group_id", groupId),
-  ]);
-  const nameOf = new Map(
-    (colleagues ?? []).map((c) => {
-      const p = c.profiles as { full_name: string | null; display_name: string | null } | null;
-      return [c.id, p?.display_name ?? p?.full_name ?? "—"];
-    }),
+  const { substitutions, candidates } = await loadSubstitutionPanel(
+    createAdminClient(),
+    { mosqueId, teacherProfileId },
+    groupId,
+    today,
   );
-  const regular = new Set((links ?? []).filter((l) => !l.substitute_until).map((l) => l.teacher_profile_id));
-  const substitutions = (links ?? []).filter((l) => l.substitute_until && l.substitute_until >= today);
-  const candidates = (colleagues ?? []).filter((c) => !regular.has(c.id));
   const day = (d: string) => formatDate(d, locale, { day: "numeric", month: "short" });
 
   return (
@@ -67,10 +51,10 @@ export async function SubstitutionSection({
           {substitutions.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="min-w-0 text-sm">
-                <div className="font-medium">{nameOf.get(l.teacher_profile_id) ?? "—"}</div>
+                <div className="font-medium">{l.teacherName}</div>
                 <div className="text-xs text-muted">
-                  {day(l.substitute_from!)} – {day(l.substitute_until!)}
-                  {l.handover_note ? ` · ${l.handover_note}` : ""}
+                  {day(l.from)} – {day(l.until)}
+                  {l.note ? ` · ${l.note}` : ""}
                 </div>
               </div>
               <ActionForm action={endSubstitution.bind(null, groupId, l.id)} successMessage={t("handoverEnded")}>
@@ -91,7 +75,7 @@ export async function SubstitutionSection({
               <span className="font-medium">{t("handoverTo")}</span>
               <select name="teacher_profile_id" required className={inputCls}>
                 {candidates.map((c) => (
-                  <option key={c.id} value={c.id}>{nameOf.get(c.id)}</option>
+                  <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
             </label>

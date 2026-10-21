@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { fail, failDb, succeed, type ServiceResult } from "@/lib/service-result";
 import type { Database } from "@/lib/supabase/types";
 
 export type CurriculumGrid = {
@@ -69,4 +70,42 @@ export async function loadGroupCurriculum(
     completed: new Set((completions ?? []).map((c) => `${c.student_profile_id}:${c.lesson_id}`)),
     inProgress,
   };
+}
+
+/** `CurriculumGrid` with its sets as arrays, for JSON responses. */
+export function serialiseCurriculum(grid: CurriculumGrid) {
+  return {
+    topics: grid.topics,
+    topicId: grid.topicId,
+    lessons: grid.lessons,
+    /** `${studentId}:${lessonId}` for every completed cell. */
+    completed: [...grid.completed],
+    /** Lessons the group has homework for (started, not necessarily finished). */
+    inProgress: [...grid.inProgress],
+  };
+}
+
+/**
+ * Ticks a lesson off (or back on) for a student. Teachers of the student's
+ * groups and admins may; RLS on `lesson_completions` enforces that and that
+ * the lesson is the mosque's.
+ */
+export async function setLessonCompletedCore(
+  supabase: SupabaseClient<Database>,
+  userId: string,
+  studentId: string,
+  lessonId: string,
+  completed: boolean,
+): Promise<ServiceResult> {
+  const { data: student } = await supabase.from("student_profiles").select("mosque_id").eq("id", studentId).maybeSingle();
+  if (!student) return fail("student_not_found");
+
+  const { error } = completed
+    ? await supabase.from("lesson_completions").upsert(
+        { mosque_id: student.mosque_id, student_profile_id: studentId, lesson_id: lessonId, created_by: userId, updated_by: userId },
+        { onConflict: "student_profile_id,lesson_id" },
+      )
+    : await supabase.from("lesson_completions").delete().eq("student_profile_id", studentId).eq("lesson_id", lessonId);
+  if (error) return failDb(error.message);
+  return succeed();
 }
