@@ -1,0 +1,1040 @@
+{
+  "id": "esma",
+  "level": 3,
+  "icon": "star",
+  "title": {
+    "de": "Die 99 schönen Namen Allahs",
+    "bs": "Allahova lijepa imena – Esmaul-husna"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_48a1547b1c",
+        "type": "lead",
+        "lead": {
+          "de": "Allah hat die schönsten Namen. Jeder Name zeigt uns etwas von Seiner Größe und Güte. Wenn wir Du’a machen, dürfen wir Ihn mit diesen Namen anrufen, z. B. „Ja Rahman, ja Rahim!“",
+          "bs": "Allah ima najljepša imena. Svako ime nam pokazuje nešto od Njegove veličine i dobrote. Kad činimo dovu, možemo Ga zvati tim imenima, npr. „Ja Rahman, ja Rahim!“"
+        }
+      },
+      {
+        "id": "b_733c61639d",
+        "type": "names",
+        "names": [
+          {
+            "tr": {
+              "de": "Allah",
+              "bs": "Allah"
+            },
+            "meaning": {
+              "de": "der Eigenname Gottes",
+              "bs": "vlastito ime Boga"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Rahman",
+              "bs": "Er-Rahman"
+            },
+            "meaning": {
+              "de": "der Allerbarmer",
+              "bs": "Milostivi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Rahim",
+              "bs": "Er-Rahim"
+            },
+            "meaning": {
+              "de": "der Barmherzige",
+              "bs": "Samilosni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Malik",
+              "bs": "El-Melik"
+            },
+            "meaning": {
+              "de": "der König",
+              "bs": "Vladar"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Quddus",
+              "bs": "El-Kuddus"
+            },
+            "meaning": {
+              "de": "der Heilige",
+              "bs": "Sveti"
+            }
+          },
+          {
+            "tr": {
+              "de": "As-Salam",
+              "bs": "Es-Selam"
+            },
+            "meaning": {
+              "de": "der Frieden",
+              "bs": "Onaj Koji daje mir"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mu’min",
+              "bs": "El-Mu’min"
+            },
+            "meaning": {
+              "de": "der Sicherheit gibt",
+              "bs": "Onaj Koji daje sigurnost"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muhaimin",
+              "bs": "El-Muhejmin"
+            },
+            "meaning": {
+              "de": "der Wächter",
+              "bs": "Čuvar i Nadzornik"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Aziz",
+              "bs": "El-Aziz"
+            },
+            "meaning": {
+              "de": "der Mächtige, Unbezwingbare",
+              "bs": "Silni, Nepobjedivi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Dschabbar",
+              "bs": "El-Džebbar"
+            },
+            "meaning": {
+              "de": "der Gewaltige",
+              "bs": "Onaj Čijoj se volji sve pokorava"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mutakabbir",
+              "bs": "El-Mutekebbir"
+            },
+            "meaning": {
+              "de": "der Erhabene in Seiner Größe",
+              "bs": "Onaj Kome pripada veličina"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Chaliq",
+              "bs": "El-Halik"
+            },
+            "meaning": {
+              "de": "der Schöpfer",
+              "bs": "Stvoritelj"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Bari’",
+              "bs": "El-Bari"
+            },
+            "meaning": {
+              "de": "der Erschaffer",
+              "bs": "Onaj Koji iz ničega stvara"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Musawwir",
+              "bs": "El-Musavvir"
+            },
+            "meaning": {
+              "de": "der Gestalter",
+              "bs": "Onaj Koji daje oblik"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Ghaffar",
+              "bs": "El-Gaffar"
+            },
+            "meaning": {
+              "de": "der stets Vergebende",
+              "bs": "Onaj Koji mnogo prašta"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Qahhar",
+              "bs": "El-Kahhar"
+            },
+            "meaning": {
+              "de": "der Bezwinger",
+              "bs": "Onaj Koji sve nadvladava"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wahhab",
+              "bs": "El-Vehhab"
+            },
+            "meaning": {
+              "de": "der Schenkende",
+              "bs": "Darovatelj"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Razzaq",
+              "bs": "Er-Rezzak"
+            },
+            "meaning": {
+              "de": "der Versorger",
+              "bs": "Opskrbitelj"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Fattah",
+              "bs": "El-Fettah"
+            },
+            "meaning": {
+              "de": "der Öffnende",
+              "bs": "Onaj Koji otvara (vrata dobra)"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Alim",
+              "bs": "El-Alim"
+            },
+            "meaning": {
+              "de": "der Allwissende",
+              "bs": "Sveznajući"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Qabid",
+              "bs": "El-Kabid"
+            },
+            "meaning": {
+              "de": "der Zurückhaltende",
+              "bs": "Onaj Koji uskraćuje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Basit",
+              "bs": "El-Basit"
+            },
+            "meaning": {
+              "de": "der Ausbreitende",
+              "bs": "Onaj Koji daje obilno"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Chafid",
+              "bs": "El-Hafid"
+            },
+            "meaning": {
+              "de": "der Erniedrigende",
+              "bs": "Onaj Koji spušta"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Rafi’",
+              "bs": "Er-Rafi’"
+            },
+            "meaning": {
+              "de": "der Erhöhende",
+              "bs": "Onaj Koji uzdiže"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mu’izz",
+              "bs": "El-Muizz"
+            },
+            "meaning": {
+              "de": "der Ehre Verleihende",
+              "bs": "Onaj Koji daje čast"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mudhill",
+              "bs": "El-Muzill"
+            },
+            "meaning": {
+              "de": "der Demütigende",
+              "bs": "Onaj Koji oduzima čast"
+            }
+          },
+          {
+            "tr": {
+              "de": "As-Sami’",
+              "bs": "Es-Semi’"
+            },
+            "meaning": {
+              "de": "der Allhörende",
+              "bs": "Onaj Koji sve čuje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Basir",
+              "bs": "El-Basir"
+            },
+            "meaning": {
+              "de": "der Allsehende",
+              "bs": "Onaj Koji sve vidi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hakam",
+              "bs": "El-Hakem"
+            },
+            "meaning": {
+              "de": "der Richter",
+              "bs": "Sudija"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Adl",
+              "bs": "El-Adl"
+            },
+            "meaning": {
+              "de": "der Gerechte",
+              "bs": "Pravedni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Latif",
+              "bs": "El-Latif"
+            },
+            "meaning": {
+              "de": "der Feinfühlige",
+              "bs": "Dobrostivi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Chabir",
+              "bs": "El-Habir"
+            },
+            "meaning": {
+              "de": "der Kundige",
+              "bs": "Onaj Koji je upućen u sve"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Halim",
+              "bs": "El-Halim"
+            },
+            "meaning": {
+              "de": "der Nachsichtige",
+              "bs": "Blagi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Azim",
+              "bs": "El-Azim"
+            },
+            "meaning": {
+              "de": "der Großartige",
+              "bs": "Veličanstveni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Ghafur",
+              "bs": "El-Gafur"
+            },
+            "meaning": {
+              "de": "der Allvergebende",
+              "bs": "Onaj Koji prašta"
+            }
+          },
+          {
+            "tr": {
+              "de": "Asch-Schakur",
+              "bs": "Eš-Šekur"
+            },
+            "meaning": {
+              "de": "der Dankbare",
+              "bs": "Onaj Koji nagrađuje zahvalnost"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Alijj",
+              "bs": "El-Alijj"
+            },
+            "meaning": {
+              "de": "der Hohe",
+              "bs": "Uzvišeni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Kabir",
+              "bs": "El-Kebir"
+            },
+            "meaning": {
+              "de": "der Große",
+              "bs": "Veliki"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hafiz",
+              "bs": "El-Hafiz"
+            },
+            "meaning": {
+              "de": "der Bewahrer",
+              "bs": "Čuvar"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muqit",
+              "bs": "El-Mukit"
+            },
+            "meaning": {
+              "de": "der Ernährer",
+              "bs": "Onaj Koji hrani"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hasib",
+              "bs": "El-Hasib"
+            },
+            "meaning": {
+              "de": "der Abrechnende",
+              "bs": "Onaj Koji obračunava"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Dschalil",
+              "bs": "El-Dželil"
+            },
+            "meaning": {
+              "de": "der Majestätische",
+              "bs": "Uzvišeni u veličanstvu"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Karim",
+              "bs": "El-Kerim"
+            },
+            "meaning": {
+              "de": "der Großzügige",
+              "bs": "Plemeniti"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Raqib",
+              "bs": "Er-Rekib"
+            },
+            "meaning": {
+              "de": "der Wachsame",
+              "bs": "Onaj Koji bdije"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mudschib",
+              "bs": "El-Mudžib"
+            },
+            "meaning": {
+              "de": "der Erhörende",
+              "bs": "Onaj Koji se odaziva"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wasi’",
+              "bs": "El-Vasi’"
+            },
+            "meaning": {
+              "de": "der Allumfassende",
+              "bs": "Sveobuhvatni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hakim",
+              "bs": "El-Hakim"
+            },
+            "meaning": {
+              "de": "der Weise",
+              "bs": "Mudri"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wadud",
+              "bs": "El-Vedud"
+            },
+            "meaning": {
+              "de": "der Liebevolle",
+              "bs": "Onaj Koji voli"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Madschid",
+              "bs": "El-Medžid"
+            },
+            "meaning": {
+              "de": "der Ruhmreiche",
+              "bs": "Slavni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Ba’ith",
+              "bs": "El-Ba’is"
+            },
+            "meaning": {
+              "de": "der Auferweckende",
+              "bs": "Onaj Koji proživljava"
+            }
+          },
+          {
+            "tr": {
+              "de": "Asch-Schahid",
+              "bs": "Eš-Šehid"
+            },
+            "meaning": {
+              "de": "der Zeuge",
+              "bs": "Svjedok"
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "b_7b2cb1494d",
+        "type": "names",
+        "names": [
+          {
+            "tr": {
+              "de": "Al-Haqq",
+              "bs": "El-Hakk"
+            },
+            "meaning": {
+              "de": "die Wahrheit",
+              "bs": "Istina"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wakil",
+              "bs": "El-Vekil"
+            },
+            "meaning": {
+              "de": "der Sachwalter",
+              "bs": "Onaj na Koga se oslanja"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Qawijj",
+              "bs": "El-Kavijj"
+            },
+            "meaning": {
+              "de": "der Starke",
+              "bs": "Jaki"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Matin",
+              "bs": "El-Metin"
+            },
+            "meaning": {
+              "de": "der Feste",
+              "bs": "Čvrsti"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Walijj",
+              "bs": "El-Velijj"
+            },
+            "meaning": {
+              "de": "der Schutzherr",
+              "bs": "Zaštitnik"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hamid",
+              "bs": "El-Hamid"
+            },
+            "meaning": {
+              "de": "der Lobenswerte",
+              "bs": "Hvaljeni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muhsi",
+              "bs": "El-Muhsi"
+            },
+            "meaning": {
+              "de": "der alles Erfassende",
+              "bs": "Onaj Koji sve zna izbrojati"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mubdi’",
+              "bs": "El-Mubdi’"
+            },
+            "meaning": {
+              "de": "der Urheber",
+              "bs": "Onaj Koji započinje stvaranje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mu’id",
+              "bs": "El-Muid"
+            },
+            "meaning": {
+              "de": "der Wiederherstellende",
+              "bs": "Onaj Koji vraća u život"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muhji",
+              "bs": "El-Muhji"
+            },
+            "meaning": {
+              "de": "der Lebensspender",
+              "bs": "Onaj Koji daje život"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mumit",
+              "bs": "El-Mumit"
+            },
+            "meaning": {
+              "de": "der den Tod gibt",
+              "bs": "Onaj Koji daje smrt"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hajj",
+              "bs": "El-Hajj"
+            },
+            "meaning": {
+              "de": "der Lebendige",
+              "bs": "Živi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Qajjum",
+              "bs": "El-Kajjum"
+            },
+            "meaning": {
+              "de": "der Beständige",
+              "bs": "Vječni, Samoopstojni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wadschid",
+              "bs": "El-Vadžid"
+            },
+            "meaning": {
+              "de": "der Findende",
+              "bs": "Onaj Koji sve nalazi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Madschid",
+              "bs": "El-Madžid"
+            },
+            "meaning": {
+              "de": "der Edle",
+              "bs": "Uzvišeni u slavi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wahid",
+              "bs": "El-Vahid"
+            },
+            "meaning": {
+              "de": "der Einzige",
+              "bs": "Jedini"
+            }
+          },
+          {
+            "tr": {
+              "de": "As-Samad",
+              "bs": "Es-Samed"
+            },
+            "meaning": {
+              "de": "der Unabhängige, an den sich alle wenden",
+              "bs": "Utočište svega"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Qadir",
+              "bs": "El-Kadir"
+            },
+            "meaning": {
+              "de": "der Fähige",
+              "bs": "Svemoćni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muqtadir",
+              "bs": "El-Muktedir"
+            },
+            "meaning": {
+              "de": "der Allmächtige",
+              "bs": "Svemogući"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muqaddim",
+              "bs": "El-Mukaddim"
+            },
+            "meaning": {
+              "de": "der Voranstellende",
+              "bs": "Onaj Koji daje prednost"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mu’achchir",
+              "bs": "El-Muehhir"
+            },
+            "meaning": {
+              "de": "der Zurückstellende",
+              "bs": "Onaj Koji odgađa"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Awwal",
+              "bs": "El-Evvel"
+            },
+            "meaning": {
+              "de": "der Erste",
+              "bs": "Prvi, bez početka"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Achir",
+              "bs": "El-Ahir"
+            },
+            "meaning": {
+              "de": "der Letzte",
+              "bs": "Posljednji, bez kraja"
+            }
+          },
+          {
+            "tr": {
+              "de": "Az-Zahir",
+              "bs": "Ez-Zahir"
+            },
+            "meaning": {
+              "de": "der Offenbare",
+              "bs": "Očiti"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Batin",
+              "bs": "El-Batin"
+            },
+            "meaning": {
+              "de": "der Verborgene",
+              "bs": "Skriveni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Wali",
+              "bs": "El-Vali"
+            },
+            "meaning": {
+              "de": "der Herrscher",
+              "bs": "Upravitelj"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muta’ali",
+              "bs": "El-Muteali"
+            },
+            "meaning": {
+              "de": "der Höchsterhabene",
+              "bs": "Svevišnji"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Barr",
+              "bs": "El-Berr"
+            },
+            "meaning": {
+              "de": "der Gütige",
+              "bs": "Dobročinitelj"
+            }
+          },
+          {
+            "tr": {
+              "de": "At-Tawwab",
+              "bs": "Et-Tevvab"
+            },
+            "meaning": {
+              "de": "der die Reue annimmt",
+              "bs": "Onaj Koji prima pokajanje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muntaqim",
+              "bs": "El-Muntekim"
+            },
+            "meaning": {
+              "de": "der Vergelter",
+              "bs": "Onaj Koji kažnjava nepravedne"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-’Afuww",
+              "bs": "El-Afuvv"
+            },
+            "meaning": {
+              "de": "der Verzeihende",
+              "bs": "Onaj Koji briše grijehe"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Ra’uf",
+              "bs": "Er-Rauf"
+            },
+            "meaning": {
+              "de": "der Mitfühlende",
+              "bs": "Sažaljivi"
+            }
+          },
+          {
+            "tr": {
+              "de": "Malik al-Mulk",
+              "bs": "Malikul-mulk"
+            },
+            "meaning": {
+              "de": "Herr über alle Herrschaft",
+              "bs": "Vladar svega"
+            }
+          },
+          {
+            "tr": {
+              "de": "Dhul-Dschalali wal-Ikram",
+              "bs": "Zul-dželali vel-ikram"
+            },
+            "meaning": {
+              "de": "Herr der Majestät und Ehre",
+              "bs": "Posjednik veličanstva i plemenitosti"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Muqsit",
+              "bs": "El-Muksit"
+            },
+            "meaning": {
+              "de": "der Ausgleichende",
+              "bs": "Pravični"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Dschami’",
+              "bs": "El-Džami’"
+            },
+            "meaning": {
+              "de": "der Versammelnde",
+              "bs": "Onaj Koji sakuplja"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Ghanijj",
+              "bs": "El-Ganijj"
+            },
+            "meaning": {
+              "de": "der Reiche, Unabhängige",
+              "bs": "Neovisni, Bogati"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mughni",
+              "bs": "El-Mugni"
+            },
+            "meaning": {
+              "de": "der reich Machende",
+              "bs": "Onaj Koji obogaćuje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Mani’",
+              "bs": "El-Mani’"
+            },
+            "meaning": {
+              "de": "der Abwehrende",
+              "bs": "Onaj Koji sprječava (zlo)"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ad-Darr",
+              "bs": "Ed-Darr"
+            },
+            "meaning": {
+              "de": "der (mit Weisheit) Schaden zulässt",
+              "bs": "Onaj Koji (s mudrošću) dopušta nevolju"
+            }
+          },
+          {
+            "tr": {
+              "de": "An-Nafi’",
+              "bs": "En-Nafi’"
+            },
+            "meaning": {
+              "de": "der Nutzen Bringende",
+              "bs": "Onaj Koji daje korist"
+            }
+          },
+          {
+            "tr": {
+              "de": "An-Nur",
+              "bs": "En-Nur"
+            },
+            "meaning": {
+              "de": "das Licht",
+              "bs": "Svjetlo"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Hadi",
+              "bs": "El-Hadi"
+            },
+            "meaning": {
+              "de": "der Rechtleitende",
+              "bs": "Onaj Koji upućuje"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Badi’",
+              "bs": "El-Bedi’"
+            },
+            "meaning": {
+              "de": "der unvergleichliche Schöpfer",
+              "bs": "Onaj Koji stvara bez uzora"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Baqi",
+              "bs": "El-Baki"
+            },
+            "meaning": {
+              "de": "der Ewige",
+              "bs": "Vječni"
+            }
+          },
+          {
+            "tr": {
+              "de": "Al-Warith",
+              "bs": "El-Varis"
+            },
+            "meaning": {
+              "de": "der Erbe aller Dinge",
+              "bs": "Nasljednik svega"
+            }
+          },
+          {
+            "tr": {
+              "de": "Ar-Raschid",
+              "bs": "Er-Rešid"
+            },
+            "meaning": {
+              "de": "der Wegweiser",
+              "bs": "Onaj Koji na pravi put izvodi"
+            }
+          },
+          {
+            "tr": {
+              "de": "As-Sabur",
+              "bs": "Es-Sabur"
+            },
+            "meaning": {
+              "de": "der Geduldige",
+              "bs": "Strpljivi"
+            }
+          }
+        ],
+        "start": 52
+      },
+      {
+        "id": "b_58d2b94dc4",
+        "type": "box",
+        "box": "ayah",
+        "ar": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
+        "text": {
+          "de": "Allah gehören die schönsten Namen; so ruft Ihn damit an.",
+          "bs": "Allah ima najljepša imena, pa Ga njima zovite."
+        },
+        "src": {
+          "de": "Sure al-A’raf 7:180",
+          "bs": "Sura El-A’raf 7:180"
+        }
+      }
+    ]
+  ]
+}

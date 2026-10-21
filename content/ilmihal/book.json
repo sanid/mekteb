@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "languages": [
+    "bs",
+    "de"
+  ],
+  "title": {
+    "de": "Mein Ilmihal",
+    "bs": "Moj ilmihal",
+    "en": "My Ilmihal",
+    "tr": "İlmihalim",
+    "sq": "Ilmihali im"
+  },
+  "subtitle": {
+    "de": "Grundwissen über den Islam für Kinder",
+    "bs": "Osnovno znanje o islamu za djecu",
+    "en": "Basic knowledge about Islam for children",
+    "tr": "Çocuklar için temel İslam bilgisi",
+    "sq": "Njohuri bazë për Islamin për fëmijë"
+  },
+  "parts": [
+    {
+      "id": "uvod",
+      "color": "#ef6b4f",
+      "icon": "star",
+      "title": {
+        "de": "Willkommen im Islam",
+        "bs": "Dobro došli u islam"
+      },
+      "short": {
+        "de": "Einführung",
+        "bs": "Uvod"
+      },
+      "intro": {
+        "de": "Hier beginnt deine Reise. Du lernst, was Islam bedeutet, wer ein Muslim ist, welche schönen Worte Muslime jeden Tag sagen und wie religiöse Regeln eingeteilt werden.",
+        "bs": "Ovdje počinje tvoje putovanje. Naučit ćeš šta znači islam, ko je musliman, koje lijepe riječi muslimani izgovaraju svaki dan i kako se dijele vjerski propisi."
+      },
+      "topics": [
+        "o-knjizi",
+        "dobrodosli",
+        "izrazi",
+        "ahkam"
+      ]
+    },
+    {
+      "id": "iman",
+      "color": "#7454d0",
+      "icon": "moon",
+      "title": {
+        "de": "Iman – unser Glaube",
+        "bs": "Iman – naše vjerovanje"
+      },
+      "short": {
+        "de": "Iman",
+        "bs": "Iman"
+      },
+      "intro": {
+        "de": "Iman ist der Glaube im Herzen. Er ist wie die Wurzel eines Baumes: unsichtbar, aber er gibt allem Halt. Hier lernst du die sechs Glaubenssäulen kennen.",
+        "bs": "Iman je vjerovanje u srcu. On je kao korijen drveta: ne vidi se, ali drži sve. Ovdje ćeš upoznati šest imanskih šarta."
+      },
+      "topics": [
+        "iman",
+        "allah",
+        "meleki",
+        "knjige",
+        "poslanici",
+        "kazivanja",
+        "ahiret",
+        "kader"
+      ]
+    },
+    {
+      "id": "islam",
+      "color": "#13998f",
+      "icon": "mosque",
+      "title": {
+        "de": "Die fünf Säulen des Islam",
+        "bs": "Pet islamskih šarta"
+      },
+      "short": {
+        "de": "Fünf Säulen",
+        "bs": "Islamski šarti"
+      },
+      "intro": {
+        "de": "Wenn Iman die Wurzel ist, dann sind die fünf Säulen die Pfeiler, die das Haus des Islam tragen. Hier lernst du sie kennen – und das wichtigste Bekenntnis: die Schahada.",
+        "bs": "Ako je iman korijen, onda su pet islamskih šarta stubovi koji drže kuću islama. Ovdje ćeš ih upoznati – i najvažnije svjedočenje: šehadet."
+      },
+      "topics": [
+        "stubovi",
+        "sehadet"
+      ]
+    },
+    {
+      "id": "taharet",
+      "color": "#2b8ad3",
+      "icon": "drop",
+      "title": {
+        "de": "Taharet – die Reinheit",
+        "bs": "Taharet – čistoća"
+      },
+      "short": {
+        "de": "Reinheit",
+        "bs": "Taharet"
+      },
+      "intro": {
+        "de": "Bevor wir vor Allah im Gebet stehen, machen wir uns sauber – außen und innen. Hier lernst du, wie man sich reinigt, die Gebetswaschung (Abdest) macht und was Ghusl und Tayammum sind.",
+        "bs": "Prije nego što stanemo pred Allaha u namazu, očistimo se – izvana i iznutra. Ovdje ćeš naučiti kako se čistimo, kako se uzima abdest i šta su gusul i tejemmum."
+      },
+      "topics": [
+        "cistoca",
+        "abdest",
+        "gusul",
+        "tejemmum"
+      ]
+    },
+    {
+      "id": "namaz",
+      "color": "#2b9655",
+      "icon": "rug",
+      "title": {
+        "de": "Das Gebet – Salah (Namaz)",
+        "bs": "Namaz"
+      },
+      "short": {
+        "de": "Gebet",
+        "bs": "Namaz"
+      },
+      "intro": {
+        "de": "Das Gebet ist die Verbindung zwischen dir und Allah – fünfmal am Tag. Hier lernst du Schritt für Schritt alles, was du brauchst: Gebetszeiten, Gebetsruf, Pflichten, Bewegungen, was man liest – und besondere Gebete.",
+        "bs": "Namaz je veza između tebe i Allaha – pet puta dnevno. Ovdje ćeš korak po korak naučiti sve što ti treba: namaska vremena, ezan, farzove, pokrete, šta se uči – i posebne namaze."
+      },
+      "topics": [
+        "namaz",
+        "ezan",
+        "sarti",
+        "vadzibi",
+        "rekati",
+        "klanjanje",
+        "ucenje",
+        "tesbih",
+        "vitr",
+        "dzemat",
+        "posebni"
+      ]
+    },
+    {
+      "id": "ibadat",
+      "color": "#dc8d12",
+      "icon": "ramadan",
+      "title": {
+        "de": "Fasten, Zakat, Hadsch und Opfer",
+        "bs": "Post, zekat, hadž i kurban"
+      },
+      "short": {
+        "de": "Fasten, Zakat, Hadsch",
+        "bs": "Post, zekat, hadž"
+      },
+      "intro": {
+        "de": "Die letzten drei Säulen des Islam lehren uns Geduld, Großzügigkeit und Gemeinschaft: das Fasten im Ramadan, die Zakat für Bedürftige und die große Pilgerfahrt nach Mekka. Dazu kommt das Opfer am Opferfest.",
+        "bs": "Posljednja tri islamska šarta uče nas strpljivosti, darežljivosti i zajedništvu: post u ramazanu, zekat za potrebne i veliko putovanje na hadž u Mekku. Uz to ide i kurban na Kurban-bajram."
+      },
+      "topics": [
+        "post",
+        "zekat",
+        "hadz",
+        "kurban"
+      ]
+    },
+    {
+      "id": "kuran",
+      "color": "#c9446c",
+      "icon": "book",
+      "title": {
+        "de": "Der Koran und kurze Suren",
+        "bs": "Kur’an i kratke sure"
+      },
+      "short": {
+        "de": "Koran",
+        "bs": "Kur’an"
+      },
+      "intro": {
+        "de": "Der Koran ist Allahs Wort. Hier erfährst du, wie er offenbart wurde, wie wir mit ihm umgehen – und du lernst die Suren, die du im Gebet liest, mit Lautschrift und Übersetzung.",
+        "bs": "Kur’an je Allahov govor. Ovdje ćeš saznati kako je objavljen, kako se prema njemu odnosimo – i naučit ćeš sure koje učiš u namazu, s transkripcijom i prijevodom."
+      },
+      "topics": [
+        "kuran",
+        "fatiha",
+        "ihlas-kevser",
+        "felek-nas",
+        "asr-nasr",
+        "fil-kurejs",
+        "maun",
+        "kafirun",
+        "leheb",
+        "ajetul-kursi"
+      ]
+    },
+    {
+      "id": "poslanik",
+      "color": "#3a73b5",
+      "icon": "messenger",
+      "title": {
+        "de": "Unser Prophet Muhammad ﷺ",
+        "bs": "Naš Poslanik Muhammed ﷺ"
+      },
+      "short": {
+        "de": "Prophet Muhammad ﷺ",
+        "bs": "Poslanik ﷺ"
+      },
+      "intro": {
+        "de": "Allah hat den Propheten Muhammad ﷺ als „Barmherzigkeit für die Welten“ gesandt. Hier lernst du sein Leben kennen, seine Familie und Gefährten – und seine Sunna, die uns zeigt, wie wir den Koran leben.",
+        "bs": "Allah je Poslanika Muhammeda ﷺ poslao kao „milost svjetovima“. Ovdje ćeš upoznati njegov život, porodicu i ashabe – i njegov sunnet koji nam pokazuje kako da živimo po Kur’anu."
+      },
+      "topics": [
+        "muhammed",
+        "porodica-ashabi",
+        "hadis"
+      ]
+    },
+    {
+      "id": "ahlak",
+      "color": "#6d9e1e",
+      "icon": "heart",
+      "title": {
+        "de": "Ahlaq – schönes Benehmen",
+        "bs": "Ahlak – lijepo ponašanje"
+      },
+      "short": {
+        "de": "Ahlaq",
+        "bs": "Ahlak"
+      },
+      "intro": {
+        "de": "Der Islam ist nicht nur Gebet und Fasten – er zeigt sich in unserem Benehmen: zu Hause, in der Schule, bei Freunden, gegenüber Tieren und der Natur. Hier lernst du, wie ein Muslim mit anderen umgeht.",
+        "bs": "Islam nije samo namaz i post – on se vidi u našem ponašanju: kod kuće, u školi, s prijateljima, prema životinjama i prirodi. Ovdje ćeš naučiti kako se musliman odnosi prema drugima."
+      },
+      "topics": [
+        "ahlak",
+        "roditelji",
+        "drustvo",
+        "adab",
+        "halal",
+        "tevba"
+      ]
+    },
+    {
+      "id": "zivot",
+      "color": "#1693ad",
+      "icon": "calendar",
+      "title": {
+        "de": "Moschee, Kalender und Feste",
+        "bs": "Džamija, kalendar i praznici"
+      },
+      "short": {
+        "de": "Muslimisches Leben",
+        "bs": "Život muslimana"
+      },
+      "intro": {
+        "de": "Die Moschee ist das Herz der muslimischen Gemeinschaft. Hier lernst du ihre Teile kennen, wie man sich dort benimmt, wie der islamische Kalender funktioniert und welche Feste und besonderen Nächte wir feiern.",
+        "bs": "Džamija je srce muslimanske zajednice. Ovdje ćeš upoznati njene dijelove, kako se u njoj ponašamo, kako funkcioniše islamski kalendar i koje praznike i mubarek noći obilježavamo."
+      },
+      "topics": [
+        "dzamija",
+        "kalendar",
+        "blagdani"
+      ]
+    },
+    {
+      "id": "dodatak",
+      "color": "#9356b8",
+      "icon": "tasbih",
+      "title": {
+        "de": "Schatzkiste",
+        "bs": "Riznica"
+      },
+      "short": {
+        "de": "Schatzkiste",
+        "bs": "Riznica"
+      },
+      "intro": {
+        "de": "Hier findest du Bittgebete für jeden Tag, alle 99 schönen Namen Allahs, ein Wörterbuch der wichtigsten Begriffe und deine persönliche Lern-Checkliste.",
+        "bs": "Ovdje se nalaze dove za svaki dan, svih 99 lijepih Allahovih imena, rječnik najvažnijih pojmova i tvoja lična lista napretka."
+      },
+      "topics": [
+        "dove",
+        "esma",
+        "rjecnik",
+        "napredak"
+      ]
+    }
+  ]
+}

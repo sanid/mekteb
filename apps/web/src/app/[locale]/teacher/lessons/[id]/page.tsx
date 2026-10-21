@@ -68,8 +68,6 @@ export default async function TeacherLessonDetailPage({
     }),
   );
 
-  const blocks: Block[] = Array.isArray(lesson.body) ? (lesson.body as unknown as Block[]) : [];
-
   const { data: topics } = await supabase
     .from("topics")
     .select("id, title")
@@ -81,6 +79,13 @@ export default async function TeacherLessonDetailPage({
     .select("locale, title, body")
     .eq("lesson_id", id)
     .eq("mosque_id", ctx.mosqueId);
+
+  // Read the lesson in the teacher's language when a translation exists, as
+  // students and parents do; the editor below still shows every version.
+  const shown = translations?.find((tr) => tr.locale === activeLocale);
+  const displayTitle = shown?.title ?? lesson.title;
+  const displayBody = shown?.body ?? lesson.body;
+  const blocks: Block[] = Array.isArray(displayBody) ? (displayBody as unknown as Block[]) : [];
 
   const { data: audio } = await supabase
     .from("lesson_audio")
@@ -94,11 +99,11 @@ export default async function TeacherLessonDetailPage({
     <div className="space-y-8 max-w-4xl">
       <PageHeader
         icon={<BookMarked className="h-5 w-5" />}
-        title={lesson.title}
+        title={displayTitle}
         breadcrumbs={[
           { href: "/teacher", label: t("overview") },
           { href: "/teacher/lessons", label: t("lessonLibrary") },
-          { label: lesson.title },
+          { label: displayTitle },
         ]}
       />
 

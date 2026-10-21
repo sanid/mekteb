@@ -1,0 +1,270 @@
+{
+  "id": "o-knjizi",
+  "level": 1,
+  "icon": "book",
+  "front": true,
+  "title": {
+    "de": "So benutzt du dieses Buch",
+    "bs": "Kako koristiti ovu knjigu"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7fcf981a27",
+        "type": "lead",
+        "lead": {
+          "de": "Es-selamu alejkum, liebe Leserin, lieber Leser! Dieses Ilmihal erklärt dir Schritt für Schritt die Grundlagen des Islam: was wir glauben, wie wir beten, fasten und uns gut benehmen. Jedes Thema passt auf eine oder zwei Seiten.",
+          "bs": "Es-selamu alejkum, draga čitateljice, dragi čitaoče! Ovaj ilmihal ti korak po korak objašnjava osnove islama: šta vjerujemo, kako klanjamo, postimo i kako se lijepo ponašamo. Svaka tema stane na jednu ili dvije stranice."
+        }
+      },
+      {
+        "id": "b_a8dfdb2073",
+        "type": "h",
+        "h": {
+          "de": "Die Sterne zeigen dir die Stufe",
+          "bs": "Zvjezdice ti pokazuju nivo"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_7d08adbaf7",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "★☆☆ Grundwissen",
+              "bs": "★☆☆ Osnove"
+            },
+            "text": {
+              "de": "Das sollte jedes muslimische Kind wissen. Hier fängst du an.",
+              "bs": "Ovo treba znati svako muslimansko dijete. Ovdje počinješ."
+            }
+          },
+          {
+            "title": {
+              "de": "★★☆ Aufbauwissen",
+              "bs": "★★☆ Nadogradnja"
+            },
+            "text": {
+              "de": "Wenn du die Grundlagen kennst, lernst du hier mehr Einzelheiten.",
+              "bs": "Kada znaš osnove, ovdje učiš više detalja."
+            }
+          },
+          {
+            "title": {
+              "de": "★★★ Vertiefung",
+              "bs": "★★★ Produbljivanje"
+            },
+            "text": {
+              "de": "Für alle, die es ganz genau wissen wollen – auch für Eltern.",
+              "bs": "Za sve koji žele znati sasvim tačno – i za roditelje."
+            }
+          }
+        ],
+        "cols": 3
+      },
+      {
+        "id": "b_b31ea3df97",
+        "type": "h",
+        "h": {
+          "de": "Die bunten Kästen",
+          "bs": "Šarene kutije"
+        },
+        "icon": "bulb"
+      },
+      {
+        "id": "b_504a2e0a72",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_372cd7db7c",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Das Wichtigste zum Auswendiglernen.",
+                "bs": "Najvažnije za naučiti napamet."
+              }
+            },
+            {
+              "id": "b_824ccd2447",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Spannende Zusatzinfos.",
+                "bs": "Zanimljive dodatne informacije."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_8a38e0449a",
+              "type": "box",
+              "box": "hadith",
+              "title": {
+                "de": "Hadith",
+                "bs": "Hadis"
+              },
+              "text": {
+                "de": "Worte unseres Propheten ﷺ.",
+                "bs": "Riječi našeg Poslanika ﷺ."
+              }
+            },
+            {
+              "id": "b_ec7fcece58",
+              "type": "box",
+              "box": "warn",
+              "text": {
+                "de": "Hier musst du gut aufpassen.",
+                "bs": "Ovdje moraš dobro paziti."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_e63a4d1b52",
+        "type": "h",
+        "h": {
+          "de": "Arabisch lesen mit lateinischen Buchstaben",
+          "bs": "Čitanje arapskog latinicom"
+        },
+        "icon": "abc"
+      },
+      {
+        "id": "b_460ace73fa",
+        "type": "p",
+        "p": {
+          "de": "Bittgebete und Suren stehen in drei Zeilen: **arabisch**, **in Lautschrift** (so, wie man es ausspricht) und **übersetzt**. Die Lautschrift ist eine Hilfe – am besten lernst du mit deinem Imam oder deinen Eltern auch die arabischen Buchstaben.",
+          "bs": "Dove i sure napisane su u tri reda: **arapski**, **transkripcija** (onako kako se izgovara) i **prijevod**. Transkripcija je pomoć – najbolje je da uz hodžu ili roditelje naučiš i arapska slova."
+        }
+      },
+      {
+        "id": "b_7dbbe04e58",
+        "type": "table",
+        "table": {
+          "head": [
+            {
+              "de": "Zeichen",
+              "bs": "Znak"
+            },
+            {
+              "de": "So sprichst du es",
+              "bs": "Kako se izgovara"
+            },
+            {
+              "de": "Beispiel",
+              "bs": "Primjer"
+            }
+          ],
+          "rows": [
+            [
+              "'",
+              {
+                "de": "kurze Pause im Hals (Hamza/’Ain)",
+                "bs": "kratak prekid glasa (hemze/ajn)"
+              },
+              {
+                "de": "a'udhu, na'budu",
+                "bs": "e'uzu, na'budu"
+              }
+            ],
+            [
+              {
+                "de": "sch",
+                "bs": "h"
+              },
+              {
+                "de": "wie „sch“ in Schule / kräftiges h",
+                "bs": "jako, grleno h"
+              },
+              {
+                "de": "scharr, schukr / Allah",
+                "bs": "Allah, hamd"
+              }
+            ],
+            [
+              {
+                "de": "dsch",
+                "bs": "dž"
+              },
+              {
+                "de": "wie „Dsch“ in Dschungel",
+                "bs": "kao dž u riječi džep"
+              },
+              {
+                "de": "dschanna / džennet",
+                "bs": "džennet, džuma"
+              }
+            ],
+            [
+              {
+                "de": "ch",
+                "bs": "š"
+              },
+              {
+                "de": "wie „ch“ in Bach",
+                "bs": "kao š u riječi škola"
+              },
+              {
+                "de": "chalaq",
+                "bs": "šerr, šehadet"
+              }
+            ],
+            [
+              {
+                "de": "dh / th",
+                "bs": "z / s"
+              },
+              {
+                "de": "wie englisch „this“ / „think“",
+                "bs": "blago, kao z ili s"
+              },
+              {
+                "de": "idha, kauthar",
+                "bs": "iza, kevser"
+              }
+            ],
+            [
+              {
+                "de": "gh / q",
+                "bs": "g / k"
+              },
+              {
+                "de": "Gaumen-r / tiefes k",
+                "bs": "grleno g / duboko k"
+              },
+              {
+                "de": "ghafur, qul",
+                "bs": "gafur, kul"
+              }
+            ],
+            [
+              {
+                "de": "j, w",
+                "bs": "j, v"
+              },
+              {
+                "de": "wie „ja“, englisch „water“",
+                "bs": "kao j i v"
+              },
+              {
+                "de": "jaum, wa",
+                "bs": "jevm, ve"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_4c00dbd302",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Die Webversion dieses Buches kann dir die Suren vorlesen. Im gedruckten Buch findest du bei jeder Sure einen QR-Code zum Anhören.",
+          "bs": "Web verzija ove knjige može ti proučiti sure. U štampanoj knjizi kod svake sure nalazi se QR-kod za slušanje."
+        }
+      }
+    ]
+  ]
+}

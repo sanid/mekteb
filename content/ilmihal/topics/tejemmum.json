@@ -1,0 +1,210 @@
+{
+  "id": "tejemmum",
+  "level": 2,
+  "icon": "mountain",
+  "title": {
+    "de": "Reinigung mit Erde – Tayammum",
+    "bs": "Tejemmum"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_70b92eb64a",
+        "type": "lead",
+        "lead": {
+          "de": "Allah macht es uns leicht: Wenn kein Wasser da ist oder Wasser schaden würde, dürfen wir uns stattdessen mit reiner Erde reinigen. Das nennt man **Tayammum** (tejemmum). Er ersetzt Wudu und Ghusl.",
+          "bs": "Allah nam olakšava: kad nema vode ili bi nam voda naškodila, smijemo se umjesto toga očistiti čistom zemljom. To se zove **tejemmum**. On zamjenjuje abdest i gusul."
+        }
+      },
+      {
+        "id": "b_5c523bcf00",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_3ccb2100dc",
+              "type": "h",
+              "h": {
+                "de": "Wann darf man Tayammum machen?",
+                "bs": "Kada se smije uzeti tejemmum?"
+              },
+              "icon": "warn"
+            },
+            {
+              "id": "b_cf65d612e4",
+              "type": "list",
+              "list": [
+                {
+                  "de": "wenn kein Wasser in der Nähe ist (ca. 2 km oder mehr)",
+                  "bs": "kad u blizini nema vode (oko 2 km ili više)"
+                },
+                {
+                  "de": "wenn man krank ist und Wasser schaden würde",
+                  "bs": "kad je osoba bolesna pa bi joj voda naškodila"
+                },
+                {
+                  "de": "wenn das Wasser nur zum Trinken reicht",
+                  "bs": "kad vode ima samo za piće"
+                },
+                {
+                  "de": "wenn man das Wasser nicht erreichen kann (z. B. Gefahr)",
+                  "bs": "kad se do vode ne može doći (npr. opasnost)"
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_6b2a1f01ec",
+              "type": "h",
+              "h": {
+                "de": "Womit?",
+                "bs": "Čime?"
+              },
+              "icon": "mountain"
+            },
+            {
+              "id": "b_37ac848a7f",
+              "type": "p",
+              "p": {
+                "de": "Mit reiner Erde, Sand, Stein, Staub oder Lehm – also mit allem, was zur Erde gehört und nicht verbrennt oder schmilzt.",
+                "bs": "Čistom zemljom, pijeskom, kamenom, prašinom ili ilovačom – svim što pripada zemlji, a ne gori i ne topi se."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_dd2bcb3e38",
+              "type": "fig",
+              "fig": "a_tayammum",
+              "w": "70%"
+            },
+            {
+              "id": "b_cb42ae6be2",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "… und findet ihr kein Wasser, so wendet euch dem guten Erdboden zu und streicht euch damit über das Gesicht und die Hände.",
+                "bs": "… a vode ne nađete, onda čistom zemljom potarite lica svoja i ruke svoje."
+              },
+              "src": {
+                "de": "Sure al-Ma’ida 5:6",
+                "bs": "Sura El-Maide 5:6"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_d3678b0741",
+        "type": "h",
+        "h": {
+          "de": "So geht Tayammum",
+          "bs": "Kako se uzima tejemmum"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_834f37f441",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "Absicht",
+              "bs": "Nijjet"
+            },
+            "text": {
+              "de": "Absicht fassen und „Bismillah“ sagen (Fard: Absicht).",
+              "bs": "donijeti nijjet i reći „Bismillah“ (farz: nijjet)"
+            }
+          },
+          {
+            "title": {
+              "de": "1. Schlag",
+              "bs": "1. udarac"
+            },
+            "text": {
+              "de": "Mit beiden Handflächen leicht auf die Erde schlagen, Staub abschütteln.",
+              "bs": "Objema dlanovima lagano udariti o zemlju, otresti prašinu."
+            }
+          },
+          {
+            "title": {
+              "de": "Gesicht",
+              "bs": "Lice"
+            },
+            "text": {
+              "de": "Mit den Händen über das ganze Gesicht streichen (Fard).",
+              "bs": "Rukama potrati cijelo lice (farz)."
+            }
+          },
+          {
+            "title": {
+              "de": "2. Schlag & Arme",
+              "bs": "2. udarac i ruke"
+            },
+            "text": {
+              "de": "Noch einmal schlagen, dann beide Arme bis zu den Ellenbogen bestreichen (Fard).",
+              "bs": "Ponovo udariti, pa potrati obje ruke do laktova (farz)."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_f2012e543d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_77878ef05f",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Tayammum hat **3 Fard**: die Absicht, das Bestreichen des Gesichts und das Bestreichen der Arme bis zu den Ellenbogen.",
+                "bs": "Tejemmum ima **3 farza**: nijjet, potiranje lica i potiranje ruku do laktova."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_ff7caa3e33",
+              "type": "box",
+              "box": "warn",
+              "text": {
+                "de": "Tayammum wird ungültig durch alles, was Wudu bricht – und sobald man Wasser findet und benutzen kann.",
+                "bs": "Tejemmum kvari sve što kvari abdest – i čim se nađe voda koja se može upotrijebiti."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_fbfc0fae52",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wann darf man Tayammum machen?",
+              "bs": "Kada se smije uzeti tejemmum?"
+            },
+            "a": [
+              {
+                "de": "Wenn kein Wasser da ist",
+                "bs": "Kad nema vode"
+              },
+              {
+                "de": "Wenn man keine Lust hat",
+                "bs": "Kad nam se ne da"
+              },
+              {
+                "de": "Immer",
+                "bs": "Uvijek"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

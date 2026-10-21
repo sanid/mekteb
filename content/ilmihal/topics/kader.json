@@ -1,0 +1,156 @@
+{
+  "id": "kader",
+  "level": 2,
+  "icon": "hourglass",
+  "title": {
+    "de": "Der Glaube an die Vorherbestimmung",
+    "bs": "Vjerovanje u kader"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_1a75c4e810",
+        "type": "lead",
+        "lead": {
+          "de": "Allah weiß alles – was war, was ist und was sein wird. Nichts geschieht ohne Sein Wissen und Seinen Willen. Diesen Glauben nennt man **Qadar** (kader) – die Vorherbestimmung.",
+          "bs": "Allah zna sve – šta je bilo, šta jeste i šta će biti. Ništa se ne dešava bez Njegovog znanja i volje. To vjerovanje zove se **kader** – Allahovo određenje."
+        }
+      },
+      {
+        "id": "b_0ea187eb1e",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_6d3561270d",
+              "type": "h",
+              "h": {
+                "de": "Was bedeutet das für mich?",
+                "bs": "Šta to znači za mene?"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_d2bd87d952",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Allah hat uns einen **freien Willen** gegeben. Wir können wählen, ob wir Gutes oder Schlechtes tun – und dafür sind wir verantwortlich.",
+                  "bs": "Allah nam je dao **slobodnu volju**. Možemo birati hoćemo li činiti dobro ili loše – i za to smo odgovorni."
+                },
+                {
+                  "de": "Wir sollen uns **anstrengen**: lernen, arbeiten, auf die Gesundheit achten. Danach vertrauen wir auf Allah (**Tawakkul** / tevekkul).",
+                  "bs": "Trebamo se **truditi**: učiti, raditi, paziti na zdravlje. Nakon toga se oslanjamo na Allaha (**tevekkul**)."
+                },
+                {
+                  "de": "Wenn etwas Gutes passiert, sagen wir **Al-hamdu lillah** und sind dankbar.",
+                  "bs": "Kad se desi nešto lijepo, kažemo **Elhamdulillah** i zahvalni smo."
+                },
+                {
+                  "de": "Wenn etwas Schweres passiert, sind wir **geduldig** (Sabr). Allah weiß, wofür es gut ist.",
+                  "bs": "Kad se desi nešto teško, **strpljivi** smo (sabur). Allah zna zašto je to dobro."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_bb62779355",
+              "type": "fig",
+              "fig": "hourglass",
+              "w": "60%"
+            },
+            {
+              "id": "b_ea67e9fac6",
+              "type": "box",
+              "box": "hadith",
+              "title": {
+                "de": "Binde dein Kamel an!",
+                "bs": "Priveži devu!"
+              },
+              "text": {
+                "de": "Ein Mann fragte den Propheten ﷺ: „Soll ich mein Kamel anbinden und auf Allah vertrauen, oder es frei lassen und auf Allah vertrauen?“ Er antwortete: „Binde es an und vertraue auf Allah.“",
+                "bs": "Jedan čovjek upita Poslanika ﷺ: „Da li da svežem devu i oslonim se na Allaha, ili da je pustim i oslonim se na Allaha?“ On odgovori: „Sveži je i osloni se na Allaha.“"
+              },
+              "src": {
+                "de": "Tirmidhi",
+                "bs": "Tirmizi"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_0556b29199",
+        "type": "box",
+        "box": "ayah",
+        "text": {
+          "de": "… vielleicht ist euch etwas zuwider, während es gut für euch ist, und vielleicht liebt ihr etwas, während es schlecht für euch ist. Allah weiß, ihr aber wisst nicht.",
+          "bs": "… a možda je ono što vam nije drago dobro za vas, a možda je ono što vam je drago loše za vas – Allah zna, a vi ne znate."
+        },
+        "src": {
+          "de": "Sure al-Baqara 2:216",
+          "bs": "Sura El-Bekare 2:216"
+        }
+      },
+      {
+        "id": "b_9159fc6fbc",
+        "type": "box",
+        "box": "warn",
+        "text": {
+          "de": "Sag nie: „Ich habe nicht gelernt, weil es so bestimmt war.“ Allah hat uns befohlen, uns zu bemühen. Die Vorherbestimmung ist keine Ausrede für Faulheit!",
+          "bs": "Nikada ne reci: „Nisam učio jer je tako bilo suđeno.“ Allah nam je naredio da se trudimo. Kader nije izgovor za lijenost!"
+        }
+      },
+      {
+        "id": "b_256f0c307f",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was bedeutet „Tawakkul“?",
+              "bs": "Šta znači „tevekkul“?"
+            },
+            "a": [
+              {
+                "de": "Nichts tun",
+                "bs": "Ne raditi ništa"
+              },
+              {
+                "de": "Sich bemühen und dann auf Allah vertrauen",
+                "bs": "Truditi se i onda se osloniti na Allaha"
+              },
+              {
+                "de": "Immer traurig sein",
+                "bs": "Uvijek biti tužan"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Was tun wir, wenn etwas Schweres passiert?",
+              "bs": "Šta činimo kad se desi nešto teško?"
+            },
+            "a": [
+              {
+                "de": "Geduldig sein (Sabr)",
+                "bs": "Budemo strpljivi (sabur)"
+              },
+              {
+                "de": "Schimpfen",
+                "bs": "Psujemo"
+              },
+              {
+                "de": "Aufgeben",
+                "bs": "Odustanemo"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "asr-nasr",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Suren al-’Asr und an-Nasr",
+    "bs": "Sure El-Asr i En-Nasr"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_9bd1121010",
+        "type": "surah",
+        "surah": "103"
+      },
+      {
+        "id": "b_0c8ad6f942",
+        "type": "surah",
+        "surah": "110"
+      }
+    ]
+  ]
+}

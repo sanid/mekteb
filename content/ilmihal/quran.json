@@ -1,0 +1,696 @@
+{
+ "1": {
+  "surah": 1,
+  "from": 1,
+  "to": 7,
+  "global": 1,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 1,
+    "ar": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "bs": "U ime Allaha, Milostivog, Samilosnog.",
+    "de": "Im Namen Allahs, des Allerbarmers, des Barmherzigen.",
+    "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+    "tr": "Rahman ve Rahim olan Allah'ın adıyla:",
+    "sq": "Me emrin e All-llahut, Mëshiruesit, Mëshirëbërësit!"
+   },
+   {
+    "n": 2,
+    "g": 2,
+    "ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+    "bs": "Tebe, Allaha, Gospodara svjetova, hvalimo.",
+    "de": "(Alles) Lob gehört Allah, dem Herrn der Welten.",
+    "en": "[All] praise is [due] to Allah, Lord of the worlds -.",
+    "tr": "Hamd, Alemlerin Rabbi Allah'a mahsustur.",
+    "sq": "Falënderimi i takon All-llahut, Zotit të botërave!"
+   },
+   {
+    "n": 3,
+    "g": 3,
+    "ar": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "bs": "Milostivog, Samilosnog.",
+    "de": "Dem Allerbarmer, dem Barmherzigen.",
+    "en": "The Entirely Merciful, the Especially Merciful,",
+    "tr": "O Rahman ve Rahim'dir,",
+    "sq": "Mëshiruesit, Mëshirëbërësit!"
+   },
+   {
+    "n": 4,
+    "g": 4,
+    "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+    "bs": "Vladara Dana sudnjeg.",
+    "de": "Dem Herrscher am Tag des Gerichts.",
+    "en": "Sovereign of the Day of Recompense.",
+    "tr": "Din Gününün sahibidir.",
+    "sq": "Sunduesit të ditës së Gjykimit!"
+   },
+   {
+    "n": 5,
+    "g": 5,
+    "ar": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+    "bs": "Tebi se klanjamo i od Tebe pomoć tražimo.",
+    "de": "Dir allein dienen wir, und zu Dir allein flehen wir um Hilfe.",
+    "en": "It is You we worship and You we ask for help.",
+    "tr": "Ancak Sana kulluk eder ve yalnız Senden yardım dileriz.",
+    "sq": "Ty të adhurojmë dhe prej Teje ndihmë kërkojmë!"
+   },
+   {
+    "n": 6,
+    "g": 6,
+    "ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+    "bs": "Uputi nas na pravi put.",
+    "de": "Leite uns den geraden Weg.",
+    "en": "Guide us to the straight path -.",
+    "tr": "Bizi doğru yola eriştir.",
+    "sq": "Udhëzona në rrugën e drejtë!"
+   },
+   {
+    "n": 7,
+    "g": 7,
+    "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+    "bs": "Na put onih kojima si milost Svoju darovao, a ne onih koji su protiv sebe srdžbu izazvali, niti onih koji su zalutali.",
+    "de": "Den Weg derjenigen, denen Du Gunst erwiesen hast, nicht derjenigen, die (Deinen) Zorn erregt haben, und nicht der Irregehenden.",
+    "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+    "tr": "Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil.",
+    "sq": "Në rrugën e atyre ndaj të cilëve ke bekimin, e jo në të atyre që je i hidhëruar, dhe që kanë humbur!"
+   }
+  ]
+ },
+ "103": {
+  "surah": 103,
+  "from": 1,
+  "to": 3,
+  "global": 6177,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6177,
+    "ar": "وَٱلۡعَصۡرِ",
+    "bs": "Tako mi vremena.",
+    "de": "Beim Zeitalter.",
+    "en": "By time,",
+    "tr": "İkindi vaktine (Asra; çağa) and olsun ki,",
+    "sq": "Pasha kohën!"
+   },
+   {
+    "n": 2,
+    "g": 6178,
+    "ar": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
+    "bs": "Čovjek, doista, gubi.",
+    "de": "Der Mensch befindet sich wahrlich in Verlust.",
+    "en": "Indeed, mankind is in loss,",
+    "tr": "İnsan hiç şüphesiz hüsran içindedir.",
+    "sq": "Nuk ka dyshim njeriu është në një humbje të sigurt."
+   },
+   {
+    "n": 3,
+    "g": 6179,
+    "ar": "إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ",
+    "bs": "Samo ne oni koji vjeruju i dobra djela čine, i koji jedni drugima istinu preporučuju i koji jedni drugima preporučuju strpljenje.",
+    "de": "Außer denjenigen, die glauben und rechtschaffene Werke tun und einander die Wahrheit eindringlich empfehlen und einander die Standhaftigkeit eindringlich empfehlen.",
+    "en": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
+    "tr": "Ancak inanıp yararlı iş işleyenler, birbirlerine gerçeği tavsiye edenler ve sabırlı olmayı tavsiye edenler bunun dışındadır.",
+    "sq": "Me përjashtim të atyre që besuan, që bënë vepra të mira, që porositën njëri-tjetrin t’i përmbahen të vërtetës dhe që këshilluan njëri-tjetrin të jenë të durueshëm."
+   }
+  ]
+ },
+ "105": {
+  "surah": 105,
+  "from": 1,
+  "to": 5,
+  "global": 6189,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6189,
+    "ar": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
+    "bs": "Zar nisi čuo šta je sa vlasnicima slona Gospodar tvoj uradio.",
+    "de": "Siehst du nicht, wie dein Herr mit den Leuten des Elefanten verfuhr.",
+    "en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?",
+    "tr": "Fil sahiplerine Rabbinin ne ettiğini görmedin mi?",
+    "sq": "A nuk e ke parë se ç’bëri Zoti yt me poseduesi e elefantit?"
+   },
+   {
+    "n": 2,
+    "g": 6190,
+    "ar": "أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلࣲ‏",
+    "bs": "Zar lukavstvo njihovo nije omeo.",
+    "de": "Ließ Er nicht ihre List verlorengehen.",
+    "en": "Did He not make their plan into misguidance?",
+    "tr": "Onların düzenlerini boşa çıkarmadı mı?",
+    "sq": "A nuk ua bëri përpjekjen e tyre të dështuar?"
+   },
+   {
+    "n": 3,
+    "g": 6191,
+    "ar": "وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ",
+    "bs": "I protiv njih jata ptica poslao.",
+    "de": "Und sandte gegen sie Vögel in aufeinanderfolgenden Schwärmen.",
+    "en": "And He sent against them birds in flocks,",
+    "tr": "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi.",
+    "sq": "Dhe Ai kundër tyre lëshoi shpendë që vinin tufë-tufë!"
+   },
+   {
+    "n": 4,
+    "g": 6192,
+    "ar": "تَرۡمِيهِم بِحِجَارَةࣲ مِّن سِجِّيلࣲ‏",
+    "bs": "Koje su na njih grumenje od gline pečene bacale.",
+    "de": "Die sie mit Steinen aus gebranntem Lehm bewarfen.",
+    "en": "Striking them with stones of hard clay,",
+    "tr": "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi.",
+    "sq": "Dhe i gjuanin ata me gurë nga balta e gurëzuar!"
+   },
+   {
+    "n": 5,
+    "g": 6193,
+    "ar": "فَجَعَلَهُمۡ كَعَصۡفࣲ مَّأۡكُولِۭ",
+    "bs": "Pa ih On kao lišće koje su crvi istočili učinio.",
+    "de": "Und sie so wie abgefressene Halme machte.",
+    "en": "And He made them like eaten straw.",
+    "tr": "Sonunda onları, yenilmiş ekin gibi yaptı.",
+    "sq": "Dhe ata i bëri si gjeth i grimcuar (i përtypur)!"
+   }
+  ]
+ },
+ "106": {
+  "surah": 106,
+  "from": 1,
+  "to": 4,
+  "global": 6194,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6194,
+    "ar": "لِإِيلَٰفِ قُرَيۡشٍ",
+    "bs": "Zbog navike Kurejšija.",
+    "de": "Für die Vereinigung der Qurais.",
+    "en": "For the accustomed security of the Quraysh.",
+    "tr": "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır.",
+    "sq": "Për hirë të garantimit që e gëzojnë kurejshitët!"
+   },
+   {
+    "n": 2,
+    "g": 6195,
+    "ar": "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+    "bs": "Navike njihove da zimi i ljeti putuju.",
+    "de": "Ihre Vereinigung während der Reise des Winters und des Sommers.",
+    "en": "Their accustomed security [in] the caravan of winter and summer.",
+    "tr": "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır.",
+    "sq": "Garantimin e udhëtimit të tyre të lirë dimërit dhe verës!"
+   },
+   {
+    "n": 3,
+    "g": 6196,
+    "ar": "فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ",
+    "bs": "Neka se oni Gospodaru hrama ovoga klanjaju.",
+    "de": "So sollen sie dem Herrn dieses Hauses dienen.",
+    "en": "Let them worship the Lord of this House.",
+    "tr": "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler.",
+    "sq": "Pra, le ta adhurojnë Zotin e kësaj shtëpie,"
+   },
+   {
+    "n": 4,
+    "g": 6197,
+    "ar": "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعࣲ وَءَامَنَهُم مِّنۡ خَوۡفِۭ",
+    "bs": "Koji ih gladne hrani i od straha brani.",
+    "de": "Der ihnen Speise nach ihrem Hunger gegeben und ihnen Sicherheit nach ihrer Furcht gewährt hat.",
+    "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear.",
+    "tr": "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler.",
+    "sq": "I cili i ushqeu pas urisë dhe i siguroi prej çdo frike!"
+   }
+  ]
+ },
+ "107": {
+  "surah": 107,
+  "from": 1,
+  "to": 7,
+  "global": 6198,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6198,
+    "ar": "أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ",
+    "bs": "Znaš li ti onoga koji onaj svijet poriče.",
+    "de": "Siehst du (nicht) denjenigen, der das Gericht für Lüge erklärt.",
+    "en": "Have you seen the one who denies the Recompense?",
+    "tr": "Dini yalan sayanı gördün mü?",
+    "sq": "A e ke parë ti (a e sheh) atë, që përgënjeshtron përgjegjësinë dhe llogarinënë botën tjetër?"
+   },
+   {
+    "n": 2,
+    "g": 6199,
+    "ar": "فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ",
+    "bs": "Pa to je onaj koji grubo odbija siroče.",
+    "de": "Das ist derjenige, der die Waise zurückstößt.",
+    "en": "For that is the one who drives away the orphan.",
+    "tr": "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur.",
+    "sq": "Po ai është që e përzë në mënyrë të vrazhdë bonjakun."
+   },
+   {
+    "n": 3,
+    "g": 6200,
+    "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+    "bs": "I koji da se nahrani siromah - ne podstiče.",
+    "de": "Und nicht zur Speisung des Armen anhält.",
+    "en": "And does not encourage the feeding of the poor.",
+    "tr": "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur.",
+    "sq": "Dhe që nuk nxit për të ushqyer të varfërin."
+   },
+   {
+    "n": 4,
+    "g": 6201,
+    "ar": "فَوَيۡلࣱ لِّلۡمُصَلِّينَ",
+    "bs": "A teško onima koji, kada molitvu obavljaju.",
+    "de": "Wehe nun den Betenden.",
+    "en": "So woe to those who pray.",
+    "tr": "Vay o namaz kılanların haline ki:",
+    "sq": "Pra shkatërrim është për ata që falen,"
+   },
+   {
+    "n": 5,
+    "g": 6202,
+    "ar": "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+    "bs": "Molitvu svoju kako treba ne izvršavaju.",
+    "de": "Denjenigen, die auf ihre Gebete nicht achten.",
+    "en": "[But] who are heedless of their prayer -.",
+    "tr": "Onlar kıldıkları namazdan gafildirler.",
+    "sq": "Të cilët ndaj namazit të tyre janë të pakujdesshëm."
+   },
+   {
+    "n": 6,
+    "g": 6203,
+    "ar": "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+    "bs": "Koji se samo pretvaraju.",
+    "de": "Denjenigen, die dabei (nur) gesehen werden wollen.",
+    "en": "Those who make show [of their deeds].",
+    "tr": "Onlar gösteriş yaparlar.",
+    "sq": "Ata që vetëm shtiren (sa për sy e faqe)."
+   },
+   {
+    "n": 7,
+    "g": 6204,
+    "ar": "وَيَمۡنَعُونَ ٱلۡمَاعُونَ",
+    "bs": "I nikome ništa ni u naruč ne daju.",
+    "de": "Und die Hilfeleistung verweigern.",
+    "en": "And withhold [simple] assistance.",
+    "tr": "Onlar basit şeyleri dahi vermezler.",
+    "sq": "Dhe nuk japin as sendin më të vogël (as hua)."
+   }
+  ]
+ },
+ "108": {
+  "surah": 108,
+  "from": 1,
+  "to": 3,
+  "global": 6205,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6205,
+    "ar": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+    "bs": "Mi smo ti, uistinu, mnogo dobro dali.",
+    "de": "Wir haben dir ja al-Kautar gegeben.",
+    "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.",
+    "tr": "Doğrusu sana pek çok nimet vermişizdir.",
+    "sq": "Ne, vërtet, të dhamë ty shumë mira."
+   },
+   {
+    "n": 2,
+    "g": 6206,
+    "ar": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+    "bs": "Zato se Gospodaru svome moli i kurban kolji.",
+    "de": "So bete zu deinem Herrn und opfere.",
+    "en": "So pray to your Lord and sacrifice [to Him alone].",
+    "tr": "Öyleyse Rabbin için namaz kıl, kurban kes.",
+    "sq": "Andaj, ti falu dhe prej kurban për hurë të Zotit tënd!"
+   },
+   {
+    "n": 3,
+    "g": 6207,
+    "ar": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+    "bs": "Onaj koji tebe mrzi sigurno će on bez pomena ostati.",
+    "de": "Gewiß, derjenige, der dich haßt, - er ist vom Guten abgetrennt.",
+    "en": "Indeed, your enemy is the one cut off.",
+    "tr": "Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir.",
+    "sq": "E s’ka dyshim se urrejtësi yt është farësosur."
+   }
+  ]
+ },
+ "109": {
+  "surah": 109,
+  "from": 1,
+  "to": 6,
+  "global": 6208,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6208,
+    "ar": "قُلۡ يَٰٓأَيُّهَا ٱلۡكَٰفِرُونَ",
+    "bs": "Reci: \"O vi nevjernici.",
+    "de": "Sag: O ihr Ungläubigen.",
+    "en": "Say, \"O disbelievers,",
+    "tr": "De ki: \"Ey inkarcılar!\"",
+    "sq": "Thuaj: “O ju jobesimtarë!"
+   },
+   {
+    "n": 2,
+    "g": 6209,
+    "ar": "لَآ أَعۡبُدُ مَا تَعۡبُدُونَ",
+    "bs": "Ja se neću klanjati onima kojima se vi klanjate.",
+    "de": "Ich diene nicht dem, dem ihr dient.",
+    "en": "I do not worship what you worship.",
+    "tr": "\"Ben sizin taptıklarınıza tapmam.\"",
+    "sq": "Unë nuk adhuroj atë që ju e adhuroni!"
+   },
+   {
+    "n": 3,
+    "g": 6210,
+    "ar": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+    "bs": "A ni vi se nećete klanjati Onome kome se ja klanjam.",
+    "de": "Und ihr dient nicht Dem, Dem ich diene.",
+    "en": "Nor are you worshippers of what I worship.",
+    "tr": "\"Benim taptığıma da sizler tapmazsınız.\"",
+    "sq": "As ju nuk jeni adhurues të Atij që unë e adhuroj!"
+   },
+   {
+    "n": 4,
+    "g": 6211,
+    "ar": "وَلَآ أَنَا۠ عَابِدࣱ مَّا عَبَدتُّمۡ",
+    "bs": "Ja se nisam klanjao onima kojima ste se vi klanjali.",
+    "de": "Und ich werde (auch) nicht dem dienen, dem ihr gedient habt.",
+    "en": "Nor will I be a worshipper of what you worship.",
+    "tr": "\"Ben de sizin taptığınıza tapacak değilim.\"",
+    "sq": "Dhe unë kurr nuk do të jem adhurues i asaj që ju adhuroni!"
+   },
+   {
+    "n": 5,
+    "g": 6212,
+    "ar": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+    "bs": "A i vi se niste klanjali Onome kome se ja klanjam.",
+    "de": "Und ihr werdet nicht Dem dienen, Dem ich diene.",
+    "en": "Nor will you be worshippers of what I worship.",
+    "tr": "\"Benim taptığıma da sizler tapmıyorsunuz.\"",
+    "sq": "Por edhe ju nuk do të jeni adhurues të Atij që unë adhuroj!"
+   },
+   {
+    "n": 6,
+    "g": 6213,
+    "ar": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+    "bs": "A vama - vaša vjera, a meni - moja.",
+    "de": "Euch eure Religion und mir meine Religion.",
+    "en": "For you is your religion, and for me is my religion.\"",
+    "tr": "\"Sizin dininiz size, benim dinim banadır.\"",
+    "sq": "Ju keni fenë tuaj (që i përmbaheni), e unë kam fenë time (që i përmbahem)!"
+   }
+  ]
+ },
+ "110": {
+  "surah": 110,
+  "from": 1,
+  "to": 3,
+  "global": 6214,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6214,
+    "ar": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+    "bs": "Kada Allahova pomoć i pobjeda dođu.",
+    "de": "Wenn Allahs Hilfe kommt und der Sieg.",
+    "en": "When the victory of Allah has come and the conquest,",
+    "tr": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir.",
+    "sq": "Kur erdhi ndihma e All-llahut dhe çlirimi (ngadhënjimi),"
+   },
+   {
+    "n": 2,
+    "g": 6215,
+    "ar": "وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجࣰ ا",
+    "bs": "I vidiš ljude kako u skupinama u Allahovu vjeru ulaze.",
+    "de": "Und du die Menschen in Allahs Religion in Scharen eintreten siehst.",
+    "en": "And you see the people entering into the religion of Allah in multitudes,",
+    "tr": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir.",
+    "sq": "Dhe i pe njerëzit që po hyjnë turma-turma në fenë e All-llahut."
+   },
+   {
+    "n": 3,
+    "g": 6216,
+    "ar": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا",
+    "bs": "Ti veličaj Gospodara svoga hvaleći Ga i moli Ga da ti oprosti, On je uvijek pokajanje primao.",
+    "de": "Dann lobpreise deinen Herrn und bitte Ihn um Vergebung; gewiß, Er ist Reue-Annehmend.",
+    "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",
+    "tr": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir.",
+    "sq": "Ti, pra, lartësoje Zotin tënd duke falënderuar dhe kërko nga Ai falje. Ai vërtet pranon shumë pendimin."
+   }
+  ]
+ },
+ "111": {
+  "surah": 111,
+  "from": 1,
+  "to": 5,
+  "global": 6217,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6217,
+    "ar": "تَبَّتۡ يَدَآ أَبِي لَهَبࣲ وَتَبَّ",
+    "bs": "Neka propadne Ebu Leheb, i propao je.",
+    "de": "Zugrunde gehen sollen die Hände Abu Lahabs, und zugrunde gehen soll er (selbst).",
+    "en": "May the hands of Abu Lahab be ruined, and ruined is he.",
+    "tr": "Ebu Leheb'in elleri kurusun; kurudu da!",
+    "sq": "Qoftë i shkatërruar Ebi Lehebi, e ai më është shkatërruar!"
+   },
+   {
+    "n": 2,
+    "g": 6218,
+    "ar": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
+    "bs": "Neće mu biti od koristi blago njegovo, a ni ono što je stekao.",
+    "de": "Was nützt ihm sein Besitz und das, was er erworben hat.",
+    "en": "His wealth will not avail him or that which he gained.",
+    "tr": "Malı ve kazandığı kendisine fayda vermedi.",
+    "sq": "Atij nuk i bëri dobi pasuria e vet, as ajo çka fitoi!"
+   },
+   {
+    "n": 3,
+    "g": 6219,
+    "ar": "سَيَصۡلَىٰ نَارࣰ ا ذَاتَ لَهَبࣲ‏",
+    "bs": "Ući će on sigurno u vatru rasplamsalu.",
+    "de": "Er wird einem Feuer voller Flammen ausgesetzt sein.",
+    "en": "He will [enter to] burn in a Fire of [blazing] flame.",
+    "tr": "Alevli ateşe yaslanacaktır.",
+    "sq": "Ai do të hyjë në një zjarr të ndezur flakë."
+   },
+   {
+    "n": 4,
+    "g": 6220,
+    "ar": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ",
+    "bs": "I žena njegova koja spletkari.",
+    "de": "Und (auch) seine Frau, die Brennholzträgerin.",
+    "en": "And his wife [as well] - the carrier of firewood.",
+    "tr": "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır.",
+    "sq": "E edhe gruaja e tij, ajo që barti dru (ferra),"
+   },
+   {
+    "n": 5,
+    "g": 6221,
+    "ar": "فِي جِيدِهَا حَبۡلࣱ مِّن مَّسَدِۭ",
+    "bs": "O vratu njenu biće uže od ličine usukane.",
+    "de": "Um ihrem Hals ist ein Strick aus Palmfasern.",
+    "en": "Around her neck is a rope of [twisted] fiber.",
+    "tr": "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır.",
+    "sq": "E në qafën e saj ajo ka një litar të përdredhur."
+   }
+  ]
+ },
+ "112": {
+  "surah": 112,
+  "from": 1,
+  "to": 4,
+  "global": 6222,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6222,
+    "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+    "bs": "Reci: \"On je Allah - jedan.",
+    "de": "Sag: Er ist Allah, Einer.",
+    "en": "Say, \"He is Allah, [who is] One,",
+    "tr": "De ki: O Allah bir tektir.",
+    "sq": "Thuaj: Ai, All-llahu është Një!"
+   },
+   {
+    "n": 2,
+    "g": 6223,
+    "ar": "ٱللَّهُ ٱلصَّمَدُ",
+    "bs": "Allah je Utočište svakom.",
+    "de": "Allah, der Überlegene.",
+    "en": "Allah, the Eternal Refuge.",
+    "tr": "Allah her şeyden müstağni ve her şey O'na muhtaçtır.",
+    "sq": "All-llahu është mbështetja (Atij i mbështetet çdo krijesë)."
+   },
+   {
+    "n": 3,
+    "g": 6224,
+    "ar": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+    "bs": "Nije rodio i rođen nije.",
+    "de": "Er hat nicht gezeugt und ist nicht gezeugt worden.",
+    "en": "He neither begets nor is born,",
+    "tr": "O doğurmamış ve doğmamıştır.",
+    "sq": "As s’ka lindur kë, as nuk është i lindur."
+   },
+   {
+    "n": 4,
+    "g": 6225,
+    "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+    "bs": "I niko Mu ravan nije.",
+    "de": "Und niemand ist Ihm jemals gleich.",
+    "en": "Nor is there to Him any equivalent.\"",
+    "tr": "Hiçbir şey O'na denk değildir.",
+    "sq": "Dhe Atij askush nuk i është i barabartë."
+   }
+  ]
+ },
+ "113": {
+  "surah": 113,
+  "from": 1,
+  "to": 5,
+  "global": 6226,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6226,
+    "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+    "bs": "Reci: \"Utičem se Gospodaru svitanja.",
+    "de": "Sag: Ich nehme Zuflucht beim Herrn des Tagesanbruchs.",
+    "en": "Say, \"I seek refuge in the Lord of daybreak.",
+    "tr": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\"",
+    "sq": "Thuaj: I mbështetem Zotit të agimit."
+   },
+   {
+    "n": 2,
+    "g": 6227,
+    "ar": "مِن شَرِّ مَا خَلَقَ",
+    "bs": "Od zla onoga što On stvara.",
+    "de": "Vor dem Übel dessen, was Er erschaffen hat.",
+    "en": "From the evil of that which He created.",
+    "tr": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\"",
+    "sq": "Prej dëmit të çdo krijese, që Ai e krijoi."
+   },
+   {
+    "n": 3,
+    "g": 6228,
+    "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+    "bs": "I od zla mrkle noći kada razastre tmine.",
+    "de": "Und vor dem Übel der Dunkelheit, wenn sie zunimmt.",
+    "en": "And from the evil of darkness when it settles.",
+    "tr": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\"",
+    "sq": "Dhe prej errësirës së natës kur ngryset plotësisht."
+   },
+   {
+    "n": 4,
+    "g": 6229,
+    "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
+    "bs": "I od zla smutljivca kad smutnje sije.",
+    "de": "Und vor dem Übel der Knotenanbläserinnen.",
+    "en": "And from the evil of the blowers in knots.",
+    "tr": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\"",
+    "sq": "Dhe prej dëmit të atyre që lidhin dhe fryejnë nyja."
+   },
+   {
+    "n": 5,
+    "g": 6230,
+    "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    "bs": "I od zla zavidljivca kad zavist ne krije.",
+    "de": "Und vor dem Übel eines (jeden) Neidenden, wenn er neidet.",
+    "en": "And from the evil of an envier when he envies.\"",
+    "tr": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\"",
+    "sq": "Edhe prej dëmit të smirëkeqit kur sipas smirës vepron."
+   }
+  ]
+ },
+ "114": {
+  "surah": 114,
+  "from": 1,
+  "to": 6,
+  "global": 6231,
+  "ayahs": [
+   {
+    "n": 1,
+    "g": 6231,
+    "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+    "bs": "Reci: \"Tražim zaštitu Gospodara ljudi.",
+    "de": "Sag: Ich nehme Zuflucht beim Herrn der Menschen.",
+    "en": "Say, \"I seek refuge in the Lord of mankind,",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "Thuaj: “Mbështetem në Zotin e njerëzve!"
+   },
+   {
+    "n": 2,
+    "g": 6232,
+    "ar": "مَلِكِ ٱلنَّاسِ",
+    "bs": "Vladara ljudi.",
+    "de": "Dem König der Menschen.",
+    "en": "The Sovereign of mankind.",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "Sunduesin e njerëzve,"
+   },
+   {
+    "n": 3,
+    "g": 6233,
+    "ar": "إِلَٰهِ ٱلنَّاسِ",
+    "bs": "Boga ljudi.",
+    "de": "Dem Gott der Menschen.",
+    "en": "The God of mankind,",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "Të adhuruarin e njerëzve,"
+   },
+   {
+    "n": 4,
+    "g": 6234,
+    "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+    "bs": "Od zla šejtana-napasnika.",
+    "de": "Vor dem Übel des Einflüsterers, des Davonschleichers.",
+    "en": "From the evil of the retreating whisperer -.",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "Prej të keqes së cytësit që fshihet."
+   },
+   {
+    "n": 5,
+    "g": 6235,
+    "ar": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+    "bs": "Koji zle misli unosi u srca ljudi.",
+    "de": "Der in die Brüste der Menschen einflüstert.",
+    "en": "Who whispers [evil] into the breasts of mankind -.",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "I cili hedh dyshime në zemrat e njerëzve,"
+   },
+   {
+    "n": 6,
+    "g": 6236,
+    "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+    "bs": "Od džinova i od ljudi.",
+    "de": "Von den Ginn und den Menschen.",
+    "en": "From among the jinn and mankind.\"",
+    "tr": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\"",
+    "sq": "Qoftë ai nga xhinët ose nga njerëzit”."
+   }
+  ]
+ },
+ "2:255": {
+  "surah": 2,
+  "from": 255,
+  "to": 255,
+  "global": 262,
+  "ayahs": [
+   {
+    "n": 255,
+    "g": 262,
+    "ar": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ",
+    "bs": "Allah je - nema boga osim Njega - Živi i Vječni! Ne obuzima Ga ni drijemež ni san! Njegovo je ono što je na nebesima i ono što je na Zemji! Ko se može pred Njim zauzimati za nekoga bez dopuštenja Njegova?! On zna šta je bilo i prije njih i šta će biti poslije njih, a od onoga što On zna - drugi znaju samo onoliko koliko On želi. Moć Njegova obuhvata i nebesa i Zemlju i Njemu ne dojadi održavanje njihovo; On je Svevišnji, Veličanstveni.",
+    "de": "Allah - es gibt keinen Gott außer Ihm, dem Lebendigen und Beständigen. Ihn überkommt weder Schlummer noch Schlaf. Ihm gehört (alles), was in den Himmeln und was auf der Erde ist. Wer ist es denn, der bei Ihm Fürsprache einlegen könnte - außer mit Seiner Erlaubnis? Er weiß, was vor ihnen und was hinter ihnen liegt, sie aber umfassen nichts von Seinem Wissen - außer, was Er will. Sein Thronschemel umfaßt die Himmel und die Erde, und ihre Behütung beschwert Ihn nicht. Er ist der Erhabene und Allgewaltige.",
+    "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+    "tr": "Allah, O'ndan başka tanrı olmayan, kendisini uyuklama ve uyku tutmayan, diri, her an yaratıklarını gözetip durandır. Göklerde olan ve yerde olan ancak O'nundur. O'nun izni olmadan katında şefaat edecek kimdir? Onların işlediklerini ve işleyeceklerini bilir, dilediğinden başka ilminden hiçbir şeyi kavrayamazlar. Hükümranlığı gökleri ve yeri kaplamıştır, onların gözetilmesi O'na ağır gelmez. O yücedir, büyüktür.",
+    "sq": "All-llahu - s’ka zot pos Tij. I Gjalli, Vigjiluesi. Nuk e ze të koturit, e as gjumi. E Tija është ç’ka në qiej dhe ç’ka në tokë. Kush mund të ndërmjetësojë te Ai, pos me lejën e Tij? Ai e di se ç’po u ndodhë dhe ç’do t’u ndodhë. Dhe asgjë nga dija e Tij nuk mund të përvetësojnë, pos sa të dojë Ai. Ndërsa pushteti i Tij përfshin qiejt dhe tokën. E nuk lodhet duke i ruajtur (mirëmbajtur), ngase Ai është i Larti, Madhështori. (Ky ajet quhet edhe “Ajetul-Kursij”)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,221 @@
+{
+  "id": "ahkam",
+  "level": 2,
+  "icon": "scale",
+  "title": {
+    "de": "Was ist Pflicht, was ist verboten?",
+    "bs": "Šta je obaveza, a šta zabrana?"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_d515c4f3e3",
+        "type": "lead",
+        "lead": {
+          "de": "Im Islam gibt es Regeln, die uns helfen, Gutes zu tun und Schlechtes zu meiden. Gelehrte haben unsere Taten in sieben Gruppen eingeteilt. Diese Begriffe kommen in diesem Buch oft vor.",
+          "bs": "U islamu postoje propisi koji nam pomažu da činimo dobro i izbjegavamo loše. Učenjaci su naša djela podijelili u sedam skupina. Ovi pojmovi se često spominju u ovoj knjizi."
+        }
+      },
+      {
+        "id": "b_0be453e4b2",
+        "type": "table",
+        "table": {
+          "head": [
+            {
+              "de": "Begriff",
+              "bs": "Pojam"
+            },
+            {
+              "de": "Bedeutung",
+              "bs": "Značenje"
+            },
+            {
+              "de": "Beispiel",
+              "bs": "Primjer"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "de": "**Fard** (Farz)",
+                "bs": "**Farz**"
+              },
+              {
+                "de": "Strenge Pflicht. Wer sie tut, wird belohnt; wer sie ohne Grund unterlässt, sündigt.",
+                "bs": "Stroga obaveza. Ko ga izvrši, nagrađen je; ko ga bez razloga ne izvrši, griješi."
+              },
+              {
+                "de": "5 tägliche Gebete, Fasten im Ramadan",
+                "bs": "5 dnevnih namaza, post u ramazanu"
+              }
+            ],
+            [
+              {
+                "de": "**Wadschib** (Vadžib)",
+                "bs": "**Vadžib**"
+              },
+              {
+                "de": "Pflicht, fast so stark wie Fard.",
+                "bs": "Obaveza, skoro kao farz."
+              },
+              {
+                "de": "Witr-Gebet, Festgebet",
+                "bs": "Vitr namaz, bajram namaz"
+              }
+            ],
+            [
+              {
+                "de": "**Sunna** (Sunnet)",
+                "bs": "**Sunnet**"
+              },
+              {
+                "de": "Was der Prophet ﷺ regelmäßig tat. Es bringt große Belohnung.",
+                "bs": "Ono što je Poslanik ﷺ redovno činio. Donosi veliku nagradu."
+              },
+              {
+                "de": "Sunna-Gebete, Miswak",
+                "bs": "Sunneti namaza, misvak"
+              }
+            ],
+            [
+              {
+                "de": "**Mustahabb** (Mustehab)",
+                "bs": "**Mustehab**"
+              },
+              {
+                "de": "Empfohlen und belohnt, aber keine Pflicht.",
+                "bs": "Preporučeno i nagrađeno, ali nije obaveza."
+              },
+              {
+                "de": "Fasten am Montag",
+                "bs": "Post ponedjeljkom"
+              }
+            ],
+            [
+              {
+                "de": "**Mubah**",
+                "bs": "**Mubah**"
+              },
+              {
+                "de": "Erlaubt – weder belohnt noch bestraft.",
+                "bs": "Dozvoljeno – niti nagrađeno niti kažnjeno."
+              },
+              {
+                "de": "Spielen, Spazierengehen",
+                "bs": "Igranje, šetnja"
+              }
+            ],
+            [
+              {
+                "de": "**Makruh** (Mekruh)",
+                "bs": "**Mekruh**"
+              },
+              {
+                "de": "Unerwünscht – besser lassen.",
+                "bs": "Pokuđeno – bolje izbjegavati."
+              },
+              {
+                "de": "Wasser verschwenden beim Wudu",
+                "bs": "Rasipati vodu pri abdestu"
+              }
+            ],
+            [
+              {
+                "de": "**Haram**",
+                "bs": "**Haram**"
+              },
+              {
+                "de": "Streng verboten. Wer es meidet, wird belohnt.",
+                "bs": "Strogo zabranjeno. Ko ga se kloni, nagrađen je."
+              },
+              {
+                "de": "Lügen, Stehlen, Alkohol",
+                "bs": "Laganje, krađa, alkohol"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_cf619c3458",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_36195ade4c",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Ab wann gilt das?",
+                "bs": "Od kada to važi?"
+              },
+              "text": {
+                "de": "Die Pflichten gelten für jeden Muslim, der **geschlechtsreif** (bulugh) und **bei klarem Verstand** ist. So jemand heißt **mukallaf** (mukellef). Kinder lernen und üben schon vorher – der Prophet ﷺ sagte, man solle Kinder ab **7 Jahren** zum Gebet anleiten.",
+                "bs": "Obaveze važe za svakog muslimana koji je **punoljetan** (buluga) i **pri zdravoj pameti**. Takva osoba se zove **mukellef**. Djeca uče i vježbaju i prije toga – Poslanik ﷺ je rekao da djecu od **7. godine** treba podučavati namazu."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_b102b090ab",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Die **Absicht** (Nijja/Nijjet) macht eine Tat zur Ibada (Gottesdienst). Sogar Schlafen und Essen werden belohnt, wenn du sie mit guter Absicht tust.",
+                "bs": "**Nijjet** (namjera) pretvara djelo u ibadet. Čak se i spavanje i jelo nagrađuju ako ih činiš s lijepom namjerom."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_3eb181450e",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was ist das tägliche Gebet?",
+              "bs": "Šta je dnevni namaz?"
+            },
+            "a": [
+              {
+                "de": "Mubah",
+                "bs": "Mubah"
+              },
+              {
+                "de": "Fard",
+                "bs": "Farz"
+              },
+              {
+                "de": "Makruh",
+                "bs": "Mekruh"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wie nennt man etwas streng Verbotenes?",
+              "bs": "Kako se zove nešto strogo zabranjeno?"
+            },
+            "a": [
+              {
+                "de": "Haram",
+                "bs": "Haram"
+              },
+              {
+                "de": "Sunna",
+                "bs": "Sunnet"
+              },
+              {
+                "de": "Halal",
+                "bs": "Halal"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

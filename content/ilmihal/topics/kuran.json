@@ -1,0 +1,140 @@
+{
+  "id": "kuran",
+  "level": 1,
+  "icon": "book",
+  "title": {
+    "de": "Der Koran – Allahs Wort",
+    "bs": "Kur’an – Allahov govor"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_3c3439c84d",
+        "type": "lead",
+        "lead": {
+          "de": "Der Koran ist das letzte Buch Allahs. Der Engel Dschibril brachte ihn dem Propheten Muhammad ﷺ Stück für Stück – über **23 Jahre** lang. Die ersten Verse kamen im Jahr 610 in der Höhle **Hira** bei Mekka, in der Nacht der Bestimmung.",
+          "bs": "Kur’an je posljednja Allahova knjiga. Melek Džibril ga je donosio Poslaniku Muhammedu ﷺ dio po dio – tokom **23 godine**. Prvi ajeti objavljeni su 610. godine u pećini **Hira** kod Mekke, u Noći kadra."
+        }
+      },
+      {
+        "id": "b_d9f4b4853e",
+        "type": "box",
+        "box": "ayah",
+        "title": {
+          "de": "Die ersten offenbarten Worte",
+          "bs": "Prve objavljene riječi"
+        },
+        "ar": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+        "text": {
+          "de": "„Lies im Namen deines Herrn, Der erschaffen hat …“",
+          "bs": "„Čitaj, u ime Gospodara tvoga koji stvara …“"
+        },
+        "src": {
+          "de": "Sure al-’Alaq 96:1",
+          "bs": "Sura El-Alek 96:1"
+        }
+      },
+      {
+        "id": "b_076e56cb53",
+        "type": "fig",
+        "fig": "quranStats",
+        "w": "92%"
+      },
+      {
+        "id": "b_3c467c39d9",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_52acc76e2f",
+              "type": "h",
+              "h": {
+                "de": "Wie ist der Koran aufgebaut?",
+                "bs": "Kako je Kur’an uređen?"
+              },
+              "icon": "book"
+            },
+            {
+              "id": "b_e6aeb6d54b",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Ein Kapitel heißt **Sure**, ein Vers heißt **Aja** (ajet).",
+                  "bs": "Poglavlje se zove **sura**, a rečenica **ajet**."
+                },
+                {
+                  "de": "Die längste Sure ist al-Baqara (286 Verse), die kürzeste al-Kauthar (3 Verse).",
+                  "bs": "Najduža sura je El-Bekare (286 ajeta), a najkraća El-Kevser (3 ajeta)."
+                },
+                {
+                  "de": "86 Suren wurden in **Mekka**, 28 in **Medina** offenbart.",
+                  "bs": "86 sura objavljeno je u **Mekki**, a 28 u **Medini**."
+                },
+                {
+                  "de": "Unter Abu Bakr r.a. wurde der Koran in einem Buch gesammelt, unter ’Uthman r.a. abgeschrieben und in alle Länder geschickt.",
+                  "bs": "Za vrijeme Ebu Bekra r.a. Kur’an je sakupljen u jednu knjigu, a za vrijeme Osmana r.a. prepisan i poslan u sve zemlje."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_4b84c69dc5",
+              "type": "h",
+              "h": {
+                "de": "Wie gehen wir mit dem Koran um?",
+                "bs": "Kako se odnosimo prema Kur’anu?"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_aa43f44157",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Den Mushaf (das Buch) nur **mit Wudu** berühren.",
+                  "bs": "Mushaf dodirujemo samo **s abdestom**."
+                },
+                {
+                  "de": "Vor dem Lesen **Euzu und Bismillah** sagen.",
+                  "bs": "Prije učenja kažemo **Euzu i Bismillu**."
+                },
+                {
+                  "de": "Schön und langsam lesen, mit Tadschwid (tedžvid).",
+                  "bs": "Učimo lijepo i polahko, s tedžvidom."
+                },
+                {
+                  "de": "Still zuhören, wenn jemand liest.",
+                  "bs": "Šutke slušamo kad neko uči."
+                },
+                {
+                  "de": "Ihn an einem sauberen, erhöhten Platz aufbewahren.",
+                  "bs": "Čuvamo ga na čistom i povišenom mjestu."
+                },
+                {
+                  "de": "Und das Wichtigste: ihn **verstehen und danach leben**!",
+                  "bs": "I najvažnije: **razumjeti ga i živjeti po njemu**!"
+                }
+              ],
+              "style": "check"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_6918a76e2c",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Der Beste von euch ist, wer den Koran lernt und ihn lehrt.“",
+          "bs": "„Najbolji od vas je onaj ko nauči Kur’an i druge ga podučava.“"
+        },
+        "src": {
+          "de": "Buchari",
+          "bs": "Buhari"
+        }
+      }
+    ]
+  ]
+}

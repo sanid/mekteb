@@ -1,0 +1,169 @@
+{
+  "id": "roditelji",
+  "level": 1,
+  "icon": "family",
+  "title": {
+    "de": "Eltern und Familie",
+    "bs": "Roditelji i porodica"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_0dada268bd",
+        "type": "lead",
+        "lead": {
+          "de": "Nach Allah haben unsere Eltern das größte Recht auf uns. Sie haben uns großgezogen, für uns gesorgt und uns geliebt. Im Koran befiehlt Allah gleich nach dem Tauhid, gut zu den Eltern zu sein.",
+          "bs": "Poslije Allaha, naši roditelji imaju najveće pravo na nas. Odgojili su nas, brinuli o nama i voljeli nas. U Kur’anu Allah odmah nakon tevhida naređuje da budemo dobri prema roditeljima."
+        }
+      },
+      {
+        "id": "b_2d818100ed",
+        "type": "box",
+        "box": "ayah",
+        "text": {
+          "de": "Und dein Herr hat bestimmt, dass ihr nur Ihm dienen und zu den Eltern gütig sein sollt. Wenn einer von ihnen oder beide bei dir ein hohes Alter erreichen, so sag nicht zu ihnen „Pfui!“ und fahre sie nicht an, sondern sprich zu ihnen ehrerbietige Worte.",
+          "bs": "Gospodar tvoj zapovijeda da se samo Njemu klanjate i da roditeljima dobročinstvo činite. Kad jedno od njih dvoje ili oboje kod tebe starost dožive, ne reci im ni „uh!“ i ne podvikni na njih, i obraćaj im se riječima poštovanja."
+        },
+        "src": {
+          "de": "Sure al-Isra’ 17:23",
+          "bs": "Sura El-Isra 17:23"
+        }
+      },
+      {
+        "id": "b_ed25448d27",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_49005b5922",
+              "type": "h",
+              "h": {
+                "de": "So ehre ich meine Eltern",
+                "bs": "Ovako poštujem roditelje"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_b95b20fa4f",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Ich gehorche ihnen in allem Guten.",
+                  "bs": "Slušam ih u svemu što je dobro."
+                },
+                {
+                  "de": "Ich spreche freundlich und leise mit ihnen.",
+                  "bs": "Razgovaram s njima lijepo i tiho."
+                },
+                {
+                  "de": "Ich helfe im Haushalt, ohne dass sie bitten müssen.",
+                  "bs": "Pomažem u kući, a da me ne moraju moliti."
+                },
+                {
+                  "de": "Ich sage „Danke“ und küsse ihre Hand.",
+                  "bs": "Kažem „hvala“ i poljubim im ruku."
+                },
+                {
+                  "de": "Ich mache Du’a für sie – auch wenn sie nicht mehr leben.",
+                  "bs": "Činim dovu za njih – i kad ih više ne bude."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_1c36e12b23",
+              "type": "fig",
+              "fig": "family",
+              "w": "45%"
+            },
+            {
+              "id": "b_6a445df2f4",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Du’a für die Eltern",
+                  "bs": "Dova za roditelje"
+                },
+                "ar": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+                "tr": {
+                  "de": "Rabbirhamhuma kama rabbajani saghira.",
+                  "bs": "Rabbirhamhuma kema rabbejani sagira."
+                },
+                "mean": {
+                  "de": "Mein Herr, erbarme Dich ihrer, so wie sie mich aufgezogen haben, als ich klein war. (17:24)",
+                  "bs": "Gospodaru moj, smiluj im se kao što su oni mene, kad sam bio malen, odgajali. (17:24)"
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_35f59bd1cc",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_f9526fde64",
+              "type": "box",
+              "box": "hadith",
+              "text": {
+                "de": "„Das Paradies liegt unter den Füßen der Mütter.“ – so lehren es die Gelehrten nach einem Hadith, in dem der Prophet ﷺ einem jungen Mann sagte: „Bleib bei ihr (deiner Mutter), denn das Paradies ist unter ihren Füßen.“",
+                "bs": "„Džennet je pod nogama majki.“ – tako uče učenjaci prema hadisu u kojem je Poslanik ﷺ rekao jednom mladiću: „Ostani uz nju (majku), jer je Džennet pod njenim nogama.“"
+              },
+              "src": {
+                "de": "Nasa’i",
+                "bs": "Nesai"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_9a9c1231f7",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Verwandtschaft pflegen",
+                "bs": "Održavanje rodbinskih veza"
+              },
+              "text": {
+                "de": "Besuche Großeltern, Tanten, Onkel und Cousins, rufe sie an und sei gut zu deinen Geschwistern. Das nennt man **Silat ar-Rahim** (sila-i rahim) – es bringt Segen in dein Leben.",
+                "bs": "Posjećuj nane, dede, tetke, amidže, daidže i rođake, zovi ih i budi dobar prema braći i sestrama. To se zove **sila-i rahim** – donosi bereket u život."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_21f487914c",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was darf man den Eltern laut Koran nicht einmal sagen?",
+              "bs": "Šta se prema Kur’anu roditeljima ne smije reći ni?"
+            },
+            "a": [
+              {
+                "de": "„Pfui!“ (Uff)",
+                "bs": "„Uh!“"
+              },
+              {
+                "de": "„Danke“",
+                "bs": "„Hvala“"
+              },
+              {
+                "de": "„Guten Morgen“",
+                "bs": "„Dobro jutro“"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

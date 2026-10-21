@@ -1,0 +1,53 @@
+{
+  "id": "ajetul-kursi",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Ajat al-Kursi – der Thronvers",
+    "bs": "Ajetul-kursija"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_39d93535d1",
+        "type": "lead",
+        "lead": {
+          "de": "Ajat al-Kursi ist der großartigste Vers des Korans. Er beschreibt Allahs Größe: Er ist lebendig, schläft nie, weiß alles, und Sein „Kursi“ (Thronschemel) umfasst die Himmel und die Erde.",
+          "bs": "Ajetul-kursija je najveličanstveniji ajet u Kur’anu. Opisuje Allahovu veličinu: On je živ, nikad ne spava, sve zna, a Njegova Kursija obuhvata nebesa i Zemlju."
+        }
+      },
+      {
+        "id": "b_d1e3332f7d",
+        "type": "surah",
+        "surah": "2:255"
+      },
+      {
+        "id": "b_2250b8221c",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wann liest man Ajat al-Kursi besonders?",
+              "bs": "Kada se posebno uči Ajetul-kursija?"
+            },
+            "a": [
+              {
+                "de": "Nach jedem Pflichtgebet und vor dem Schlafen",
+                "bs": "Nakon svakog farza i pred spavanje"
+              },
+              {
+                "de": "Nur im Ramadan",
+                "bs": "Samo u ramazanu"
+              },
+              {
+                "de": "Nie",
+                "bs": "Nikad"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "sehadet",
+  "level": 1,
+  "icon": "shahada",
+  "title": {
+    "de": "Die Schahada – das Glaubensbekenntnis",
+    "bs": "Šehadet – svjedočenje vjere"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_d4c8a63974",
+        "type": "lead",
+        "lead": {
+          "de": "Die Schahada ist die erste und wichtigste Säule. Mit ihr bezeugt ein Mensch, dass er an Allah und Seinen Gesandten glaubt. Wer sie aufrichtig ausspricht, ist Muslim.",
+          "bs": "Šehadet je prvi i najvažniji islamski šart. Njime čovjek svjedoči da vjeruje u Allaha i Njegovog Poslanika. Ko ga iskreno izgovori, musliman je."
+        }
+      },
+      {
+        "id": "b_c4254cf36c",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Kalimat asch-Schahada",
+            "bs": "Kelime-i šehadet"
+          },
+          "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          "tr": {
+            "de": "Asch-hadu an la ilaha illallah, wa asch-hadu anna Muhammadan ’abduhu wa rasuluh.",
+            "bs": "Ešhedu en la ilahe illallah, ve ešhedu enne Muhammeden abduhu ve resuluh."
+          },
+          "mean": {
+            "de": "Ich bezeuge, dass es keinen Gott gibt außer Allah, und ich bezeuge, dass Muhammad Sein Diener und Sein Gesandter ist.",
+            "bs": "Svjedočim da nema boga osim Allaha i svjedočim da je Muhammed Njegov rob i Njegov poslanik."
+          }
+        }
+      },
+      {
+        "id": "b_df47a30e6c",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Kalimat at-Tauhid",
+            "bs": "Kelime-i tevhid"
+          },
+          "ar": "لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+          "tr": {
+            "de": "La ilaha illallah, Muhammadur-rasulullah.",
+            "bs": "La ilahe illallah, Muhammedun resulullah."
+          },
+          "mean": {
+            "de": "Es gibt keinen Gott außer Allah, Muhammad ist der Gesandte Allahs.",
+            "bs": "Nema boga osim Allaha, Muhammed je Allahov poslanik."
+          }
+        }
+      },
+      {
+        "id": "b_5322db9b95",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_6679763109",
+              "type": "h",
+              "h": {
+                "de": "Was bedeutet sie?",
+                "bs": "Šta on znači?"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_8d3ec9e4b7",
+              "type": "list",
+              "list": [
+                {
+                  "de": "**La ilaha** – Nichts und niemand verdient es, angebetet zu werden …",
+                  "bs": "**La ilahe** – Ništa i niko ne zaslužuje ibadet …"
+                },
+                {
+                  "de": "**illallah** – … außer Allah allein.",
+                  "bs": "**illallah** – … osim jedinog Allaha."
+                },
+                {
+                  "de": "**Muhammadur-rasulullah** – Wir folgen dem Weg, den Muhammad ﷺ uns gezeigt hat.",
+                  "bs": "**Muhammedun resulullah** – Slijedimo put koji nam je pokazao Muhammed ﷺ."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_76018f83bf",
+              "type": "h",
+              "h": {
+                "de": "Wann sprechen wir sie?",
+                "bs": "Kada ga izgovaramo?"
+              },
+              "icon": "clock"
+            },
+            {
+              "id": "b_4188f50546",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Wenn jemand Muslim wird.",
+                  "bs": "Kada neko prima islam."
+                },
+                {
+                  "de": "In jedem Gebet (im Taschahhud) und im Gebetsruf.",
+                  "bs": "U svakom namazu (na sjedenju) i u ezanu."
+                },
+                {
+                  "de": "Nach der Gebetswaschung.",
+                  "bs": "Nakon abdesta."
+                },
+                {
+                  "de": "Als Gedenken (Dhikr) jederzeit.",
+                  "bs": "Kao zikr u svako vrijeme."
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_c7626464ae",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Das beste Gedenken ist: La ilaha illallah.“",
+          "bs": "„Najbolji zikr je: La ilahe illallah.“"
+        },
+        "src": {
+          "de": "Tirmidhi",
+          "bs": "Tirmizi"
+        }
+      },
+      {
+        "id": "b_48b445ad34",
+        "type": "box",
+        "box": "remember",
+        "text": {
+          "de": "Die Schahada ist nicht nur ein Satz – sie ist ein Versprechen: Ich will mein Leben so führen, wie es Allah gefällt.",
+          "bs": "Šehadet nije samo rečenica – to je obećanje: želim živjeti onako kako je Allahu drago."
+        }
+      },
+      {
+        "id": "b_b8374fae05",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was bedeutet „La ilaha illallah“?",
+              "bs": "Šta znači „La ilahe illallah“?"
+            },
+            "a": [
+              {
+                "de": "Allah ist groß",
+                "bs": "Allah je velik"
+              },
+              {
+                "de": "Es gibt keinen Gott außer Allah",
+                "bs": "Nema boga osim Allaha"
+              },
+              {
+                "de": "Gepriesen sei Allah",
+                "bs": "Slavljen neka je Allah"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

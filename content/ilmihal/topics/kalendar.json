@@ -1,0 +1,211 @@
+{
+  "id": "kalendar",
+  "level": 2,
+  "icon": "calendar",
+  "title": {
+    "de": "Der islamische Kalender",
+    "bs": "Hidžretski kalendar"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_138b000a95",
+        "type": "lead",
+        "lead": {
+          "de": "Der islamische Kalender richtet sich nach dem **Mond**. Er beginnt mit der **Hidschra** im Jahr 622. Ein Monat beginnt, wenn die schmale Mondsichel (**Hilal**) nach Neumond zu sehen ist.",
+          "bs": "Islamski kalendar se ravna prema **Mjesecu**. Počinje **hidžrom** 622. godine. Mjesec počinje kad se nakon mlađaka ugleda tanki srp (**hilal**)."
+        }
+      },
+      {
+        "id": "b_77b4f2aa14",
+        "type": "fig",
+        "fig": "hilal",
+        "w": "92%"
+      },
+      {
+        "id": "b_778dac088e",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_2f0d7e52c8",
+              "type": "fig",
+              "fig": "monthsWheel",
+              "w": "92%",
+              "caption": {
+                "de": "Lila: die 4 heiligen Monate · Gold: Ramadan",
+                "bs": "Ljubičasto: 4 sveta mjeseca · zlatno: ramazan"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_e6eeb56a31",
+              "type": "table",
+              "table": {
+                "head": [
+                  "",
+                  {
+                    "de": "Monat",
+                    "bs": "Mjesec"
+                  },
+                  {
+                    "de": "Besonderes",
+                    "bs": "Posebno"
+                  }
+                ],
+                "rows": [
+                  [
+                    "1",
+                    {
+                      "de": "Muharram",
+                      "bs": "Muharrem"
+                    },
+                    {
+                      "de": "Neujahr, ’Aschura (10.)",
+                      "bs": "Nova godina, Ašura (10.)"
+                    }
+                  ],
+                  [
+                    "2",
+                    {
+                      "de": "Safar",
+                      "bs": "Safer"
+                    },
+                    ""
+                  ],
+                  [
+                    "3",
+                    {
+                      "de": "Rabi’ al-awwal",
+                      "bs": "Rebiul-evvel"
+                    },
+                    {
+                      "de": "Geburt des Propheten ﷺ (Mawlid)",
+                      "bs": "rođenje Poslanika ﷺ (Mevlud)"
+                    }
+                  ],
+                  [
+                    "4",
+                    {
+                      "de": "Rabi’ al-achir",
+                      "bs": "Rebiul-ahir"
+                    },
+                    ""
+                  ],
+                  [
+                    "5",
+                    {
+                      "de": "Dschumada l-ula",
+                      "bs": "Džumadel-ula"
+                    },
+                    ""
+                  ],
+                  [
+                    "6",
+                    {
+                      "de": "Dschumada l-achira",
+                      "bs": "Džumadel-uhra"
+                    },
+                    ""
+                  ],
+                  [
+                    "7",
+                    {
+                      "de": "Radschab",
+                      "bs": "Redžeb"
+                    },
+                    {
+                      "de": "Ragha’ib-Nacht, Mi’radsch (27.)",
+                      "bs": "Lejletur-regaib, Mi’radž (27.)"
+                    }
+                  ],
+                  [
+                    "8",
+                    {
+                      "de": "Scha’ban",
+                      "bs": "Ša’ban"
+                    },
+                    {
+                      "de": "Bara’a-Nacht (15.)",
+                      "bs": "Lejletul-berat (15.)"
+                    }
+                  ],
+                  [
+                    "9",
+                    {
+                      "de": "Ramadan",
+                      "bs": "Ramazan"
+                    },
+                    {
+                      "de": "Fasten, Lailat al-Qadr",
+                      "bs": "post, Lejletul-kadr"
+                    }
+                  ],
+                  [
+                    "10",
+                    {
+                      "de": "Schawwal",
+                      "bs": "Ševval"
+                    },
+                    {
+                      "de": "Ramadanfest (1.–3.)",
+                      "bs": "Ramazanski bajram (1.–3.)"
+                    }
+                  ],
+                  [
+                    "11",
+                    {
+                      "de": "Dhul-Qa’da",
+                      "bs": "Zul-ka’de"
+                    },
+                    ""
+                  ],
+                  [
+                    "12",
+                    {
+                      "de": "Dhul-Hiddscha",
+                      "bs": "Zul-hidždže"
+                    },
+                    {
+                      "de": "Hadsch, ’Arafa (9.), Opferfest (10.–13.)",
+                      "bs": "hadž, Arefat (9.), Kurban-bajram (10.–13.)"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_e2ec19be5d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_2341a38d53",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Ein Mondjahr hat nur **354 oder 355 Tage** – etwa 11 Tage weniger als ein Sonnenjahr. Deshalb beginnt der Ramadan jedes Jahr ungefähr 11 Tage früher und wandert durch alle Jahreszeiten.",
+                "bs": "Lunarna godina ima samo **354 ili 355 dana** – oko 11 dana manje od sunčeve. Zato ramazan svake godine počinje oko 11 dana ranije i prolazi kroz sva godišnja doba."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_5f10792c92",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Im islamischen Kalender beginnt der Tag mit dem **Sonnenuntergang**. Die Nacht kommt also vor dem Tag – deshalb beginnt z. B. das Fest-Gefühl schon am Abend davor!",
+                "bs": "U islamskom kalendaru dan počinje **zalaskom sunca**. Noć dolazi prije dana – zato npr. bajramsko raspoloženje počinje već večer prije!"
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}

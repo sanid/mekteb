@@ -1,0 +1,39 @@
+{
+  "id": "maun",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Sure al-Ma’un",
+    "bs": "Sura El-Ma’un"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7c8eccc43f",
+        "type": "lead",
+        "lead": {
+          "de": "Diese Sure zeigt, dass Glaube und gutes Benehmen zusammengehören. Wer betet, aber Waisen und Arme vergisst, hat den Sinn des Gebets nicht verstanden.",
+          "bs": "Ova sura pokazuje da iman i lijepo ponašanje idu zajedno. Ko klanja, a zaboravlja siročad i siromahe, nije razumio smisao namaza."
+        }
+      },
+      {
+        "id": "b_7841e6ea40",
+        "type": "surah",
+        "surah": "107"
+      },
+      {
+        "id": "b_9d96291de3",
+        "type": "box",
+        "box": "remember",
+        "title": {
+          "de": "Was ist „Ma’un“?",
+          "bs": "Šta je „ma’un“?"
+        },
+        "text": {
+          "de": "Kleine Hilfen im Alltag: dem Nachbarn Salz, einen Topf oder Werkzeug leihen. Selbst diese kleinen Dinge sind wichtig!",
+          "bs": "Sitne pomoći u svakodnevici: posuditi komšiji so, lonac ili alat. I te sitnice su važne!"
+        }
+      }
+    ]
+  ]
+}

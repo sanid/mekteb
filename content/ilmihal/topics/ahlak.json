@@ -1,0 +1,178 @@
+{
+  "id": "ahlak",
+  "level": 1,
+  "icon": "heart",
+  "title": {
+    "de": "Was ist Ahlaq?",
+    "bs": "Šta je ahlak?"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_b8b6a1e235",
+        "type": "lead",
+        "lead": {
+          "de": "**Ahlaq** (ahlak) bedeutet Charakter und gutes Benehmen. Der Prophet ﷺ sagte: „Ich wurde gesandt, um den edlen Charakter zu vervollkommnen.“ (Ahmad) Ein guter Muslim ist also nicht nur fromm, sondern auch freundlich, ehrlich und hilfsbereit.",
+          "bs": "**Ahlak** znači narav i lijepo ponašanje. Poslanik ﷺ je rekao: „Poslan sam da upotpunim plemenite osobine.“ (Ahmed) Dobar musliman, dakle, nije samo pobožan, nego i ljubazan, iskren i spreman pomoći."
+        }
+      },
+      {
+        "id": "b_08ff783951",
+        "type": "table",
+        "table": {
+          "head": [
+            {
+              "de": "Schöne Eigenschaften",
+              "bs": "Lijepe osobine"
+            },
+            {
+              "de": "Hässliche Eigenschaften",
+              "bs": "Ružne osobine"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "de": "**Ehrlichkeit** (Sidq) – immer die Wahrheit sagen",
+                "bs": "**Iskrenost** (sidk) – uvijek govoriti istinu"
+              },
+              {
+                "de": "**Lügen** – der Prophet ﷺ nannte es ein Zeichen der Heuchelei",
+                "bs": "**Laž** – Poslanik ﷺ ju je nazvao znakom licemjerstva"
+              }
+            ],
+            [
+              {
+                "de": "**Bescheidenheit** – sich nicht über andere stellen",
+                "bs": "**Skromnost** – ne uzdizati se iznad drugih"
+              },
+              {
+                "de": "**Hochmut** (Kibr) – die Sünde des Iblis",
+                "bs": "**Oholost** (kibr) – Iblisov grijeh"
+              }
+            ],
+            [
+              {
+                "de": "**Geduld** (Sabr) – ruhig bleiben, wenn es schwer ist",
+                "bs": "**Strpljivost** (sabur) – ostati smiren kad je teško"
+              },
+              {
+                "de": "**Zorn** – schnell wütend werden und schreien",
+                "bs": "**Srdžba** – brzo se naljutiti i vikati"
+              }
+            ],
+            [
+              {
+                "de": "**Großzügigkeit** – gerne teilen",
+                "bs": "**Darežljivost** – rado dijeliti"
+              },
+              {
+                "de": "**Geiz** – nichts abgeben wollen",
+                "bs": "**Škrtost** – ne htjeti ništa dati"
+              }
+            ],
+            [
+              {
+                "de": "**Vertrauenswürdigkeit** (Amana) – Versprechen halten",
+                "bs": "**Povjerljivost** (emanet) – držati obećanje"
+              },
+              {
+                "de": "**Verrat** – Versprechen brechen, Geheimnisse verraten",
+                "bs": "**Izdaja** – kršiti obećanje, odavati tajne"
+              }
+            ],
+            [
+              {
+                "de": "**Dankbarkeit** (Schukr) – Allah und Menschen danken",
+                "bs": "**Zahvalnost** (šukur) – zahvaljivati Allahu i ljudima"
+              },
+              {
+                "de": "**Undankbarkeit** – nur klagen",
+                "bs": "**Nezahvalnost** – samo se žaliti"
+              }
+            ],
+            [
+              {
+                "de": "**Vergeben** – anderen ihre Fehler verzeihen",
+                "bs": "**Praštanje** – opraštati drugima greške"
+              },
+              {
+                "de": "**Neid** (Hasad) – anderen ihr Glück nicht gönnen",
+                "bs": "**Zavist** (hased) – ne željeti drugima dobro"
+              }
+            ],
+            [
+              {
+                "de": "**Schamhaftigkeit** (Haja) – sich anständig verhalten",
+                "bs": "**Stidljivost** (haja) – pristojno se ponašati"
+              },
+              {
+                "de": "**Spott** – andere auslachen und beleidigen",
+                "bs": "**Ismijavanje** – rugati se drugima i vrijeđati"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_0e993c3fe0",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_aa120cc60e",
+              "type": "box",
+              "box": "hadith",
+              "text": {
+                "de": "„Die Schamhaftigkeit (Haja) ist ein Teil des Glaubens.“",
+                "bs": "„Stid (haja) je dio imana.“"
+              },
+              "src": {
+                "de": "Buchari und Muslim",
+                "bs": "Buhari i Muslim"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_27c2be56f5",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Wähle diese Woche eine schöne Eigenschaft und übe sie jeden Tag. Erzähle am Freitag deiner Familie, wie es war!",
+                "bs": "Odaberi ove sedmice jednu lijepu osobinu i vježbaj je svaki dan. U petak ispričaj porodici kako je bilo!"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_76a83b2fde",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Welche Sünde beging Iblis?",
+              "bs": "Koji grijeh je počinio Iblis?"
+            },
+            "a": [
+              {
+                "de": "Hochmut",
+                "bs": "Oholost"
+              },
+              {
+                "de": "Geiz",
+                "bs": "Škrtost"
+              },
+              {
+                "de": "Faulheit",
+                "bs": "Lijenost"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

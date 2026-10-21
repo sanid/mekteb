@@ -1,0 +1,197 @@
+{
+  "id": "ahiret",
+  "level": 2,
+  "icon": "scale",
+  "title": {
+    "de": "Der Glaube an den Jüngsten Tag",
+    "bs": "Vjerovanje u Sudnji dan"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_115310523f",
+        "type": "lead",
+        "lead": {
+          "de": "Dieses Leben ist wie eine Reise. Nach dem Tod beginnt das ewige Leben, das **Jenseits** (Achira / ahiret). Dort sieht jeder Mensch, was er getan hat – auch das kleinste Gute.",
+          "bs": "Ovaj život je kao putovanje. Poslije smrti počinje vječni život, **ahiret**. Tamo će svaki čovjek vidjeti šta je radio – čak i najmanje dobro."
+        }
+      },
+      {
+        "id": "b_0166d8a422",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "Tod",
+              "bs": "Smrt"
+            },
+            "text": {
+              "de": "Jedes Lebewesen stirbt, wenn seine Zeit gekommen ist.",
+              "bs": "Svako živo biće umire kad mu dođe vrijeme."
+            }
+          },
+          {
+            "title": {
+              "de": "Barzach – das Grab",
+              "bs": "Berzah – kabur"
+            },
+            "text": {
+              "de": "Die Zeit im Grab bis zum Jüngsten Tag. Munkar und Nakir stellen Fragen.",
+              "bs": "Vrijeme u kaburu do Sudnjeg dana. Munkir i Nekir postavljaju pitanja."
+            }
+          },
+          {
+            "title": {
+              "de": "Auferstehung",
+              "bs": "Proživljenje"
+            },
+            "text": {
+              "de": "Israfil bläst in das Horn. Alle Menschen werden wieder lebendig.",
+              "bs": "Israfil puhne u sur. Svi ljudi ponovo ožive."
+            }
+          },
+          {
+            "title": {
+              "de": "Versammlung",
+              "bs": "Mahšer"
+            },
+            "text": {
+              "de": "Alle stehen vor Allah. Jeder erhält sein Buch der Taten.",
+              "bs": "Svi stoje pred Allahom. Svako dobije knjigu svojih djela."
+            }
+          },
+          {
+            "title": {
+              "de": "Waage (Mizan)",
+              "bs": "Mizan – vaga"
+            },
+            "text": {
+              "de": "Gute und schlechte Taten werden gewogen.",
+              "bs": "Dobra i loša djela se vagaju."
+            }
+          },
+          {
+            "title": {
+              "de": "Sirat-Brücke",
+              "bs": "Most Sirat"
+            },
+            "text": {
+              "de": "Eine Brücke über die Hölle. Die Gläubigen gehen sicher hinüber.",
+              "bs": "Most preko Džehennema. Vjernici sigurno prelaze."
+            }
+          },
+          {
+            "title": {
+              "de": "Paradies (Dschanna)",
+              "bs": "Džennet"
+            },
+            "text": {
+              "de": "Ewige Freude, schöner, als man es sich vorstellen kann.",
+              "bs": "Vječna radost, ljepša nego što se može zamisliti."
+            }
+          },
+          {
+            "title": {
+              "de": "Hölle (Dschahannam)",
+              "bs": "Džehennem"
+            },
+            "text": {
+              "de": "Ort der Strafe für die, die nicht glaubten und Böses taten.",
+              "bs": "Mjesto kazne za one koji nisu vjerovali i činili su zlo."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_8e88e789ff",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_bae113ca9c",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "Wer auch nur das Gewicht eines Stäubchens an Gutem tut, wird es sehen, und wer auch nur das Gewicht eines Stäubchens an Bösem tut, wird es sehen.",
+                "bs": "Onaj ko bude uradio koliko trun dobra – vidjet će ga, a onaj ko bude uradio koliko trun zla – vidjet će ga."
+              },
+              "src": {
+                "de": "Sure az-Zalzala 99:7–8",
+                "bs": "Sura Ez-Zilzal 99:7–8"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_2bc27b0cbf",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Niemand außer Allah weiß, **wann** der Jüngste Tag kommt. Der Prophet ﷺ hat uns aber von Zeichen erzählt, die vorher geschehen werden.",
+                "bs": "Niko osim Allaha ne zna **kada** će nastupiti Sudnji dan. Poslanik ﷺ nam je ipak govorio o predznacima koji će se prije desiti."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ff156dca68",
+        "type": "box",
+        "box": "remember",
+        "text": {
+          "de": "Allah ist gerecht und barmherzig: Eine gute Tat wird mindestens **zehnfach** belohnt, eine schlechte nur einfach – und wer bereut, dem vergibt Allah.",
+          "bs": "Allah je pravedan i milostiv: dobro djelo se nagrađuje najmanje **deseterostruko**, a loše se bilježi samo jednom – a onome ko se pokaje Allah oprašta."
+        }
+      },
+      {
+        "id": "b_31f425e7fe",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie heißt die Brücke über die Hölle?",
+              "bs": "Kako se zove most preko Džehennema?"
+            },
+            "a": [
+              {
+                "de": "Mizan",
+                "bs": "Mizan"
+              },
+              {
+                "de": "Sirat",
+                "bs": "Sirat"
+              },
+              {
+                "de": "Barzach",
+                "bs": "Berzah"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wer weiß, wann der Jüngste Tag kommt?",
+              "bs": "Ko zna kada će biti Sudnji dan?"
+            },
+            "a": [
+              {
+                "de": "Nur Allah",
+                "bs": "Samo Allah"
+              },
+              {
+                "de": "Die Engel",
+                "bs": "Meleki"
+              },
+              {
+                "de": "Die Gelehrten",
+                "bs": "Učenjaci"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

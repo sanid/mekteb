@@ -1,0 +1,280 @@
+{
+  "id": "rekati",
+  "level": 1,
+  "icon": "calendar",
+  "title": {
+    "de": "Wie viele Rak’a hat jedes Gebet?",
+    "bs": "Koliko rekata ima koji namaz?"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_4b7d6f4e51",
+        "type": "lead",
+        "lead": {
+          "de": "Jedes Gebet besteht aus Einheiten, die man **Rak’a** (rekat) nennt. Eine Rak’a ist: Stehen, Ruku’ und zwei Niederwerfungen. Zu jedem Pflichtgebet gibt es Sunna-Gebete davor oder danach.",
+          "bs": "Svaki namaz se sastoji od jedinica koje se zovu **rekati**. Jedan rekat je: stajanje, ruku i dvije sedžde. Uz svaki farz postoje sunneti prije ili poslije."
+        }
+      },
+      {
+        "id": "b_ef80712ad7",
+        "type": "table",
+        "table": {
+          "cls": "center rekati",
+          "head": [
+            {
+              "de": "Gebet",
+              "bs": "Namaz"
+            },
+            {
+              "de": "Sunna davor",
+              "bs": "Sunnet prije"
+            },
+            {
+              "de": "**Fard**",
+              "bs": "**Farz**"
+            },
+            {
+              "de": "Sunna danach",
+              "bs": "Sunnet poslije"
+            },
+            {
+              "de": "Witr",
+              "bs": "Vitr"
+            },
+            {
+              "de": "Gesamt",
+              "bs": "Ukupno"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "de": "Fadschr (Sabah)",
+                "bs": "Sabah"
+              },
+              "2",
+              "**2**",
+              "–",
+              "–",
+              "4"
+            ],
+            [
+              {
+                "de": "Dhuhr (Podne)",
+                "bs": "Podne"
+              },
+              "4",
+              "**4**",
+              "2",
+              "–",
+              "10"
+            ],
+            [
+              {
+                "de": "Asr (Ikindija)",
+                "bs": "Ikindija"
+              },
+              "4 *",
+              "**4**",
+              "–",
+              "–",
+              "8"
+            ],
+            [
+              {
+                "de": "Maghrib (Akšam)",
+                "bs": "Akšam"
+              },
+              "–",
+              "**3**",
+              "2",
+              "–",
+              "5"
+            ],
+            [
+              {
+                "de": "Ischa (Jacija)",
+                "bs": "Jacija"
+              },
+              "4 *",
+              "**4**",
+              "2",
+              "3",
+              "13"
+            ],
+            [
+              {
+                "de": "Dschum’a (Freitag, statt Dhuhr)",
+                "bs": "Džuma (petkom, umjesto podne)"
+              },
+              "4",
+              "**2**",
+              "4",
+              "–",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_2bd88248bc",
+        "type": "p",
+        "p": {
+          "de": "* Diese Sunna nennt man **ghair mu’akkada** (gajri-muekkede): Der Prophet ﷺ betete sie oft, aber nicht immer. Die anderen sind **mu’akkada** (muekkede) – er ließ sie fast nie aus.",
+          "bs": "* Ovi sunneti su **gajri-muekkede**: Poslanik ﷺ ih je često klanjao, ali ne uvijek. Ostali su **muekkede** – skoro ih nikad nije izostavljao."
+        }
+      },
+      {
+        "id": "b_2b64bb785e",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_b7035fffc8",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "17",
+                    "bs": "17"
+                  },
+                  "text": {
+                    "de": "Rak’a Fard am Tag",
+                    "bs": "rekata farza dnevno"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "3",
+                    "bs": "3"
+                  },
+                  "text": {
+                    "de": "Rak’a Witr (Wadschib)",
+                    "bs": "rekata vitra (vadžib)"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "12",
+                    "bs": "12"
+                  },
+                  "text": {
+                    "de": "Rak’a Sunna mu’akkada",
+                    "bs": "rekata muekkede sunneta"
+                  }
+                }
+              ],
+              "cols": 3,
+              "compact": true
+            },
+            {
+              "id": "b_b71bc3a3b9",
+              "type": "box",
+              "box": "hadith",
+              "text": {
+                "de": "„Wer täglich zwölf Rak’a (Sunna) betet, dem baut Allah ein Haus im Paradies.“",
+                "bs": "„Ko klanja svaki dan dvanaest rekata (sunneta), Allah će mu sagraditi kuću u Džennetu.“"
+              },
+              "src": {
+                "de": "Muslim",
+                "bs": "Muslim"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_2dcb36c533",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Arten von Gebeten",
+                "bs": "Vrste namaza"
+              },
+              "list": [
+                {
+                  "de": "**Fard** – die 5 täglichen Gebete, Dschum’a, Totengebet (Gemeinschaftspflicht)",
+                  "bs": "**Farz** – 5 dnevnih namaza, džuma, dženaza (farz-kifaje)"
+                },
+                {
+                  "de": "**Wadschib** – Witr, Festgebete",
+                  "bs": "**Vadžib** – vitr, bajram-namazi"
+                },
+                {
+                  "de": "**Sunna** – vor und nach den Fard, Tarawih",
+                  "bs": "**Sunnet** – prije i poslije farzova, teravija"
+                },
+                {
+                  "de": "**Nafila** – freiwillige Gebete, z. B. Duha, Tahadschud",
+                  "bs": "**Nafila** – dobrovoljni namazi, npr. duha, tehedždžud"
+                }
+              ],
+              "style": "dot"
+            },
+            {
+              "id": "b_2b0c13aa44",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Ein Gebet verpasst?",
+                "bs": "Propustio namaz?"
+              },
+              "text": {
+                "de": "Ein verpasstes Pflichtgebet muss man nachholen – das nennt man **Qada** (kaza).",
+                "bs": "Propušteni farz mora se naklanjati – to se zove **kaza**."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_a1a74ae3b2",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Rak’a Fard hat das Maghrib-Gebet?",
+              "bs": "Koliko rekata farza ima akšam?"
+            },
+            "a": [
+              {
+                "de": "2",
+                "bs": "2"
+              },
+              {
+                "de": "3",
+                "bs": "3"
+              },
+              {
+                "de": "4",
+                "bs": "4"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wie viele Rak’a Fard betet man am Tag?",
+              "bs": "Koliko rekata farza se klanja dnevno?"
+            },
+            "a": [
+              {
+                "de": "17",
+                "bs": "17"
+              },
+              {
+                "de": "20",
+                "bs": "20"
+              },
+              {
+                "de": "12",
+                "bs": "12"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

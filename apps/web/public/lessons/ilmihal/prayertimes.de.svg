@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" >
+      <defs><linearGradient id="skyg" x1="0" x2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".25" stop-color="#cfeaff"/><stop offset=".7" stop-color="#cfeaff"/><stop offset=".82" stop-color="#ffb38a"/><stop offset="1" stop-color="#3a4b80"/></linearGradient></defs>
+      <rect x="0" y="0" width="600" height="210" rx="18" fill="url(#skyg)"/>
+      <path d="M40 200 Q250 -90 470 200" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 8"/>
+      <g fill="#fff"><circle cx="540" cy="40" r="2.5"/><circle cx="570" cy="70" r="2.5"/><circle cx="515" cy="80" r="2.5"/><circle cx="580" cy="150" r="2.5"/></g>
+      <path d="M548 92a16 16 0 100 30 20 20 0 010-30z" fill="#e9b949" transform="translate(10 -60)"/>
+      <rect x="0" y="196" width="600" height="54" rx="0" fill="#2f9e5a"/><rect x="0" y="236" width="600" height="14" fill="#27894d"/>
+      
+        <circle cx="70" cy="196" r="15" fill="#e9b949" stroke="#fff" stroke-width="4"/>
+        <text x="70" y="201" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>
+        <text x="70" y="225" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#fff">Fadschr</text>
+        <text x="70" y="242" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#e7ffe9">Morgendämmerung</text>
+        <circle cx="250" cy="52" r="20" fill="#e9b949" stroke="#fff" stroke-width="4"/>
+        <text x="250" y="57" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">2</text>
+        <text x="250" y="90" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#27365f">Dhuhr</text>
+        <text x="250" y="106" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#2b2a3a">Mittag</text>
+        <circle cx="380" cy="104" r="15" fill="#e9b949" stroke="#fff" stroke-width="4"/>
+        <text x="380" y="109" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">3</text>
+        <text x="380" y="142" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#27365f">Asr</text>
+        <text x="380" y="158" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#2b2a3a">Nachmittag</text>
+        <circle cx="452" cy="196" r="15" fill="#e9b949" stroke="#fff" stroke-width="4"/>
+        <text x="452" y="201" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">4</text>
+        <text x="452" y="225" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#fff">Maghrib</text>
+        <text x="452" y="242" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#e7ffe9">Sonnenuntergang</text>
+        <circle cx="520" cy="120" r="15" fill="#27365f" stroke="#fff" stroke-width="4"/>
+        <text x="520" y="125" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">5</text>
+        <text x="520" y="158" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#27365f">Ischa</text>
+        <text x="520" y="174" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#2b2a3a">Nacht</text></svg>

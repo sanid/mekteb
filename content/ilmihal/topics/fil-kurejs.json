@@ -1,0 +1,23 @@
+{
+  "id": "fil-kurejs",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Suren al-Fil und Quraisch",
+    "bs": "Sure El-Fil i Kurejš"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_2b876ba2df",
+        "type": "surah",
+        "surah": "105"
+      },
+      {
+        "id": "b_f4d5045742",
+        "type": "surah",
+        "surah": "106"
+      }
+    ]
+  ]
+}

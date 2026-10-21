@@ -1,0 +1,173 @@
+{
+  "id": "halal",
+  "level": 2,
+  "icon": "plate",
+  "title": {
+    "de": "Halal und Haram",
+    "bs": "Halal i haram"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_3f66562d96",
+        "type": "lead",
+        "lead": {
+          "de": "**Halal** bedeutet „erlaubt“, **haram** bedeutet „verboten“. Allah hat uns fast alles erlaubt – nur wenige Dinge sind verboten, weil sie uns schaden. Das gilt für Essen und Trinken, aber auch für unser Verhalten.",
+          "bs": "**Halal** znači „dozvoljeno“, a **haram** „zabranjeno“. Allah nam je dozvolio skoro sve – zabranjeno je samo malo stvari, jer nam štete. To važi za jelo i piće, ali i za naše ponašanje."
+        }
+      },
+      {
+        "id": "b_666b372ef7",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_714ef2e6b2",
+              "type": "h",
+              "h": {
+                "de": "Verbotene Speisen und Getränke",
+                "bs": "Zabranjena hrana i piće"
+              },
+              "icon": "plate"
+            },
+            {
+              "id": "b_57d6cd2ebc",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Schweinefleisch und alles vom Schwein (auch Gelatine vom Schwein)",
+                  "bs": "svinjetina i sve od svinje (i svinjska želatina)"
+                },
+                {
+                  "de": "Alkohol und alles, was berauscht (auch Drogen)",
+                  "bs": "alkohol i sve što opija (i droga)"
+                },
+                {
+                  "de": "Blut",
+                  "bs": "krv"
+                },
+                {
+                  "de": "Verendete Tiere und Tiere, die nicht nach islamischer Art geschlachtet wurden",
+                  "bs": "strvina i životinje koje nisu zaklane na islamski način"
+                },
+                {
+                  "de": "Raubtiere und Raubvögel",
+                  "bs": "zvijeri i ptice grabljivice"
+                }
+              ],
+              "style": "dot"
+            },
+            {
+              "id": "b_5e1ce61daa",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Achte im Supermarkt auf Zutaten wie **Gelatine**, **Schweineschmalz** oder **Alkohol** und auf das Halal-Zeichen. Frag im Zweifel deine Eltern.",
+                "bs": "U prodavnici pazi na sastojke kao što su **želatina**, **svinjska mast** ili **alkohol** i na halal oznaku. Ako nisi siguran, pitaj roditelje."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_e8a0d4f478",
+              "type": "h",
+              "h": {
+                "de": "Verbotenes Verhalten",
+                "bs": "Zabranjeno ponašanje"
+              },
+              "icon": "warn"
+            },
+            {
+              "id": "b_90730c50e9",
+              "type": "list",
+              "list": [
+                {
+                  "de": "**Lügen** und **Betrügen**",
+                  "bs": "**laganje** i **varanje**"
+                },
+                {
+                  "de": "**Stehlen** – auch kleine Dinge",
+                  "bs": "**krađa** – i sitnih stvari"
+                },
+                {
+                  "de": "**Ghiba** (gibet): schlecht über jemanden reden, der nicht da ist",
+                  "bs": "**gibet**: ogovarati nekoga ko nije prisutan"
+                },
+                {
+                  "de": "**Namima**: Gerede weitertragen, um Streit zu säen",
+                  "bs": "**nemima**: prenositi riječi da bi se posvađali ljudi"
+                },
+                {
+                  "de": "**Fluchen**, Beleidigen und Auslachen",
+                  "bs": "**psovanje**, vrijeđanje i ismijavanje"
+                },
+                {
+                  "de": "**Glücksspiel**",
+                  "bs": "**kockanje**"
+                },
+                {
+                  "de": "Menschen und Tieren **Unrecht** tun",
+                  "bs": "činiti **nepravdu** ljudima i životinjama"
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_6cf5d3d3b3",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Das Erlaubte ist klar und das Verbotene ist klar, und dazwischen gibt es zweifelhafte Dinge, die viele Menschen nicht kennen. Wer sich vor dem Zweifelhaften hütet, schützt seine Religion und seine Ehre.“",
+          "bs": "„Halal je jasan i haram je jasan, a između njih su sumnjive stvari koje mnogi ljudi ne znaju. Ko se čuva sumnjivog, sačuvao je svoju vjeru i čast.“"
+        },
+        "src": {
+          "de": "Buchari und Muslim",
+          "bs": "Buhari i Muslim"
+        }
+      },
+      {
+        "id": "b_a15021656a",
+        "type": "box",
+        "box": "know",
+        "title": {
+          "de": "In der Not",
+          "bs": "U nuždi"
+        },
+        "text": {
+          "de": "Wer am Verhungern ist und nur Verbotenes findet, darf so viel davon essen, wie er zum Überleben braucht. Allah will es uns leicht machen.",
+          "bs": "Ko umire od gladi, a nađe samo zabranjeno, smije pojesti onoliko koliko mu treba da preživi. Allah nam želi olakšati."
+        }
+      },
+      {
+        "id": "b_25200a69eb",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was ist „Ghiba“?",
+              "bs": "Šta je „gibet“?"
+            },
+            "a": [
+              {
+                "de": "Über jemanden schlecht reden, der nicht da ist",
+                "bs": "Ogovarati nekoga ko nije prisutan"
+              },
+              {
+                "de": "Ein Gebet",
+                "bs": "Namaz"
+              },
+              {
+                "de": "Eine Speise",
+                "bs": "Jelo"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

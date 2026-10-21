@@ -1,0 +1,183 @@
+{
+  "id": "knjige",
+  "level": 1,
+  "icon": "scrolls",
+  "title": {
+    "de": "Der Glaube an die Bücher",
+    "bs": "Vjerovanje u Allahove knjige"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_cb2280e0dd",
+        "type": "lead",
+        "lead": {
+          "de": "Allah hat Seinen Propheten Bücher und Schriftblätter offenbart, damit die Menschen wissen, wie sie leben sollen. Wir glauben an alle Bücher, die Allah herabgesandt hat.",
+          "bs": "Allah je Svojim poslanicima objavio knjige i listove (suhufe) da bi ljudi znali kako trebaju živjeti. Mi vjerujemo u sve knjige koje je Allah objavio."
+        }
+      },
+      {
+        "id": "b_548aee36e2",
+        "type": "h",
+        "h": {
+          "de": "Die vier großen Bücher",
+          "bs": "Četiri velike knjige"
+        },
+        "icon": "book"
+      },
+      {
+        "id": "b_fca694e680",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "scrolls",
+            "title": {
+              "de": "Tora (Tevrat)",
+              "bs": "Tevrat"
+            },
+            "text": {
+              "de": "offenbart an den Propheten **Musa** (Mose) a.s.",
+              "bs": "objavljen poslaniku **Musau** a.s."
+            }
+          },
+          {
+            "icon": "scrolls",
+            "title": {
+              "de": "Psalmen (Zebur)",
+              "bs": "Zebur"
+            },
+            "text": {
+              "de": "offenbart an den Propheten **Dawud** (David) a.s.",
+              "bs": "objavljen poslaniku **Davudu** a.s."
+            }
+          },
+          {
+            "icon": "scrolls",
+            "title": {
+              "de": "Evangelium (Indžil)",
+              "bs": "Indžil"
+            },
+            "text": {
+              "de": "offenbart an den Propheten **’Isa** (Jesus) a.s.",
+              "bs": "objavljen poslaniku **Isau** a.s."
+            }
+          },
+          {
+            "icon": "book",
+            "title": {
+              "de": "Koran (Kur’an)",
+              "bs": "Kur’an"
+            },
+            "text": {
+              "de": "offenbart an den letzten Propheten **Muhammad** ﷺ",
+              "bs": "objavljen posljednjem poslaniku **Muhammedu** ﷺ"
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_b054a1c900",
+        "type": "p",
+        "p": {
+          "de": "Außerdem erhielten einige Propheten **Schriftblätter** (Suhuf), zum Beispiel Adam, Schith (Šit), Idris und Ibrahim a.s.",
+          "bs": "Osim toga neki poslanici su primili **listove** (suhufe), npr. Adem, Šit, Idris i Ibrahim a.s."
+        }
+      },
+      {
+        "id": "b_dcf4c50d28",
+        "type": "h",
+        "h": {
+          "de": "Was ist das Besondere am Koran?",
+          "bs": "Šta je posebno kod Kur’ana?"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_ec81926c9c",
+        "type": "list",
+        "list": [
+          {
+            "de": "Er ist das **letzte** Buch Allahs und gilt für alle Menschen bis zum Jüngsten Tag.",
+            "bs": "On je **posljednja** Allahova knjiga i važi za sve ljude do Sudnjeg dana."
+          },
+          {
+            "de": "Allah selbst **schützt** ihn: Seit über 1400 Jahren wurde kein einziger Buchstabe verändert.",
+            "bs": "Allah ga sam **čuva**: već više od 1400 godina nije promijenjeno nijedno slovo."
+          },
+          {
+            "de": "Er bestätigt die früheren Bücher. Diese wurden im Laufe der Zeit von Menschen verändert oder sind verloren gegangen.",
+            "bs": "On potvrđuje ranije knjige. One su vremenom bile izmijenjene od ljudi ili su izgubljene."
+          },
+          {
+            "de": "Millionen Kinder und Erwachsene kennen ihn ganz **auswendig** – man nennt sie **Hafiz**.",
+            "bs": "Milioni djece i odraslih znaju ga cijelog **napamet** – zovu se **hafizi**."
+          }
+        ],
+        "style": "check"
+      },
+      {
+        "id": "b_7e43610421",
+        "type": "box",
+        "box": "ayah",
+        "ar": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+        "text": {
+          "de": "Gewiss, Wir haben die Ermahnung (den Koran) offenbart, und Wir werden sie gewiss bewahren.",
+          "bs": "Mi, uistinu, Kur’an objavljujemo i zaista ćemo Mi nad njim bdjeti."
+        },
+        "src": {
+          "de": "Sure al-Hidschr 15:9",
+          "bs": "Sura El-Hidžr 15:9"
+        }
+      },
+      {
+        "id": "b_0e39a62dcc",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Welches Buch erhielt der Prophet Musa a.s.?",
+              "bs": "Koju knjigu je primio poslanik Musa a.s.?"
+            },
+            "a": [
+              {
+                "de": "Zebur",
+                "bs": "Zebur"
+              },
+              {
+                "de": "Tora (Tevrat)",
+                "bs": "Tevrat"
+              },
+              {
+                "de": "Indžil",
+                "bs": "Indžil"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wer schützt den Koran vor Veränderung?",
+              "bs": "Ko čuva Kur’an od promjena?"
+            },
+            "a": [
+              {
+                "de": "Allah",
+                "bs": "Allah"
+              },
+              {
+                "de": "Die Könige",
+                "bs": "Kraljevi"
+              },
+              {
+                "de": "Niemand",
+                "bs": "Niko"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

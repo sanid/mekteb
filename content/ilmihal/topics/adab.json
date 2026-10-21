@@ -1,0 +1,178 @@
+{
+  "id": "adab",
+  "level": 1,
+  "icon": "star",
+  "title": {
+    "de": "Gutes Benehmen im Alltag",
+    "bs": "Lijepo ponašanje u svakodnevici"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_853e9f1a75",
+        "type": "lead",
+        "lead": {
+          "de": "Der Prophet ﷺ hat uns für fast alles im Alltag schöne Sitten (Adab) gezeigt. Wer sie befolgt, wird für ganz normale Dinge belohnt!",
+          "bs": "Poslanik ﷺ nam je za skoro sve u svakodnevici pokazao lijepe običaje (adab). Ko ih slijedi, nagrađen je za sasvim obične stvari!"
+        }
+      },
+      {
+        "id": "b_c0802f2ed4",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "people",
+            "title": {
+              "de": "Salam",
+              "bs": "Selam"
+            },
+            "text": {
+              "de": "Der Jüngere grüßt den Älteren, der Gehende den Sitzenden, die Wenigen die Vielen. Den Salam zu erwidern ist Pflicht.",
+              "bs": "Mlađi nazove selam starijem, onaj ko hoda onome ko sjedi, manji broj većem. Odgovoriti na selam je obaveza."
+            }
+          },
+          {
+            "icon": "plate",
+            "title": {
+              "de": "Essen",
+              "bs": "Jelo"
+            },
+            "text": {
+              "de": "„Bismillah“ sagen, mit der **rechten** Hand essen, von dem, was vor dir liegt. Essen nie schlecht machen. Danach „Al-hamdu lillah“.",
+              "bs": "Reći „Bismillah“, jesti **desnom** rukom, ono što je ispred tebe. Nikad ne kuditi hranu. Poslije „Elhamdulillah“."
+            }
+          },
+          {
+            "icon": "drop",
+            "title": {
+              "de": "Trinken",
+              "bs": "Piće"
+            },
+            "text": {
+              "de": "Im Sitzen trinken, in drei Schlucken, nicht in das Glas atmen.",
+              "bs": "Piti sjedeći, u tri gutljaja, ne puhati u čašu."
+            }
+          },
+          {
+            "icon": "moon",
+            "title": {
+              "de": "Schlafen",
+              "bs": "Spavanje"
+            },
+            "text": {
+              "de": "Mit Wudu schlafen gehen, auf der rechten Seite liegen, Ajat al-Kursi und die drei Schutzsuren lesen.",
+              "bs": "Lijegati s abdestom, na desnu stranu, proučiti Ajetul-kursiju i tri zaštitne sure."
+            }
+          },
+          {
+            "icon": "shield",
+            "title": {
+              "de": "Anziehen",
+              "bs": "Oblačenje"
+            },
+            "text": {
+              "de": "Mit der rechten Seite beginnen, beim Ausziehen mit der linken. Saubere, anständige Kleidung tragen.",
+              "bs": "Početi desnom stranom, a skidati lijevom. Nositi čistu i pristojnu odjeću."
+            }
+          },
+          {
+            "icon": "heart",
+            "title": {
+              "de": "Niesen & Gähnen",
+              "bs": "Kihanje i zijevanje"
+            },
+            "text": {
+              "de": "Nach dem Niesen „Al-hamdu lillah“; wer es hört: „Jarhamukallah“. Beim Gähnen die Hand vor den Mund.",
+              "bs": "Nakon kihanja „Elhamdulillah“; ko čuje: „Jerhamukallah“. Kad zijevaš, stavi ruku na usta."
+            }
+          },
+          {
+            "icon": "family",
+            "title": {
+              "de": "Ins Haus kommen",
+              "bs": "Ulazak u kuću"
+            },
+            "text": {
+              "de": "Salam sagen, mit rechts eintreten. Bei anderen höchstens 3× klopfen und um Erlaubnis bitten.",
+              "bs": "Nazvati selam, ući desnom nogom. Kod drugih kucati najviše 3 puta i tražiti dozvolu."
+            }
+          },
+          {
+            "icon": "hands",
+            "title": {
+              "de": "Kranke besuchen",
+              "bs": "Posjeta bolesniku"
+            },
+            "text": {
+              "de": "Kranke besuchen, für sie Du’a machen und nicht zu lange bleiben.",
+              "bs": "Posjećivati bolesne, činiti im dovu i ne zadržavati se predugo."
+            }
+          },
+          {
+            "icon": "bulb",
+            "title": {
+              "de": "Sprechen",
+              "bs": "Govor"
+            },
+            "text": {
+              "de": "Freundlich und nicht zu laut sprechen, anderen nicht ins Wort fallen, nicht fluchen.",
+              "bs": "Govoriti lijepo i ne preglasno, ne prekidati druge, ne psovati."
+            }
+          }
+        ],
+        "cols": 3,
+        "compact": true
+      },
+      {
+        "id": "b_cf72ed69b2",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_2003b82f48",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Vergessen, „Bismillah“ zu sagen?",
+                  "bs": "Zaboravio „Bismillah“?"
+                },
+                "ar": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+                "tr": {
+                  "de": "Bismillahi awwalahu wa achirah.",
+                  "bs": "Bismillahi evvelehu ve ahirehu."
+                },
+                "mean": {
+                  "de": "Im Namen Allahs am Anfang und am Ende.",
+                  "bs": "U ime Allaha na početku i na kraju."
+                }
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_c74de2bfe1",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Nach dem Essen",
+                  "bs": "Poslije jela"
+                },
+                "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+                "tr": {
+                  "de": "Al-hamdu lillahil-ladhi at’amana wa saqana wa dscha’alana muslimin.",
+                  "bs": "Elhamdu lillahillezi et’amena ve sekana ve dže’alena muslimin."
+                },
+                "mean": {
+                  "de": "Lob sei Allah, der uns zu essen und zu trinken gab und uns zu Muslimen machte.",
+                  "bs": "Hvala Allahu Koji nas je nahranio, napojio i učinio muslimanima."
+                }
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}

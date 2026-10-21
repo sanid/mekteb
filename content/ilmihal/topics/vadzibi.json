@@ -1,0 +1,181 @@
+{
+  "id": "vadzibi",
+  "level": 2,
+  "icon": "star",
+  "title": {
+    "de": "Wadschib, Sunna und was das Gebet ungültig macht",
+    "bs": "Vadžibi, sunneti i šta kvari namaz"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_27b3397444",
+        "type": "lead",
+        "lead": {
+          "de": "Neben den Fard gibt es im Gebet weitere Teile. Wer sie kennt, betet schöner und richtiger.",
+          "bs": "Osim farzova, u namazu ima još dijelova. Ko ih poznaje, klanja ljepše i ispravnije."
+        }
+      },
+      {
+        "id": "b_9810321dbf",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_39d46a7a7c",
+              "type": "h",
+              "h": {
+                "de": "Wadschib (Vadžib)",
+                "bs": "Vadžibi namaza"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_650db29183",
+              "type": "list",
+              "list": [
+                {
+                  "de": "die **Fatiha** lesen: in den ersten zwei Rak’a des Fard und in jeder Rak’a von Sunna und Witr",
+                  "bs": "učiti **Fatihu**: u prva dva rekata farza i u svakom rekatu sunneta i vitra"
+                },
+                {
+                  "de": "nach der Fatiha eine **Sure** lesen: in den ersten zwei Rak’a des Fard und in allen Rak’a von Sunna und Witr",
+                  "bs": "nakon Fatihe učiti **suru**: u prva dva rekata farza i u svim rekatima sunneta i vitra"
+                },
+                {
+                  "de": "in Ruku’ und Sudschud **ruhig** werden",
+                  "bs": "**smiriti se** na rukuu i sedždi"
+                },
+                {
+                  "de": "das **erste Sitzen** bei Gebeten mit 3 oder 4 Rak’a",
+                  "bs": "**prvo sjedenje** u namazima od 3 ili 4 rekata"
+                },
+                {
+                  "de": "das **Taschahhud** (Ettehijjatu) in jedem Sitzen",
+                  "bs": "učiti **Ettehijjatu** na svakom sjedenju"
+                },
+                {
+                  "de": "das Gebet mit dem **Salam** beenden",
+                  "bs": "završiti namaz **selamom**"
+                },
+                {
+                  "de": "den **Qunut** im Witr lesen",
+                  "bs": "učiti **kunut** u vitru"
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_7d52d32a7f",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Etwas vergessen?",
+                "bs": "Nešto zaboravio?"
+              },
+              "text": {
+                "de": "Wer aus Versehen ein Wadschib auslässt, macht am Ende zwei zusätzliche Niederwerfungen: die **Sadschda as-Sahw** (sehvi-sedžda). Wer ein Fard auslässt, muss das Gebet wiederholen.",
+                "bs": "Ko iz zaborava izostavi vadžib, na kraju učini dvije dodatne sedžde: **sehvi-sedždu**. Ko izostavi farz, mora ponoviti namaz."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_5a0a68fff4",
+              "type": "h",
+              "h": {
+                "de": "Sunna des Gebets",
+                "bs": "Sunneti namaza"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_9512f4eeba",
+              "type": "list",
+              "list": [
+                {
+                  "de": "beim Takbir die Hände heben",
+                  "bs": "podići ruke pri početnom tekbiru"
+                },
+                {
+                  "de": "die Hände binden (rechte über linke)",
+                  "bs": "vezati ruke (desnu preko lijeve)"
+                },
+                {
+                  "de": "Subhanaka, Euzu und Bismillah lesen",
+                  "bs": "proučiti Subhaneke, Euzu i Bismillu"
+                },
+                {
+                  "de": "nach der Fatiha leise „Amin“ sagen",
+                  "bs": "nakon Fatihe tiho reći „Amin“"
+                },
+                {
+                  "de": "„Allahu akbar“ bei jedem Positionswechsel",
+                  "bs": "„Allahu ekber“ pri svakom prijelazu"
+                },
+                {
+                  "de": "im Ruku’ und Sudschud je 3× lobpreisen",
+                  "bs": "na rukuu i sedždi po 3 puta tesbih"
+                },
+                {
+                  "de": "im letzten Sitzen Salawat und Du’a lesen",
+                  "bs": "na zadnjem sjedenju salavati i dova"
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_e5d6596163",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Das macht das Gebet ungültig",
+                "bs": "Ovo kvari namaz"
+              },
+              "list": [
+                {
+                  "de": "Sprechen, Essen oder Trinken",
+                  "bs": "govor, jelo ili piće"
+                },
+                {
+                  "de": "viele Bewegungen, die nicht zum Gebet gehören",
+                  "bs": "mnogo pokreta koji ne pripadaju namazu"
+                },
+                {
+                  "de": "sich mit der Brust von der Qibla abwenden",
+                  "bs": "okretanje prsima od kible"
+                },
+                {
+                  "de": "lautes Lachen",
+                  "bs": "glasan smijeh"
+                },
+                {
+                  "de": "den Wudu verlieren",
+                  "bs": "gubitak abdesta"
+                },
+                {
+                  "de": "ein Fard auslassen",
+                  "bs": "izostavljanje farza"
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_713239676f",
+        "type": "box",
+        "box": "tip",
+        "title": {
+          "de": "Makruh – lieber nicht!",
+          "bs": "Mekruh – bolje ne!"
+        },
+        "text": {
+          "de": "Mit Kleidung oder Haaren spielen, sich umschauen, ohne Grund die Augen schließen, beten, wenn man dringend auf die Toilette muss oder sehr hungrig ist.",
+          "bs": "Igrati se odjećom ili kosom, okretati se, bez razloga zatvarati oči, klanjati kad ti se jako ide u toalet ili kad si jako gladan."
+        }
+      }
+    ]
+  ]
+}

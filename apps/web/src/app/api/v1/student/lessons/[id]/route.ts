@@ -23,9 +23,12 @@ const querySchema = z.object({
 /**
  * One published lesson, with its localised body and downloadable resources.
  *
- * `body` is BlockNote JSON. Only four block types occur in practice
- * (paragraph, heading, bulletListItem, numberedListItem) with plain-text
- * content, so clients can render it natively rather than in a web view.
+ * `body` is BlockNote JSON with default block types only: paragraph (Arabic
+ * lines are right-aligned), heading, bullet/numbered/check list items, quote
+ * (coloured info boxes), toggleListItem (quiz answers in `children`), table,
+ * image (often an SVG under /lessons/ilmihal/) and audio. Inline content may
+ * carry bold/italic/textColor styles. Clients render it natively and skip
+ * types they do not know.
  */
 export async function GET(
   request: NextRequest,

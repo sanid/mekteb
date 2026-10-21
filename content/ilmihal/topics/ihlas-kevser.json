@@ -1,0 +1,23 @@
+{
+  "id": "ihlas-kevser",
+  "level": 1,
+  "icon": "book",
+  "title": {
+    "de": "Suren al-Ichlas und al-Kauthar",
+    "bs": "Sure El-Ihlas i El-Kevser"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_688307f322",
+        "type": "surah",
+        "surah": "112"
+      },
+      {
+        "id": "b_8128293d87",
+        "type": "surah",
+        "surah": "108"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" >
+      <rect x="0" y="0" width="300" height="220" rx="18" fill="#eef7ff"/>
+      <circle cx="110" cy="115" r="80" fill="#fff" stroke="#27365f" stroke-width="5"/>
+      <text x="110" y="59" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#2b2a3a">N</text><text x="172" y="121" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#2b2a3a">O</text><text x="110.00000000000001" y="183" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#2b2a3a">S</text><text x="48" y="121.00000000000001" text-anchor="middle" font-family="Nunito, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#2b2a3a">W</text>
+      <g transform="rotate(136 110 115)"><path d="M110 50l10 65-10 65-10-65z" fill="#c9cbd6"/><path d="M110 50l10 65h-20z" fill="#2f9e5a"/></g>
+      <circle cx="110" cy="115" r="6" fill="#27365f"/>
+      <g transform="translate(220 150)"><path d="M0 14l26-10 26 10v34l-26 10-26-10z" fill="#1f1f2b"/><path d="M0 22l26 10 26-10v6l-26 10-26-10z" fill="#e9b949"/></g>
+      <path d="M160 160 Q190 175 212 170" stroke="#2f9e5a" stroke-width="3" stroke-dasharray="5 5" fill="none"/></svg>

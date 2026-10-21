@@ -1,0 +1,330 @@
+{
+  "id": "muhammed",
+  "level": 1,
+  "icon": "messenger",
+  "title": {
+    "de": "Das Leben des Propheten ﷺ",
+    "bs": "Život Poslanika ﷺ"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_8e7294c9ce",
+        "type": "lead",
+        "lead": {
+          "de": "Muhammad ﷺ wurde in **Mekka** geboren, im „Jahr des Elefanten“. Er stammte aus dem Stamm Quraisch. Schon als Kind war er ehrlich, freundlich und hilfsbereit – die Menschen nannten ihn **al-Amin**, „der Vertrauenswürdige“.",
+          "bs": "Muhammed ﷺ je rođen u **Mekki**, u „Godini slona“. Potjecao je iz plemena Kurejš. Još kao dijete bio je iskren, ljubazan i spreman pomoći – ljudi su ga zvali **El-Emin**, „Povjerljivi“."
+        }
+      },
+      {
+        "id": "b_04961aceb0",
+        "type": "h",
+        "h": {
+          "de": "Die Zeit in Mekka",
+          "bs": "Period u Mekki"
+        },
+        "icon": "kaaba"
+      },
+      {
+        "id": "b_926f647389",
+        "type": "timeline",
+        "timeline": [
+          {
+            "y": "571",
+            "x": {
+              "de": "**Geburt** in Mekka, an einem Montag im Monat Rabi’ al-awwal. Sein Vater **’Abdullah** war schon vor seiner Geburt gestorben. Die Amme **Halima** zog ihn in der Wüste auf.",
+              "bs": "**Rođenje** u Mekki, u ponedjeljak, u mjesecu rebiul-evvelu. Njegov otac **Abdullah** umro je prije njegovog rođenja. Dojilja **Halima** odgajala ga je u pustinji."
+            }
+          },
+          {
+            "y": {
+              "de": "mit 6",
+              "bs": "sa 6"
+            },
+            "x": {
+              "de": "Seine Mutter **Amina** stirbt. Der Großvater **’Abd al-Muttalib** sorgt für ihn.",
+              "bs": "Umire njegova majka **Amina**. Brigu o njemu preuzima djed **Abdulmuttalib**."
+            }
+          },
+          {
+            "y": {
+              "de": "mit 8",
+              "bs": "sa 8"
+            },
+            "x": {
+              "de": "Der Großvater stirbt. Sein Onkel **Abu Talib** nimmt ihn auf. Er hütet Schafe und begleitet Handelsreisen.",
+              "bs": "Umire djed. Brine o njemu amidža **Ebu Talib**. Čuva ovce i ide s trgovačkim karavanama."
+            }
+          },
+          {
+            "y": {
+              "de": "mit 25",
+              "bs": "sa 25"
+            },
+            "x": {
+              "de": "Heirat mit **Chadidscha** r.a., einer klugen und edlen Kauffrau.",
+              "bs": "Ženi se **Hatidžom** r.a., pametnom i plemenitom trgovkinjom."
+            }
+          },
+          {
+            "y": {
+              "de": "mit 35",
+              "bs": "sa 35"
+            },
+            "x": {
+              "de": "Beim Neubau der Kaaba setzt er den **Schwarzen Stein** an seinen Platz und verhindert so einen Streit der Stämme.",
+              "bs": "Pri obnovi Kabe postavlja **Crni kamen** na njegovo mjesto i tako sprječava sukob plemena."
+            }
+          },
+          {
+            "y": "610",
+            "x": {
+              "de": "Mit 40 Jahren: **erste Offenbarung** in der Höhle Hira. Chadidscha ist die Erste, die an ihn glaubt.",
+              "bs": "U 40. godini: **prva objava** u pećini Hira. Hatidža prva vjeruje u njega."
+            }
+          },
+          {
+            "y": "613",
+            "x": {
+              "de": "Er ruft öffentlich zum Islam auf. Viele Mekkaner verspotten und verfolgen die Muslime.",
+              "bs": "Javno poziva u islam. Mnogi Mekkanci ismijavaju i progone muslimane."
+            }
+          },
+          {
+            "y": "615",
+            "x": {
+              "de": "Einige Muslime wandern nach **Abessinien** aus, wo ein gerechter christlicher König sie schützt.",
+              "bs": "Dio muslimana seli u **Abesiniju**, gdje ih štiti pravedni kršćanski kralj."
+            }
+          },
+          {
+            "y": "619",
+            "x": {
+              "de": "„Jahr der Trauer“: Chadidscha und Abu Talib sterben.",
+              "bs": "„Godina tuge“: umiru Hatidža i Ebu Talib."
+            }
+          },
+          {
+            "y": "621",
+            "x": {
+              "de": "**Isra’ und Mi’radsch**: die Nachtreise nach Jerusalem und die Himmelfahrt. Die **5 Gebete** werden Pflicht.",
+              "bs": "**Isra i Mi’radž**: noćno putovanje u Jerusalem i uzdignuće na nebesa. Propisano je **5 dnevnih namaza**."
+            }
+          }
+        ]
+      },
+      {
+        "id": "b_b3f61d3119",
+        "type": "box",
+        "box": "ayah",
+        "text": {
+          "de": "Und Wir haben dich nur als Barmherzigkeit für die Weltenbewohner gesandt.",
+          "bs": "A tebe smo samo kao milost svjetovima poslali."
+        },
+        "src": {
+          "de": "Sure al-Anbija’ 21:107",
+          "bs": "Sura El-Enbija 21:107"
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_c69525c36d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_620cf12c3a",
+              "type": "h",
+              "h": {
+                "de": "Die Hidschra – Auswanderung nach Medina",
+                "bs": "Hidžra – preseljenje u Medinu"
+              },
+              "icon": "route"
+            },
+            {
+              "id": "b_48b944160e",
+              "type": "p",
+              "p": {
+                "de": "Im Jahr **622** wanderte der Prophet ﷺ mit Abu Bakr r.a. nach **Medina** aus. Die Muslime dort (Ansar) nahmen die Auswanderer (Muhadschirun) wie Brüder auf. Mit diesem Jahr beginnt der **islamische Kalender**.",
+                "bs": "**622.** godine Poslanik ﷺ je s Ebu Bekrom r.a. preselio u **Medinu**. Tamošnji muslimani (ensarije) primili su muhadžire kao braću. Tom godinom počinje **islamski kalendar**."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_f903e3f121",
+              "type": "fig",
+              "fig": "hijramap"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_f24097f6bc",
+        "type": "h",
+        "h": {
+          "de": "Die Zeit in Medina",
+          "bs": "Period u Medini"
+        },
+        "icon": "mosque"
+      },
+      {
+        "id": "b_fc356ed676",
+        "type": "timeline",
+        "timeline": [
+          {
+            "y": "622",
+            "x": {
+              "de": "Bau der ersten Moscheen: **Quba** und die **Prophetenmoschee**.",
+              "bs": "Gradnja prvih džamija: **Kuba** i **Poslanikova džamija**."
+            }
+          },
+          {
+            "y": "624",
+            "x": {
+              "de": "Schlacht von **Badr**: Allah hilft den wenigen Muslimen. Fasten im Ramadan wird Pflicht (623/624).",
+              "bs": "Bitka na **Bedru**: Allah pomaže malobrojnim muslimanima. Propisan post ramazana (623/624)."
+            }
+          },
+          {
+            "y": "625–627",
+            "x": {
+              "de": "Schlachten von **Uhud** und am **Graben** (Chandaq).",
+              "bs": "Bitke na **Uhudu** i **Hendeku**."
+            }
+          },
+          {
+            "y": "628",
+            "x": {
+              "de": "Friedensvertrag von **Hudaibija**.",
+              "bs": "**Hudejbijski** mirovni ugovor."
+            }
+          },
+          {
+            "y": "630",
+            "x": {
+              "de": "**Befreiung Mekkas** ohne Blutvergießen. Der Prophet ﷺ vergibt seinen früheren Feinden. Die Kaaba wird von den Götzen gereinigt.",
+              "bs": "**Oslobođenje Mekke** bez krvoprolića. Poslanik ﷺ oprašta svojim bivšim neprijateljima. Kaba je očišćena od kipova."
+            }
+          },
+          {
+            "y": "632",
+            "x": {
+              "de": "**Abschiedspilgerfahrt** mit der berühmten Abschiedspredigt. Kurz danach stirbt der Prophet ﷺ mit **63 Jahren** in Medina, wo er begraben ist.",
+              "bs": "**Oprosni hadž** i čuvena oprosna hutba. Ubrzo nakon toga Poslanik ﷺ umire u **63. godini** u Medini, gdje je i ukopan."
+            }
+          }
+        ]
+      },
+      {
+        "id": "b_664a252805",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_463cefb7ac",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Sein wunderbarer Charakter",
+                "bs": "Njegov divni ahlak"
+              },
+              "list": [
+                {
+                  "de": "Er lächelte viel und grüßte als Erster.",
+                  "bs": "Mnogo se smiješio i prvi je nazivao selam."
+                },
+                {
+                  "de": "Er half zu Hause mit und flickte seine Kleidung selbst.",
+                  "bs": "Pomagao je u kući i sam krpio svoju odjeću."
+                },
+                {
+                  "de": "Er liebte Kinder, spielte mit ihnen und grüßte sie.",
+                  "bs": "Volio je djecu, igrao se s njima i nazivao im selam."
+                },
+                {
+                  "de": "Er war gütig zu Tieren und schlug niemals ein Kind.",
+                  "bs": "Bio je blag prema životinjama i nikad nije udario dijete."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_b46ac592f3",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "Und du bist wahrlich von großartiger Wesensart.",
+                "bs": "A ti si, zaista, najljepše ćudi."
+              },
+              "src": {
+                "de": "Sure al-Qalam 68:4",
+                "bs": "Sura El-Kalem 68:4"
+              }
+            },
+            {
+              "id": "b_e9c7f74099",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Wenn du seinen Namen hörst, sag: „Sallallahu ’alaihi wa sallam.“",
+                "bs": "Kad čuješ njegovo ime, reci: „Sallallahu alejhi ve sellem.“"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_d20d4d8afb",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie nannten die Mekkaner den jungen Muhammad?",
+              "bs": "Kako su Mekkanci zvali mladog Muhammeda?"
+            },
+            "a": [
+              {
+                "de": "al-Amin – der Vertrauenswürdige",
+                "bs": "El-Emin – Povjerljivi"
+              },
+              {
+                "de": "der König",
+                "bs": "Kralj"
+              },
+              {
+                "de": "der Reiche",
+                "bs": "Bogataš"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Womit beginnt der islamische Kalender?",
+              "bs": "Čime počinje islamski kalendar?"
+            },
+            "a": [
+              {
+                "de": "Mit der Geburt des Propheten",
+                "bs": "Rođenjem Poslanika"
+              },
+              {
+                "de": "Mit der Hidschra",
+                "bs": "Hidžrom"
+              },
+              {
+                "de": "Mit der ersten Offenbarung",
+                "bs": "Prvom objavom"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

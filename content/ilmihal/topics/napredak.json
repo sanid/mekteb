@@ -1,0 +1,239 @@
+{
+  "id": "napredak",
+  "level": 1,
+  "icon": "star",
+  "title": {
+    "de": "Mein Lernfortschritt",
+    "bs": "Moj napredak"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_d7836fe3d6",
+        "type": "lead",
+        "lead": {
+          "de": "Hake ab, was du schon kannst! Wenn alles angekreuzt ist, kannst du sehr stolz sein – Maschallah!",
+          "bs": "Označi ono što već znaš! Kad sve bude označeno, možeš biti jako ponosan – mašallah!"
+        }
+      },
+      {
+        "id": "b_6cee883ee0",
+        "type": "checklist",
+        "checklist": [
+          {
+            "title": {
+              "de": "Iman und Islam",
+              "bs": "Iman i islam"
+            },
+            "items": [
+              {
+                "de": "die 6 Glaubenssäulen",
+                "bs": "6 imanskih šarta"
+              },
+              {
+                "de": "Amantu auswendig",
+                "bs": "Amentu napamet"
+              },
+              {
+                "de": "die 5 Säulen des Islam",
+                "bs": "5 islamskih šarta"
+              },
+              {
+                "de": "die Schahada",
+                "bs": "šehadet"
+              },
+              {
+                "de": "die 4 großen Engel",
+                "bs": "4 velika meleka"
+              },
+              {
+                "de": "die 4 Bücher",
+                "bs": "4 knjige"
+              },
+              {
+                "de": "die 25 Propheten",
+                "bs": "25 poslanika"
+              }
+            ]
+          },
+          {
+            "title": {
+              "de": "Reinheit",
+              "bs": "Taharet"
+            },
+            "items": [
+              {
+                "de": "Wudu allein machen",
+                "bs": "samostalno uzeti abdest"
+              },
+              {
+                "de": "die 4 Fard des Wudu",
+                "bs": "4 farza abdesta"
+              },
+              {
+                "de": "was den Wudu bricht",
+                "bs": "šta kvari abdest"
+              },
+              {
+                "de": "Du’a nach dem Wudu",
+                "bs": "dova poslije abdesta"
+              }
+            ]
+          },
+          {
+            "title": {
+              "de": "Gebet",
+              "bs": "Namaz"
+            },
+            "items": [
+              {
+                "de": "die 5 Gebetszeiten",
+                "bs": "5 namaskih vremena"
+              },
+              {
+                "de": "die 12 Fard des Gebets",
+                "bs": "12 farzova namaza"
+              },
+              {
+                "de": "Subhanaka",
+                "bs": "Subhaneke"
+              },
+              {
+                "de": "Ettehijjatu",
+                "bs": "Ettehijjatu"
+              },
+              {
+                "de": "Salawat",
+                "bs": "salavati"
+              },
+              {
+                "de": "Rabbana atina & Rabbanaghfir li",
+                "bs": "Rabbena atina i Rabbenagfirli"
+              },
+              {
+                "de": "2 Rak’a allein beten",
+                "bs": "samostalno klanjati 2 rekata"
+              },
+              {
+                "de": "alle 5 Gebete beten",
+                "bs": "klanjati svih 5 namaza"
+              },
+              {
+                "de": "Qunut-Bittgebete",
+                "bs": "kunut-dove"
+              }
+            ]
+          },
+          {
+            "title": {
+              "de": "Suren",
+              "bs": "Sure"
+            },
+            "items": [
+              {
+                "de": "al-Fatiha",
+                "bs": "El-Fatiha"
+              },
+              {
+                "de": "al-Ichlas",
+                "bs": "El-Ihlas"
+              },
+              {
+                "de": "al-Falaq",
+                "bs": "El-Felek"
+              },
+              {
+                "de": "an-Nas",
+                "bs": "En-Nas"
+              },
+              {
+                "de": "al-Kauthar",
+                "bs": "El-Kevser"
+              },
+              {
+                "de": "al-’Asr",
+                "bs": "El-Asr"
+              },
+              {
+                "de": "an-Nasr",
+                "bs": "En-Nasr"
+              },
+              {
+                "de": "al-Fil",
+                "bs": "El-Fil"
+              },
+              {
+                "de": "Quraisch",
+                "bs": "Kurejš"
+              },
+              {
+                "de": "al-Ma’un",
+                "bs": "El-Ma’un"
+              },
+              {
+                "de": "al-Kafirun",
+                "bs": "El-Kafirun"
+              },
+              {
+                "de": "al-Masad",
+                "bs": "El-Mesed"
+              },
+              {
+                "de": "Ajat al-Kursi",
+                "bs": "Ajetul-kursija"
+              }
+            ]
+          },
+          {
+            "title": {
+              "de": "Bittgebete",
+              "bs": "Dove"
+            },
+            "items": [
+              {
+                "de": "vor und nach dem Essen",
+                "bs": "prije i poslije jela"
+              },
+              {
+                "de": "vor dem Schlafen und beim Aufwachen",
+                "bs": "pred spavanje i pri buđenju"
+              },
+              {
+                "de": "beim Verlassen des Hauses",
+                "bs": "pri izlasku iz kuće"
+              },
+              {
+                "de": "für die Eltern",
+                "bs": "za roditelje"
+              }
+            ]
+          },
+          {
+            "title": {
+              "de": "Schönes Benehmen",
+              "bs": "Lijepo ponašanje"
+            },
+            "items": [
+              {
+                "de": "ich grüße mit Salam",
+                "bs": "nazivam selam"
+              },
+              {
+                "de": "ich helfe meinen Eltern",
+                "bs": "pomažem roditeljima"
+              },
+              {
+                "de": "ich sage die Wahrheit",
+                "bs": "govorim istinu"
+              },
+              {
+                "de": "ich bin gut zu Tieren",
+                "bs": "dobar sam prema životinjama"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ]
+}

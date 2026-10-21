@@ -1,0 +1,364 @@
+{
+  "id": "hadis",
+  "level": 3,
+  "icon": "scrolls",
+  "title": {
+    "de": "Sunna und Hadith",
+    "bs": "Sunnet i hadis"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_2212800805",
+        "type": "lead",
+        "lead": {
+          "de": "Muslime folgen zwei Hauptquellen: dem **Koran** und der **Sunna** des Propheten ﷺ. Die Sunna erklärt den Koran: Im Koran steht z. B. „Verrichtet das Gebet“ – wie man betet, hat uns der Prophet ﷺ gezeigt.",
+          "bs": "Muslimani slijede dva glavna izvora: **Kur’an** i **sunnet** Poslanika ﷺ. Sunnet objašnjava Kur’an: u Kur’anu npr. stoji „Obavljajte namaz“ – a kako se klanja, pokazao nam je Poslanik ﷺ."
+        }
+      },
+      {
+        "id": "b_9488eed866",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_b259e5362f",
+              "type": "h",
+              "h": {
+                "de": "Was ist ein Hadith?",
+                "bs": "Šta je hadis?"
+              },
+              "icon": "scrolls"
+            },
+            {
+              "id": "b_e084c2d1ea",
+              "type": "p",
+              "p": {
+                "de": "Ein **Hadith** ist ein Bericht über das, was der Prophet ﷺ **gesagt**, **getan** oder **gutgeheißen** hat. Jeder Hadith besteht aus zwei Teilen:",
+                "bs": "**Hadis** je predaja o onome što je Poslanik ﷺ **rekao**, **uradio** ili **odobrio**. Svaki hadis ima dva dijela:"
+              }
+            },
+            {
+              "id": "b_5898c18ca7",
+              "type": "list",
+              "list": [
+                {
+                  "de": "**Isnad** (sened): die Kette der Überlieferer – wer es von wem gehört hat.",
+                  "bs": "**Sened**: lanac prenosilaca – ko je od koga čuo."
+                },
+                {
+                  "de": "**Matn** (metn): der Text selbst.",
+                  "bs": "**Metn**: sam tekst."
+                }
+              ],
+              "style": "dot"
+            },
+            {
+              "id": "b_4ee7ed7529",
+              "type": "p",
+              "p": {
+                "de": "Gelehrte haben jeden Überlieferer genau geprüft. So wissen wir, welche Hadithe **sahih** (gesund, verlässlich) sind.",
+                "bs": "Učenjaci su pažljivo provjeravali svakog prenosioca. Tako znamo koji su hadisi **sahih** (vjerodostojni)."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_89e66a90f2",
+              "type": "h",
+              "h": {
+                "de": "Die sechs großen Sammlungen",
+                "bs": "Šest velikih zbirki"
+              },
+              "icon": "book"
+            },
+            {
+              "id": "b_08158d8a55",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "Sahih al-Buchari",
+                    "bs": "Sahih el-Buhari"
+                  },
+                  "text": {
+                    "de": "die verlässlichste Sammlung",
+                    "bs": "najvjerodostojnija zbirka"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "Sahih Muslim",
+                    "bs": "Sahih Muslim"
+                  },
+                  "text": {
+                    "de": "die zweitwichtigste",
+                    "bs": "druga po vrijednosti"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "Sunan Abu Dawud",
+                    "bs": "Sunen Ebu Davud"
+                  },
+                  "text": []
+                },
+                {
+                  "title": {
+                    "de": "Sunan at-Tirmidhi",
+                    "bs": "Sunen et-Tirmizi"
+                  },
+                  "text": []
+                },
+                {
+                  "title": {
+                    "de": "Sunan an-Nasa’i",
+                    "bs": "Sunen en-Nesai"
+                  },
+                  "text": []
+                },
+                {
+                  "title": {
+                    "de": "Sunan Ibn Madscha",
+                    "bs": "Sunen Ibn Madže"
+                  },
+                  "text": []
+                }
+              ],
+              "cols": 2,
+              "compact": true
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_6b129dde1f",
+        "type": "h",
+        "h": {
+          "de": "Rechtsschulen (Madhhab)",
+          "bs": "Mezhebi"
+        },
+        "icon": "scale"
+      },
+      {
+        "id": "b_5219216fc8",
+        "type": "p",
+        "p": {
+          "de": "Große Gelehrte haben aus Koran und Sunna die Regeln für den Alltag erarbeitet. So entstanden vier sunnitische Rechtsschulen, die sich gegenseitig respektieren:",
+          "bs": "Veliki učenjaci su iz Kur’ana i sunneta izveli propise za svakodnevni život. Tako su nastala četiri sunnijska mezheba, koji se međusobno poštuju:"
+        }
+      },
+      {
+        "id": "b_065946c4ab",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "Hanafitisch",
+              "bs": "Hanefijski"
+            },
+            "text": {
+              "de": "Imam Abu Hanifa († 767) – in Bosnien, der Türkei, auf dem Balkan",
+              "bs": "imam Ebu Hanife († 767) – u Bosni, Turskoj, na Balkanu"
+            }
+          },
+          {
+            "title": {
+              "de": "Malikitisch",
+              "bs": "Malikijski"
+            },
+            "text": {
+              "de": "Imam Malik († 795) – Nord- und Westafrika",
+              "bs": "imam Malik († 795) – sjeverna i zapadna Afrika"
+            }
+          },
+          {
+            "title": {
+              "de": "Schafi’itisch",
+              "bs": "Šafijski"
+            },
+            "text": {
+              "de": "Imam asch-Schafi’i († 820) – Ägypten, Indonesien",
+              "bs": "imam Šafija († 820) – Egipat, Indonezija"
+            }
+          },
+          {
+            "title": {
+              "de": "Hanbalitisch",
+              "bs": "Hanbelijski"
+            },
+            "text": {
+              "de": "Imam Ahmad ibn Hanbal († 855) – Arabische Halbinsel",
+              "bs": "imam Ahmed ibn Hanbel († 855) – Arapski poluotok"
+            }
+          }
+        ],
+        "cols": 4,
+        "compact": true
+      },
+      {
+        "id": "b_56ad7a1298",
+        "type": "box",
+        "box": "remember",
+        "text": {
+          "de": "Die Muslime in Bosnien folgen der **hanafitischen** Rechtsschule und in der Glaubenslehre der **maturiditischen** Schule. Auch dieses Buch folgt ihnen.",
+          "bs": "Muslimani u Bosni slijede **hanefijski** mezheb, a u vjerovanju **maturidijsku** školu. I ova knjiga ih slijedi."
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_50cb79b687",
+        "type": "lead",
+        "lead": {
+          "de": "Hier sind zehn kurze Hadithe, die jedes muslimische Kind kennen sollte. Lerne jede Woche einen – und versuche, danach zu handeln!",
+          "bs": "Evo deset kratkih hadisa koje bi svako muslimansko dijete trebalo znati. Nauči svake sedmice po jedan – i trudi se živjeti po njemu!"
+        }
+      },
+      {
+        "id": "b_8d6f0fc837",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "1. Die Absicht",
+              "bs": "1. Nijjet"
+            },
+            "text": {
+              "de": "„Die Taten werden nach den Absichten beurteilt.“ (Buchari, Muslim)",
+              "bs": "„Djela se vrednuju prema namjerama.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "2. Brüderlichkeit",
+              "bs": "2. Bratstvo"
+            },
+            "text": {
+              "de": "„Keiner von euch glaubt wirklich, bis er für seinen Bruder wünscht, was er für sich selbst wünscht.“ (Buchari, Muslim)",
+              "bs": "„Niko od vas neće istinski vjerovati dok ne bude želio svome bratu ono što želi sebi.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "3. Gute Worte",
+              "bs": "3. Lijepa riječ"
+            },
+            "text": {
+              "de": "„Wer an Allah und den Jüngsten Tag glaubt, soll Gutes sagen oder schweigen.“ (Buchari, Muslim)",
+              "bs": "„Ko vjeruje u Allaha i Sudnji dan, neka govori dobro ili neka šuti.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "4. Der beste Charakter",
+              "bs": "4. Najljepši ahlak"
+            },
+            "text": {
+              "de": "„Die Besten unter euch sind die mit dem besten Charakter.“ (Buchari)",
+              "bs": "„Najbolji među vama su oni najljepšeg ahlaka.“ (Buhari)"
+            }
+          },
+          {
+            "title": {
+              "de": "5. Der Muslim",
+              "bs": "5. Musliman"
+            },
+            "text": {
+              "de": "„Der Muslim ist der, vor dessen Zunge und Hand die Muslime sicher sind.“ (Buchari, Muslim)",
+              "bs": "„Musliman je onaj od čijeg su jezika i ruke sigurni drugi muslimani.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "6. Nicht wütend werden",
+              "bs": "6. Ne ljuti se"
+            },
+            "text": {
+              "de": "Ein Mann bat um Rat. Der Prophet ﷺ sagte mehrmals: „Werde nicht zornig!“ (Buchari)",
+              "bs": "Jedan čovjek je tražio savjet. Poslanik ﷺ je više puta rekao: „Ne srdi se!“ (Buhari)"
+            }
+          },
+          {
+            "title": {
+              "de": "7. Die Mutter",
+              "bs": "7. Majka"
+            },
+            "text": {
+              "de": "„Wer verdient meine gute Gesellschaft am meisten?“ – „Deine Mutter, deine Mutter, deine Mutter, dann dein Vater.“ (Buchari, Muslim)",
+              "bs": "„Ko najviše zaslužuje moje lijepo druženje?“ – „Tvoja majka, tvoja majka, tvoja majka, zatim tvoj otac.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "8. Wissen",
+              "bs": "8. Znanje"
+            },
+            "text": {
+              "de": "„Wissen zu suchen ist Pflicht für jeden Muslim.“ (Ibn Madscha)",
+              "bs": "„Traženje znanja je obaveza svakog muslimana.“ (Ibn Madže)"
+            }
+          },
+          {
+            "title": {
+              "de": "9. Barmherzigkeit",
+              "bs": "9. Milost"
+            },
+            "text": {
+              "de": "„Wer nicht barmherzig ist, dem wird keine Barmherzigkeit erwiesen.“ (Buchari, Muslim)",
+              "bs": "„Ko nije milostiv, prema njemu se neće biti milostivo.“ (Buhari, Muslim)"
+            }
+          },
+          {
+            "title": {
+              "de": "10. Lächeln",
+              "bs": "10. Osmijeh"
+            },
+            "text": {
+              "de": "„Dein Lächeln im Gesicht deines Bruders ist für dich eine Sadaqa.“ (Tirmidhi)",
+              "bs": "„Tvoj osmijeh u lice tvoga brata je sadaka.“ (Tirmizi)"
+            }
+          }
+        ],
+        "cols": 2,
+        "numbered": false
+      },
+      {
+        "id": "b_99cce8d2ff",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Schreibe den Hadith der Woche auf einen Zettel und hänge ihn an den Kühlschrank. So denkt die ganze Familie daran!",
+          "bs": "Napiši hadis sedmice na papirić i zakači ga na frižider. Tako će ga se sjetiti cijela porodica!"
+        }
+      },
+      {
+        "id": "b_61a4f8ad26",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wonach werden Taten beurteilt?",
+              "bs": "Prema čemu se vrednuju djela?"
+            },
+            "a": [
+              {
+                "de": "Nach den Absichten",
+                "bs": "Prema namjerama"
+              },
+              {
+                "de": "Nach der Größe",
+                "bs": "Prema veličini"
+              },
+              {
+                "de": "Nach dem Geld",
+                "bs": "Prema novcu"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

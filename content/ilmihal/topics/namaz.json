@@ -1,0 +1,214 @@
+{
+  "id": "namaz",
+  "level": 1,
+  "icon": "clock",
+  "title": {
+    "de": "Das Gebet und seine Zeiten",
+    "bs": "Namaz i namaska vremena"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_916284da08",
+        "type": "lead",
+        "lead": {
+          "de": "Das Gebet (Salah / namaz) ist die zweite Säule des Islam und die wichtigste Ibada. Der Prophet ﷺ nannte es „die Säule der Religion“. Am Jüngsten Tag wird zuerst nach dem Gebet gefragt.",
+          "bs": "Namaz je drugi islamski šart i najvažniji ibadet. Poslanik ﷺ ga je nazvao „stubom vjere“. Na Sudnjem danu prvo će se pitati za namaz."
+        }
+      },
+      {
+        "id": "b_1cf336e97b",
+        "type": "fig",
+        "fig": "prayertimes",
+        "w": "100%"
+      },
+      {
+        "id": "b_3a3733013b",
+        "type": "table",
+        "table": {
+          "head": [
+            {
+              "de": "Gebet",
+              "bs": "Namaz"
+            },
+            {
+              "de": "Beginn",
+              "bs": "Počinje"
+            },
+            {
+              "de": "Ende",
+              "bs": "Traje do"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "de": "**1. Fadschr** (Sabah)",
+                "bs": "**1. Sabah**"
+              },
+              {
+                "de": "mit der Morgendämmerung",
+                "bs": "pojavom zore"
+              },
+              {
+                "de": "Sonnenaufgang",
+                "bs": "izlaska sunca"
+              }
+            ],
+            [
+              {
+                "de": "**2. Dhuhr** (Podne)",
+                "bs": "**2. Podne**"
+              },
+              {
+                "de": "wenn die Sonne den höchsten Punkt überschritten hat",
+                "bs": "kad sunce pređe najvišu tačku"
+              },
+              {
+                "de": "Beginn von Asr",
+                "bs": "nastupa ikindije"
+              }
+            ],
+            [
+              {
+                "de": "**3. Asr** (Ikindija)",
+                "bs": "**3. Ikindija**"
+              },
+              {
+                "de": "am Nachmittag",
+                "bs": "poslijepodne"
+              },
+              {
+                "de": "Sonnenuntergang",
+                "bs": "zalaska sunca"
+              }
+            ],
+            [
+              {
+                "de": "**4. Maghrib** (Akšam)",
+                "bs": "**4. Akšam**"
+              },
+              {
+                "de": "nach Sonnenuntergang",
+                "bs": "nakon zalaska sunca"
+              },
+              {
+                "de": "Beginn von Ischa",
+                "bs": "nastupa jacije"
+              }
+            ],
+            [
+              {
+                "de": "**5. Ischa** (Jacija)",
+                "bs": "**5. Jacija**"
+              },
+              {
+                "de": "wenn es ganz dunkel ist",
+                "bs": "kad potpuno padne mrak"
+              },
+              {
+                "de": "Morgendämmerung",
+                "bs": "pojave zore"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_f51ac1ecdb",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_252299b179",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Wer muss beten?",
+                "bs": "Ko je dužan klanjati?"
+              },
+              "text": {
+                "de": "Jeder Muslim, der **geschlechtsreif** und **bei Verstand** ist. Kinder sollen ab **7 Jahren** das Beten üben, damit es ihnen später leichtfällt.",
+                "bs": "Svaki musliman koji je **punoljetan** i **pri zdravoj pameti**. Djeca trebaju od **7. godine** vježbati namaz da im kasnije bude lahko."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_e579cabe5d",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Verbotene Zeiten",
+                "bs": "Zabranjena vremena"
+              },
+              "text": {
+                "de": "Beim **Sonnenaufgang**, wenn die Sonne **genau im Zenit** steht und beim **Sonnenuntergang** betet man nicht.",
+                "bs": "Pri **izlasku sunca**, kad je sunce **tačno u zenitu** i pri **zalasku sunca** ne klanja se."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_3d478a1969",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Die genauen Zeiten stehen im Gebetskalender (Takwim / takvim) deiner Moschee oder in einer App.",
+                "bs": "Tačna vremena nalaze se u takvimu tvoje džamije ili u aplikaciji."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_5897c0992d",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Pflichtgebete gibt es am Tag?",
+              "bs": "Koliko je farz namaza dnevno?"
+            },
+            "a": [
+              {
+                "de": "3",
+                "bs": "3"
+              },
+              {
+                "de": "5",
+                "bs": "5"
+              },
+              {
+                "de": "7",
+                "bs": "7"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Welches Gebet betet man nach Sonnenuntergang?",
+              "bs": "Koji namaz se klanja nakon zalaska sunca?"
+            },
+            "a": [
+              {
+                "de": "Fadschr",
+                "bs": "Sabah"
+              },
+              {
+                "de": "Maghrib",
+                "bs": "Akšam"
+              },
+              {
+                "de": "Dhuhr",
+                "bs": "Podne"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

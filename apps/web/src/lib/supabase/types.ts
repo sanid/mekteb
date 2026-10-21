@@ -2093,6 +2093,7 @@ export type Database = {
           is_published: boolean
           mosque_id: string
           sort_order: number
+          source_key: string | null
           title: string
           topic_id: string | null
           updated_at: string
@@ -2106,6 +2107,7 @@ export type Database = {
           is_published?: boolean
           mosque_id: string
           sort_order?: number
+          source_key?: string | null
           title: string
           topic_id?: string | null
           updated_at?: string
@@ -2119,6 +2121,7 @@ export type Database = {
           is_published?: boolean
           mosque_id?: string
           sort_order?: number
+          source_key?: string | null
           title?: string
           topic_id?: string | null
           updated_at?: string
@@ -3941,6 +3944,7 @@ export type Database = {
           is_published: boolean
           mosque_id: string
           sort_order: number
+          source_key: string | null
           title: string
           updated_at: string
           updated_by: string | null
@@ -3953,6 +3957,7 @@ export type Database = {
           is_published?: boolean
           mosque_id: string
           sort_order?: number
+          source_key?: string | null
           title: string
           updated_at?: string
           updated_by?: string | null
@@ -3965,6 +3970,7 @@ export type Database = {
           is_published?: boolean
           mosque_id?: string
           sort_order?: number
+          source_key?: string | null
           title?: string
           updated_at?: string
           updated_by?: string | null
@@ -4179,6 +4185,10 @@ export type Database = {
           slot_id: string
           taken: number
         }[]
+      }
+      install_default_curriculum: {
+        Args: { p_actor?: string; p_mosque_id: string }
+        Returns: undefined
       }
       messaging_contacts: {
         Args: { p_mosque_id: string }

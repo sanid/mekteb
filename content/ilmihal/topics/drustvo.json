@@ -1,0 +1,137 @@
+{
+  "id": "drustvo",
+  "level": 2,
+  "icon": "people",
+  "title": {
+    "de": "Nachbarn, Freunde, Tiere und Natur",
+    "bs": "Komšije, prijatelji, životinje i priroda"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_59ed98f371",
+        "type": "lead",
+        "lead": {
+          "de": "Ein Muslim ist gut zu allen: zu Menschen jeder Religion, zu Tieren und zu Allahs ganzer Schöpfung.",
+          "bs": "Musliman je dobar prema svima: prema ljudima svake vjere, prema životinjama i prema cijelom Allahovom stvaranju."
+        }
+      },
+      {
+        "id": "b_2d5e64a4ae",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "family",
+            "title": {
+              "de": "Nachbarn",
+              "bs": "Komšije"
+            },
+            "text": {
+              "de": "„Dschibril hat mir so oft geraten, gut zum Nachbarn zu sein, dass ich dachte, er würde ihn zum Erben machen.“ (Buchari, Muslim) Grüße sie, teile Essen, sei leise.",
+              "bs": "„Džibril me toliko savjetovao da budem dobar prema komšiji da sam pomislio da će ga učiniti nasljednikom.“ (Buhari, Muslim) Pozdravljaj ih, dijeli hranu, ne budi bučan."
+            }
+          },
+          {
+            "icon": "people",
+            "title": {
+              "de": "Freunde",
+              "bs": "Prijatelji"
+            },
+            "text": {
+              "de": "Der Prophet ﷺ sagte, ein Mensch folgt der Religion seines Freundes. Wähle Freunde, die dich zum Guten bringen.",
+              "bs": "Poslanik ﷺ je rekao da čovjek slijedi vjeru svoga prijatelja. Biraj prijatelje koji te vode dobru."
+            }
+          },
+          {
+            "icon": "heart",
+            "title": {
+              "de": "Ältere und Jüngere",
+              "bs": "Stariji i mlađi"
+            },
+            "text": {
+              "de": "„Wer unsere Kleinen nicht barmherzig behandelt und unsere Älteren nicht ehrt, gehört nicht zu uns.“ (Tirmidhi)",
+              "bs": "„Nije od nas ko se ne smiluje našim mlađima i ne poštuje naše starije.“ (Tirmizi)"
+            }
+          },
+          {
+            "icon": "hands",
+            "title": {
+              "de": "Arme und Waisen",
+              "bs": "Siromasi i siročad"
+            },
+            "text": {
+              "de": "Der Prophet ﷺ sagte: „Ich und wer sich um ein Waisenkind kümmert, werden im Paradies so sein“ – und hielt zwei Finger zusammen. (Buchari)",
+              "bs": "Poslanik ﷺ je rekao: „Ja i onaj ko se brine o siročetu bit ćemo ovako u Džennetu“ – i spojio dva prsta. (Buhari)"
+            }
+          },
+          {
+            "icon": "paw",
+            "title": {
+              "de": "Tiere",
+              "bs": "Životinje"
+            },
+            "text": {
+              "de": "Ein Mann gab einem durstigen Hund Wasser – und Allah vergab ihm seine Sünden. (Buchari) Quäle nie ein Tier!",
+              "bs": "Jedan čovjek je napojio žednog psa – i Allah mu je oprostio grijehe. (Buhari) Nikada ne muči životinje!"
+            }
+          },
+          {
+            "icon": "leaf",
+            "title": {
+              "de": "Natur",
+              "bs": "Priroda"
+            },
+            "text": {
+              "de": "„Wenn ein Muslim einen Baum pflanzt und Menschen oder Tiere davon essen, ist es für ihn eine Sadaqa.“ (Buchari, Muslim) Wirf keinen Müll weg, spare Wasser.",
+              "bs": "„Kad musliman posadi drvo pa s njega jedu ljudi ili životinje, to mu je sadaka.“ (Buhari, Muslim) Ne bacaj smeće, štedi vodu."
+            }
+          }
+        ],
+        "cols": 3
+      },
+      {
+        "id": "b_73fe68533e",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_7aabd75b24",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "In der Schule",
+                "bs": "U školi"
+              },
+              "list": [
+                {
+                  "de": "Respektiere deine Lehrerinnen und Lehrer.",
+                  "bs": "Poštuj svoje učiteljice i učitelje."
+                },
+                {
+                  "de": "Hilf Mitschülern, statt sie auszulachen.",
+                  "bs": "Pomaži drugovima umjesto da im se smiješ."
+                },
+                {
+                  "de": "Schummeln ist Betrug – das ist haram.",
+                  "bs": "Prepisivanje je varanje – to je haram."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_792c158f73",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Ein Muslim ist gut zu allen Menschen, auch zu Nichtmuslimen. Der Prophet ﷺ besuchte einen kranken jüdischen Jungen und war freundlich zu seinen nichtmuslimischen Nachbarn.",
+                "bs": "Musliman je dobar prema svim ljudima, i prema nemuslimanima. Poslanik ﷺ je posjetio bolesnog jevrejskog dječaka i bio ljubazan prema komšijama nemuslimanima."
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "tevba",
+  "level": 3,
+  "icon": "hands",
+  "title": {
+    "de": "Fehler, Reue und Vergebung",
+    "bs": "Grijeh, pokajanje i oprost"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_f1c773f9d2",
+        "type": "lead",
+        "lead": {
+          "de": "Jeder Mensch macht Fehler – nur die Propheten bewahrte Allah vor Sünden. Wichtig ist, was wir danach tun. Allah freut sich über jeden, der bereut, mehr als ein Mensch, der sein verlorenes Kamel in der Wüste wiederfindet. (Buchari, Muslim)",
+          "bs": "Svaki čovjek griješi – samo je poslanike Allah sačuvao od grijeha. Važno je šta poslije uradimo. Allah se raduje onome ko se pokaje više nego čovjek koji u pustinji pronađe svoju izgubljenu devu. (Buhari, Muslim)"
+        }
+      },
+      {
+        "id": "b_f631b73189",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Alle Kinder Adams machen Fehler, und die besten unter denen, die Fehler machen, sind die, die bereuen.“",
+          "bs": "„Svi sinovi Ademovi griješe, a najbolji od onih koji griješe su oni koji se kaju.“"
+        },
+        "src": {
+          "de": "Tirmidhi",
+          "bs": "Tirmizi"
+        }
+      },
+      {
+        "id": "b_3f9c52a6c5",
+        "type": "h",
+        "h": {
+          "de": "Die Tauba (Tevba) in vier Schritten",
+          "bs": "Tevba u četiri koraka"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_785c683b70",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "Aufhören",
+              "bs": "Prestati"
+            },
+            "text": {
+              "de": "Mit der Sünde sofort aufhören.",
+              "bs": "Odmah prestati s grijehom."
+            }
+          },
+          {
+            "title": {
+              "de": "Bereuen",
+              "bs": "Pokajati se"
+            },
+            "text": {
+              "de": "Es im Herzen ehrlich bereuen.",
+              "bs": "Iskreno se pokajati u srcu."
+            }
+          },
+          {
+            "title": {
+              "de": "Vorsatz",
+              "bs": "Odluka"
+            },
+            "text": {
+              "de": "Fest beschließen, es nicht wieder zu tun.",
+              "bs": "Čvrsto odlučiti da to više ne ponoviš."
+            }
+          },
+          {
+            "title": {
+              "de": "Wiedergutmachen",
+              "bs": "Ispraviti"
+            },
+            "text": {
+              "de": "Wenn man jemandem geschadet hat: um Verzeihung bitten und zurückgeben.",
+              "bs": "Ako si nekome naškodio: zamoliti oprost i vratiti mu."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_5273d6d3cc",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_ae84d4296b",
+              "type": "dua",
+              "dua": {
+                "title": {
+                  "de": "Istighfar – um Vergebung bitten",
+                  "bs": "Istigfar – traženje oprosta"
+                },
+                "ar": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+                "tr": {
+                  "de": "Astaghfirullahal-’azimal-ladhi la ilaha illa huwal-hajjul-qajjumu wa atubu ilaih.",
+                  "bs": "Estagfirullahel-azimellezi la ilahe illa huvel-hajjul-kajjumu ve etubu ilejh."
+                },
+                "mean": {
+                  "de": "Ich bitte Allah, den Gewaltigen, um Vergebung, außer dem es keinen Gott gibt, den Lebendigen, den Beständigen, und ich wende mich Ihm reuig zu. (Abu Dawud, Tirmidhi)",
+                  "bs": "Tražim oprost od Allaha Veličanstvenog, osim Kojeg nema boga, Živog i Vječnog, i Njemu se kajem. (Ebu Davud, Tirmizi)"
+                }
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_968e57b843",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "Sag: O meine Diener, die ihr gegen euch selbst maßlos gewesen seid, verliert nicht die Hoffnung auf Allahs Barmherzigkeit. Gewiss, Allah vergibt die Sünden alle.",
+                "bs": "Reci: „O robovi moji koji ste prema sebi pretjerali, ne gubite nadu u Allahovu milost! Allah će sigurno sve grijehe oprostiti.“"
+              },
+              "src": {
+                "de": "Sure az-Zumar 39:53",
+                "bs": "Sura Ez-Zumer 39:53"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_c876ac3936",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_732e9f3194",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Gute Taten löschen schlechte aus. Der Prophet ﷺ sagte: „Lass einer schlechten Tat eine gute folgen, die sie auslöscht.“ (Tirmidhi)",
+                "bs": "Dobra djela brišu loša. Poslanik ﷺ je rekao: „Poslije lošeg djela učini dobro, ono će ga izbrisati.“ (Tirmizi)"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_17765c094e",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Hast du jemanden verletzt? Sag ehrlich „Entschuldigung“. Das ist mutig und stark – nicht schwach!",
+                "bs": "Jesi li nekoga povrijedio? Iskreno reci „Izvini“. To je hrabro i snažno – a ne slabo!"
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}

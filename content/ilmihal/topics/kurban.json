@@ -1,0 +1,158 @@
+{
+  "id": "kurban",
+  "level": 2,
+  "icon": "sheep",
+  "title": {
+    "de": "Das Opfer – Qurban (Kurban)",
+    "bs": "Kurban"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_9751bdc06c",
+        "type": "lead",
+        "lead": {
+          "de": "Am **Opferfest** (Kurban-Bajram) erinnern wir uns an den Propheten Ibrahim a.s. Allah prüfte ihn im Traum, seinen geliebten Sohn Isma’il zu opfern. Beide waren bereit, Allah zu gehorchen – da sandte Allah einen Widder als Opfer. Seitdem schlachten Muslime zum Fest ein Opfertier.",
+          "bs": "Na **Kurban-bajram** sjećamo se poslanika Ibrahima a.s. Allah ga je u snu iskušao da žrtvuje svog voljenog sina Ismaila. Obojica su bili spremni pokoriti se Allahu – tada je Allah poslao ovna kao žrtvu. Od tada muslimani za bajram kolju kurban."
+        }
+      },
+      {
+        "id": "b_713b3d80fc",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_ff2cfdc416",
+              "type": "h",
+              "h": {
+                "de": "Regeln für das Opfer",
+                "bs": "Propisi o kurbanu"
+              },
+              "icon": "sheep"
+            },
+            {
+              "id": "b_b254b84a22",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Das Opfer ist **Wadschib** für jeden erwachsenen Muslim, der den Nisab besitzt.",
+                  "bs": "Kurban je **vadžib** za svakog punoljetnog muslimana koji posjeduje nisab."
+                },
+                {
+                  "de": "Geschlachtet wird an den **ersten 3 Tagen des Opferfestes** (10.–12. Dhul-Hiddscha), nach dem Festgebet.",
+                  "bs": "Kolje se **prva 3 dana Kurban-bajrama** (10.–12. zul-hidždže), nakon bajram-namaza."
+                },
+                {
+                  "de": "**Schaf oder Ziege**: für eine Person. **Rind oder Kamel**: für bis zu 7 Personen.",
+                  "bs": "**Ovca ili koza**: za jednu osobu. **Govedo ili deva**: za do 7 osoba."
+                },
+                {
+                  "de": "Das Tier muss **gesund** und alt genug sein (Schaf/Ziege 1 Jahr, Rind 2 Jahre, Kamel 5 Jahre).",
+                  "bs": "Životinja mora biti **zdrava** i dovoljno stara (ovca/koza 1 godina, govedo 2, deva 5 godina)."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_a145093ed8",
+              "type": "fig",
+              "fig": "sheep",
+              "w": "55%"
+            },
+            {
+              "id": "b_15723d200c",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Teile das Fleisch!",
+                "bs": "Podijeli meso!"
+              },
+              "text": {
+                "de": "Am besten teilt man das Fleisch in **drei Teile**: für die eigene Familie, für Verwandte und Nachbarn, und für Arme.",
+                "bs": "Najbolje je meso podijeliti na **tri dijela**: za svoju porodicu, za rodbinu i komšije, i za siromahe."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_994d912888",
+        "type": "box",
+        "box": "ayah",
+        "text": {
+          "de": "Weder ihr Fleisch noch ihr Blut gelangen zu Allah, sondern zu Ihm gelangt die Gottesfurcht von euch.",
+          "bs": "Do Allaha neće doprijeti ni meso njihovo ni krv njihova, ali će Mu stići vaša bogobojaznost."
+        },
+        "src": {
+          "de": "Sure al-Hadsch 22:37",
+          "bs": "Sura El-Hadždž 22:37"
+        }
+      },
+      {
+        "id": "b_b21f8149c4",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_a55f395fc3",
+              "type": "box",
+              "box": "tip",
+              "title": {
+                "de": "Barmherzig mit Tieren",
+                "bs": "Milost prema životinjama"
+              },
+              "text": {
+                "de": "Das Messer muss scharf sein, das Tier soll nicht leiden und andere Tiere sollen es nicht sehen. Man spricht „Bismillahi Allahu akbar“.",
+                "bs": "Nož mora biti oštar, životinja ne smije patiti i druge životinje to ne trebaju gledati. Izgovara se „Bismillahi Allahu ekber“."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_7597802765",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Taschriq-Takbir",
+                "bs": "Tekbiri tešrika"
+              },
+              "text": {
+                "de": "Vom Morgengebet am Tag von ’Arafat bis zum Asr am 4. Festtag spricht man nach jedem Pflichtgebet: „Allahu akbar, Allahu akbar, la ilaha illallahu wallahu akbar, Allahu akbar wa lillahil-hamd.“",
+                "bs": "Od sabaha na dan Arefata do ikindije četvrtog dana bajrama nakon svakog farza uči se: „Allahu ekber, Allahu ekber, la ilahe illallahu vallahu ekber, Allahu ekber ve lillahil-hamd.“"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_1c6cb1a163",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Für wie viele Personen reicht ein Rind als Opfer?",
+              "bs": "Za koliko osoba može biti kurban od goveda?"
+            },
+            "a": [
+              {
+                "de": "1",
+                "bs": "1"
+              },
+              {
+                "de": "bis zu 7",
+                "bs": "do 7"
+              },
+              {
+                "de": "bis zu 20",
+                "bs": "do 20"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

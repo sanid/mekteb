@@ -1,0 +1,27 @@
+{
+  "id": "leheb",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Sure al-Masad",
+    "bs": "Sura El-Mesed"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_cf263c9739",
+        "type": "surah",
+        "surah": "111"
+      },
+      {
+        "id": "b_7be5124db1",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Wiederhole jede Sure, die du gelernt hast, regelmäßig im Gebet – so vergisst du sie nicht.",
+          "bs": "Ponavljaj svaku suru koju si naučio redovno u namazu – tako je nećeš zaboraviti."
+        }
+      }
+    ]
+  ]
+}

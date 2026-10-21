@@ -1,0 +1,198 @@
+{
+  "id": "meleki",
+  "level": 1,
+  "icon": "wings",
+  "title": {
+    "de": "Der Glaube an die Engel",
+    "bs": "Vjerovanje u meleke"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_6007c7d268",
+        "type": "lead",
+        "lead": {
+          "de": "Engel (Mala’ika / meleki) sind Geschöpfe Allahs aus **Licht**. Wir sehen sie nicht, aber sie sind überall um uns. Sie essen nicht, schlafen nicht und tun nie etwas Böses – sie gehorchen Allah immer.",
+          "bs": "Meleki su Allahova stvorenja od **svjetlosti**. Mi ih ne vidimo, ali su svuda oko nas. Oni ne jedu, ne spavaju i nikada ne čine zlo – uvijek se pokoravaju Allahu."
+        }
+      },
+      {
+        "id": "b_79c9e03f9b",
+        "type": "h",
+        "h": {
+          "de": "Die vier großen Engel",
+          "bs": "Četiri velika meleka"
+        },
+        "icon": "wings"
+      },
+      {
+        "id": "b_2066db9115",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "book",
+            "title": {
+              "de": "Dschibril (Džibril) a.s.",
+              "bs": "Džibril a.s."
+            },
+            "text": {
+              "de": "Er brachte die Offenbarung zu den Propheten – auch den Koran zu Muhammad ﷺ.",
+              "bs": "Donosio je objavu poslanicima – i Kur’an Muhammedu ﷺ."
+            }
+          },
+          {
+            "icon": "water2",
+            "title": {
+              "de": "Mika’il a.s.",
+              "bs": "Mikail a.s."
+            },
+            "text": {
+              "de": "Er ist für Regen, Wind und die Versorgung der Geschöpfe zuständig.",
+              "bs": "Zadužen je za kišu, vjetar i opskrbu stvorenja."
+            }
+          },
+          {
+            "icon": "lantern",
+            "title": {
+              "de": "Israfil a.s.",
+              "bs": "Israfil a.s."
+            },
+            "text": {
+              "de": "Er wird am Ende der Welt in das Horn (Sur) blasen.",
+              "bs": "Na kraju svijeta puhnut će u rog (sur)."
+            }
+          },
+          {
+            "icon": "hourglass",
+            "title": {
+              "de": "’Izra’il a.s.",
+              "bs": "Azrail a.s."
+            },
+            "text": {
+              "de": "Der Todesengel: Er holt die Seelen, wenn ihre Zeit gekommen ist.",
+              "bs": "Melek smrti: uzima duše kad im dođe vrijeme."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_9d613386b2",
+        "type": "h",
+        "h": {
+          "de": "Weitere Engel",
+          "bs": "Ostali meleki"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_5749b8603c",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_8d514d2dd2",
+              "type": "list",
+              "list": [
+                {
+                  "de": "**Kiraman Katibin** – zwei edle Schreiber auf deinen Schultern: Der rechte schreibt deine guten Taten auf, der linke die schlechten.",
+                  "bs": "**Kiramen katibin** – dva plemenita pisara na tvojim ramenima: desni zapisuje dobra, a lijevi loša djela."
+                },
+                {
+                  "de": "**Munkar und Nakir** – sie stellen jedem Menschen im Grab Fragen: Wer ist dein Herr? Was ist deine Religion? Wer ist dein Prophet?",
+                  "bs": "**Munkir i Nekir** – svakom čovjeku u kaburu postavljaju pitanja: Ko je tvoj Gospodar? Koja je tvoja vjera? Ko je tvoj poslanik?"
+                },
+                {
+                  "de": "**Schutzengel** (Hafaza) – sie beschützen die Menschen nach Allahs Willen.",
+                  "bs": "**Meleki čuvari** (hafaza) – čuvaju ljude po Allahovoj volji."
+                },
+                {
+                  "de": "**Ridwan** ist der Wächter des Paradieses, **Malik** der Wächter der Hölle.",
+                  "bs": "**Ridvan** je čuvar Dženneta, a **Malik** čuvar Džehennema."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_9867f500d0",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Engel kommen besonders gern dorthin, wo Koran gelesen, Allah gedacht oder Wissen gelernt wird – vielleicht gerade jetzt zu dir!",
+                "bs": "Meleki posebno rado dolaze tamo gdje se uči Kur’an, spominje Allah ili stiče znanje – možda baš sada kod tebe!"
+              }
+            },
+            {
+              "id": "b_999fc88c7b",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Engel sind weder Männer noch Frauen und keine Kinder Allahs. Sie sind Diener Allahs.",
+                "bs": "Meleki nisu ni muškarci ni žene, niti su Allahova djeca. Oni su Allahovi robovi."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_34e83c545d",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Weil die Engel unsere Taten aufschreiben, wollen wir jeden Tag etwas Gutes in unser „Buch“ schreiben lassen: ein Lächeln, ein Danke, ein Gebet.",
+          "bs": "Pošto meleki zapisuju naša djela, želimo da svaki dan u našu „knjigu“ bude zapisano nešto dobro: osmijeh, hvala, namaz."
+        }
+      },
+      {
+        "id": "b_d76360b2e0",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Welcher Engel brachte den Koran?",
+              "bs": "Koji melek je donio Kur’an?"
+            },
+            "a": [
+              {
+                "de": "Mika’il",
+                "bs": "Mikail"
+              },
+              {
+                "de": "Dschibril",
+                "bs": "Džibril"
+              },
+              {
+                "de": "Israfil",
+                "bs": "Israfil"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wer schreibt unsere Taten auf?",
+              "bs": "Ko zapisuje naša djela?"
+            },
+            "a": [
+              {
+                "de": "Kiraman Katibin",
+                "bs": "Kiramen katibin"
+              },
+              {
+                "de": "Munkar und Nakir",
+                "bs": "Munkir i Nekir"
+              },
+              {
+                "de": "Ridwan",
+                "bs": "Ridvan"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "dobrodosli",
+  "level": 1,
+  "icon": "mosque",
+  "title": {
+    "de": "Was ist Islam? Wer ist ein Muslim?",
+    "bs": "Šta je islam? Ko je musliman?"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_019aa07455",
+        "type": "lead",
+        "lead": {
+          "de": "Allah hat alles erschaffen: den Himmel und die Erde, die Sonne, den Mond, die Tiere, die Pflanzen – und auch dich! Er hat uns Menschen den Verstand gegeben und uns durch Seine Propheten gezeigt, wie wir richtig und glücklich leben.",
+          "bs": "Allah je stvorio sve: nebo i Zemlju, Sunce, Mjesec, životinje, biljke – i tebe! Nama ljudima je dao razum i preko Svojih poslanika nam je pokazao kako da živimo ispravno i sretno."
+        }
+      },
+      {
+        "id": "b_91fa4ebd7e",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_37611af3dc",
+              "type": "cards",
+              "cards": [
+                {
+                  "icon": "mosque",
+                  "title": {
+                    "de": "Islam",
+                    "bs": "Islam"
+                  },
+                  "text": {
+                    "de": "bedeutet **Hingabe an Allah** und **Frieden**. Es ist die Religion, die Allah allen Propheten gegeben hat – zuletzt unserem Propheten Muhammad ﷺ.",
+                    "bs": "znači **predanost Allahu** i **mir**. To je vjera koju je Allah dao svim poslanicima – a posljednjem našem Poslaniku Muhammedu ﷺ."
+                  }
+                },
+                {
+                  "icon": "people",
+                  "title": {
+                    "de": "Muslim",
+                    "bs": "Musliman"
+                  },
+                  "text": {
+                    "de": "ist jemand, der an Allah glaubt, Muhammad ﷺ als Seinen Gesandten annimmt und versucht, nach dem Islam zu leben.",
+                    "bs": "je onaj ko vjeruje u Allaha, prihvata Muhammeda ﷺ kao Njegovog poslanika i trudi se živjeti po islamu."
+                  }
+                }
+              ],
+              "cols": 1
+            }
+          ],
+          [
+            {
+              "id": "b_9f7994d5c3",
+              "type": "fig",
+              "fig": "tree3",
+              "caption": {
+                "de": "Der Islam ist wie ein Baum mit Wurzeln, Stamm und Früchten.",
+                "bs": "Islam je kao drvo s korijenom, stablom i plodovima."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_a37487f9f6",
+        "type": "h",
+        "h": {
+          "de": "Drei Stufen der Religion",
+          "bs": "Tri stepena vjere"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_5d8fb94c00",
+        "type": "p",
+        "p": {
+          "de": "Eines Tages kam der Engel Dschibril (Džibril) in Menschengestalt zum Propheten ﷺ und fragte ihn vor seinen Gefährten: „Was ist Islam? Was ist Iman? Was ist Ihsan?“ So lernten alle die drei Stufen der Religion kennen:",
+          "bs": "Jednog dana došao je melek Džibril u ljudskom liku Poslaniku ﷺ i pred ashabima ga upitao: „Šta je islam? Šta je iman? Šta je ihsan?“ Tako su svi naučili tri stepena vjere:"
+        }
+      },
+      {
+        "id": "b_c1d564432d",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "Iman – Glaube",
+              "bs": "Iman – vjerovanje"
+            },
+            "text": {
+              "de": "Mit dem Herzen glauben: an Allah, Seine Engel, Bücher, Propheten, den Jüngsten Tag und die Vorherbestimmung (6 Glaubenssäulen).",
+              "bs": "Srcem vjerovati: u Allaha, meleke, knjige, poslanike, Sudnji dan i kader (6 imanskih šarta)."
+            }
+          },
+          {
+            "title": {
+              "de": "Islam – Handeln",
+              "bs": "Islam – djela"
+            },
+            "text": {
+              "de": "Mit dem Körper zeigen, was man glaubt: Schahada, Gebet, Fasten, Zakat und Hadsch (5 Säulen).",
+              "bs": "Tijelom pokazati ono što vjeruješ: šehadet, namaz, post, zekat i hadž (5 islamskih šarta)."
+            }
+          },
+          {
+            "title": {
+              "de": "Ihsan – das Schönste",
+              "bs": "Ihsan – najljepše"
+            },
+            "text": {
+              "de": "„Allah so zu dienen, als ob du Ihn siehst; denn auch wenn du Ihn nicht siehst, so sieht Er dich.“",
+              "bs": "„Da Allahu robuješ kao da Ga vidiš; jer ako ti Njega ne vidiš, On tebe sigurno vidi.“"
+            }
+          }
+        ],
+        "cols": 3
+      },
+      {
+        "id": "b_e6f247fd13",
+        "type": "box",
+        "box": "remember",
+        "list": [
+          {
+            "de": "Mein Herr (Rabb) ist **Allah**.",
+            "bs": "Moj Gospodar je **Allah**."
+          },
+          {
+            "de": "Meine Religion ist der **Islam**.",
+            "bs": "Moja vjera je **islam**."
+          },
+          {
+            "de": "Mein Prophet ist **Muhammad** ﷺ.",
+            "bs": "Moj Poslanik je **Muhammed** ﷺ."
+          },
+          {
+            "de": "Mein Buch ist der **Koran** (Kur’an).",
+            "bs": "Moja knjiga je **Kur’an**."
+          },
+          {
+            "de": "Meine Gebetsrichtung (Qibla) ist die **Kaaba** in Mekka.",
+            "bs": "Moja kibla je **Kaba** u Mekki."
+          }
+        ]
+      },
+      {
+        "id": "b_7da2742f06",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was bedeutet das Wort „Islam“?",
+              "bs": "Šta znači riječ „islam“?"
+            },
+            "a": [
+              {
+                "de": "Hingabe an Allah und Frieden",
+                "bs": "Predanost Allahu i mir"
+              },
+              {
+                "de": "Ein großes Haus",
+                "bs": "Velika kuća"
+              },
+              {
+                "de": "Eine Stadt",
+                "bs": "Jedan grad"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Wie viele Glaubenssäulen (Iman) gibt es?",
+              "bs": "Koliko ima imanskih šarta?"
+            },
+            "a": [
+              {
+                "de": "5",
+                "bs": "5"
+              },
+              {
+                "de": "6",
+                "bs": "6"
+              },
+              {
+                "de": "7",
+                "bs": "7"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

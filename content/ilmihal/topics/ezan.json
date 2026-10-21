@@ -1,0 +1,363 @@
+{
+  "id": "ezan",
+  "level": 1,
+  "icon": "mosque",
+  "title": {
+    "de": "Gebetsruf und Iqama – Ezan i ikamet",
+    "bs": "Ezan i ikamet"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_5152111218",
+        "type": "lead",
+        "lead": {
+          "de": "Fünfmal am Tag ruft der Muezzin (mujezin) vom Minarett die Gläubigen zum Gebet. Der erste Muezzin des Islam war **Bilal** r.a., ein Gefährte mit einer wunderschönen Stimme.",
+          "bs": "Pet puta dnevno mujezin s munare poziva vjernike na namaz. Prvi mujezin u islamu bio je **Bilal** r.a., ashab predivnog glasa."
+        }
+      },
+      {
+        "id": "b_a805eedc1a",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_769fe7c38b",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "4×",
+                "ar": "اللَّهُ أَكْبَرُ",
+                "tr": {
+                  "de": "Allahu akbar",
+                  "bs": "Allahu ekber"
+                },
+                "mean": {
+                  "de": "Allah ist der Größte",
+                  "bs": "Allah je najveći"
+                }
+              }
+            },
+            {
+              "id": "b_1801f35102",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "2×",
+                "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ",
+                "tr": {
+                  "de": "Asch-hadu an la ilaha illallah",
+                  "bs": "Ešhedu en la ilahe illallah"
+                },
+                "mean": {
+                  "de": "Ich bezeuge, dass es keinen Gott gibt außer Allah",
+                  "bs": "Svjedočim da nema boga osim Allaha"
+                }
+              }
+            },
+            {
+              "id": "b_4213fea9d7",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "2×",
+                "ar": "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+                "tr": {
+                  "de": "Asch-hadu anna Muhammadar-rasulullah",
+                  "bs": "Ešhedu enne Muhammeden resulullah"
+                },
+                "mean": {
+                  "de": "Ich bezeuge, dass Muhammad der Gesandte Allahs ist",
+                  "bs": "Svjedočim da je Muhammed Allahov poslanik"
+                }
+              }
+            },
+            {
+              "id": "b_6fde4a81ae",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "2×",
+                "ar": "حَيَّ عَلَى الصَّلَاةِ",
+                "tr": {
+                  "de": "Hajja ’alas-salah",
+                  "bs": "Hajje ales-salah"
+                },
+                "mean": {
+                  "de": "Kommt zum Gebet!",
+                  "bs": "Dođite na namaz!"
+                }
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_80a81846ad",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "2×",
+                "ar": "حَيَّ عَلَى الْفَلَاحِ",
+                "tr": {
+                  "de": "Hajja ’alal-falah",
+                  "bs": "Hajje alel-felah"
+                },
+                "mean": {
+                  "de": "Kommt zum Erfolg!",
+                  "bs": "Dođite na spas!"
+                }
+              }
+            },
+            {
+              "id": "b_f249a7e064",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "2×",
+                "ar": "اللَّهُ أَكْبَرُ",
+                "tr": {
+                  "de": "Allahu akbar",
+                  "bs": "Allahu ekber"
+                },
+                "mean": {
+                  "de": "Allah ist der Größte",
+                  "bs": "Allah je najveći"
+                }
+              }
+            },
+            {
+              "id": "b_a8d33c6833",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "count": "1×",
+                "ar": "لَا إِلَٰهَ إِلَّا اللَّهُ",
+                "tr": {
+                  "de": "La ilaha illallah",
+                  "bs": "La ilahe illallah"
+                },
+                "mean": {
+                  "de": "Es gibt keinen Gott außer Allah",
+                  "bs": "Nema boga osim Allaha"
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_4424b1c044",
+        "type": "box",
+        "box": "know",
+        "title": {
+          "de": "Nur beim Morgengebet",
+          "bs": "Samo u sabahskom ezanu"
+        },
+        "ar": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+        "text": {
+          "de": "Nach „Hajja ’alal-falah“ ruft der Muezzin beim Fadschr zweimal: **As-salatu chairum-minan-naum** – „Das Gebet ist besser als der Schlaf.“",
+          "bs": "Nakon „Hajje alel-felah“ mujezin u sabahskom ezanu dva puta uči: **Es-salatu hajrun minen-nevm** – „Namaz je bolji od spavanja.“"
+        }
+      },
+      {
+        "id": "b_d2945b657f",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_023aa6ef06",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Wie antworte ich?",
+                "bs": "Kako odgovaram?"
+              },
+              "list": [
+                {
+                  "de": "Wiederhole leise jeden Satz nach dem Muezzin.",
+                  "bs": "Tiho ponavljaj svaku rečenicu za mujezinom."
+                },
+                {
+                  "de": "Bei „Hajja ’ala…“ sagst du: **La hawla wa la quwwata illa billah**.",
+                  "bs": "Na „Hajje ala…“ kažeš: **La havle ve la kuvvete illa billah**."
+                },
+                {
+                  "de": "Danach sprichst du das Bittgebet nach dem Gebetsruf.",
+                  "bs": "Nakon toga učiš dovu poslije ezana."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_4e678f5bec",
+              "type": "fig",
+              "fig": "mosque",
+              "w": "55%"
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "id": "b_8c4dd83b72",
+        "type": "h",
+        "h": {
+          "de": "Die Iqama (Ikamet)",
+          "bs": "Ikamet"
+        },
+        "icon": "rug"
+      },
+      {
+        "id": "b_0ac8038478",
+        "type": "p",
+        "p": {
+          "de": "Direkt vor dem Pflichtgebet wird die **Iqama** gesprochen – etwas schneller und leiser als der Gebetsruf. Sie ist gleich wie der Ezan, nur kommt nach „Hajja ’alal-falah“ zweimal dazu:",
+          "bs": "Neposredno prije farza uči se **ikamet** – malo brže i tiše od ezana. Isti je kao ezan, samo se nakon „Hajje alel-felah“ dva puta doda:"
+        }
+      },
+      {
+        "id": "b_f2e122e6e5",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Zusatz in der Iqama",
+            "bs": "Dodatak u ikametu"
+          },
+          "count": "2×",
+          "ar": "قَدْ قَامَتِ الصَّلَاةُ",
+          "tr": {
+            "de": "Qad qamatis-salah",
+            "bs": "Kad kametis-salah"
+          },
+          "mean": {
+            "de": "Das Gebet hat begonnen!",
+            "bs": "Namaz je počeo!"
+          }
+        }
+      },
+      {
+        "id": "b_b35456703b",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Bittgebet nach dem Gebetsruf",
+            "bs": "Dova nakon ezana"
+          },
+          "ar": "اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+          "tr": {
+            "de": "Allahumma rabba hadhihid-da’watit-tammati was-salatil-qa’ima, ati Muhammadanil-wasilata wal-fadila, wab’ath-hu maqamam-mahmudanil-ladhi wa’adtah.",
+            "bs": "Allahumme rabbe hazihid-da’vetit-tammeti ves-salatil-kaime, ati Muhammedenil-vesilete vel-fadile, veb’ashu mekamen mahmudenillezi ve’adteh."
+          },
+          "mean": {
+            "de": "O Allah, Herr dieses vollkommenen Rufes und des Gebets, das nun verrichtet wird: Gib Muhammad die Wasila (die höchste Stufe im Paradies) und den Vorzug und erwecke ihn an dem gelobten Platz, den Du ihm versprochen hast.",
+            "bs": "Allahu, Gospodaru ovog savršenog poziva i namaza koji će se klanjati, podari Muhammedu vesilu (najviši stepen u Džennetu) i odlikovanje, i proživi ga na hvaljenom mjestu koje si mu obećao."
+          },
+          "note": {
+            "de": "Wer diese Du’a spricht, dem gilt am Jüngsten Tag die Fürsprache des Propheten ﷺ (Buchari).",
+            "bs": "Ko prouči ovu dovu, zaslužit će Poslanikov ﷺ šefa’at na Sudnjem danu (Buhari)."
+          }
+        }
+      },
+      {
+        "id": "b_f1f69d463d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_3da9342e56",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Der Ezan wird heute in fast jeder Minute irgendwo auf der Welt gerufen – denn die Gebetszeiten wandern mit der Sonne um die Erde.",
+                "bs": "Ezan se danas skoro svake minute uči negdje na svijetu – jer namaska vremena putuju sa suncem oko Zemlje."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_71c4faa55f",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Wenn ein Baby geboren wird, spricht man ihm den Ezan leise ins rechte Ohr – so hört es als Erstes Allahs Namen.",
+                "bs": "Kad se rodi beba, prouči joj se ezan tiho u desno uho – tako prvo čuje Allahovo ime."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_6b37f95986",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wer war der erste Muezzin?",
+              "bs": "Ko je bio prvi mujezin?"
+            },
+            "a": [
+              {
+                "de": "Bilal r.a.",
+                "bs": "Bilal r.a."
+              },
+              {
+                "de": "Abu Bakr r.a.",
+                "bs": "Ebu Bekr r.a."
+              },
+              {
+                "de": "Umar r.a.",
+                "bs": "Omer r.a."
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Was sagt man bei „Hajja ’alas-salah“?",
+              "bs": "Šta se kaže na „Hajje ales-salah“?"
+            },
+            "a": [
+              {
+                "de": "La hawla wa la quwwata illa billah",
+                "bs": "La havle ve la kuvvete illa billah"
+              },
+              {
+                "de": "Amin",
+                "bs": "Amin"
+              },
+              {
+                "de": "Bismillah",
+                "bs": "Bismillah"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Was kommt in der Iqama dazu?",
+              "bs": "Šta se dodaje u ikametu?"
+            },
+            "a": [
+              {
+                "de": "Qad qamatis-salah",
+                "bs": "Kad kametis-salah"
+              },
+              {
+                "de": "Subhanallah",
+                "bs": "Subhanallah"
+              },
+              {
+                "de": "As-salatu chairum-minan-naum",
+                "bs": "Es-salatu hajrun minen-nevm"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "id": "allah",
+  "level": 1,
+  "icon": "star",
+  "title": {
+    "de": "Der Glaube an Allah",
+    "bs": "Vjerovanje u Allaha"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_8549b90725",
+        "type": "lead",
+        "lead": {
+          "de": "Schau dich um: der blaue Himmel, die Berge, das Meer, ein winziger Marienkäfer, dein eigenes Herz, das schlägt, ohne dass du daran denkst. All das hat jemand erschaffen – **Allah**, unser Herr.",
+          "bs": "Pogledaj oko sebe: plavo nebo, planine, more, sićušna bubamara, tvoje srce koje kuca, a da ti o tome i ne misliš. Sve je to neko stvorio – **Allah**, naš Gospodar."
+        }
+      },
+      {
+        "id": "b_b2493a77d8",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_c6134e4835",
+              "type": "h",
+              "h": {
+                "de": "Allah ist einzig – Tauhid",
+                "bs": "Allah je jedan – tevhid"
+              },
+              "icon": "shahada"
+            },
+            {
+              "id": "b_6581275679",
+              "type": "p",
+              "p": {
+                "de": "Der wichtigste Glaubenssatz im Islam ist der **Tauhid** (Tevhid): Allah ist der Einzige. Er hat keine Eltern, keine Kinder und keinen Partner. Nichts ist Ihm ähnlich. Nur Ihn beten wir an.",
+                "bs": "Najvažnije učenje u islamu je **tevhid**: Allah je jedan jedini. On nema roditelja, djece ni sudruga. Ništa Mu nije slično. Samo Njemu ibadet činimo."
+              }
+            },
+            {
+              "id": "b_b93430350b",
+              "type": "p",
+              "p": {
+                "de": "Das Gegenteil von Tauhid ist **Schirk** (Širk): Allah etwas oder jemanden gleichzusetzen. Das ist die größte Sünde.",
+                "bs": "Suprotnost tevhidu je **širk**: pripisivanje Allahu druga ili sudruga. To je najveći grijeh."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_0424dfe649",
+              "type": "box",
+              "box": "ayah",
+              "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+              "text": {
+                "de": "Sag: Er ist Allah, Einer, Allah, der Überlegene. Er hat nicht gezeugt und ist nicht gezeugt worden, und niemand ist Ihm jemals gleich.",
+                "bs": "Reci: On je Allah – jedan! Allah je Utočište svakom! Nije rodio i rođen nije, i niko Mu ravan nije!"
+              },
+              "src": {
+                "de": "Sure al-Ichlas (112)",
+                "bs": "Sura El-Ihlas (112)"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_f6447b586d",
+        "type": "h",
+        "h": {
+          "de": "Wie erkennen wir Allah?",
+          "bs": "Kako spoznajemo Allaha?"
+        },
+        "icon": "eye"
+      },
+      {
+        "id": "b_d76981ee02",
+        "type": "p",
+        "p": {
+          "de": "Wir können Allah in dieser Welt nicht sehen. Aber wir erkennen Ihn an Seinen Zeichen – so wie du an Fußspuren im Schnee erkennst, dass jemand dort gegangen ist.",
+          "bs": "Allaha na ovom svijetu ne možemo vidjeti. Ali Ga spoznajemo po Njegovim znakovima – kao što po tragovima u snijegu znaš da je neko tuda prošao."
+        }
+      },
+      {
+        "id": "b_724720d474",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "sun",
+            "title": {
+              "de": "In der Natur",
+              "bs": "U prirodi"
+            },
+            "text": {
+              "de": "Sonne, Regen und Pflanzen folgen einer perfekten Ordnung.",
+              "bs": "Sunce, kiša i biljke slijede savršen red."
+            }
+          },
+          {
+            "icon": "heart",
+            "title": {
+              "de": "In uns selbst",
+              "bs": "U nama samima"
+            },
+            "text": {
+              "de": "Augen, Ohren, Herz – jeder Teil deines Körpers ist ein Wunder.",
+              "bs": "Oči, uši, srce – svaki dio tvog tijela je čudo."
+            }
+          },
+          {
+            "icon": "book",
+            "title": {
+              "de": "Durch den Koran",
+              "bs": "Kroz Kur’an"
+            },
+            "text": {
+              "de": "Allah stellt sich uns in Seinem Buch selbst vor.",
+              "bs": "Allah nam se u Svojoj knjizi sam predstavlja."
+            }
+          },
+          {
+            "icon": "messenger",
+            "title": {
+              "de": "Durch die Propheten",
+              "bs": "Preko poslanika"
+            },
+            "text": {
+              "de": "Sie haben den Menschen von Allah erzählt.",
+              "bs": "Oni su ljudima govorili o Allahu."
+            }
+          }
+        ],
+        "cols": 4,
+        "compact": true
+      },
+      {
+        "id": "b_4b5277e829",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Allah liebt uns mehr als eine Mutter ihr Kind. Er hört jedes Bittgebet (Du’a), auch wenn du es nur leise im Herzen sprichst.",
+          "bs": "Allah nas voli više nego majka svoje dijete. On čuje svaku dovu, čak i kad je samo tiho izgovoriš u srcu."
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_e2c8e7a4df",
+        "type": "lead",
+        "lead": {
+          "de": "Allah hat vollkommene Eigenschaften (Sifat). Die Gelehrten haben die wichtigsten zusammengefasst, damit wir sie leichter lernen.",
+          "bs": "Allah ima savršena svojstva (sifate). Učenjaci su najvažnija svojstva sabrali da ih lakše naučimo."
+        }
+      },
+      {
+        "id": "b_ce207e3f4b",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_8bde4abc85",
+              "type": "h",
+              "h": {
+                "de": "Die 6 Wesenseigenschaften",
+                "bs": "6 zatskih svojstava"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_01d304ebe8",
+              "type": "table",
+              "table": {
+                "head": [
+                  {
+                    "de": "Name",
+                    "bs": "Naziv"
+                  },
+                  {
+                    "de": "Bedeutung",
+                    "bs": "Značenje"
+                  }
+                ],
+                "rows": [
+                  [
+                    "Wudschud / Vudžud",
+                    {
+                      "de": "Allah existiert.",
+                      "bs": "Allah postoji."
+                    }
+                  ],
+                  [
+                    "Qidam / Kidem",
+                    {
+                      "de": "Er hat keinen Anfang.",
+                      "bs": "Nema početka."
+                    }
+                  ],
+                  [
+                    "Baqa / Beka",
+                    {
+                      "de": "Er hat kein Ende.",
+                      "bs": "Nema kraja."
+                    }
+                  ],
+                  [
+                    "Muchalafatun lil-hawadith / Muhalefetun lil-havadis",
+                    {
+                      "de": "Er ist der Schöpfung nicht ähnlich.",
+                      "bs": "Nije sličan ničemu stvorenom."
+                    }
+                  ],
+                  [
+                    "Qijamun bi nafsihi / Kijamun bi nefsihi",
+                    {
+                      "de": "Er braucht niemanden.",
+                      "bs": "Ni od koga ne zavisi."
+                    }
+                  ],
+                  [
+                    "Wahdanijja / Vahdanijjet",
+                    {
+                      "de": "Er ist einzig.",
+                      "bs": "Jedan je jedini."
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_300f11f0c4",
+              "type": "h",
+              "h": {
+                "de": "Die 8 festen Eigenschaften",
+                "bs": "8 subutijje svojstava"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_326a80fc52",
+              "type": "table",
+              "table": {
+                "head": [
+                  {
+                    "de": "Name",
+                    "bs": "Naziv"
+                  },
+                  {
+                    "de": "Bedeutung",
+                    "bs": "Značenje"
+                  }
+                ],
+                "rows": [
+                  [
+                    "Hajat / Hajat",
+                    {
+                      "de": "Er ist lebendig.",
+                      "bs": "Živ je."
+                    }
+                  ],
+                  [
+                    "’Ilm / Ilm",
+                    {
+                      "de": "Er weiß alles.",
+                      "bs": "Sve zna."
+                    }
+                  ],
+                  [
+                    "Sam’ / Sem’",
+                    {
+                      "de": "Er hört alles.",
+                      "bs": "Sve čuje."
+                    }
+                  ],
+                  [
+                    "Basar / Basar",
+                    {
+                      "de": "Er sieht alles.",
+                      "bs": "Sve vidi."
+                    }
+                  ],
+                  [
+                    "Irada / Irade",
+                    {
+                      "de": "Er will, was Er will.",
+                      "bs": "Ima volju."
+                    }
+                  ],
+                  [
+                    "Qudra / Kudret",
+                    {
+                      "de": "Er kann alles.",
+                      "bs": "Svemoćan je."
+                    }
+                  ],
+                  [
+                    "Kalam / Kelam",
+                    {
+                      "de": "Er spricht.",
+                      "bs": "Govori."
+                    }
+                  ],
+                  [
+                    "Takwin / Tekvin",
+                    {
+                      "de": "Er erschafft.",
+                      "bs": "Stvara."
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_cabb42663e",
+        "type": "box",
+        "box": "remember",
+        "text": {
+          "de": "Allah hat auch **99 schöne Namen** (al-Asma’ al-Husna), z. B. ar-Rahman (der Allerbarmer), al-’Alim (der Allwissende), al-Ghafur (der Vergebende). Alle 99 Namen findest du in der Schatzkiste am Ende des Buches.",
+          "bs": "Allah ima i **99 lijepih imena** (Esmaul-husna), npr. Er-Rahman (Milostivi), El-Alim (Sveznajući), El-Gafur (Onaj koji prašta). Svih 99 imena nalaziš u Riznici na kraju knjige."
+        }
+      },
+      {
+        "id": "b_8609d20512",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Allah hat neunundneunzig Namen. Wer sie sich einprägt (und nach ihnen lebt), kommt ins Paradies.“",
+          "bs": "„Allah ima devedeset i devet imena. Ko ih zapamti (i po njima živi), ući će u Džennet.“"
+        },
+        "src": {
+          "de": "Buchari und Muslim",
+          "bs": "Buhari i Muslim"
+        }
+      },
+      {
+        "id": "b_a2ff49c5b2",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was bedeutet „Tauhid“?",
+              "bs": "Šta znači „tevhid“?"
+            },
+            "a": [
+              {
+                "de": "Allah ist einzig",
+                "bs": "Allah je jedan"
+              },
+              {
+                "de": "Beten",
+                "bs": "Klanjanje"
+              },
+              {
+                "de": "Fasten",
+                "bs": "Post"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Was ist die größte Sünde?",
+              "bs": "Koji je najveći grijeh?"
+            },
+            "a": [
+              {
+                "de": "Schirk – Allah einen Partner zuschreiben",
+                "bs": "Širk – pripisivati Allahu druga"
+              },
+              {
+                "de": "Zu spät schlafen",
+                "bs": "Kasno spavati"
+              },
+              {
+                "de": "Laut lachen",
+                "bs": "Glasno se smijati"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Was bedeutet „Baqa“?",
+              "bs": "Šta znači „Beka“?"
+            },
+            "a": [
+              {
+                "de": "Allah hat kein Ende",
+                "bs": "Allah nema kraja"
+              },
+              {
+                "de": "Allah hört alles",
+                "bs": "Allah sve čuje"
+              },
+              {
+                "de": "Allah spricht",
+                "bs": "Allah govori"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

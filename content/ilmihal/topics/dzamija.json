@@ -1,0 +1,170 @@
+{
+  "id": "dzamija",
+  "level": 1,
+  "icon": "mosque",
+  "title": {
+    "de": "Die Moschee",
+    "bs": "Džamija"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_2877cbc810",
+        "type": "lead",
+        "lead": {
+          "de": "Die Moschee (Masdschid / mesdžid, džamija) ist das Haus Allahs. Hier beten wir gemeinsam, lernen den Koran im **Mekteb**, treffen Freunde und feiern die Feste.",
+          "bs": "Džamija (mesdžid) je Allahova kuća. U njoj zajedno klanjamo, učimo Kur’an u **mektebu**, susrećemo prijatelje i slavimo bajrame."
+        }
+      },
+      {
+        "id": "b_097ccc16b4",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_8d26c7fa53",
+              "type": "fig",
+              "fig": "mosqueParts"
+            }
+          ],
+          [
+            {
+              "id": "b_c67be40f4d",
+              "type": "list",
+              "list": [
+                {
+                  "de": "**Mihrab** – die Nische, die die Qibla zeigt; dort steht der Imam",
+                  "bs": "**Mihrab** – niša koja pokazuje kiblu; tu stoji imam"
+                },
+                {
+                  "de": "**Minbar** (minber) – die Treppe für die Freitagspredigt",
+                  "bs": "**Minber** – stepenice za džuma-hutbu"
+                },
+                {
+                  "de": "**Kursi** (ćursija) – Sitz für Vorträge (Wa’z)",
+                  "bs": "**Ćursija** – mjesto za vaz (predavanje)"
+                },
+                {
+                  "de": "**Mahfil** – die Empore für den Muezzin",
+                  "bs": "**Mahfil** – uzvišenje za mujezina"
+                },
+                {
+                  "de": "**Kuppel** (kubbe)",
+                  "bs": "**Kubbe** – kupola"
+                },
+                {
+                  "de": "**Minarett** (munara) – von hier ruft der Muezzin",
+                  "bs": "**Munara** – odatle mujezin uči ezan"
+                },
+                {
+                  "de": "**Brunnen** (šadrvan) – für das Wudu",
+                  "bs": "**Šadrvan** – česma za abdest"
+                },
+                {
+                  "de": "**Gebetsteppich** – sauberer Boden zum Beten",
+                  "bs": "**Ćilim / serdžada** – čisto mjesto za namaz"
+                }
+              ],
+              "style": "num"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_bee98ac625",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_94b11aaba4",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "So benehme ich mich in der Moschee",
+                "bs": "Ovako se ponašam u džamiji"
+              },
+              "list": [
+                {
+                  "de": "mit dem **rechten Fuß** eintreten und das Bittgebet sprechen",
+                  "bs": "ući **desnom nogom** i proučiti dovu"
+                },
+                {
+                  "de": "Schuhe ausziehen und ordentlich abstellen",
+                  "bs": "izuti se i uredno ostaviti obuću"
+                },
+                {
+                  "de": "2 Rak’a Tahijjat al-Masdschid beten",
+                  "bs": "klanjati 2 rekata tehijjetul-mesdžida"
+                },
+                {
+                  "de": "nicht rennen, nicht schreien, Handy leise",
+                  "bs": "ne trčati, ne vikati, utišati mobitel"
+                },
+                {
+                  "de": "nicht vor jemandem vorbeigehen, der betet",
+                  "bs": "ne prolaziti ispred onoga ko klanja"
+                },
+                {
+                  "de": "mit dem **linken Fuß** hinausgehen",
+                  "bs": "izaći **lijevom nogom**"
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_193766e5af",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Beim Betreten",
+                  "bs": "Pri ulasku"
+                },
+                "ar": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+                "tr": {
+                  "de": "Allahummaftah li abwaba rahmatik.",
+                  "bs": "Allahummeftah li ebvabe rahmetik."
+                },
+                "mean": {
+                  "de": "O Allah, öffne mir die Tore Deiner Barmherzigkeit.",
+                  "bs": "Allahu, otvori mi vrata Svoje milosti."
+                }
+              }
+            },
+            {
+              "id": "b_faa0e8c2f9",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Beim Hinausgehen",
+                  "bs": "Pri izlasku"
+                },
+                "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+                "tr": {
+                  "de": "Allahumma inni as’aluka min fadlik.",
+                  "bs": "Allahumme inni es’eluke min fadlik."
+                },
+                "mean": {
+                  "de": "O Allah, ich bitte Dich um Deine Huld.",
+                  "bs": "Allahu, molim Te za Tvoju dobrotu."
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_3b1b1ac8cb",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Die drei heiligsten Moscheen sind die **Kaaba-Moschee** in Mekka, die **Prophetenmoschee** in Medina und die **al-Aqsa-Moschee** in Jerusalem. In Sarajevo steht die berühmte **Gazi-Husrev-Beg-Moschee** aus dem Jahr 1531.",
+          "bs": "Tri najsvetije džamije su **Mesdžidul-haram** u Mekki, **Poslanikova džamija** u Medini i **Mesdžidul-aksa** u Kudusu. U Sarajevu se nalazi čuvena **Gazi Husrev-begova džamija** iz 1531. godine."
+        }
+      }
+    ]
+  ]
+}

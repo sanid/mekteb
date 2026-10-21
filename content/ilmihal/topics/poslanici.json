@@ -1,0 +1,458 @@
+{
+  "id": "poslanici",
+  "level": 1,
+  "icon": "messenger",
+  "title": {
+    "de": "Der Glaube an die Propheten",
+    "bs": "Vjerovanje u poslanike"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_953aea79bb",
+        "type": "lead",
+        "lead": {
+          "de": "Allah hat zu allen Völkern Propheten geschickt. Sie waren Menschen wie wir, aber Allah hat sie auserwählt, Seine Botschaft zu überbringen: „Betet nur Allah an und tut Gutes!“",
+          "bs": "Allah je svim narodima slao poslanike. Bili su ljudi kao mi, ali ih je Allah odabrao da prenesu Njegovu poruku: „Robujte samo Allahu i činite dobro!“"
+        }
+      },
+      {
+        "id": "b_1be0d732a6",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Nach einer Überlieferung gab es sehr viele Propheten. Im Koran werden **25** mit Namen genannt. Der erste war **Adam** a.s., der letzte ist **Muhammad** ﷺ – nach ihm kommt kein Prophet mehr.",
+          "bs": "Prema predaji, poslanika je bilo jako mnogo. U Kur’anu ih se **25** spominje po imenu. Prvi je bio **Adem** a.s., a posljednji je **Muhammed** ﷺ – poslije njega nema više poslanika."
+        }
+      },
+      {
+        "id": "b_b44d717d5e",
+        "type": "h",
+        "h": {
+          "de": "Fünf Eigenschaften aller Propheten",
+          "bs": "Pet osobina svih poslanika"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_5b2ed45c8b",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "Sidq",
+              "bs": "Sidk"
+            },
+            "text": {
+              "de": "Sie sagen immer die **Wahrheit**.",
+              "bs": "Uvijek govore **istinu**."
+            }
+          },
+          {
+            "title": {
+              "de": "Amana",
+              "bs": "Emanet"
+            },
+            "text": {
+              "de": "Sie sind absolut **vertrauenswürdig**.",
+              "bs": "Potpuno su **povjerljivi**."
+            }
+          },
+          {
+            "title": {
+              "de": "Tabligh",
+              "bs": "Teblig"
+            },
+            "text": {
+              "de": "Sie **überbringen** die ganze Botschaft.",
+              "bs": "**Dostavljaju** cijelu poruku."
+            }
+          },
+          {
+            "title": {
+              "de": "Fatana",
+              "bs": "Fetanet"
+            },
+            "text": {
+              "de": "Sie sind sehr **klug** und weise.",
+              "bs": "Vrlo su **pametni** i mudri."
+            }
+          },
+          {
+            "title": {
+              "de": "’Isma",
+              "bs": "Ismet"
+            },
+            "text": {
+              "de": "Allah **bewahrt** sie vor Sünden.",
+              "bs": "Allah ih **čuva** od grijeha."
+            }
+          }
+        ],
+        "cols": 5,
+        "compact": true,
+        "numbered": true
+      },
+      {
+        "id": "b_6d6193bd26",
+        "type": "h",
+        "h": {
+          "de": "Die Standhaftesten – Ulul-’azm",
+          "bs": "Najodlučniji – Ulul-azm"
+        },
+        "icon": "shield"
+      },
+      {
+        "id": "b_12453e2189",
+        "type": "p",
+        "p": {
+          "de": "Fünf Propheten hatten besonders schwere Aufgaben und waren besonders geduldig: **Nuh, Ibrahim, Musa, ’Isa und Muhammad** – Friede sei mit ihnen allen.",
+          "bs": "Pet poslanika imalo je posebno teške zadatke i bili su posebno strpljivi: **Nuh, Ibrahim, Musa, Isa i Muhammed** – mir neka je sa svima njima."
+        }
+      },
+      {
+        "id": "b_0ebe1dc70d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_42ade772d3",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Wir unterscheiden nicht zwischen den Propheten: Wir glauben an **alle** und lieben **alle**. Wer an einen Propheten nicht glaubt, dessen Iman ist nicht vollständig.",
+                "bs": "Ne pravimo razliku među poslanicima: vjerujemo u **sve** i volimo **sve**. Ko ne vjeruje u jednog poslanika, njegov iman nije potpun."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_69676d863c",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Nabi und Rasul",
+                "bs": "Nebi i resul"
+              },
+              "text": {
+                "de": "Ein **Rasul** (Gesandter) bekam ein eigenes Buch oder Gesetz, ein **Nabi** (Prophet) folgte dem Gesetz eines früheren Gesandten.",
+                "bs": "**Resul** je dobio vlastitu knjigu ili šerijat, a **nebi** je slijedio šerijat ranijeg resula."
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "id": "b_985d13a102",
+        "type": "lead",
+        "lead": {
+          "de": "Diese **25 Propheten** werden im Koran mit Namen genannt. Viele Namen kennst du vielleicht auch aus der Bibel.",
+          "bs": "Ovih **25 poslanika** spominje se u Kur’anu po imenu. Mnoga imena su ti možda poznata."
+        }
+      },
+      {
+        "id": "b_cf571245f6",
+        "type": "cards",
+        "cards": [
+          {
+            "title": "Adam",
+            "text": {
+              "de": "der erste Mensch und Prophet",
+              "bs": "prvi čovjek i poslanik"
+            }
+          },
+          {
+            "title": "Idris",
+            "text": {
+              "de": "lehrte das Schreiben",
+              "bs": "naučio ljude pisati"
+            }
+          },
+          {
+            "title": {
+              "de": "Nuh (Noah)",
+              "bs": "Nuh"
+            },
+            "text": {
+              "de": "baute die Arche",
+              "bs": "sagradio lađu"
+            }
+          },
+          {
+            "title": "Hud",
+            "text": {
+              "de": "zum Volk ’Ad",
+              "bs": "narodu Ad"
+            }
+          },
+          {
+            "title": "Salih",
+            "text": {
+              "de": "zum Volk Thamud, die Kamelstute",
+              "bs": "narodu Semud, deva"
+            }
+          },
+          {
+            "title": {
+              "de": "Ibrahim (Abraham)",
+              "bs": "Ibrahim"
+            },
+            "text": {
+              "de": "Freund Allahs, baute die Kaaba",
+              "bs": "Allahov prijatelj, gradio Kabu"
+            }
+          },
+          {
+            "title": {
+              "de": "Lut (Lot)",
+              "bs": "Lut"
+            },
+            "text": {
+              "de": "Neffe Ibrahims",
+              "bs": "Ibrahimov bratić"
+            }
+          },
+          {
+            "title": {
+              "de": "Isma’il",
+              "bs": "Ismail"
+            },
+            "text": {
+              "de": "Sohn Ibrahims, half bei der Kaaba",
+              "bs": "Ibrahimov sin, gradio Kabu"
+            }
+          },
+          {
+            "title": {
+              "de": "Ishaq (Isaak)",
+              "bs": "Ishak"
+            },
+            "text": {
+              "de": "Sohn Ibrahims",
+              "bs": "Ibrahimov sin"
+            }
+          },
+          {
+            "title": {
+              "de": "Ja’qub (Jakob)",
+              "bs": "Jakub"
+            },
+            "text": {
+              "de": "Vater von 12 Söhnen",
+              "bs": "otac 12 sinova"
+            }
+          },
+          {
+            "title": {
+              "de": "Jusuf (Josef)",
+              "bs": "Jusuf"
+            },
+            "text": {
+              "de": "der Schönste, wurde Minister in Ägypten",
+              "bs": "najljepši, postao ministar u Egiptu"
+            }
+          },
+          {
+            "title": {
+              "de": "Ajjub (Hiob)",
+              "bs": "Ejjub"
+            },
+            "text": {
+              "de": "Vorbild an Geduld",
+              "bs": "uzor strpljivosti"
+            }
+          },
+          {
+            "title": {
+              "de": "Schu’aib",
+              "bs": "Šuajb"
+            },
+            "text": {
+              "de": "zum Volk von Madjan",
+              "bs": "narodu Medjen"
+            }
+          },
+          {
+            "title": {
+              "de": "Musa (Mose)",
+              "bs": "Musa"
+            },
+            "text": {
+              "de": "sprach mit Allah, erhielt die Tora",
+              "bs": "govorio s Allahom, primio Tevrat"
+            }
+          },
+          {
+            "title": {
+              "de": "Harun (Aaron)",
+              "bs": "Harun"
+            },
+            "text": {
+              "de": "Bruder und Helfer Musas",
+              "bs": "Musaov brat i pomagač"
+            }
+          },
+          {
+            "title": {
+              "de": "Dhul-Kifl",
+              "bs": "Zulkifl"
+            },
+            "text": {
+              "de": "standhaft und geduldig",
+              "bs": "postojan i strpljiv"
+            }
+          },
+          {
+            "title": {
+              "de": "Dawud (David)",
+              "bs": "Davud"
+            },
+            "text": {
+              "de": "erhielt den Zebur",
+              "bs": "primio Zebur"
+            }
+          },
+          {
+            "title": {
+              "de": "Sulaiman (Salomo)",
+              "bs": "Sulejman"
+            },
+            "text": {
+              "de": "verstand die Sprache der Tiere",
+              "bs": "razumio govor životinja"
+            }
+          },
+          {
+            "title": {
+              "de": "Iljas (Elias)",
+              "bs": "Iljas"
+            },
+            "text": {
+              "de": "rief zum Tauhid auf",
+              "bs": "pozivao u tevhid"
+            }
+          },
+          {
+            "title": {
+              "de": "Al-Jasa’ (Elisa)",
+              "bs": "Eljesa"
+            },
+            "text": {
+              "de": "Nachfolger von Iljas",
+              "bs": "Iljasov nasljednik"
+            }
+          },
+          {
+            "title": {
+              "de": "Junus (Jona)",
+              "bs": "Junus"
+            },
+            "text": {
+              "de": "war im Bauch des Wals",
+              "bs": "bio u utrobi ribe"
+            }
+          },
+          {
+            "title": {
+              "de": "Zakarijja",
+              "bs": "Zekerijja"
+            },
+            "text": {
+              "de": "Vater von Jahja",
+              "bs": "otac Jahjaa"
+            }
+          },
+          {
+            "title": {
+              "de": "Jahja (Johannes)",
+              "bs": "Jahja"
+            },
+            "text": {
+              "de": "schon als Kind weise",
+              "bs": "mudar već kao dijete"
+            }
+          },
+          {
+            "title": {
+              "de": "’Isa (Jesus)",
+              "bs": "Isa"
+            },
+            "text": {
+              "de": "Sohn Marjams, erhielt das Indžil",
+              "bs": "Merjemin sin, primio Indžil"
+            }
+          },
+          {
+            "title": "Muhammad ﷺ",
+            "text": {
+              "de": "das Siegel der Propheten",
+              "bs": "pečat poslanika"
+            }
+          }
+        ],
+        "cols": 5,
+        "compact": true,
+        "numbered": true
+      },
+      {
+        "id": "b_99fc8b82dd",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Lerne die Namen in Gruppen zu fünft – so bleiben sie leichter im Kopf. Wie viele schaffst du schon?",
+          "bs": "Uči imena u grupama po pet – tako se lakše pamte. Koliko ih već znaš?"
+        }
+      },
+      {
+        "id": "b_732457cacb",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wer war der erste Prophet?",
+              "bs": "Ko je bio prvi poslanik?"
+            },
+            "a": [
+              {
+                "de": "Nuh",
+                "bs": "Nuh"
+              },
+              {
+                "de": "Adam",
+                "bs": "Adem"
+              },
+              {
+                "de": "Ibrahim",
+                "bs": "Ibrahim"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wie viele Propheten werden im Koran mit Namen genannt?",
+              "bs": "Koliko poslanika se u Kur’anu spominje po imenu?"
+            },
+            "a": [
+              {
+                "de": "25",
+                "bs": "25"
+              },
+              {
+                "de": "12",
+                "bs": "12"
+              },
+              {
+                "de": "99",
+                "bs": "99"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

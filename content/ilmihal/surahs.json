@@ -1,0 +1,473 @@
+{
+  "1": {
+    "name": {
+      "de": "Al-Fatiha – Die Eröffnende",
+      "bs": "El-Fatiha – Pristupnica",
+      "en": "Al-Fatiha – The Opening",
+      "tr": "Fâtiha – Açılış",
+      "sq": "El-Fatiha – Hapja"
+    },
+    "ar": "الفاتحة",
+    "about": {
+      "de": "Die Fatiha ist die wichtigste Sure. Wir lesen sie in **jeder Rak’a** jedes Gebets. Nach der Fatiha sagen wir leise **„Amin“** – „O Allah, erhöre uns!“",
+      "bs": "Fatiha je najvažnija sura. Učimo je u **svakom rekatu** svakog namaza. Nakon Fatihe tiho kažemo **„Amin“** – „Allahu, primi!“"
+    },
+    "translit": {
+      "de": [
+        "Bismillahir-rahmanir-rahim.",
+        "Al-hamdu lillahi rabbil-’alamin.",
+        "Ar-rahmanir-rahim.",
+        "Maliki jaumid-din.",
+        "Ijjaka na’budu wa ijjaka nasta’in.",
+        "Ihdinas-siratal-mustaqim.",
+        "Siratal-ladhina an’amta ’alaihim, ghairil-maghdubi ’alaihim wa lad-dallin."
+      ],
+      "bs": [
+        "Bismillahir-rahmanir-rahim.",
+        "Elhamdu lillahi rabbil-alemin.",
+        "Er-rahmanir-rahim.",
+        "Maliki jevmid-din.",
+        "Ijjake na’budu ve ijjake neste’in.",
+        "Ihdinas-siratal-mustekim.",
+        "Siratallezine en’amte alejhim, gajril-magdubi alejhim ve led-dallin."
+      ],
+      "en": [
+        "Bismillahir-rahmanir-rahim.",
+        "Al-hamdu lillahi rabbil-’alamin.",
+        "Ar-rahmanir-rahim.",
+        "Maliki yaumid-din.",
+        "Iyyaka na’budu wa iyyaka nasta’in.",
+        "Ihdinas-siratal-mustaqim.",
+        "Siratal-ladhina an’amta ’alaihim, ghairil-maghdubi ’alaihim wa lad-dallin."
+      ]
+    }
+  },
+  "103": {
+    "name": {
+      "de": "Al-’Asr – Die Zeit",
+      "bs": "El-Asr – Vrijeme",
+      "en": "Al-’Asr – Time",
+      "tr": "Asr – Zaman",
+      "sq": "El-Asr – Koha"
+    },
+    "ar": "العصر",
+    "about": {
+      "de": "Imam asch-Schafi’i sagte: Hätte Allah nur diese eine Sure offenbart, sie würde den Menschen genügen. Sie zeigt: Nutze deine Zeit für Glauben, gute Taten, Wahrheit und Geduld.",
+      "bs": "Imam Šafija je rekao: Da je Allah objavio samo ovu suru, bila bi dovoljna ljudima. Ona pokazuje: iskoristi vrijeme za iman, dobra djela, istinu i strpljivost."
+    },
+    "translit": {
+      "de": [
+        "Wal-’asr.",
+        "Innal-insana lafi chusr.",
+        "Illal-ladhina amanu wa ’amilus-salihati wa tawasau bil-haqqi wa tawasau bis-sabr."
+      ],
+      "bs": [
+        "Vel-asr.",
+        "Innel-insane lefi husr.",
+        "Illellezine amenu ve amilus-salihati ve tevasav bil-hakki ve tevasav bis-sabr."
+      ],
+      "en": [
+        "Wal-’asr.",
+        "Innal-insana lafi khusr.",
+        "Illal-ladhina amanu wa ’amilus-salihati wa tawasau bil-haqqi wa tawasau bis-sabr."
+      ]
+    }
+  },
+  "105": {
+    "name": {
+      "de": "Al-Fil – Der Elefant",
+      "bs": "El-Fil – Slon",
+      "en": "Al-Fil – The Elephant",
+      "tr": "Fîl – Fil",
+      "sq": "El-Fil – Elefanti"
+    },
+    "ar": "الفيل",
+    "about": {
+      "de": "Im Geburtsjahr des Propheten ﷺ wollte Abraha mit Elefanten die Kaaba zerstören. Allah schickte Vögel, die Steine auf das Heer warfen – die Kaaba blieb unversehrt. Man nennt es das „Jahr des Elefanten“.",
+      "bs": "U godini rođenja Poslanika ﷺ Ebreha je sa slonovima htio srušiti Kabu. Allah je poslao ptice koje su bacale kamenčiće na vojsku – Kaba je ostala netaknuta. Ta se godina zove „Godina slona“."
+    },
+    "translit": {
+      "de": [
+        "Alam tara kaifa fa’ala rabbuka bi ashabil-fil.",
+        "Alam jadsch’al kaidahum fi tadlil.",
+        "Wa arsala ’alaihim tairan ababil.",
+        "Tarmihim bi hidscharatim-min siddschil.",
+        "Fa dscha’alahum ka’asfim-ma’kul."
+      ],
+      "bs": [
+        "Elem tere kejfe fe’ale rabbuke bi ashabil-fil.",
+        "Elem jedž’al kejdehum fi tadlil.",
+        "Ve ersele alejhim tajren ebabil.",
+        "Termihim bi hidžaretin min sidždžil.",
+        "Fe dže’alehum ke’asfin me’kul."
+      ],
+      "en": [
+        "Alam tara kaifa fa’ala rabbuka bi ashabil-fil.",
+        "Alam yaj’al kaidahum fi tadlil.",
+        "Wa arsala ’alaihim tairan ababil.",
+        "Tarmihim bi hijaratim-min sidjil.",
+        "Fa ja’alahum ka’asfim-ma’kul."
+      ]
+    }
+  },
+  "106": {
+    "name": {
+      "de": "Quraisch",
+      "bs": "Kurejš",
+      "en": "Quraysh",
+      "tr": "Kureyş",
+      "sq": "Kurejsh"
+    },
+    "ar": "قريش",
+    "about": {
+      "de": "Quraisch war der Stamm des Propheten ﷺ in Mekka. Allah erinnert sie an Seine Gaben – Nahrung und Sicherheit – und dass sie dafür den Herrn der Kaaba anbeten sollen.",
+      "bs": "Kurejš je bilo pleme Poslanika ﷺ u Mekki. Allah ih podsjeća na Svoje blagodati – hranu i sigurnost – i da zato trebaju robovati Gospodaru Kabe."
+    },
+    "translit": {
+      "de": [
+        "Li ilafi quraisch.",
+        "Ilafihim rihlatasch-schita’i was-saif.",
+        "Falja’budu rabba hadhal-bait.",
+        "Alladhi at’amahum min dschu’iw-wa amanahum min chauf."
+      ],
+      "bs": [
+        "Li ilafi kurejš.",
+        "Ilafihim rihleteš-šitai ves-sajf.",
+        "Feljabudu rabbe hazel-bejt.",
+        "Ellezi et’amehum min džu’in ve amenehum min havf."
+      ],
+      "en": [
+        "Li ilafi quraish.",
+        "Ilafihim rihlatash-shita’i was-saif.",
+        "Falya’budu rabba hadhal-bait.",
+        "Alladhi at’amahum min ju’iw-wa amanahum min khauf."
+      ]
+    }
+  },
+  "107": {
+    "name": {
+      "de": "Al-Ma’un – Die Hilfeleistung",
+      "bs": "El-Ma’un – Sitna pomoć",
+      "en": "Al-Ma’un – Small Kindnesses",
+      "tr": "Mâûn – Yardımlaşma",
+      "sq": "El-Maun – Ndihma"
+    },
+    "ar": "الماعون",
+    "about": {
+      "de": "Diese Sure lehrt: Zum Glauben gehört, Waisen gut zu behandeln, Armen zu helfen und das Gebet ernst zu nehmen – nicht um gesehen zu werden, sondern für Allah.",
+      "bs": "Ova sura uči: uz iman ide lijepo postupanje prema siročadi, pomaganje siromasima i ozbiljno obavljanje namaza – ne da bi nas drugi vidjeli, nego radi Allaha."
+    },
+    "translit": {
+      "de": [
+        "Ara’aital-ladhi jukadhdhibu bid-din.",
+        "Fa dhalikal-ladhi jadu’’ul-jatim.",
+        "Wa la jahuddu ’ala ta’amil-miskin.",
+        "Fa wailul-lil-musallin.",
+        "Alladhina hum ’an salatihim sahun.",
+        "Alladhina hum jura’un.",
+        "Wa jamna’unal-ma’un."
+      ],
+      "bs": [
+        "Era’ejtellezi jukezzibu bid-din.",
+        "Fe zalikellezi jedu’’ul-jetim.",
+        "Ve la jahuddu ala ta’amil-miskin.",
+        "Fe vejlun lil-musallin.",
+        "Ellezine hum an salatihim sahun.",
+        "Ellezine hum jura’un.",
+        "Ve jemne’unel-ma’un."
+      ],
+      "en": [
+        "Ara’aital-ladhi yukadhdhibu bid-din.",
+        "Fa dhalikal-ladhi yadu’’ul-yatim.",
+        "Wa la yahuddu ’ala ta’amil-miskin.",
+        "Fa wailul-lil-musallin.",
+        "Alladhina hum ’an salatihim sahun.",
+        "Alladhina hum yura’un.",
+        "Wa yamna’unal-ma’un."
+      ]
+    }
+  },
+  "108": {
+    "name": {
+      "de": "Al-Kauthar – Die Fülle",
+      "bs": "El-Kevser – Obilje",
+      "en": "Al-Kawthar – Abundance",
+      "tr": "Kevser – Bolluk",
+      "sq": "El-Keuther – Bollëku"
+    },
+    "ar": "الكوثر",
+    "about": {
+      "de": "Die kürzeste Sure im Koran. Al-Kauthar ist ein Fluss im Paradies, den Allah dem Propheten ﷺ geschenkt hat.",
+      "bs": "Najkraća sura u Kur’anu. Kevser je rijeka u Džennetu koju je Allah darovao Poslaniku ﷺ."
+    },
+    "translit": {
+      "de": [
+        "Inna a’tainakal-kauthar.",
+        "Fa salli li rabbika wanhar.",
+        "Inna schani’aka huwal-abtar."
+      ],
+      "bs": [
+        "Inna e’atajnakel-kevser.",
+        "Fe salli li rabbike venhar.",
+        "Inne šani’eke huvel-ebter."
+      ],
+      "en": [
+        "Inna a’tainakal-kauthar.",
+        "Fa salli li rabbika wanhar.",
+        "Inna shani’aka huwal-abtar."
+      ]
+    }
+  },
+  "109": {
+    "name": {
+      "de": "Al-Kafirun – Die Ungläubigen",
+      "bs": "El-Kafirun – Nevjernici",
+      "en": "Al-Kafirun – The Disbelievers",
+      "tr": "Kâfirûn – İnkârcılar",
+      "sq": "El-Kafirun – Mohuesit"
+    },
+    "ar": "الكافرون",
+    "about": {
+      "de": "Die Mekkaner schlugen dem Propheten ﷺ vor: Ein Jahr beten wir deinen Gott an, ein Jahr du unsere Götzen. Diese Sure ist die klare Antwort: Im Glauben gibt es keine Mischung – aber jeder hat seine Religion, ohne Zwang.",
+      "bs": "Mekkanci su predložili Poslaniku ﷺ: jednu godinu mi ćemo robovati tvome Bogu, a jednu ti našim kipovima. Ova sura je jasan odgovor: u vjerovanju nema miješanja – ali svako ima svoju vjeru, bez prisile."
+    },
+    "translit": {
+      "de": [
+        "Qul ja ajjuhal-kafirun.",
+        "La a’budu ma ta’budun.",
+        "Wa la antum ’abiduna ma a’bud.",
+        "Wa la ana ’abidum-ma ’abadtum.",
+        "Wa la antum ’abiduna ma a’bud.",
+        "Lakum dinukum wa lija din."
+      ],
+      "bs": [
+        "Kul ja ejjuhel-kafirun.",
+        "La a’budu ma ta’budun.",
+        "Ve la entum abidune ma a’bud.",
+        "Ve la ene abidun ma abedtum.",
+        "Ve la entum abidune ma a’bud.",
+        "Lekum dinukum ve lije din."
+      ],
+      "en": [
+        "Qul ya ayyuhal-kafirun.",
+        "La a’budu ma ta’budun.",
+        "Wa la antum ’abiduna ma a’bud.",
+        "Wa la ana ’abidum-ma ’abadtum.",
+        "Wa la antum ’abiduna ma a’bud.",
+        "Lakum dinukum wa liya din."
+      ]
+    }
+  },
+  "110": {
+    "name": {
+      "de": "An-Nasr – Die Hilfe",
+      "bs": "En-Nasr – Pomoć",
+      "en": "An-Nasr – The Help",
+      "tr": "Nasr – Yardım",
+      "sq": "En-Nasr – Ndihma"
+    },
+    "ar": "النصر",
+    "medina": true,
+    "about": {
+      "de": "Eine der letzten offenbarten Suren. Nach der Befreiung Mekkas nahmen ganze Stämme den Islam an. Allah lehrt uns: Wenn dir etwas gelingt, preise Allah und bitte um Vergebung – sei nicht hochmütig.",
+      "bs": "Jedna od posljednjih objavljenih sura. Nakon oslobođenja Mekke cijela plemena su primala islam. Allah nas uči: kad ti nešto uspije, slavi Allaha i traži oprost – ne budi ohol."
+    },
+    "translit": {
+      "de": [
+        "Idha dscha’a nasrullahi wal-fath.",
+        "Wa ra’aitan-nasa jadchuluna fi dinillahi afwadscha.",
+        "Fa sabbih bi hamdi rabbika wastaghfirh, innahu kana tawwaba."
+      ],
+      "bs": [
+        "Iza dža’e nasrullahi vel-feth.",
+        "Ve re’ejten-nase jedhulune fi dinillahi efvadža.",
+        "Fe sebbih bi hamdi rabbike vestagfirh, innehu kane tevvaba."
+      ],
+      "en": [
+        "Idha ja’a nasrullahi wal-fath.",
+        "Wa ra’aitan-nasa yadkhuluna fi dinillahi afwaja.",
+        "Fa sabbih bi hamdi rabbika wastaghfirh, innahu kana tawwaba."
+      ]
+    }
+  },
+  "111": {
+    "name": {
+      "de": "Al-Masad – Die Palmfaser",
+      "bs": "El-Mesed – Palmino vlakno",
+      "en": "Al-Masad – The Palm Fibre",
+      "tr": "Tebbet – Hurma Lifi",
+      "sq": "El-Mesed – Fija e palmës"
+    },
+    "ar": "المسد",
+    "about": {
+      "de": "Abu Lahab war ein Onkel des Propheten ﷺ, aber ein großer Feind des Islam. Seine Frau legte Dornen auf den Weg des Propheten. Die Sure zeigt: Verwandtschaft und Reichtum helfen nicht ohne Glauben und gute Taten.",
+      "bs": "Ebu Leheb je bio Poslanikov ﷺ amidža, ali veliki neprijatelj islama. Njegova žena je stavljala trnje na Poslanikov put. Sura pokazuje: ni rodbina ni bogatstvo ne pomažu bez imana i dobrih djela."
+    },
+    "translit": {
+      "de": [
+        "Tabbat jada abi lahabiw-wa tabb.",
+        "Ma aghna ’anhu maluhu wa ma kasab.",
+        "Sajasla naran dhata lahab.",
+        "Wamra’atuhu hammalatal-hatab.",
+        "Fi dschidiha hablum-mim-masad."
+      ],
+      "bs": [
+        "Tebbet jeda ebi lehebin ve tebb.",
+        "Ma agna anhu maluhu ve ma keseb.",
+        "Sejasla naren zate leheb.",
+        "Vemre’etuhu hammaletel-hatab.",
+        "Fi džidiha hablun min mesed."
+      ],
+      "en": [
+        "Tabbat yada abi lahabiw-wa tabb.",
+        "Ma aghna ’anhu maluhu wa ma kasab.",
+        "Sayasla naran dhata lahab.",
+        "Wamra’atuhu hammalatal-hatab.",
+        "Fi jidiha hablum-mim-masad."
+      ]
+    }
+  },
+  "112": {
+    "name": {
+      "de": "Al-Ichlas – Die Aufrichtigkeit",
+      "bs": "El-Ihlas – Iskrenost",
+      "en": "Al-Ikhlas – Sincerity",
+      "tr": "İhlâs – Samimiyet",
+      "sq": "El-Ihlas – Sinqeriteti"
+    },
+    "ar": "الإخلاص",
+    "about": {
+      "de": "Der Prophet ﷺ sagte, diese Sure sei so viel wert wie **ein Drittel des Korans** (Buchari). Sie erklärt kurz und klar den Tauhid.",
+      "bs": "Poslanik ﷺ je rekao da ova sura vrijedi koliko **trećina Kur’ana** (Buhari). Ona kratko i jasno objašnjava tevhid."
+    },
+    "translit": {
+      "de": [
+        "Qul huwallahu ahad.",
+        "Allahus-samad.",
+        "Lam jalid wa lam julad.",
+        "Wa lam jakul-lahu kufuwan ahad."
+      ],
+      "bs": [
+        "Kul huvallahu ehad.",
+        "Allahus-samed.",
+        "Lem jelid ve lem juled.",
+        "Ve lem jekun lehu kufuven ehad."
+      ],
+      "en": [
+        "Qul huwallahu ahad.",
+        "Allahus-samad.",
+        "Lam yalid wa lam yulad.",
+        "Wa lam yakul-lahu kufuwan ahad."
+      ]
+    }
+  },
+  "113": {
+    "name": {
+      "de": "Al-Falaq – Das Morgengrauen",
+      "bs": "El-Felek – Svitanje",
+      "en": "Al-Falaq – The Daybreak",
+      "tr": "Felak – Şafak",
+      "sq": "El-Felek – Agimi"
+    },
+    "ar": "الفلق",
+    "translit": {
+      "de": [
+        "Qul a’udhu bi rabbil-falaq.",
+        "Min scharri ma chalaq.",
+        "Wa min scharri ghasiqin idha waqab.",
+        "Wa min scharrin-naffathati fil-’uqad.",
+        "Wa min scharri hasidin idha hasad."
+      ],
+      "bs": [
+        "Kul e’uzu bi rabbil-felek.",
+        "Min šerri ma halek.",
+        "Ve min šerri gasikin iza vekab.",
+        "Ve min šerrin-neffasati fil-ukad.",
+        "Ve min šerri hasidin iza hased."
+      ],
+      "en": [
+        "Qul a’udhu bi rabbil-falaq.",
+        "Min sharri ma khalaq.",
+        "Wa min sharri ghasiqin idha waqab.",
+        "Wa min sharrin-naffathati fil-’uqad.",
+        "Wa min sharri hasidin idha hasad."
+      ]
+    }
+  },
+  "114": {
+    "name": {
+      "de": "An-Nas – Die Menschen",
+      "bs": "En-Nas – Ljudi",
+      "en": "An-Nas – Mankind",
+      "tr": "Nâs – İnsanlar",
+      "sq": "En-Nas – Njerëzit"
+    },
+    "ar": "الناس",
+    "translit": {
+      "de": [
+        "Qul a’udhu bi rabbin-nas.",
+        "Malikin-nas.",
+        "Ilahin-nas.",
+        "Min scharril-waswasil-channas.",
+        "Alladhi juwaswisu fi sudurin-nas.",
+        "Minal-dschinnati wan-nas."
+      ],
+      "bs": [
+        "Kul e’uzu bi rabbin-nas.",
+        "Melikin-nas.",
+        "Ilahin-nas.",
+        "Min šerril-vesvasil-hannas.",
+        "Ellezi juvesvisu fi sudurin-nas.",
+        "Minel-džinneti ven-nas."
+      ],
+      "en": [
+        "Qul a’udhu bi rabbin-nas.",
+        "Malikin-nas.",
+        "Ilahin-nas.",
+        "Min sharril-waswasil-khannas.",
+        "Alladhi yuwaswisu fi sudurin-nas.",
+        "Minal-jinnati wan-nas."
+      ]
+    }
+  },
+  "basmala": {
+    "de": "Bismillahir-rahmanir-rahim",
+    "bs": "Bismillahir-rahmanir-rahim",
+    "en": "Bismillahir-rahmanir-rahim",
+    "tr": "Bismillâhirrahmânirrahîm",
+    "sq": "Bismil-lahir-Rrahmanir-Rrahim"
+  },
+  "2:255": {
+    "name": {
+      "de": "Ajat al-Kursi – Der Thronvers",
+      "bs": "Ajetul-kursija",
+      "en": "Ayat al-Kursi – The Throne Verse",
+      "tr": "Âyetü’l-Kürsî",
+      "sq": "Ajetul-Kursij"
+    },
+    "ar": "آية الكرسي",
+    "sub": {
+      "de": "Sure al-Baqara 2:255 · der großartigste Vers im Koran",
+      "bs": "Sura El-Bekare 2:255 · najveličanstveniji ajet u Kur’anu",
+      "en": "Surah Al-Baqarah 2:255 · the greatest verse in the Quran",
+      "tr": "Bakara Suresi 2:255 · Kur’an’ın en büyük ayeti",
+      "sq": "Surja El-Bekare 2:255 · ajeti më madhështor në Kuran"
+    },
+    "medina": true,
+    "about": {
+      "de": "Der Prophet ﷺ sagte: Wer Ajat al-Kursi nach jedem Pflichtgebet liest, den hindert nur der Tod daran, ins Paradies einzugehen (Nasa’i). Viele lesen ihn auch vor dem Schlafen – zum Schutz.",
+      "bs": "Poslanik ﷺ je rekao: Ko prouči Ajetul-kursiju nakon svakog farz namaza, samo ga smrt dijeli od ulaska u Džennet (Nesai). Mnogi je uče i pred spavanje – radi zaštite."
+    },
+    "translit": {
+      "de": [
+        "Allahu la ilaha illa huwal-hajjul-qajjum. La ta’chudhuhu sinatuw-wa la naum. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi jaschfa’u ’indahu illa bi idhnih. Ja’lamu ma baina aidihim wa ma chalfahum. Wa la juhituna bi schai’im-min ’ilmihi illa bima scha’. Wasi’a kursijjuhus-samawati wal-ard. Wa la ja’uduhu hifzuhuma. Wa huwal-’alijjul-’azim."
+      ],
+      "bs": [
+        "Allahu la ilahe illa huvel-hajjul-kajjum. La te’huzuhu sinetun ve la nevm. Lehu ma fis-semavati ve ma fil-erd. Men zellezi ješfe’u indehu illa bi iznih. Ja’lemu ma bejne ejdihim ve ma halfehum. Ve la juhitune bi šej’in min ilmihi illa bima šae. Vesi’a kursijjuhus-semavati vel-erd. Ve la je’uduhu hifzuhuma. Ve huvel-alijjul-azim."
+      ],
+      "en": [
+        "Allahu la ilaha illa huwal-hayyul-qayyum. La ta’khudhuhu sinatuw-wa la naum. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa’u ’indahu illa bi idhnih. Ya’lamu ma baina aidihim wa ma khalfahum. Wa la yuhituna bi shai’im-min ’ilmihi illa bima sha’. Wasi’a kursiyyuhus-samawati wal-ard. Wa la ya’uduhu hifzuhuma. Wa huwal-’aliyyul-’azim."
+      ]
+    }
+  }
+}

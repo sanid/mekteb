@@ -1,0 +1,160 @@
+{
+  "id": "stubovi",
+  "level": 1,
+  "icon": "mosque",
+  "title": {
+    "de": "Die fünf Säulen des Islam",
+    "bs": "Pet islamskih šarta"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_b57bcef746",
+        "type": "lead",
+        "lead": {
+          "de": "Ein Haus braucht starke Säulen, damit es nicht einstürzt. Auch der Islam hat fünf Säulen. Sie sind die wichtigsten Taten eines Muslims.",
+          "bs": "Kuća treba jake stubove da se ne sruši. I islam ima pet stubova. To su najvažnija djela muslimana."
+        }
+      },
+      {
+        "id": "b_2a6a983424",
+        "type": "fig",
+        "fig": "pillars",
+        "w": "88%"
+      },
+      {
+        "id": "b_1577494b9c",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Der Islam ist auf fünf (Säulen) gebaut: dem Bezeugen, dass es keinen Gott gibt außer Allah und dass Muhammad der Gesandte Allahs ist, dem Verrichten des Gebets, dem Entrichten der Zakat, der Pilgerfahrt zum Haus (Allahs) und dem Fasten im Ramadan.“",
+          "bs": "„Islam je sagrađen na pet temelja: svjedočenju da nema boga osim Allaha i da je Muhammed Allahov poslanik, obavljanju namaza, davanju zekata, hodočašću Kabe i postu ramazana.“"
+        },
+        "src": {
+          "de": "Buchari und Muslim",
+          "bs": "Buhari i Muslim"
+        }
+      },
+      {
+        "id": "b_263fa1a489",
+        "type": "cards",
+        "cards": [
+          {
+            "icon": "shahada",
+            "title": {
+              "de": "1. Schahada",
+              "bs": "1. Šehadet"
+            },
+            "text": {
+              "de": "Bezeugen, dass es keinen Gott gibt außer Allah und Muhammad ﷺ Sein Gesandter ist.",
+              "bs": "Svjedočiti da nema boga osim Allaha i da je Muhammed ﷺ Njegov poslanik."
+            }
+          },
+          {
+            "icon": "rug",
+            "title": {
+              "de": "2. Gebet (Salah)",
+              "bs": "2. Namaz"
+            },
+            "text": {
+              "de": "Fünfmal am Tag beten.",
+              "bs": "Pet puta dnevno klanjati."
+            }
+          },
+          {
+            "icon": "ramadan",
+            "title": {
+              "de": "3. Fasten (Saum)",
+              "bs": "3. Post (savm)"
+            },
+            "text": {
+              "de": "Im Monat Ramadan von der Morgendämmerung bis Sonnenuntergang fasten.",
+              "bs": "U mjesecu ramazanu postiti od zore do zalaska sunca."
+            }
+          },
+          {
+            "icon": "coins",
+            "title": {
+              "de": "4. Zakat",
+              "bs": "4. Zekat"
+            },
+            "text": {
+              "de": "Wer genug Vermögen hat, gibt jährlich 2,5 % an Bedürftige.",
+              "bs": "Ko ima dovoljno imetka, daje godišnje 2,5 % potrebnima."
+            }
+          },
+          {
+            "icon": "kaaba",
+            "title": {
+              "de": "5. Hadsch",
+              "bs": "5. Hadž"
+            },
+            "text": {
+              "de": "Einmal im Leben nach Mekka pilgern – wenn man es sich leisten kann.",
+              "bs": "Jednom u životu otići na hadž u Mekku – ako to može."
+            }
+          }
+        ],
+        "cols": 5,
+        "compact": true
+      },
+      {
+        "id": "b_3b703f270e",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Die Schahada wird einmal ausgesprochen, um Muslim zu werden – und dann oft wiederholt. Gebet und Fasten sind für jeden Pflicht, Zakat und Hadsch nur für die, die es sich leisten können.",
+          "bs": "Šehadet se izgovori jednom da se postane musliman – a zatim se često ponavlja. Namaz i post su obaveza svakome, a zekat i hadž samo onima koji to mogu."
+        }
+      },
+      {
+        "id": "b_797c89f118",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Säulen hat der Islam?",
+              "bs": "Koliko islam ima šarta?"
+            },
+            "a": [
+              {
+                "de": "5",
+                "bs": "5"
+              },
+              {
+                "de": "6",
+                "bs": "6"
+              },
+              {
+                "de": "3",
+                "bs": "3"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Welche Säule ist nur für die, die es sich leisten können?",
+              "bs": "Koji šart je samo za one koji to mogu?"
+            },
+            "a": [
+              {
+                "de": "Gebet",
+                "bs": "Namaz"
+              },
+              {
+                "de": "Hadsch",
+                "bs": "Hadž"
+              },
+              {
+                "de": "Schahada",
+                "bs": "Šehadet"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

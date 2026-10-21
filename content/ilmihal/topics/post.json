@@ -1,0 +1,386 @@
+{
+  "id": "post",
+  "level": 1,
+  "icon": "ramadan",
+  "title": {
+    "de": "Das Fasten im Ramadan",
+    "bs": "Post u ramazanu"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_9fab9c3df5",
+        "type": "lead",
+        "lead": {
+          "de": "Der **Ramadan** ist der neunte Monat des islamischen Kalenders und der gesegnetste Monat des Jahres. In ihm wurde der Koran offenbart. Einen Monat lang fasten Muslime von der Morgendämmerung bis zum Sonnenuntergang.",
+          "bs": "**Ramazan** je deveti mjesec islamskog kalendara i najblagoslovljeniji mjesec u godini. U njemu je objavljen Kur’an. Mjesec dana muslimani poste od zore do zalaska sunca."
+        }
+      },
+      {
+        "id": "b_2e5aabd928",
+        "type": "box",
+        "box": "ayah",
+        "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+        "text": {
+          "de": "O die ihr glaubt, vorgeschrieben ist euch das Fasten, so wie es denjenigen vor euch vorgeschrieben war, auf dass ihr gottesfürchtig werden möget.",
+          "bs": "O vjernici, propisuje vam se post, kao što je propisan onima prije vas, da biste se grijeha klonili."
+        },
+        "src": {
+          "de": "Sure al-Baqara 2:183",
+          "bs": "Sura El-Bekare 2:183"
+        }
+      },
+      {
+        "id": "b_75d9fe0d8d",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_6a429ab2b7",
+              "type": "h",
+              "h": {
+                "de": "Was ist Fasten?",
+                "bs": "Šta je post?"
+              },
+              "icon": "clock"
+            },
+            {
+              "id": "b_d60706676f",
+              "type": "p",
+              "p": {
+                "de": "Fasten (Saum / savm) bedeutet: mit der **Absicht** für Allah von der **Morgendämmerung** bis zum **Sonnenuntergang** nichts essen, nichts trinken und alles meiden, was das Fasten bricht.",
+                "bs": "Post (savm) znači: s **nijjetom** radi Allaha od **zore** do **zalaska sunca** ne jesti, ne piti i čuvati se svega što kvari post."
+              }
+            },
+            {
+              "id": "b_28dce0e036",
+              "type": "p",
+              "p": {
+                "de": "Wir fasten aber auch mit Zunge, Augen und Ohren: kein Streit, keine Lügen, keine bösen Worte.",
+                "bs": "Ali postimo i jezikom, očima i ušima: bez svađe, bez laži, bez ružnih riječi."
+              }
+            },
+            {
+              "id": "b_cbee8ee605",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Wer muss fasten?",
+                "bs": "Ko je dužan postiti?"
+              },
+              "text": {
+                "de": "Jeder Muslim, der **erwachsen**, **gesund**, **bei Verstand** und **nicht auf Reisen** ist.",
+                "bs": "Svaki musliman koji je **punoljetan**, **zdrav**, **pri pameti** i **nije na putovanju**."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_bbcbaa92c9",
+              "type": "fig",
+              "fig": "dates",
+              "w": "55%"
+            },
+            {
+              "id": "b_133d71c806",
+              "type": "cards",
+              "cards": [
+                {
+                  "icon": "moon",
+                  "title": {
+                    "de": "Sahur (Sehur)",
+                    "bs": "Sehur"
+                  },
+                  "text": {
+                    "de": "Mahlzeit vor der Morgendämmerung. Der Prophet ﷺ sagte: „Esst Sahur, denn im Sahur liegt Segen.“",
+                    "bs": "Obrok prije zore. Poslanik ﷺ je rekao: „Uzimajte sehur, jer u sehuru je bereket.“"
+                  }
+                },
+                {
+                  "icon": "sun",
+                  "title": {
+                    "de": "Iftar",
+                    "bs": "Iftar"
+                  },
+                  "text": {
+                    "de": "Fastenbrechen bei Sonnenuntergang – Sunna ist es, sich zu beeilen und mit einer Dattel oder Wasser zu beginnen.",
+                    "bs": "Prekid posta pri zalasku sunca – sunnet je požuriti i početi hurmom ili vodom."
+                  }
+                }
+              ],
+              "cols": 1,
+              "compact": true
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ccf77c13a4",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Bittgebet beim Fastenbrechen",
+            "bs": "Dova pri iftaru"
+          },
+          "ar": "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ",
+          "tr": {
+            "de": "Allahumma laka sumtu wa bika amantu wa ’alaika tawakkaltu wa ’ala rizqika aftartu.",
+            "bs": "Allahumme leke sumtu ve bike amentu ve alejke tevekkeltu ve ala rizkike eftartu."
+          },
+          "mean": {
+            "de": "O Allah, für Dich habe ich gefastet, an Dich glaube ich, auf Dich vertraue ich, und mit Deiner Versorgung breche ich das Fasten.",
+            "bs": "Allahu, Tebi sam postio, u Tebe vjerujem, na Tebe se oslanjam i Tvojom opskrbom iftar činim."
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_3b580c0252",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_5f85802e32",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Das bricht das Fasten",
+                "bs": "Ovo kvari post"
+              },
+              "list": [
+                {
+                  "de": "absichtlich essen oder trinken",
+                  "bs": "namjerno jesti ili piti"
+                },
+                {
+                  "de": "Rauchen",
+                  "bs": "pušenje"
+                },
+                {
+                  "de": "Medizin schlucken oder in Nase/Mund nehmen",
+                  "bs": "gutati lijek ili ga uzeti kroz nos ili usta"
+                },
+                {
+                  "de": "absichtlich mit vollem Mund erbrechen",
+                  "bs": "namjerno povraćati punim ustima"
+                },
+                {
+                  "de": "Beginn der Monatsblutung",
+                  "bs": "nastupanje mjesečnog ciklusa"
+                }
+              ],
+              "style": "dot"
+            },
+            {
+              "id": "b_993d243aae",
+              "type": "p",
+              "p": {
+                "de": "Wer einen Fastentag bricht, muss ihn nach dem Ramadan **nachholen** (Qada / kaza). Wer im Ramadan absichtlich isst oder trinkt, muss als Erwachsener zusätzlich 60 Tage am Stück fasten (Kaffara / keffaret).",
+                "bs": "Ko pokvari post, mora ga nakon ramazana **napostiti** (kaza). Ko u ramazanu namjerno jede ili pije, kao punoljetan mora uz to postiti 60 dana uzastopno (keffaret)."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_0e214943a4",
+              "type": "box",
+              "box": "tip",
+              "title": {
+                "de": "Das bricht das Fasten NICHT",
+                "bs": "Ovo NE kvari post"
+              },
+              "list": [
+                {
+                  "de": "aus **Vergessen** essen oder trinken – einfach weiterfasten!",
+                  "bs": "**zaboravom** jesti ili piti – samo nastavi postiti!"
+                },
+                {
+                  "de": "duschen, schwimmen ohne Wasser zu schlucken",
+                  "bs": "tuširanje, kupanje bez gutanja vode"
+                },
+                {
+                  "de": "Zähneputzen, ohne zu schlucken",
+                  "bs": "pranje zuba bez gutanja"
+                },
+                {
+                  "de": "unabsichtliches Erbrechen",
+                  "bs": "nehotično povraćanje"
+                },
+                {
+                  "de": "an Blumen riechen, Augentropfen",
+                  "bs": "mirisanje cvijeća, kapi za oči"
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_ca93bb324c",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Wer darf später fasten?",
+                "bs": "Ko smije postiti kasnije?"
+              },
+              "text": {
+                "de": "Kranke, Reisende, Schwangere und Stillende holen die Tage später nach. Frauen während der Monatsblutung fasten nicht und holen es nach. Wer dauerhaft nicht fasten kann (z. B. sehr alte Menschen), gibt für jeden Tag einen Armen zu essen (Fidja).",
+                "bs": "Bolesni, putnici, trudnice i dojilje naposte dane kasnije. Žene za vrijeme ciklusa ne poste i kasnije naposte. Ko trajno ne može postiti (npr. vrlo stari), za svaki dan nahrani siromaha (fidja)."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_54e5940c96",
+        "type": "h",
+        "h": {
+          "de": "Die Nacht der Bestimmung – Lailat al-Qadr",
+          "bs": "Lejletul-kadr – Noć kadra"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_7a3555be69",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_462047fb61",
+              "type": "p",
+              "p": {
+                "de": "In einer der letzten zehn Nächte des Ramadan liegt die **Nacht der Bestimmung**. In ihr wurde der Koran herabgesandt. Sie ist **besser als tausend Monate** (Sure 97). Bei uns wird sie traditionell in der **27. Nacht** gefeiert.",
+                "bs": "U jednoj od posljednjih deset noći ramazana nalazi se **Lejletul-kadr**. U njoj je objavljen Kur’an. Ona je **bolja od hiljadu mjeseci** (sura 97). Kod nas se tradicionalno obilježava **27. noći**."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_7af6280bad",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+                "tr": {
+                  "de": "Allahumma innaka ’afuwwun tuhibbul-’afwa fa’fu ’anni.",
+                  "bs": "Allahumme inneke afuvvun tuhibbul-afve fa’fu anni."
+                },
+                "mean": {
+                  "de": "O Allah, Du bist vergebend und liebst die Vergebung, so vergib mir. (Tirmidhi)",
+                  "bs": "Allahu, Ti si Onaj Koji prašta i voliš praštati, pa oprosti mi. (Tirmizi)"
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ca887680fd",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_88c4ade5c5",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Freiwilliges Fasten",
+                "bs": "Dobrovoljni post"
+              },
+              "list": [
+                {
+                  "de": "6 Tage im Monat Schawwal",
+                  "bs": "6 dana u ševvalu"
+                },
+                {
+                  "de": "montags und donnerstags",
+                  "bs": "ponedjeljkom i četvrtkom"
+                },
+                {
+                  "de": "am Tag von ’Arafa (9. Dhul-Hiddscha)",
+                  "bs": "na dan Arefata (9. zul-hidždže)"
+                },
+                {
+                  "de": "’Aschura (9. und 10. Muharram)",
+                  "bs": "Ašura (9. i 10. muharrem)"
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_b7a0630373",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Verbotene Fastentage",
+                "bs": "Zabranjeni dani posta"
+              },
+              "text": {
+                "de": "Am **1. Tag des Ramadanfestes** und an den **4 Tagen des Opferfestes** darf man nicht fasten.",
+                "bs": "Na **prvi dan Ramazanskog bajrama** i na **4 dana Kurban-bajrama** ne smije se postiti."
+              }
+            },
+            {
+              "id": "b_83dd78a699",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Kinder üben das Fasten nach und nach: zuerst einen halben Tag, dann am Wochenende einen ganzen Tag.",
+                "bs": "Djeca vježbaju post postepeno: prvo pola dana, zatim vikendom cijeli dan."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_a5e65017f4",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was tust du, wenn du beim Fasten aus Versehen getrunken hast?",
+              "bs": "Šta radiš ako si u postu zaboravom popio vode?"
+            },
+            "a": [
+              {
+                "de": "Weiterfasten",
+                "bs": "Nastavim postiti"
+              },
+              {
+                "de": "Das Fasten ist kaputt",
+                "bs": "Post je pokvaren"
+              },
+              {
+                "de": "Den ganzen Tag essen",
+                "bs": "Jedem cijeli dan"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Die Nacht der Bestimmung ist besser als …",
+              "bs": "Lejletul-kadr je bolja od …"
+            },
+            "a": [
+              {
+                "de": "100 Tage",
+                "bs": "100 dana"
+              },
+              {
+                "de": "1000 Monate",
+                "bs": "1000 mjeseci"
+              },
+              {
+                "de": "ein Jahr",
+                "bs": "jedne godine"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

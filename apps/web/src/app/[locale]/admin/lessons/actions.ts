@@ -124,81 +124,18 @@ export async function reorderLessons(itemIds: string[]) {
 export async function resetCurriculumAction() {
   const ctx = await requireAdmin();
   const { createAdminClient } = await import("@/lib/supabase/admin");
-  const { TOPICS, BOSNIAN_LESSONS, GERMAN_LESSONS, germanBlocksToBlockNote } = await import("@/lib/curriculum-data");
-
   const admin = createAdminClient();
 
-  // Delete all dependent rows
-  await admin.from("lesson_resources").delete().eq("mosque_id", ctx.mosqueId);
-  await admin.from("lesson_completions").delete().eq("mosque_id", ctx.mosqueId);
-  await admin.from("lesson_audio").delete().eq("mosque_id", ctx.mosqueId);
-  await admin.from("lesson_translations").delete().eq("mosque_id", ctx.mosqueId);
-  await admin.from("exam_lesson_results").delete().eq("mosque_id", ctx.mosqueId);
-
-  // Delete existing lessons and topics
+  // Start over: drop every topic and lesson of this mosque (dependent rows
+  // cascade), then install the default Ilmihal curriculum again.
   await admin.from("lessons").delete().eq("mosque_id", ctx.mosqueId);
   await admin.from("topics").delete().eq("mosque_id", ctx.mosqueId);
 
-  // Seed topics
-  const topicMap = new Map<string, string>();
-  for (const t of TOPICS) {
-    const { data: topicData } = await admin
-      .from("topics")
-      .insert({
-        mosque_id: ctx.mosqueId,
-        title: t.title,
-        description: t.description,
-        sort_order: t.sort_order,
-        is_published: true,
-        created_by: ctx.userId,
-        updated_by: ctx.userId,
-      })
-      .select("id")
-      .single();
-
-    if (topicData) {
-      topicMap.set(t.key, topicData.id);
-    }
-  }
-
-  // Seed lessons and German translations
-  const germanMap = new Map(GERMAN_LESSONS.map((g) => [g.bosnianTitle, g]));
-
-  for (const bLesson of BOSNIAN_LESSONS) {
-    const topicId = topicMap.get(bLesson.topic_key);
-    if (!topicId) continue;
-
-    const { data: lessonData } = await admin
-      .from("lessons")
-      .insert({
-        mosque_id: ctx.mosqueId,
-        topic_id: topicId,
-        title: bLesson.title,
-        body: bLesson.blocks as Json,
-        sort_order: bLesson.sort_order,
-        is_published: true,
-        created_by: ctx.userId,
-        updated_by: ctx.userId,
-      })
-      .select("id")
-      .single();
-
-    if (lessonData) {
-      const gMatch = germanMap.get(bLesson.title);
-      if (gMatch) {
-        const gBlocks = germanBlocksToBlockNote(gMatch.blocks);
-        await admin.from("lesson_translations").insert({
-          mosque_id: ctx.mosqueId,
-          lesson_id: lessonData.id,
-          locale: "de",
-          title: gMatch.germanTitle,
-          body: gBlocks as Json,
-          created_by: ctx.userId,
-        });
-      }
-    }
-  }
+  const { error } = await admin.rpc("install_default_curriculum", {
+    p_mosque_id: ctx.mosqueId,
+    p_actor: ctx.userId,
+  });
+  if (error) throw new Error(error.message);
 
   revalidatePath("/", "layout");
 }
-

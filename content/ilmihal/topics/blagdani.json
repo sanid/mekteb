@@ -1,0 +1,275 @@
+{
+  "id": "blagdani",
+  "level": 1,
+  "icon": "gift",
+  "title": {
+    "de": "Feste und gesegnete Nächte",
+    "bs": "Bajrami i mubarek noći"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_08741319d3",
+        "type": "lead",
+        "lead": {
+          "de": "Muslime haben zwei große Feste: das **Ramadanfest** und das **Opferfest**. Außerdem gibt es besondere, gesegnete Tage und Nächte, an denen wir mehr beten, Koran lesen und Gutes tun.",
+          "bs": "Muslimani imaju dva velika praznika: **Ramazanski** i **Kurban-bajram**. Osim toga, postoje posebni, blagoslovljeni dani i noći u kojima više klanjamo, učimo Kur’an i činimo dobro."
+        }
+      },
+      {
+        "id": "b_bd1dfdfdfb",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_1257b03445",
+              "type": "cards",
+              "cards": [
+                {
+                  "icon": "gift",
+                  "title": {
+                    "de": "Ramadanfest (Ramazanski bajram)",
+                    "bs": "Ramazanski bajram"
+                  },
+                  "text": {
+                    "de": "1.–3. Schawwal, nach dem Fastenmonat. Vorher wird die Fitra gegeben.",
+                    "bs": "1.–3. ševvala, nakon mjeseca posta. Prije njega daje se fitra."
+                  }
+                },
+                {
+                  "icon": "sheep",
+                  "title": {
+                    "de": "Opferfest (Kurban-Bajram)",
+                    "bs": "Kurban-bajram"
+                  },
+                  "text": {
+                    "de": "10.–13. Dhul-Hiddscha, zur Zeit des Hadsch. Man schlachtet ein Opfertier.",
+                    "bs": "10.–13. zul-hidždže, u vrijeme hadža. Kolje se kurban."
+                  }
+                }
+              ],
+              "cols": 1
+            }
+          ],
+          [
+            {
+              "id": "b_8c5d432351",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "So feiern wir Bajram",
+                "bs": "Ovako slavimo bajram"
+              },
+              "list": [
+                {
+                  "de": "Ghusl machen, schöne neue Kleidung anziehen",
+                  "bs": "okupati se, obući lijepu novu odjeću"
+                },
+                {
+                  "de": "am Ramadanfest vor dem Festgebet etwas Süßes essen",
+                  "bs": "na Ramazanski bajram prije namaza pojesti nešto slatko"
+                },
+                {
+                  "de": "zum Festgebet in die Moschee gehen",
+                  "bs": "otići u džamiju na bajram-namaz"
+                },
+                {
+                  "de": "Eltern, Großeltern, Verwandte und Nachbarn besuchen",
+                  "bs": "obići roditelje, nane, dede, rodbinu i komšije"
+                },
+                {
+                  "de": "sich versöhnen und Kindern eine Freude machen",
+                  "bs": "pomiriti se i obradovati djecu (bajramluk)"
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_98c98c89b7",
+              "type": "box",
+              "box": "tip",
+              "title": {
+                "de": "Festgruß",
+                "bs": "Bajramska čestitka"
+              },
+              "text": {
+                "de": "Wir wünschen: „Bajram mubarak!“ oder „Bajram šerif mubarek olsun!“ – und antworten: „Allah razi olsun!“",
+                "bs": "Čestitamo: „Bajram šerif mubarek olsun!“ – a odgovaramo: „Allah razi olsun!“"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_cdb78c4096",
+        "type": "h",
+        "h": {
+          "de": "Gesegnete Tage und Nächte",
+          "bs": "Mubarek dani i noći"
+        },
+        "icon": "moon"
+      },
+      {
+        "id": "b_015989a1c3",
+        "type": "table",
+        "table": {
+          "head": [
+            {
+              "de": "Wann?",
+              "bs": "Kada?"
+            },
+            {
+              "de": "Was?",
+              "bs": "Šta?"
+            },
+            {
+              "de": "Bedeutung",
+              "bs": "Značenje"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "de": "1. Muharram",
+                "bs": "1. muharrem"
+              },
+              {
+                "de": "Islamisches Neujahr",
+                "bs": "Hidžretska nova godina"
+              },
+              {
+                "de": "Erinnerung an die Hidschra",
+                "bs": "sjećanje na hidžru"
+              }
+            ],
+            [
+              {
+                "de": "10. Muharram",
+                "bs": "10. muharrem"
+              },
+              {
+                "de": "’Aschura",
+                "bs": "Ašura"
+              },
+              {
+                "de": "Allah rettete Musa a.s. vor dem Pharao; Fasten empfohlen",
+                "bs": "Allah je spasio Musaa a.s. od faraona; preporučen post"
+              }
+            ],
+            [
+              {
+                "de": "12. Rabi’ al-awwal",
+                "bs": "12. rebiul-evvel"
+              },
+              {
+                "de": "Mawlid",
+                "bs": "Mevlud"
+              },
+              {
+                "de": "Wir erinnern uns an die Geburt des Propheten ﷺ",
+                "bs": "sjećamo se rođenja Poslanika ﷺ"
+              }
+            ],
+            [
+              {
+                "de": "Nacht zum 1. Freitag im Radschab",
+                "bs": "noć uoči prvog petka u redžebu"
+              },
+              {
+                "de": "Lailat ar-Ragha’ib",
+                "bs": "Lejletur-regaib"
+              },
+              {
+                "de": "Beginn der drei gesegneten Monate",
+                "bs": "početak tri mubarek mjeseca"
+              }
+            ],
+            [
+              {
+                "de": "27. Radschab",
+                "bs": "27. redžeb"
+              },
+              {
+                "de": "Lailat al-Mi’radsch",
+                "bs": "Lejletul-mi’radž"
+              },
+              {
+                "de": "Himmelfahrt des Propheten ﷺ, das Gebet wurde Pflicht",
+                "bs": "Poslanikovo ﷺ uzdignuće, propisan namaz"
+              }
+            ],
+            [
+              {
+                "de": "15. Scha’ban",
+                "bs": "15. ša’ban"
+              },
+              {
+                "de": "Lailat al-Bara’a",
+                "bs": "Lejletul-berat"
+              },
+              {
+                "de": "Nacht der Vergebung",
+                "bs": "noć oprosta"
+              }
+            ],
+            [
+              {
+                "de": "27. Ramadan",
+                "bs": "27. ramazan"
+              },
+              {
+                "de": "Lailat al-Qadr",
+                "bs": "Lejletul-kadr"
+              },
+              {
+                "de": "Herabsendung des Korans, besser als 1000 Monate",
+                "bs": "objava Kur’ana, bolja od 1000 mjeseci"
+              }
+            ],
+            [
+              {
+                "de": "9. Dhul-Hiddscha",
+                "bs": "9. zul-hidždže"
+              },
+              {
+                "de": "Tag von ’Arafa",
+                "bs": "Dan Arefata"
+              },
+              {
+                "de": "wichtigster Tag des Hadsch; Fasten empfohlen",
+                "bs": "najvažniji dan hadža; preporučen post"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "b_590de31673",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Tage dauert das Opferfest?",
+              "bs": "Koliko dana traje Kurban-bajram?"
+            },
+            "a": [
+              {
+                "de": "3",
+                "bs": "3"
+              },
+              {
+                "de": "4",
+                "bs": "4"
+              },
+              {
+                "de": "7",
+                "bs": "7"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

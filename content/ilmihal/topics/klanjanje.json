@@ -1,0 +1,343 @@
+{
+  "id": "klanjanje",
+  "level": 1,
+  "icon": "rug",
+  "title": {
+    "de": "So wird gebetet – Schritt für Schritt",
+    "bs": "Kako se klanja – korak po korak"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_6c6c6d33a3",
+        "type": "lead",
+        "lead": {
+          "de": "Am Beispiel der **2 Rak’a Fard des Morgengebets** (Sabah) lernst du alle Bewegungen. Vorher: Wudu machen, saubere Kleidung, zur Qibla stellen. Was man liest, findest du auf den nächsten Seiten.",
+          "bs": "Na primjeru **2 rekata sabahskog farza** naučit ćeš sve pokrete. Prije toga: uzmi abdest, obuci čistu odjeću, okreni se prema kibli. Šta se uči, naći ćeš na sljedećim stranicama."
+        }
+      },
+      {
+        "id": "b_bba9e4c47c",
+        "type": "steps",
+        "steps": [
+          {
+            "fig": "n_qiyam",
+            "title": {
+              "de": "1. Absicht",
+              "bs": "1. Nijjet"
+            },
+            "text": {
+              "de": "Aufrecht stehen und im Herzen sagen: „Ich bete 2 Rak’a Fard des Morgengebets für Allah.“",
+              "bs": "Uspravno stati i u srcu reći: „Klanjam 2 rekata sabahskog farza radi Allaha.“"
+            }
+          },
+          {
+            "fig": "n_takbir",
+            "title": {
+              "de": "2. Takbir",
+              "bs": "2. Početni tekbir"
+            },
+            "text": {
+              "de": "Hände heben (Jungen bis zu den Ohren, Mädchen bis zu den Schultern) und „Allahu akbar“ sagen.",
+              "bs": "Podići ruke (muški do ušiju, ženske do ramena) i reći „Allahu ekber“."
+            }
+          },
+          {
+            "fig": "n_qiyam",
+            "title": {
+              "de": "3. Stehen (Qijam)",
+              "bs": "3. Stajanje (kijam)"
+            },
+            "text": {
+              "de": "Hände binden. Lesen: Subhanaka, Euzu, Bismillah, Fatiha, „Amin“, eine Sure.",
+              "bs": "Vezati ruke. Učiti: Subhaneke, Euzu, Bismillu, Fatihu, „Amin“, suru."
+            }
+          },
+          {
+            "fig": "n_ruku",
+            "title": {
+              "de": "4. Ruku’",
+              "bs": "4. Ruku"
+            },
+            "text": {
+              "de": "„Allahu akbar“, verbeugen, Hände auf die Knie, Rücken gerade. 3× „Subhana rabbijal-’azim“.",
+              "bs": "„Allahu ekber“, pregnuti se, ruke na koljena, leđa ravna. 3 puta „Subhane rabbijel-azim“."
+            }
+          },
+          {
+            "fig": "n_itidal",
+            "title": {
+              "de": "5. Aufrichten",
+              "bs": "5. Uspravljanje"
+            },
+            "text": {
+              "de": "Beim Aufrichten: „Sami’allahu liman hamidah“, aufrecht: „Rabbana lakal-hamd“.",
+              "bs": "Pri uspravljanju: „Semi’allahu limen hamideh“, uspravno: „Rabbena lekel-hamd“."
+            }
+          },
+          {
+            "fig": "n_sajda",
+            "title": {
+              "de": "6. Erste Sadschda",
+              "bs": "6. Prva sedžda"
+            },
+            "text": {
+              "de": "„Allahu akbar“, niederwerfen: Stirn, Nase, Hände, Knie, Zehen am Boden. 3× „Subhana rabbijal-a’la“.",
+              "bs": "„Allahu ekber“, sedžda: čelo, nos, šake, koljena i prsti nogu na tlu. 3 puta „Subhane rabbijel-a’la“."
+            }
+          },
+          {
+            "fig": "n_jalsa",
+            "title": {
+              "de": "7. Kurzes Sitzen",
+              "bs": "7. Kratko sjedenje"
+            },
+            "text": {
+              "de": "„Allahu akbar“, kurz aufrecht sitzen und zur Ruhe kommen.",
+              "bs": "„Allahu ekber“, kratko uspravno sjesti i smiriti se."
+            }
+          },
+          {
+            "fig": "n_sajda",
+            "title": {
+              "de": "8. Zweite Sadschda",
+              "bs": "8. Druga sedžda"
+            },
+            "text": {
+              "de": "„Allahu akbar“, wieder niederwerfen, 3× lobpreisen. Damit ist die **1. Rak’a** fertig.",
+              "bs": "„Allahu ekber“, ponovo sedžda, 3 puta tesbih. Time je **1. rekat** gotov."
+            }
+          }
+        ],
+        "cols": 4,
+        "big": true
+      },
+      {
+        "id": "b_1b93912062",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Im Stehen schaust du auf den Platz der Niederwerfung. Bete ruhig – der Prophet ﷺ sagte: „Betet so, wie ihr mich beten gesehen habt.“ (Buchari)",
+          "bs": "U stajanju gledaš u mjesto sedžde. Klanjaj smireno – Poslanik ﷺ je rekao: „Klanjajte onako kako ste vidjeli da ja klanjam.“ (Buhari)"
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_a5cd9f745c",
+        "type": "steps",
+        "steps": [
+          {
+            "fig": "n_qiyam",
+            "title": {
+              "de": "9. Zweite Rak’a",
+              "bs": "9. Drugi rekat"
+            },
+            "text": {
+              "de": "„Allahu akbar“, aufstehen. Lesen: Bismillah, Fatiha, „Amin“, eine Sure (ohne Subhanaka und Euzu).",
+              "bs": "„Allahu ekber“, ustati. Učiti: Bismillu, Fatihu, „Amin“, suru (bez Subhaneke i Euze)."
+            }
+          },
+          {
+            "fig": "n_ruku",
+            "title": {
+              "de": "10. Ruku’ & Sadschdas",
+              "bs": "10. Ruku i sedžde"
+            },
+            "text": {
+              "de": "Ruku’ und zwei Niederwerfungen genau wie in der ersten Rak’a.",
+              "bs": "Ruku i dvije sedžde isto kao u prvom rekatu."
+            }
+          },
+          {
+            "fig": "n_jalsa",
+            "title": {
+              "de": "11. Letztes Sitzen",
+              "bs": "11. Zadnje sjedenje"
+            },
+            "text": {
+              "de": "Sitzen und lesen: Ettehijjatu, Salawat, Rabbana atina (oder eine andere Du’a).",
+              "bs": "Sjediti i učiti: Ettehijjatu, salavate, Rabbena atina (ili drugu dovu)."
+            }
+          },
+          {
+            "fig": "n_salam",
+            "title": {
+              "de": "12. Salam",
+              "bs": "12. Selam"
+            },
+            "text": {
+              "de": "Kopf nach rechts: „As-salamu ’alaikum wa rahmatullah“, dann nach links. Fertig!",
+              "bs": "Glavu desno: „Es-selamu alejkum ve rahmetullah“, pa lijevo. Gotovo!"
+            }
+          }
+        ],
+        "cols": 4,
+        "big": true
+      },
+      {
+        "id": "b_3a4ab038ea",
+        "type": "h",
+        "h": {
+          "de": "Gebete mit 3 und 4 Rak’a",
+          "bs": "Namazi od 3 i 4 rekata"
+        },
+        "icon": "star"
+      },
+      {
+        "id": "b_8734165094",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_43ed3041d3",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Nach der **2. Rak’a** setzt du dich zum **ersten Sitzen** und liest **nur Ettehijjatu**. Dann stehst du mit „Allahu akbar“ auf.",
+                  "bs": "Nakon **2. rekata** sjedneš na **prvo sjedenje** i učiš **samo Ettehijjatu**. Zatim ustaneš s „Allahu ekber“."
+                },
+                {
+                  "de": "In der **3. und 4. Rak’a** des **Fard** liest du nur die **Fatiha** (keine Sure). In **Sunna**-Gebeten liest du immer eine Sure dazu.",
+                  "bs": "U **3. i 4. rekatu** **farza** učiš samo **Fatihu** (bez sure). U **sunnetima** uvijek učiš i suru."
+                },
+                {
+                  "de": "Nach der letzten Rak’a folgt das **letzte Sitzen** mit Ettehijjatu, Salawat, Du’a und Salam.",
+                  "bs": "Nakon zadnjeg rekata slijedi **zadnje sjedenje** s Ettehijjatu, salavatima, dovom i selamom."
+                }
+              ],
+              "style": "num"
+            }
+          ],
+          [
+            {
+              "id": "b_56aff6c35c",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Für Mädchen und Frauen",
+                "bs": "Za djevojčice i žene"
+              },
+              "text": {
+                "de": "Sie heben die Hände bis zu den Schultern, legen die Hände auf die Brust, machen sich im Ruku’ und in der Sadschda etwas kleiner und sitzen mit beiden Füßen nach rechts.",
+                "bs": "One dižu ruke do ramena, vežu ruke na prsima, na rukuu i sedždi se malo više skupe i sjede s obje noge izvučene udesno."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_b1970f7eb0",
+        "type": "h",
+        "h": {
+          "de": "Merke dir die Reihenfolge",
+          "bs": "Zapamti redoslijed"
+        },
+        "icon": "bulb"
+      },
+      {
+        "id": "b_df115225cb",
+        "type": "cards",
+        "cards": [
+          {
+            "title": {
+              "de": "Stehen",
+              "bs": "Kijam"
+            },
+            "text": {
+              "de": "Takbir · Lesen",
+              "bs": "tekbir · učenje"
+            }
+          },
+          {
+            "title": {
+              "de": "Ruku’",
+              "bs": "Ruku"
+            },
+            "text": {
+              "de": "3× Lobpreis",
+              "bs": "3× tesbih"
+            }
+          },
+          {
+            "title": {
+              "de": "Aufrichten",
+              "bs": "Uspravljanje"
+            },
+            "text": {
+              "de": "Sami’allah…",
+              "bs": "Semi’allah…"
+            }
+          },
+          {
+            "title": {
+              "de": "2 Sadschdas",
+              "bs": "2 sedžde"
+            },
+            "text": {
+              "de": "je 3× Lobpreis",
+              "bs": "po 3× tesbih"
+            }
+          },
+          {
+            "title": {
+              "de": "Sitzen · Salam",
+              "bs": "Sjedenje · selam"
+            },
+            "text": {
+              "de": "nach der letzten Rak’a",
+              "bs": "nakon zadnjeg rekata"
+            }
+          }
+        ],
+        "cols": 5,
+        "compact": true,
+        "numbered": true
+      },
+      {
+        "id": "b_5fd4db433a",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was liest du im ersten Sitzen eines 4-Rak’a-Gebets?",
+              "bs": "Šta učiš na prvom sjedenju namaza od 4 rekata?"
+            },
+            "a": [
+              {
+                "de": "Nur Ettehijjatu",
+                "bs": "Samo Ettehijjatu"
+              },
+              {
+                "de": "Die Fatiha",
+                "bs": "Fatihu"
+              },
+              {
+                "de": "Nichts",
+                "bs": "Ništa"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Wohin drehst du zuerst den Kopf beim Salam?",
+              "bs": "Na koju stranu prvo predaješ selam?"
+            },
+            "a": [
+              {
+                "de": "Nach links",
+                "bs": "Lijevo"
+              },
+              {
+                "de": "Nach rechts",
+                "bs": "Desno"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

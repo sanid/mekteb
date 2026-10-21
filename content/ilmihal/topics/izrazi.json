@@ -1,0 +1,224 @@
+{
+  "id": "izrazi",
+  "level": 1,
+  "icon": "heart",
+  "title": {
+    "de": "Schöne Worte für jeden Tag",
+    "bs": "Lijepe riječi za svaki dan"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7f38203324",
+        "type": "lead",
+        "lead": {
+          "de": "Muslime erinnern sich den ganzen Tag an Allah – mit kurzen, schönen Worten. Lerne sie und sage sie zur richtigen Zeit!",
+          "bs": "Muslimani se cijeli dan sjećaju Allaha – kratkim, lijepim riječima. Nauči ih i izgovaraj ih u pravo vrijeme!"
+        }
+      },
+      {
+        "id": "b_1b47cf6168",
+        "type": "cards",
+        "cards": [
+          {
+            "ar": "بِسْمِ اللَّهِ",
+            "title": "Bismillah",
+            "text": {
+              "de": "„Im Namen Allahs“ – vor dem Essen, Lernen und jeder guten Tat.",
+              "bs": "„U ime Allaha“ – prije jela, učenja i svakog dobrog posla."
+            }
+          },
+          {
+            "ar": "الْحَمْدُ لِلَّهِ",
+            "title": {
+              "de": "Al-hamdu lillah",
+              "bs": "Elhamdulillah"
+            },
+            "text": {
+              "de": "„Alles Lob gebührt Allah“ – nach dem Essen, beim Niesen, wenn dir etwas Gutes passiert.",
+              "bs": "„Hvala Allahu“ – poslije jela, kad kihneš, kad ti se desi nešto lijepo."
+            }
+          },
+          {
+            "ar": "سُبْحَانَ اللَّهِ",
+            "title": "Subhanallah",
+            "text": {
+              "de": "„Gepriesen sei Allah“ – wenn du etwas Wunderbares in der Schöpfung siehst.",
+              "bs": "„Slavljen neka je Allah“ – kad vidiš nešto čudesno u stvaranju."
+            }
+          },
+          {
+            "ar": "اللَّهُ أَكْبَرُ",
+            "title": {
+              "de": "Allahu akbar",
+              "bs": "Allahu ekber"
+            },
+            "text": {
+              "de": "„Allah ist der Größte“ – im Gebet und wenn du staunst.",
+              "bs": "„Allah je najveći“ – u namazu i kad se diviš."
+            }
+          },
+          {
+            "ar": "إِنْ شَاءَ اللَّهُ",
+            "title": {
+              "de": "In scha’a llah",
+              "bs": "Inšallah"
+            },
+            "text": {
+              "de": "„Wenn Allah will“ – wenn du etwas für die Zukunft planst.",
+              "bs": "„Ako Allah da“ – kad nešto planiraš za budućnost."
+            }
+          },
+          {
+            "ar": "مَا شَاءَ اللَّهُ",
+            "title": {
+              "de": "Ma scha’a llah",
+              "bs": "Mašallah"
+            },
+            "text": {
+              "de": "„Was Allah wollte“ – wenn dir etwas gefällt, statt Neid.",
+              "bs": "„Allah je tako htio“ – kad ti se nešto dopadne, umjesto zavisti."
+            }
+          },
+          {
+            "ar": "أَسْتَغْفِرُ اللَّهَ",
+            "title": {
+              "de": "Astaghfirullah",
+              "bs": "Estagfirullah"
+            },
+            "text": {
+              "de": "„Ich bitte Allah um Vergebung“ – wenn du einen Fehler gemacht hast.",
+              "bs": "„Molim Allaha za oprost“ – kad pogriješiš."
+            }
+          },
+          {
+            "ar": "جَزَاكَ اللَّهُ خَيْرًا",
+            "title": {
+              "de": "Dschazakallahu chairan",
+              "bs": "Džezakallahu hajran"
+            },
+            "text": {
+              "de": "„Möge Allah dich mit Gutem belohnen“ – ein schönes Danke.",
+              "bs": "„Neka te Allah nagradi dobrim“ – lijepo hvala."
+            }
+          },
+          {
+            "ar": "لَا إِلَهَ إِلَّا اللَّهُ",
+            "title": {
+              "de": "La ilaha illallah",
+              "bs": "La ilahe illallah"
+            },
+            "text": {
+              "de": "„Es gibt keinen Gott außer Allah“ – das schönste Gedenken.",
+              "bs": "„Nema boga osim Allaha“ – najljepši zikr."
+            }
+          }
+        ],
+        "cols": 3,
+        "compact": true
+      },
+      {
+        "id": "b_b168dcadac",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_57a59a8210",
+              "type": "dua",
+              "dua": {
+                "title": {
+                  "de": "Der Gruß der Muslime",
+                  "bs": "Selam – pozdrav muslimana"
+                },
+                "ar": "السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ",
+                "tr": {
+                  "de": "As-salamu ’alaikum – Wa ’alaikumus-salam",
+                  "bs": "Es-selamu alejkum – Ve alejkumus-selam"
+                },
+                "mean": {
+                  "de": "„Friede sei mit euch“ – „Und mit euch sei Friede“",
+                  "bs": "„Mir neka je s vama“ – „I s vama neka je mir“"
+                },
+                "small": true
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_e53db67ee6",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Abkürzungen",
+                "bs": "Skraćenice"
+              },
+              "list": [
+                {
+                  "de": "**ﷺ** – „Allah segne ihn und schenke ihm Frieden“ (nach dem Namen Muhammads)",
+                  "bs": "**ﷺ** (s.a.v.s.) – „Allah ga blagoslovio i mir mu dao“ (iza imena Muhammed)"
+                },
+                {
+                  "de": "**a.s.** – „Friede sei mit ihm“ (nach Propheten und Engeln)",
+                  "bs": "**a.s.** – „Mir neka je s njim“ (iza imena poslanika i meleka)"
+                },
+                {
+                  "de": "**r.a.** – „Allah sei mit ihm zufrieden“ (nach Gefährten)",
+                  "bs": "**r.a.** – „Allah bio zadovoljan njime“ (iza imena ashaba)"
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_555306b2a8",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was sagst du, wenn du niest?",
+              "bs": "Šta kažeš kad kihneš?"
+            },
+            "a": [
+              {
+                "de": "Al-hamdu lillah",
+                "bs": "Elhamdulillah"
+              },
+              {
+                "de": "Bismillah",
+                "bs": "Bismillah"
+              },
+              {
+                "de": "In scha’a llah",
+                "bs": "Inšallah"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Was antwortest du auf „As-salamu ’alaikum“?",
+              "bs": "Šta odgovaraš na „Es-selamu alejkum“?"
+            },
+            "a": [
+              {
+                "de": "Ma scha’a llah",
+                "bs": "Mašallah"
+              },
+              {
+                "de": "Wa ’alaikumus-salam",
+                "bs": "Ve alejkumus-selam"
+              },
+              {
+                "de": "Allahu akbar",
+                "bs": "Allahu ekber"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

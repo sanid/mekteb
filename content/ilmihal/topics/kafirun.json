@@ -1,0 +1,26 @@
+{
+  "id": "kafirun",
+  "level": 2,
+  "icon": "book",
+  "title": {
+    "de": "Sure al-Kafirun",
+    "bs": "Sura El-Kafirun"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_6a7f4c707a",
+        "type": "lead",
+        "lead": {
+          "de": "Diese Sure lehrt uns Klarheit und Respekt zugleich: Wir bleiben fest bei unserem Glauben und zwingen niemanden zu unserer Religion.",
+          "bs": "Ova sura nas uči jasnoći i poštovanju u isto vrijeme: čvrsto ostajemo pri svom vjerovanju i nikoga ne prisiljavamo na našu vjeru."
+        }
+      },
+      {
+        "id": "b_8243fbef27",
+        "type": "surah",
+        "surah": "109"
+      }
+    ]
+  ]
+}

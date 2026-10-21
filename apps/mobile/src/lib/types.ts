@@ -359,10 +359,19 @@ export type StudentHomework = {
 };
 
 /** Blocks that actually occur in lesson content — see AGENTS.md §6. */
+export type LessonInline = {
+  type: string;
+  text?: string;
+  styles?: { bold?: boolean; italic?: boolean; textColor?: string };
+};
+
 export type LessonBlock = {
+  id?: string;
   type: string;
   props?: Record<string, unknown>;
-  content?: Array<{ type: string; text?: string }>;
+  /** Inline runs for text blocks; a `tableContent` object for tables. */
+  content?: LessonInline[];
+  children?: LessonBlock[];
 };
 
 export type LessonSummary = {

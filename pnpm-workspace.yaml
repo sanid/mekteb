@@ -9,6 +9,11 @@ overrides:
   '@tiptap/core': '3.31.3'
   '@tiptap/react': '3.31.3'
   '@tiptap/pm': '3.31.3'
+  # One ProseMirror for everyone: @blocknote/core resolved its own older
+  # prosemirror-view/-model next to @tiptap/pm's, and two copies crash the
+  # read-only lesson viewer ("reading 'localsInner'"). Match @tiptap/pm.
+  prosemirror-view: '1.42.3'
+  prosemirror-model: '1.25.11'
   # Blanket pin: the range-keyed entries below miss nested copies that
   # @expo/prebuild-config and @bacons/xcode resolve for themselves.
   # 0.9.10 -> 0.9.12 is a patch bump on the same minor.

@@ -1,0 +1,31 @@
+{
+  "id": "felek-nas",
+  "level": 1,
+  "icon": "book",
+  "title": {
+    "de": "Suren al-Falaq und an-Nas",
+    "bs": "Sure El-Felek i En-Nas"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_d926dbe826",
+        "type": "lead",
+        "lead": {
+          "de": "Diese beiden Suren nennt man **al-Mu’awwidhatain** – „die beiden Schutzsuren“. Der Prophet ﷺ las sie jeden Abend vor dem Schlafen, zusammen mit al-Ichlas, und strich sich danach mit den Händen über den Körper.",
+          "bs": "Ove dvije sure zovu se **Muavvizetejn** – „dvije sure zaštite“. Poslanik ﷺ ih je učio svake večeri pred spavanje, zajedno s Ihlasom, i zatim rukama potirao tijelo."
+        }
+      },
+      {
+        "id": "b_06558d961b",
+        "type": "surah",
+        "surah": "113"
+      },
+      {
+        "id": "b_bb505c2e51",
+        "type": "surah",
+        "surah": "114"
+      }
+    ]
+  ]
+}

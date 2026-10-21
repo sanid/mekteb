@@ -1,0 +1,35 @@
+{
+  "id": "fatiha",
+  "level": 1,
+  "icon": "book",
+  "title": {
+    "de": "Sure al-Fatiha",
+    "bs": "Sura El-Fatiha"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7b06838d3c",
+        "type": "lead",
+        "lead": {
+          "de": "Die Fatiha ist „die Mutter des Buches“. Mit ihr beginnt der Koran, und ohne sie ist kein Gebet gültig. Sie ist ein Gespräch zwischen dir und Allah: Du lobst Ihn und bittest Ihn um den geraden Weg.",
+          "bs": "Fatiha je „majka Knjige“. Njome počinje Kur’an i bez nje nijedan namaz nije potpun. Ona je razgovor između tebe i Allaha: ti Ga hvališ i moliš Ga za pravi put."
+        }
+      },
+      {
+        "id": "b_38806e89c8",
+        "type": "surah",
+        "surah": "1"
+      },
+      {
+        "id": "b_66d3100a53",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Lerne jeden Tag einen Vers. In einer Woche kannst du die ganze Fatiha!",
+          "bs": "Uči svaki dan po jedan ajet. Za sedmicu dana znat ćeš cijelu Fatihu!"
+        }
+      }
+    ]
+  ]
+}

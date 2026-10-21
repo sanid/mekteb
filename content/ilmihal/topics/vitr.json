@@ -1,0 +1,87 @@
+{
+  "id": "vitr",
+  "level": 2,
+  "icon": "moon",
+  "title": {
+    "de": "Das Witr-Gebet und die Qunut-Bittgebete",
+    "bs": "Vitr-namaz i kunut-dove"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_0fe827a72e",
+        "type": "lead",
+        "lead": {
+          "de": "Das **Witr-Gebet** hat 3 Rak’a und wird nach dem Ischa-Gebet verrichtet. Es ist **Wadschib**. In der dritten Rak’a liest man die besonderen **Qunut-Bittgebete**.",
+          "bs": "**Vitr-namaz** ima 3 rekata i klanja se nakon jacije. On je **vadžib**. U trećem rekatu uče se posebne **kunut-dove**."
+        }
+      },
+      {
+        "id": "b_f86d4b9585",
+        "type": "list",
+        "list": [
+          {
+            "de": "Die ersten zwei Rak’a wie gewohnt beten, in beiden nach der Fatiha eine Sure lesen. Nach der 2. Rak’a sitzen und Ettehijjatu lesen.",
+            "bs": "Prva dva rekata klanjaju se kao obično, u oba se nakon Fatihe uči sura. Nakon 2. rekata sjedne se i prouči Ettehijjatu."
+          },
+          {
+            "de": "In der 3. Rak’a Fatiha und eine Sure lesen, dann die **Hände heben**, „Allahu akbar“ sagen, wieder binden und die **Qunut-Bittgebete** lesen.",
+            "bs": "U 3. rekatu prouči se Fatiha i sura, zatim se **podignu ruke**, kaže „Allahu ekber“, ponovo se vežu i uče se **kunut-dove**."
+          },
+          {
+            "de": "Dann Ruku’, zwei Sadschdas, letztes Sitzen und Salam.",
+            "bs": "Zatim ruku, dvije sedžde, zadnje sjedenje i selam."
+          }
+        ],
+        "style": "num"
+      },
+      {
+        "id": "b_b90c9ca453",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Qunut – Teil 1",
+            "bs": "Kunut – prvi dio"
+          },
+          "ar": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ وَنُؤْمِنُ بِكَ وَنَتُوبُ إِلَيْكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ",
+          "tr": {
+            "de": "Allahumma inna nasta’inuka wa nastaghfiruka wa nastahdik, wa nu’minu bika wa natubu ilaik, wa natawakkalu ’alaik, wa nuthni ’alaikal-chaira kullahu naschkuruk, wa la nakfuruk, wa nachla’u wa natruku man jafdschuruk.",
+            "bs": "Allahumme inna neste’inuke ve nestagfiruke ve nestehdik, ve nu’minu bike ve netubu ilejk, ve netevekkelu alejk, ve nusni alejkel-hajre kullehu neškuruk, ve la nekfuruk, ve nahle’u ve netruku men jefdžuruk."
+          },
+          "mean": {
+            "de": "O Allah, wir bitten Dich um Hilfe, Vergebung und Rechtleitung. Wir glauben an Dich, wenden uns Dir reuig zu und vertrauen auf Dich. Wir preisen Dich mit allem Guten, danken Dir und sind nicht undankbar. Wir sagen uns los von dem, der sich gegen Dich auflehnt.",
+            "bs": "Allahu, od Tebe pomoć, oprost i uputu tražimo. U Tebe vjerujemo, Tebi se kajemo i na Tebe se oslanjamo. Hvalimo Te svakim dobrom, zahvaljujemo Ti i ne poričemo Tvoje blagodati. Odbacujemo i napuštamo onoga ko Ti se suprotstavlja."
+          }
+        }
+      },
+      {
+        "id": "b_97caac3f05",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Qunut – Teil 2",
+            "bs": "Kunut – drugi dio"
+          },
+          "ar": "اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+          "tr": {
+            "de": "Allahumma ijjaka na’budu, wa laka nusalli wa nasdschud, wa ilaika nas’a wa nahfid, nardschu rahmataka wa nachscha ’adhabak, inna ’adhabaka bil-kuffari mulhiq.",
+            "bs": "Allahumme ijjake na’budu, ve leke nusalli ve nesdžudu, ve ilejke nes’a ve nahfidu, nerdžu rahmeteke ve nahša azabek, inne azabeke bil-kuffari mulhik."
+          },
+          "mean": {
+            "de": "O Allah, Dir allein dienen wir, zu Dir beten wir und vor Dir werfen wir uns nieder; zu Dir eilen wir und Dir streben wir zu. Wir hoffen auf Deine Barmherzigkeit und fürchten Deine Strafe; Deine Strafe trifft die Ungläubigen.",
+            "bs": "Allahu, samo Tebi robujemo, Tebi klanjamo i sedždu činimo, Tebi hitamo i Tebi se približavamo. Nadamo se Tvojoj milosti i bojimo se Tvoje kazne; Tvoja kazna će zadesiti nevjernike."
+          }
+        }
+      },
+      {
+        "id": "b_dbb9893eff",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Wer die Qunut-Bittgebete noch nicht kann, liest so lange 3× „Rabbana atina …“ oder 3× „Allahummaghfir li“ (O Allah, vergib mir).",
+          "bs": "Ko još ne zna kunut-dove, dok ih ne nauči, uči 3 puta „Rabbena atina …“ ili 3 puta „Allahummagfirli“ (Allahu, oprosti mi)."
+        }
+      }
+    ]
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "cistoca",
+  "level": 1,
+  "icon": "tap",
+  "title": {
+    "de": "Sauberkeit im Islam",
+    "bs": "Čistoća u islamu"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7bb6ba6b53",
+        "type": "lead",
+        "lead": {
+          "de": "Der Islam liebt Sauberkeit: einen sauberen Körper, saubere Kleidung, einen sauberen Gebetsplatz – und ein reines Herz. Ohne Reinheit (Tahara / taharet) ist das Gebet nicht gültig.",
+          "bs": "Islam voli čistoću: čisto tijelo, čistu odjeću, čisto mjesto za namaz – i čisto srce. Bez čistoće (taharet) namaz nije ispravan."
+        }
+      },
+      {
+        "id": "b_a7abb9cf9f",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Die Reinheit ist die Hälfte des Glaubens.“",
+          "bs": "„Čistoća je pola imana.“"
+        },
+        "src": {
+          "de": "Muslim",
+          "bs": "Muslim"
+        }
+      },
+      {
+        "id": "b_e5fe3fa0f3",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_f626bdb60b",
+              "type": "h",
+              "h": {
+                "de": "Welches Wasser reinigt?",
+                "bs": "Koja voda čisti?"
+              },
+              "icon": "drop"
+            },
+            {
+              "id": "b_63a8d8c013",
+              "type": "table",
+              "table": {
+                "head": [
+                  {
+                    "de": "Art",
+                    "bs": "Vrsta"
+                  },
+                  {
+                    "de": "Beispiele",
+                    "bs": "Primjeri"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "de": "**Reines und reinigendes Wasser** – damit machen wir Wudu und Ghusl",
+                      "bs": "**Čista i čisteća voda** – njome uzimamo abdest i gusul"
+                    },
+                    {
+                      "de": "Regen, Quelle, Fluss, Meer, Brunnen, Leitung",
+                      "bs": "kiša, izvor, rijeka, more, bunar, česma"
+                    }
+                  ],
+                  [
+                    {
+                      "de": "**Rein, aber nicht reinigend**",
+                      "bs": "**Čista, ali ne čisti**"
+                    },
+                    {
+                      "de": "Saft, Tee, Milch, bereits benutztes Wudu-Wasser",
+                      "bs": "sok, čaj, mlijeko, već upotrijebljena voda od abdesta"
+                    }
+                  ],
+                  [
+                    {
+                      "de": "**Unrein** (nadschis)",
+                      "bs": "**Nečista** (nedžis)"
+                    },
+                    {
+                      "de": "Wasser, in das Unreines gefallen ist und dessen Farbe, Geruch oder Geschmack sich verändert hat",
+                      "bs": "voda u koju je pala nečistoća pa joj se promijenila boja, miris ili okus"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_f54ec88415",
+              "type": "h",
+              "h": {
+                "de": "Was ist unrein?",
+                "bs": "Šta je nečisto?"
+              },
+              "icon": "warn"
+            },
+            {
+              "id": "b_be5415eea8",
+              "type": "p",
+              "p": {
+                "de": "Diese Dinge nennt man **Nadschasa** (nedžaset). Sie müssen vom Körper, der Kleidung und dem Gebetsplatz entfernt werden:",
+                "bs": "Ove stvari se zovu **nedžaset**. Moraju se odstraniti s tijela, odjeće i mjesta za namaz:"
+              }
+            },
+            {
+              "id": "b_3974fc8336",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Urin und Kot",
+                  "bs": "mokraća i izmet"
+                },
+                {
+                  "de": "fließendes Blut, Eiter, Erbrochenes",
+                  "bs": "krv koja teče, gnoj, povraćeno"
+                },
+                {
+                  "de": "Alkohol",
+                  "bs": "alkohol"
+                },
+                {
+                  "de": "Schweinefleisch und verendete Tiere",
+                  "bs": "svinjsko meso i strvina"
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_8b8f205631",
+        "type": "h",
+        "h": {
+          "de": "Istindscha – Sauberkeit auf der Toilette",
+          "bs": "Istindža – čistoća u toaletu"
+        },
+        "icon": "tap"
+      },
+      {
+        "id": "b_cce8cadbfe",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_4bb7cf1d94",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Mit dem **linken Fuß** hineingehen und das Bittgebet sprechen.",
+                  "bs": "Ulazi se **lijevom nogom** i uči se dova."
+                },
+                {
+                  "de": "Nicht mit Gesicht oder Rücken zur Qibla sitzen.",
+                  "bs": "Ne sjedati licem ni leđima prema kibli."
+                },
+                {
+                  "de": "Auf der Toilette nicht sprechen und nichts mit Allahs Namen mitnehmen.",
+                  "bs": "U toaletu ne govoriti i ne unositi ništa na čemu je Allahovo ime."
+                },
+                {
+                  "de": "Sich danach mit **Wasser** und der **linken Hand** gründlich waschen – das ist Istindscha.",
+                  "bs": "Poslije se dobro oprati **vodom** i **lijevom rukom** – to je istindža."
+                },
+                {
+                  "de": "Mit dem **rechten Fuß** hinausgehen, Hände waschen und „Ghufranaka“ sagen.",
+                  "bs": "Izlazi se **desnom nogom**, operu se ruke i kaže „Gufraneke“."
+                }
+              ],
+              "style": "num"
+            }
+          ],
+          [
+            {
+              "id": "b_33aad354a0",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Beim Hineingehen",
+                  "bs": "Pri ulasku"
+                },
+                "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+                "tr": {
+                  "de": "Allahumma inni a’udhu bika minal-chubuthi wal-chaba’ith.",
+                  "bs": "Allahumme inni e’uzu bike minel-hubusi vel-habais."
+                },
+                "mean": {
+                  "de": "O Allah, ich suche Zuflucht bei Dir vor allem Schlechten und Unreinen.",
+                  "bs": "Allahu moj, utječem Ti se od svakog zla i nečistoće."
+                }
+              }
+            },
+            {
+              "id": "b_88e72d0d31",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "title": {
+                  "de": "Beim Hinausgehen",
+                  "bs": "Pri izlasku"
+                },
+                "ar": "غُفْرَانَكَ",
+                "tr": {
+                  "de": "Ghufranaka.",
+                  "bs": "Gufraneke."
+                },
+                "mean": {
+                  "de": "(Ich bitte um) Deine Vergebung.",
+                  "bs": "(Molim) Tvoj oprost."
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_e16f768f7c",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Mit welchem Fuß betritt man die Toilette?",
+              "bs": "Kojom nogom se ulazi u toalet?"
+            },
+            "a": [
+              {
+                "de": "Rechts",
+                "bs": "Desnom"
+              },
+              {
+                "de": "Links",
+                "bs": "Lijevom"
+              },
+              {
+                "de": "Egal",
+                "bs": "Svejedno"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Darf man mit Saft Wudu machen?",
+              "bs": "Može li se abdest uzeti sokom?"
+            },
+            "a": [
+              {
+                "de": "Ja",
+                "bs": "Da"
+              },
+              {
+                "de": "Nein",
+                "bs": "Ne"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

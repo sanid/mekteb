@@ -1,0 +1,233 @@
+{
+  "id": "porodica-ashabi",
+  "level": 2,
+  "icon": "people",
+  "title": {
+    "de": "Familie und Gefährten des Propheten ﷺ",
+    "bs": "Poslanikova ﷺ porodica i ashabi"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_bccf637670",
+        "type": "lead",
+        "lead": {
+          "de": "Die Menschen, die dem Propheten ﷺ am nächsten standen, sind für uns Vorbilder. Wir lieben seine Familie (Ahl al-Bait) und seine Gefährten (Sahaba / ashabi) und sprechen respektvoll über sie.",
+          "bs": "Ljudi koji su bili najbliži Poslaniku ﷺ za nas su uzori. Volimo njegovu porodicu (ehli-bejt) i njegove ashabe i s poštovanjem govorimo o njima."
+        }
+      },
+      {
+        "id": "b_2ff50e8917",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_c9e1918001",
+              "type": "h",
+              "h": {
+                "de": "Seine Familie",
+                "bs": "Njegova porodica"
+              },
+              "icon": "family"
+            },
+            {
+              "id": "b_daa605dd65",
+              "type": "p",
+              "p": {
+                "de": "Seine Ehefrauen nennt man **„Mütter der Gläubigen“**. Die erste war **Chadidscha** r.a. Weitere waren u. a. **’Aischa**, **Hafsa**, **Umm Salama** und **Sauda** r.a.",
+                "bs": "Njegove supruge zovu se **„majke vjernika“**. Prva je bila **Hatidža** r.a. Ostale su, između ostalih, **Aiša**, **Hafsa**, **Ummu Seleme** i **Sevda** r.a."
+              }
+            },
+            {
+              "id": "b_8d8ba709d7",
+              "type": "p",
+              "p": {
+                "de": "Seine Kinder: **al-Qasim, Zainab, Ruqajja, Umm Kulthum, Fatima, ’Abdullah** und **Ibrahim**. Alle Söhne starben als Kinder. Seine Tochter **Fatima** r.a. heiratete ’Ali r.a.; ihre Söhne **al-Hasan** und **al-Husain** liebte der Prophet ﷺ sehr.",
+                "bs": "Njegova djeca: **Kasim, Zejneb, Rukajja, Ummu Kulsum, Fatima, Abdullah** i **Ibrahim**. Svi sinovi su umrli kao djeca. Njegova kćerka **Fatima** r.a. udala se za Aliju r.a.; njihove sinove **Hasana** i **Husejna** Poslanik ﷺ je mnogo volio."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_9c469f3fe1",
+              "type": "h",
+              "h": {
+                "de": "Die vier rechtgeleiteten Kalifen",
+                "bs": "Četiri pravedne halife"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_8f9c704540",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "Abu Bakr as-Siddiq",
+                    "bs": "Ebu Bekr es-Siddik"
+                  },
+                  "text": {
+                    "de": "632–634 · bester Freund des Propheten, sammelte den Koran",
+                    "bs": "632–634 · najbolji prijatelj Poslanika, sakupio Kur’an"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "’Umar al-Faruq",
+                    "bs": "Omer el-Faruk"
+                  },
+                  "text": {
+                    "de": "634–644 · gerecht und stark, führte den Hidschra-Kalender ein",
+                    "bs": "634–644 · pravedan i snažan, uveo hidžretski kalendar"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "’Uthman Dhun-Nurain",
+                    "bs": "Osman zun-Nurejn"
+                  },
+                  "text": {
+                    "de": "644–656 · großzügig und schamhaft, ließ den Koran abschreiben",
+                    "bs": "644–656 · darežljiv i stidan, dao prepisati Kur’an"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "’Ali ibn Abi Talib",
+                    "bs": "Alija ibn Ebi Talib"
+                  },
+                  "text": {
+                    "de": "656–661 · mutig und gelehrt, Vetter und Schwiegersohn",
+                    "bs": "656–661 · hrabar i učen, Poslanikov rođak i zet"
+                  }
+                }
+              ],
+              "cols": 2,
+              "compact": true
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_900c7a9b6a",
+        "type": "h",
+        "h": {
+          "de": "Die zehn, denen das Paradies verheißen wurde",
+          "bs": "Deset obradovanih Džennetom"
+        },
+        "icon": "heart"
+      },
+      {
+        "id": "b_39aab03c19",
+        "type": "p",
+        "p": {
+          "de": "Der Prophet ﷺ nannte zehn Gefährten, die ins Paradies kommen werden (al-’Aschara al-Mubaschschara):",
+          "bs": "Poslanik ﷺ je imenovao deset ashaba koji će ući u Džennet (Ašere-i mubeššere):"
+        }
+      },
+      {
+        "id": "b_9e7d789a25",
+        "type": "list",
+        "list": [
+          {
+            "de": "Abu Bakr",
+            "bs": "Ebu Bekr"
+          },
+          {
+            "de": "’Umar",
+            "bs": "Omer"
+          },
+          {
+            "de": "’Uthman",
+            "bs": "Osman"
+          },
+          {
+            "de": "’Ali",
+            "bs": "Alija"
+          },
+          {
+            "de": "Talha",
+            "bs": "Talha"
+          },
+          {
+            "de": "az-Zubair",
+            "bs": "Zubejr"
+          },
+          {
+            "de": "’Abd ar-Rahman ibn ’Auf",
+            "bs": "Abdurrahman ibn Avf"
+          },
+          {
+            "de": "Sa’d ibn Abi Waqqas",
+            "bs": "Sa’d ibn Ebi Vekkas"
+          },
+          {
+            "de": "Sa’id ibn Zaid",
+            "bs": "Seid ibn Zejd"
+          },
+          {
+            "de": "Abu ’Ubaida ibn al-Dscharrah",
+            "bs": "Ebu Ubejde ibn Džerrah"
+          }
+        ],
+        "style": "num",
+        "cols": 3
+      },
+      {
+        "id": "b_9034aa2370",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_f81e32a606",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "**Bilal** r.a. war früher ein Sklave. Er wurde gefoltert, weil er an Allah glaubte, und rief nur: „Ahad, Ahad!“ – „Einer, Einer!“ Später wurde er der erste Muezzin des Islam.",
+                "bs": "**Bilal** r.a. je ranije bio rob. Mučili su ga jer je vjerovao u Allaha, a on je samo govorio: „Ehad, Ehad!“ – „Jedan, Jedan!“ Kasnije je postao prvi mujezin u islamu."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_6abfb1826a",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "**Anas** r.a. diente dem Propheten ﷺ zehn Jahre lang als Junge. Er erzählte: „Er hat nie zu mir ‚Uff!‘ gesagt und mich nie gefragt, warum ich etwas getan habe.“",
+                "bs": "**Enes** r.a. je kao dječak deset godina služio Poslaniku ﷺ. Pričao je: „Nikada mi nije rekao ni ‚uh!‘ niti me pitao zašto sam nešto uradio.“"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_5c858455d4",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wer war der erste Kalif?",
+              "bs": "Ko je bio prvi halifa?"
+            },
+            "a": [
+              {
+                "de": "’Umar",
+                "bs": "Omer"
+              },
+              {
+                "de": "Abu Bakr",
+                "bs": "Ebu Bekr"
+              },
+              {
+                "de": "’Ali",
+                "bs": "Alija"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

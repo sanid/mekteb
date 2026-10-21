@@ -364,3 +364,18 @@ html {
   --bn-font-family: var(--library-font);
   font-family: var(--library-font);
 }
+
+/* Right-aligned lesson paragraphs carry Arabic (duas and ayat in the default
+   Ilmihal curriculum): set them in the Quran font, large enough to read the
+   vowel marks. The second selector beats the public library's font override. */
+.bn-container .bn-block-content[data-content-type="paragraph"][data-text-alignment="right"] {
+  font-size: 1.55em;
+  line-height: 2.1;
+}
+.bn-container .bn-block-content[data-content-type="paragraph"][data-text-alignment="right"] .bn-inline-content {
+  direction: rtl;
+}
+.bn-container .bn-block-content[data-content-type="paragraph"][data-text-alignment="right"],
+.bn-container .bn-block-content[data-content-type="paragraph"][data-text-alignment="right"] .bn-inline-content {
+  font-family: var(--font-arabic);
+}

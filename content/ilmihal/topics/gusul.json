@@ -1,0 +1,242 @@
+{
+  "id": "gusul",
+  "level": 2,
+  "icon": "water2",
+  "title": {
+    "de": "Die Ganzkörperwaschung – Ghusl (Gusul)",
+    "bs": "Gusul – kupanje"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_f29a7acac5",
+        "type": "lead",
+        "lead": {
+          "de": "Ghusl ist das rituelle Waschen des ganzen Körpers. In bestimmten Fällen ist es Pflicht – dann darf man ohne Ghusl weder beten noch den Koran berühren noch in die Moschee gehen.",
+          "bs": "Gusul je propisno kupanje cijelog tijela. U određenim slučajevima je obaveza – tada se bez gusula ne smije klanjati, dodirivati Kur’an niti ulaziti u džamiju."
+        }
+      },
+      {
+        "id": "b_546b5d7d82",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_3c5b3b9c88",
+              "type": "h",
+              "h": {
+                "de": "Die 3 Pflichtteile (Fard)",
+                "bs": "3 farza gusula"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_4caad3659c",
+              "type": "cards",
+              "cards": [
+                {
+                  "icon": "drop",
+                  "title": {
+                    "de": "1. Mund ausspülen",
+                    "bs": "1. Isprati usta"
+                  },
+                  "text": {
+                    "de": "gründlich, bis in den Rachen",
+                    "bs": "temeljito, do grla"
+                  }
+                },
+                {
+                  "icon": "drop",
+                  "title": {
+                    "de": "2. Nase ausspülen",
+                    "bs": "2. Isprati nos"
+                  },
+                  "text": {
+                    "de": "bis zum weichen Knochen",
+                    "bs": "do mehke kosti"
+                  }
+                },
+                {
+                  "icon": "water2",
+                  "title": {
+                    "de": "3. Ganzen Körper waschen",
+                    "bs": "3. Oprati cijelo tijelo"
+                  },
+                  "text": {
+                    "de": "keine Stelle darf trocken bleiben – auch nicht unter Ringen oder in den Haaren",
+                    "bs": "nijedno mjesto ne smije ostati suho – ni ispod prstena ni u kosi"
+                  }
+                }
+              ],
+              "cols": 1,
+              "compact": true
+            }
+          ],
+          [
+            {
+              "id": "b_092919ecfe",
+              "type": "h",
+              "h": {
+                "de": "So macht man Ghusl (Sunna)",
+                "bs": "Kako se uzima gusul (sunnet)"
+              },
+              "icon": "water2"
+            },
+            {
+              "id": "b_e94f42465d",
+              "type": "fig",
+              "fig": "a_shower",
+              "w": "42%"
+            },
+            {
+              "id": "b_95e6d7f9cb",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Absicht fassen und „Bismillah“ sagen.",
+                  "bs": "Donijeti nijjet i reći „Bismillah“."
+                },
+                {
+                  "de": "Hände waschen, dann Intimbereich und jede Unreinheit.",
+                  "bs": "Oprati ruke, zatim stidna mjesta i svaku nečistoću."
+                },
+                {
+                  "de": "Wudu machen wie vor dem Gebet.",
+                  "bs": "Uzeti abdest kao za namaz."
+                },
+                {
+                  "de": "Wasser 3× über den Kopf, dann 3× über die rechte und 3× über die linke Seite gießen.",
+                  "bs": "Politi vodu 3 puta po glavi, zatim 3 puta po desnoj i 3 puta po lijevoj strani."
+                },
+                {
+                  "de": "Den ganzen Körper reiben, bis alles nass ist.",
+                  "bs": "Istrljati cijelo tijelo dok sve ne bude mokro."
+                }
+              ],
+              "style": "num"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_06a82299b7",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_960a88a885",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Wann ist Ghusl Pflicht?",
+                "bs": "Kada je gusul obaveza?"
+              },
+              "list": [
+                {
+                  "de": "nach der Geschlechtsreife bei großer ritueller Unreinheit (Dschanaba / džunupluk)",
+                  "bs": "nakon punoljetnosti kod velike nečistoće (džunupluk)"
+                },
+                {
+                  "de": "nach dem Ende der Monatsblutung (Haid / hajz)",
+                  "bs": "nakon završetka mjesečnog ciklusa (hajz)"
+                },
+                {
+                  "de": "nach dem Ende der Blutung nach einer Geburt (Nifas)",
+                  "bs": "nakon prestanka krvarenja poslije poroda (nifas)"
+                }
+              ],
+              "style": "dot"
+            }
+          ],
+          [
+            {
+              "id": "b_b667e48b56",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Wann ist Ghusl Sunna?",
+                "bs": "Kada je gusul sunnet?"
+              },
+              "list": [
+                {
+                  "de": "am Freitag vor dem Dschum’a-Gebet",
+                  "bs": "petkom prije džume"
+                },
+                {
+                  "de": "an den beiden Festtagen (Bajram)",
+                  "bs": "na oba bajrama"
+                },
+                {
+                  "de": "vor dem Ihram für Hadsch und ’Umra",
+                  "bs": "prije ihrama za hadž i umru"
+                },
+                {
+                  "de": "wenn jemand Muslim wird",
+                  "bs": "kada neko primi islam"
+                }
+              ],
+              "style": "check"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_27eff3fb32",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Wenn du Fragen zu diesen Themen hast, frag deine Eltern oder deinen Imam. Es gibt keine peinlichen Fragen, wenn es um die Religion geht.",
+          "bs": "Ako imaš pitanja o ovim temama, pitaj roditelje ili imama. Kad je vjera u pitanju, nema neugodnih pitanja."
+        }
+      },
+      {
+        "id": "b_f7b0778390",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Fard-Teile hat der Ghusl?",
+              "bs": "Koliko farzova ima gusul?"
+            },
+            "a": [
+              {
+                "de": "3",
+                "bs": "3"
+              },
+              {
+                "de": "4",
+                "bs": "4"
+              },
+              {
+                "de": "6",
+                "bs": "6"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Wann ist Ghusl Sunna?",
+              "bs": "Kada je gusul sunnet?"
+            },
+            "a": [
+              {
+                "de": "Am Freitag",
+                "bs": "Petkom"
+              },
+              {
+                "de": "Nach dem Essen",
+                "bs": "Poslije jela"
+              },
+              {
+                "de": "Vor dem Schlafen",
+                "bs": "Prije spavanja"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "kazivanja",
+  "level": 2,
+  "icon": "lantern",
+  "title": {
+    "de": "Geschichten der Propheten",
+    "bs": "Kazivanja o poslanicima"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_7c3a2601ce",
+        "type": "lead",
+        "lead": {
+          "de": "Der Koran erzählt viele Geschichten der Propheten. Sie sind nicht nur spannend – jede hat eine Lehre für unser Leben.",
+          "bs": "Kur’an kazuje mnoge priče o poslanicima. One nisu samo zanimljive – svaka ima pouku za naš život."
+        }
+      },
+      {
+        "id": "b_d10c827db2",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_6e39372a9b",
+              "type": "h",
+              "h": {
+                "de": "Adam a.s. – der erste Mensch",
+                "bs": "Adem a.s. – prvi čovjek"
+              },
+              "icon": "tree"
+            },
+            {
+              "id": "b_3ab81cd3ca",
+              "type": "p",
+              "p": {
+                "de": "Allah erschuf Adam aus Erde und lehrte ihn die Namen aller Dinge. Alle Engel verbeugten sich vor ihm auf Allahs Befehl – nur Iblis (der Satan) weigerte sich aus Hochmut. Als Adam und Hawwa (Eva) einen Fehler machten, bereuten sie sofort, und Allah vergab ihnen.",
+                "bs": "Allah je stvorio Adema od zemlje i naučio ga imenima svih stvari. Svi meleki su mu se po Allahovoj naredbi poklonili – samo je Iblis (šejtan) iz oholosti odbio. Kad su Adem i Havva pogriješili, odmah su se pokajali, i Allah im je oprostio."
+              }
+            },
+            {
+              "id": "b_8debd98625",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "**Lehre:** Hochmut ist gefährlich. Wer einen Fehler macht, soll schnell um Vergebung bitten.",
+                "bs": "**Pouka:** Oholost je opasna. Ko pogriješi, neka brzo zatraži oprost."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_fd8fb82616",
+              "type": "h",
+              "h": {
+                "de": "Nuh a.s. und die Arche",
+                "bs": "Nuh a.s. i lađa"
+              },
+              "icon": "water2"
+            },
+            {
+              "id": "b_354a5cf14c",
+              "type": "p",
+              "p": {
+                "de": "Nuh rief sein Volk 950 Jahre lang zu Allah, doch nur wenige glaubten. Allah befahl ihm, ein großes Schiff zu bauen. Die Leute lachten ihn aus. Dann kam die große Flut – und alle, die mit Nuh im Schiff waren, und die Tiere, wurden gerettet.",
+                "bs": "Nuh je pozivao svoj narod Allahu 950 godina, ali je malo njih povjerovalo. Allah mu je naredio da sagradi veliku lađu. Ljudi su mu se rugali. Onda je došao veliki potop – i svi koji su bili s Nuhom u lađi, i životinje, bili su spašeni."
+              }
+            },
+            {
+              "id": "b_9ff1b8ed98",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "**Lehre:** Gib nicht auf, wenn du Gutes tust – auch wenn andere lachen.",
+                "bs": "**Pouka:** Ne odustaj kad činiš dobro – čak i kad ti se drugi smiju."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_28cbca86d8",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_af2ee3afd2",
+              "type": "h",
+              "h": {
+                "de": "Ibrahim a.s. im Feuer",
+                "bs": "Ibrahim a.s. u vatri"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_399de617d3",
+              "type": "p",
+              "p": {
+                "de": "Ibrahims Volk betete Statuen an. Er zeigte ihnen, dass Statuen weder hören noch helfen können. Zur Strafe warfen sie ihn in ein riesiges Feuer. Doch Allah sprach: „O Feuer, sei kühl und unversehrt für Ibrahim!“ – und Ibrahim kam unverletzt heraus. Später baute er mit seinem Sohn Isma’il die Kaaba.",
+                "bs": "Ibrahimov narod se klanjao kipovima. On im je pokazao da kipovi niti čuju niti mogu pomoći. Za kaznu su ga bacili u ogromnu vatru. Ali Allah je rekao: „O vatro, postani hladna i spas za Ibrahima!“ – i Ibrahim je izašao neozlijeđen. Kasnije je sa sinom Ismailom sagradio Kabu."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_77bc41c414",
+              "type": "h",
+              "h": {
+                "de": "Jusuf a.s. – Geduld wird belohnt",
+                "bs": "Jusuf a.s. – strpljivost se nagrađuje"
+              },
+              "icon": "moon"
+            },
+            {
+              "id": "b_e1b60f2606",
+              "type": "p",
+              "p": {
+                "de": "Jusufs Brüder waren neidisch und warfen ihn in einen Brunnen. Er wurde als Sklave verkauft und kam unschuldig ins Gefängnis. Doch er blieb geduldig und ehrlich. Allah machte ihn zum Minister Ägyptens – und am Ende verzieh er seinen Brüdern.",
+                "bs": "Jusufova braća su bila zavidna i bacila su ga u bunar. Prodan je kao rob i nevin je završio u zatvoru. Ali on je ostao strpljiv i iskren. Allah ga je učinio ministrom u Egiptu – a na kraju je oprostio svojoj braći."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_25e5d596bc",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Die Geschichte von Jusuf nennt der Koran „die schönste Geschichte“ – eine ganze Sure (Nr. 12) erzählt sie.",
+          "bs": "Priču o Jusufu Kur’an naziva „najljepšom pričom“ – cijela sura (br. 12) je kazuje."
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_de19760a20",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_05987f26e4",
+              "type": "h",
+              "h": {
+                "de": "Musa a.s. und der Pharao",
+                "bs": "Musa a.s. i faraon"
+              },
+              "icon": "water2"
+            },
+            {
+              "id": "b_bc2eae9aee",
+              "type": "p",
+              "p": {
+                "de": "Der Pharao (Fir’aun) war ein grausamer König, der sich selbst für einen Gott hielt. Allah schickte Musa und seinen Bruder Harun zu ihm. Als der Pharao die Gläubigen verfolgte, schlug Musa mit seinem Stab auf das Meer – und es teilte sich! Die Gläubigen gingen trocken hindurch, der Pharao aber ertrank.",
+                "bs": "Faraon je bio okrutni kralj koji je sebe smatrao bogom. Allah je njemu poslao Musaa i njegovog brata Haruna. Kad je faraon progonio vjernike, Musa je udario štapom po moru – i ono se razdvojilo! Vjernici su prošli suhim putem, a faraon se utopio."
+              }
+            },
+            {
+              "id": "b_1a71c46366",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "**Lehre:** Allah hilft denen, die auf Ihn vertrauen – auch wenn es keinen Ausweg zu geben scheint.",
+                "bs": "**Pouka:** Allah pomaže onima koji se na Njega oslanjaju – čak i kad izgleda da nema izlaza."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_3d65ac540b",
+              "type": "h",
+              "h": {
+                "de": "Junus a.s. im Bauch des Wals",
+                "bs": "Junus a.s. u utrobi ribe"
+              },
+              "icon": "water2"
+            },
+            {
+              "id": "b_74592fad5b",
+              "type": "p",
+              "p": {
+                "de": "Junus verließ sein Volk zornig, ohne auf Allahs Erlaubnis zu warten. Auf dem Meer wurde er von einem großen Fisch verschluckt. In der Dunkelheit betete er: „La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.“ Allah rettete ihn – und sein ganzes Volk nahm den Glauben an.",
+                "bs": "Junus je ljutit napustio svoj narod, ne čekajući Allahovu dozvolu. Na moru ga je progutala velika riba. U tami je dovio: „La ilahe illa ente, subhaneke, inni kuntu minez-zalimin.“ Allah ga je spasio – a cijeli njegov narod je primio vjeru."
+              }
+            },
+            {
+              "id": "b_7cbe0de682",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "ar": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+                "tr": {
+                  "de": "La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.",
+                  "bs": "La ilahe illa ente, subhaneke, inni kuntu minez-zalimin."
+                },
+                "mean": {
+                  "de": "Es gibt keinen Gott außer Dir. Gepriesen seist Du! Ich gehörte zu denen, die Unrecht getan haben.",
+                  "bs": "Nema boga osim Tebe! Hvaljen neka si Ti! Ja sam se prema sebi ogriješio."
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_9d1f1f7bec",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_9d24105c53",
+              "type": "h",
+              "h": {
+                "de": "’Isa a.s. – ein Wunder Allahs",
+                "bs": "Isa a.s. – Allahovo čudo"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_93ee37f001",
+              "type": "p",
+              "p": {
+                "de": "’Isa wurde ohne Vater von der frommen Marjam (Maria) geboren – so wie Adam ohne Vater und Mutter erschaffen wurde. Schon als Baby sprach er in der Wiege. Mit Allahs Erlaubnis heilte er Kranke. Muslime lieben ’Isa a.s. als großen Propheten.",
+                "bs": "Isa je rođen bez oca od pobožne Merjeme – kao što je Adem stvoren bez oca i majke. Već kao beba progovorio je u kolijevci. S Allahovom dozvolom liječio je bolesne. Muslimani vole Isaa a.s. kao velikog poslanika."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_af36f098ff",
+              "type": "h",
+              "h": {
+                "de": "Sulaiman a.s. und die Ameise",
+                "bs": "Sulejman a.s. i mrav"
+              },
+              "icon": "paw"
+            },
+            {
+              "id": "b_6e4eefe5f0",
+              "type": "p",
+              "p": {
+                "de": "Sulaiman war König und Prophet und verstand die Sprache der Tiere. Als sein Heer durch ein Tal zog, rief eine kleine Ameise: „Geht in eure Wohnungen, damit ihr nicht zertreten werdet!“ Sulaiman lächelte und dankte Allah für Seine Gaben.",
+                "bs": "Sulejman je bio kralj i poslanik i razumio je govor životinja. Kad je njegova vojska prolazila kroz dolinu, jedan mali mrav je povikao: „Uđite u svoje stanove da vas ne zgaze!“ Sulejman se nasmiješio i zahvalio Allahu na Njegovim blagodatima."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_4aa8ecd89e",
+        "type": "box",
+        "box": "tip",
+        "text": {
+          "de": "Eine ganze Sure trägt den Namen „Die Ameisen“ (an-Naml, Nr. 27). Frag deine Eltern, welche Suren noch nach Tieren benannt sind!",
+          "bs": "Jedna cijela sura nosi naziv „Mravi“ (En-Neml, br. 27). Pitaj roditelje koje su još sure nazvane po životinjama!"
+        }
+      },
+      {
+        "id": "b_db8f2241dd",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Was geschah mit dem Feuer, in das Ibrahim geworfen wurde?",
+              "bs": "Šta se desilo s vatrom u koju je bačen Ibrahim?"
+            },
+            "a": [
+              {
+                "de": "Es wurde kühl",
+                "bs": "Postala je hladna"
+              },
+              {
+                "de": "Es wurde größer",
+                "bs": "Postala je veća"
+              },
+              {
+                "de": "Es wurde zu Wasser",
+                "bs": "Postala je voda"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Welcher Prophet war im Bauch eines großen Fisches?",
+              "bs": "Koji poslanik je bio u utrobi velike ribe?"
+            },
+            "a": [
+              {
+                "de": "Musa",
+                "bs": "Musa"
+              },
+              {
+                "de": "Junus",
+                "bs": "Junus"
+              },
+              {
+                "de": "Nuh",
+                "bs": "Nuh"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

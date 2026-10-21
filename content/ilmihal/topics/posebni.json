@@ -1,0 +1,311 @@
+{
+  "id": "posebni",
+  "level": 3,
+  "icon": "gift",
+  "title": {
+    "de": "Besondere Gebete",
+    "bs": "Posebni namazi"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_6b19811940",
+        "type": "h",
+        "h": {
+          "de": "Das Festgebet – Bajram-Namaz",
+          "bs": "Bajram-namaz"
+        },
+        "icon": "gift"
+      },
+      {
+        "id": "b_ffa4128e66",
+        "type": "p",
+        "p": {
+          "de": "An den beiden Festen – dem **Ramadanfest** und dem **Opferfest** – betet man morgens gemeinsam das Festgebet. Es ist **Wadschib**, hat **2 Rak’a** und weder Ezan noch Iqama. Es wird am Morgen gebetet, wenn die Sonne nach dem Aufgang schon etwas höher steht.",
+          "bs": "Na oba bajrama – **Ramazanski** i **Kurban-bajram** – ujutro se zajedno klanja bajram-namaz. On je **vadžib**, ima **2 rekata** i nema ni ezana ni ikameta. Klanja se ujutro, kad se sunce nakon izlaska već malo podigne."
+        }
+      },
+      {
+        "id": "b_c95cc76d00",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "1. Rak’a",
+              "bs": "1. rekat"
+            },
+            "text": {
+              "de": "Takbir, Subhanaka, dann **3 zusätzliche Takbir** mit erhobenen Händen. Der Imam liest Fatiha und Sure.",
+              "bs": "Tekbir, Subhaneke, zatim **3 dodatna tekbira** s podizanjem ruku. Imam uči Fatihu i suru."
+            }
+          },
+          {
+            "title": {
+              "de": "2. Rak’a",
+              "bs": "2. rekat"
+            },
+            "text": {
+              "de": "Der Imam liest Fatiha und Sure, dann **3 zusätzliche Takbir**; mit dem 4. Takbir geht man in den Ruku’.",
+              "bs": "Imam uči Fatihu i suru, zatim **3 dodatna tekbira**; četvrtim tekbirom ide se na ruku."
+            }
+          },
+          {
+            "title": {
+              "de": "Chutba",
+              "bs": "Hutba"
+            },
+            "text": {
+              "de": "**Nach** dem Gebet hält der Imam die Festpredigt.",
+              "bs": "**Nakon** namaza imam drži bajramsku hutbu."
+            }
+          }
+        ],
+        "cols": 3
+      },
+      {
+        "id": "b_7c630ce5e3",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "An den Festtagen sagen wir die Takbir des Festes: „Allahu akbar, Allahu akbar, la ilaha illallahu wallahu akbar, Allahu akbar wa lillahil-hamd.“",
+          "bs": "Na bajram učimo bajramske tekbire: „Allahu ekber, Allahu ekber, la ilahe illallahu vallahu ekber, Allahu ekber ve lillahil-hamd.“"
+        }
+      },
+      {
+        "id": "b_4f94fb15f7",
+        "type": "h",
+        "h": {
+          "de": "Tarawih – die Nachtgebete im Ramadan",
+          "bs": "Teravija – noćni namaz u ramazanu"
+        },
+        "icon": "ramadan"
+      },
+      {
+        "id": "b_3da780ae59",
+        "type": "p",
+        "p": {
+          "de": "Im Ramadan betet man nach dem Ischa und vor dem Witr die **Tarawih**: 20 Rak’a, jeweils zu zweit mit Salam. Sie ist Sunna mu’akkada und wird meist gemeinsam in der Moschee gebetet. Viele Imame lesen dabei im Laufe des Monats den ganzen Koran.",
+          "bs": "U ramazanu se nakon jacije, a prije vitra klanja **teravija**: 20 rekata, po dva sa selamom. Ona je sunnet-muekkede i obično se klanja zajedno u džamiji. Mnogi imami tokom mjeseca prouče cijeli Kur’an."
+        }
+      },
+      {
+        "id": "b_c690129ee5",
+        "type": "h",
+        "h": {
+          "de": "Sadschda as-Sahw – bei Vergesslichkeit",
+          "bs": "Sehvi-sedžda – kod zaborava"
+        },
+        "icon": "bulb"
+      },
+      {
+        "id": "b_7215ad46a0",
+        "type": "p",
+        "p": {
+          "de": "Hat man im Gebet aus Versehen ein Wadschib ausgelassen oder verspätet (z. B. das erste Sitzen vergessen), so liest man im letzten Sitzen Ettehijjatu, gibt **einen Salam nach rechts**, macht **zwei Sadschdas**, liest dann wieder Ettehijjatu, Salawat und Du’a und beendet das Gebet mit dem Salam nach beiden Seiten.",
+          "bs": "Ako se u namazu iz zaborava izostavi ili zakasni vadžib (npr. zaboravi se prvo sjedenje), na zadnjem sjedenju prouči se Ettehijjatu, preda se **jedan selam desno**, učine se **dvije sedžde**, pa se ponovo prouči Ettehijjatu, salavati i dova, i namaz se završi selamom na obje strane."
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_145bb9c6aa",
+        "type": "h",
+        "h": {
+          "de": "Das Totengebet – Dženaza-Namaz",
+          "bs": "Dženaza-namaz"
+        },
+        "icon": "hands"
+      },
+      {
+        "id": "b_e06b098e95",
+        "type": "p",
+        "p": {
+          "de": "Wenn ein Muslim stirbt, beten die Muslime für ihn das Totengebet. Es ist **Fard kifaja** (farz-kifaje): Wenn einige es verrichten, ist die Pflicht für alle erfüllt. Es wird nur im **Stehen** gebetet – ohne Ruku’ und Sadschda.",
+          "bs": "Kad umre musliman, muslimani mu klanjaju dženazu. Ona je **farz-kifaje**: kad je klanjaju neki, obaveza je ispunjena za sve. Klanja se samo **stojeći** – bez rukua i sedžde."
+        }
+      },
+      {
+        "id": "b_b1aa7acc7f",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "1. Takbir",
+              "bs": "1. tekbir"
+            },
+            "text": {
+              "de": "Hände heben, binden und **Subhanaka** lesen.",
+              "bs": "Podići ruke, vezati ih i proučiti **Subhaneke**."
+            }
+          },
+          {
+            "title": {
+              "de": "2. Takbir",
+              "bs": "2. tekbir"
+            },
+            "text": {
+              "de": "Ohne Hände zu heben: die **Salawat** lesen.",
+              "bs": "Bez dizanja ruku: proučiti **salavate**."
+            }
+          },
+          {
+            "title": {
+              "de": "3. Takbir",
+              "bs": "3. tekbir"
+            },
+            "text": {
+              "de": "**Du’a** für den Verstorbenen und alle Muslime.",
+              "bs": "**Dova** za umrlog i sve muslimane."
+            }
+          },
+          {
+            "title": {
+              "de": "4. Takbir",
+              "bs": "4. tekbir"
+            },
+            "text": {
+              "de": "Danach **Salam** nach rechts und links.",
+              "bs": "Zatim **selam** desno i lijevo."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_d8e7f67a73",
+        "type": "dua",
+        "dua": {
+          "small": true,
+          "title": {
+            "de": "Eine kurze Du’a für den Verstorbenen",
+            "bs": "Kratka dova za umrlog"
+          },
+          "ar": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ",
+          "tr": {
+            "de": "Allahummaghfir lahu warhamhu.",
+            "bs": "Allahummagfir lehu verhamhu."
+          },
+          "mean": {
+            "de": "O Allah, vergib ihm und erbarme Dich seiner. (für eine Frau: lahā … warhamhā)",
+            "bs": "Allahu, oprosti mu i smiluj mu se. (za ženu: leha … verhamha)"
+          }
+        }
+      },
+      {
+        "id": "b_5220a36ac3",
+        "type": "dua",
+        "dua": {
+          "small": true,
+          "title": {
+            "de": "Wenn jemand stirbt, sagen wir",
+            "bs": "Kad neko umre, kažemo"
+          },
+          "ar": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+          "tr": {
+            "de": "Inna lillahi wa inna ilaihi radschi’un.",
+            "bs": "Inna lillahi ve inna ilejhi radži’un."
+          },
+          "mean": {
+            "de": "Wir gehören Allah, und zu Ihm kehren wir zurück.",
+            "bs": "Mi smo Allahovi i Njemu se vraćamo."
+          }
+        }
+      },
+      {
+        "id": "b_83def634ed",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_73addf5ca5",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Freiwillige Gebete (Nafila)",
+                "bs": "Dobrovoljni namazi (nafile)"
+              },
+              "list": [
+                {
+                  "de": "**Duha** – am Vormittag, 2 bis 8 Rak’a",
+                  "bs": "**Duha** – prije podne, 2 do 8 rekata"
+                },
+                {
+                  "de": "**Tahadschud** – in der Nacht nach dem Schlafen",
+                  "bs": "**Tehedždžud** – noću, nakon spavanja"
+                },
+                {
+                  "de": "**Tahijjat al-Masdschid** – 2 Rak’a beim Betreten der Moschee",
+                  "bs": "**Tehijjetul-mesdžid** – 2 rekata pri ulasku u džamiju"
+                },
+                {
+                  "de": "**Istichara** – 2 Rak’a, wenn man Allah um Hilfe bei einer Entscheidung bittet",
+                  "bs": "**Istihara** – 2 rekata kad molimo Allaha za pomoć pri odluci"
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_1ba21f6deb",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Auf Reisen",
+                "bs": "Na putovanju"
+              },
+              "text": {
+                "de": "Wer eine Reise von etwa 90 km oder mehr macht, kürzt die 4-Rak’a-Fardgebete auf **2 Rak’a**. Das nennt man **Qasr** – ein Geschenk Allahs für Reisende.",
+                "bs": "Ko putuje 90 km ili više, skraćuje farzove od 4 rekata na **2 rekata**. To se zove **kasr** – Allahov dar putnicima."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ea0c2fb7f1",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Takbir hat das Totengebet?",
+              "bs": "Koliko tekbira ima dženaza-namaz?"
+            },
+            "a": [
+              {
+                "de": "2",
+                "bs": "2"
+              },
+              {
+                "de": "4",
+                "bs": "4"
+              },
+              {
+                "de": "7",
+                "bs": "7"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wann ist die Chutba beim Festgebet?",
+              "bs": "Kada je hutba na bajram-namazu?"
+            },
+            "a": [
+              {
+                "de": "Vor dem Gebet",
+                "bs": "Prije namaza"
+              },
+              {
+                "de": "Nach dem Gebet",
+                "bs": "Nakon namaza"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

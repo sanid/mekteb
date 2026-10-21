@@ -1,0 +1,689 @@
+{
+  "id": "rjecnik",
+  "level": 1,
+  "icon": "abc",
+  "title": {
+    "de": "Kleines Wörterbuch",
+    "bs": "Mali rječnik"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_94096d2fbc",
+        "type": "glossary",
+        "glossary": [
+          [
+            {
+              "de": "Abdest / Wudu",
+              "bs": "Abdest"
+            },
+            {
+              "de": "Gebetswaschung vor dem Gebet",
+              "bs": "propisno pranje prije namaza"
+            }
+          ],
+          [
+            {
+              "de": "Achira",
+              "bs": "Ahiret"
+            },
+            {
+              "de": "das Leben nach dem Tod, das Jenseits",
+              "bs": "život poslije smrti, onaj svijet"
+            }
+          ],
+          [
+            {
+              "de": "Ahlaq",
+              "bs": "Ahlak"
+            },
+            {
+              "de": "Charakter, gutes Benehmen",
+              "bs": "narav, lijepo ponašanje"
+            }
+          ],
+          [
+            {
+              "de": "Aja",
+              "bs": "Ajet"
+            },
+            {
+              "de": "ein Vers des Korans",
+              "bs": "rečenica (stavak) Kur’ana"
+            }
+          ],
+          [
+            {
+              "de": "Amin",
+              "bs": "Amin"
+            },
+            {
+              "de": "„O Allah, erhöre!“",
+              "bs": "„Allahu, primi!“"
+            }
+          ],
+          [
+            {
+              "de": "Sahaba",
+              "bs": "Ashabi"
+            },
+            {
+              "de": "die Gefährten des Propheten ﷺ",
+              "bs": "drugovi Poslanika ﷺ"
+            }
+          ],
+          [
+            {
+              "de": "Bajram / ’Id",
+              "bs": "Bajram"
+            },
+            {
+              "de": "islamisches Fest",
+              "bs": "islamski praznik"
+            }
+          ],
+          [
+            {
+              "de": "Du’a",
+              "bs": "Dova"
+            },
+            {
+              "de": "Bittgebet, Gespräch mit Allah",
+              "bs": "molba, razgovor s Allahom"
+            }
+          ],
+          [
+            {
+              "de": "Dschanaza",
+              "bs": "Dženaza"
+            },
+            {
+              "de": "Totengebet, Beerdigung",
+              "bs": "namaz za umrlog, ukop"
+            }
+          ],
+          [
+            {
+              "de": "Dschanna",
+              "bs": "Džennet"
+            },
+            {
+              "de": "das Paradies",
+              "bs": "Raj"
+            }
+          ],
+          [
+            {
+              "de": "Dschahannam",
+              "bs": "Džehennem"
+            },
+            {
+              "de": "die Hölle",
+              "bs": "Pakao"
+            }
+          ],
+          [
+            {
+              "de": "Dschama’a",
+              "bs": "Džemat"
+            },
+            {
+              "de": "Gemeinschaft, gemeinsames Gebet",
+              "bs": "zajednica, zajednički namaz"
+            }
+          ],
+          [
+            {
+              "de": "Dschum’a",
+              "bs": "Džuma"
+            },
+            {
+              "de": "Freitag und Freitagsgebet",
+              "bs": "petak i petkom namaz"
+            }
+          ],
+          [
+            {
+              "de": "Ezan / Adhan",
+              "bs": "Ezan"
+            },
+            {
+              "de": "Gebetsruf",
+              "bs": "poziv na namaz"
+            }
+          ],
+          [
+            {
+              "de": "Fard",
+              "bs": "Farz"
+            },
+            {
+              "de": "strenge Pflicht",
+              "bs": "stroga obaveza"
+            }
+          ],
+          [
+            {
+              "de": "Ghusl",
+              "bs": "Gusul"
+            },
+            {
+              "de": "rituelle Ganzkörperwaschung",
+              "bs": "propisno kupanje cijelog tijela"
+            }
+          ],
+          [
+            {
+              "de": "Hadith",
+              "bs": "Hadis"
+            },
+            {
+              "de": "Bericht über Worte und Taten des Propheten ﷺ",
+              "bs": "predaja o riječima i djelima Poslanika ﷺ"
+            }
+          ],
+          [
+            {
+              "de": "Hadsch",
+              "bs": "Hadž"
+            },
+            {
+              "de": "Pilgerfahrt nach Mekka",
+              "bs": "hodočašće u Mekku"
+            }
+          ],
+          [
+            {
+              "de": "Hafiz",
+              "bs": "Hafiz"
+            },
+            {
+              "de": "wer den ganzen Koran auswendig kann",
+              "bs": "onaj ko zna cijeli Kur’an napamet"
+            }
+          ],
+          [
+            {
+              "de": "Halal / Haram",
+              "bs": "Halal / haram"
+            },
+            {
+              "de": "erlaubt / verboten",
+              "bs": "dozvoljeno / zabranjeno"
+            }
+          ],
+          [
+            {
+              "de": "Hidschra",
+              "bs": "Hidžra"
+            },
+            {
+              "de": "Auswanderung nach Medina (622)",
+              "bs": "preseljenje u Medinu (622.)"
+            }
+          ],
+          [
+            {
+              "de": "Chutba",
+              "bs": "Hutba"
+            },
+            {
+              "de": "Predigt am Freitag und an Festen",
+              "bs": "propovijed petkom i na bajram"
+            }
+          ],
+          [
+            {
+              "de": "Ibada",
+              "bs": "Ibadet"
+            },
+            {
+              "de": "Gottesdienst, alles für Allah",
+              "bs": "robovanje Allahu, sve radi Allaha"
+            }
+          ],
+          [
+            {
+              "de": "Iftar",
+              "bs": "Iftar"
+            },
+            {
+              "de": "Fastenbrechen",
+              "bs": "prekid posta"
+            }
+          ],
+          [
+            {
+              "de": "Imam",
+              "bs": "Imam"
+            },
+            {
+              "de": "Vorbeter, Leiter der Gemeinde",
+              "bs": "predvodnik namaza i džemata"
+            }
+          ],
+          [
+            {
+              "de": "Iman",
+              "bs": "Iman"
+            },
+            {
+              "de": "Glaube",
+              "bs": "vjerovanje"
+            }
+          ],
+          [
+            {
+              "de": "Qadar",
+              "bs": "Kader"
+            },
+            {
+              "de": "Vorherbestimmung durch Allah",
+              "bs": "Allahovo određenje"
+            }
+          ],
+          [
+            {
+              "de": "Qibla",
+              "bs": "Kibla"
+            },
+            {
+              "de": "Gebetsrichtung zur Kaaba",
+              "bs": "pravac prema Kabi"
+            }
+          ],
+          [
+            {
+              "de": "Mekteb",
+              "bs": "Mekteb"
+            },
+            {
+              "de": "Koranschule in der Moschee",
+              "bs": "vjerska škola u džamiji"
+            }
+          ],
+          [
+            {
+              "de": "Malak",
+              "bs": "Melek"
+            },
+            {
+              "de": "Engel",
+              "bs": "anđeo"
+            }
+          ],
+          [
+            {
+              "de": "Muezzin",
+              "bs": "Mujezin"
+            },
+            {
+              "de": "der zum Gebet ruft",
+              "bs": "onaj ko uči ezan"
+            }
+          ],
+          [
+            {
+              "de": "Mushaf",
+              "bs": "Mushaf"
+            },
+            {
+              "de": "das Buch des Korans",
+              "bs": "knjiga Kur’ana"
+            }
+          ],
+          [
+            {
+              "de": "Nijja",
+              "bs": "Nijjet"
+            },
+            {
+              "de": "Absicht",
+              "bs": "namjera"
+            }
+          ],
+          [
+            {
+              "de": "Rak’a",
+              "bs": "Rekat"
+            },
+            {
+              "de": "Einheit des Gebets",
+              "bs": "jedinica namaza"
+            }
+          ],
+          [
+            {
+              "de": "Ruku’",
+              "bs": "Ruku"
+            },
+            {
+              "de": "Verbeugung im Gebet",
+              "bs": "pregibanje u namazu"
+            }
+          ],
+          [
+            {
+              "de": "Sadaqa",
+              "bs": "Sadaka"
+            },
+            {
+              "de": "freiwillige Spende",
+              "bs": "dobrovoljna milostinja"
+            }
+          ],
+          [
+            {
+              "de": "Sadschda",
+              "bs": "Sedžda"
+            },
+            {
+              "de": "Niederwerfung im Gebet",
+              "bs": "spuštanje čela na tlo u namazu"
+            }
+          ],
+          [
+            {
+              "de": "Sahur",
+              "bs": "Sehur"
+            },
+            {
+              "de": "Mahlzeit vor dem Fasten",
+              "bs": "obrok prije posta"
+            }
+          ],
+          [
+            {
+              "de": "Salah",
+              "bs": "Namaz"
+            },
+            {
+              "de": "das rituelle Gebet",
+              "bs": "propisana molitva"
+            }
+          ],
+          [
+            {
+              "de": "Schahada",
+              "bs": "Šehadet"
+            },
+            {
+              "de": "Glaubensbekenntnis",
+              "bs": "svjedočenje vjere"
+            }
+          ],
+          [
+            {
+              "de": "Schirk",
+              "bs": "Širk"
+            },
+            {
+              "de": "Allah etwas beigesellen",
+              "bs": "pripisivanje Allahu druga"
+            }
+          ],
+          [
+            {
+              "de": "Sunna",
+              "bs": "Sunnet"
+            },
+            {
+              "de": "Weg und Vorbild des Propheten ﷺ",
+              "bs": "put i primjer Poslanika ﷺ"
+            }
+          ],
+          [
+            {
+              "de": "Sure",
+              "bs": "Sura"
+            },
+            {
+              "de": "Kapitel des Korans",
+              "bs": "poglavlje Kur’ana"
+            }
+          ],
+          [
+            {
+              "de": "Tahara",
+              "bs": "Taharet"
+            },
+            {
+              "de": "rituelle Reinheit",
+              "bs": "čistoća"
+            }
+          ],
+          [
+            {
+              "de": "Tayammum",
+              "bs": "Tejemmum"
+            },
+            {
+              "de": "Reinigung mit Erde",
+              "bs": "čišćenje zemljom"
+            }
+          ],
+          [
+            {
+              "de": "Tasbih",
+              "bs": "Tesbih"
+            },
+            {
+              "de": "Lobpreis Allahs; Gebetskette",
+              "bs": "slavljenje Allaha; brojanice"
+            }
+          ],
+          [
+            {
+              "de": "Tauba",
+              "bs": "Tevba"
+            },
+            {
+              "de": "Reue",
+              "bs": "pokajanje"
+            }
+          ],
+          [
+            {
+              "de": "Tauhid",
+              "bs": "Tevhid"
+            },
+            {
+              "de": "Glaube an die Einzigkeit Allahs",
+              "bs": "vjerovanje u Allahovu jednoću"
+            }
+          ],
+          [
+            {
+              "de": "Umma",
+              "bs": "Ummet"
+            },
+            {
+              "de": "die Gemeinschaft aller Muslime",
+              "bs": "zajednica svih muslimana"
+            }
+          ],
+          [
+            {
+              "de": "Wadschib",
+              "bs": "Vadžib"
+            },
+            {
+              "de": "Pflicht, fast wie Fard",
+              "bs": "obaveza, skoro kao farz"
+            }
+          ],
+          [
+            {
+              "de": "Zakat",
+              "bs": "Zekat"
+            },
+            {
+              "de": "Pflichtabgabe für Bedürftige (2,5 %)",
+              "bs": "obavezno davanje potrebnima (2,5 %)"
+            }
+          ],
+          [
+            {
+              "de": "Dhikr",
+              "bs": "Zikr"
+            },
+            {
+              "de": "Gedenken Allahs",
+              "bs": "spominjanje Allaha"
+            }
+          ],
+          [
+            {
+              "de": "Ahl al-Bait",
+              "bs": "Ehli-bejt"
+            },
+            {
+              "de": "die Familie des Propheten ﷺ",
+              "bs": "porodica Poslanika ﷺ"
+            }
+          ],
+          [
+            {
+              "de": "Basmala",
+              "bs": "Besmela"
+            },
+            {
+              "de": "der Satz „Bismillahir-rahmanir-rahim“",
+              "bs": "izraz „Bismillahir-rahmanir-rahim“"
+            }
+          ],
+          [
+            {
+              "de": "Fitra",
+              "bs": "Fitra"
+            },
+            {
+              "de": "Spende am Ende des Ramadan",
+              "bs": "davanje na kraju ramazana (sadekatul-fitr)"
+            }
+          ],
+          [
+            {
+              "de": "Hilal",
+              "bs": "Hilal"
+            },
+            {
+              "de": "die junge Mondsichel",
+              "bs": "mladi mjesec, srp"
+            }
+          ],
+          [
+            {
+              "de": "Ihsan",
+              "bs": "Ihsan"
+            },
+            {
+              "de": "Allah dienen, als ob man Ihn sieht",
+              "bs": "robovati Allahu kao da Ga vidiš"
+            }
+          ],
+          [
+            {
+              "de": "Ihram",
+              "bs": "Ihram"
+            },
+            {
+              "de": "Weihezustand und Kleidung der Pilger",
+              "bs": "stanje i odjeća hadžija"
+            }
+          ],
+          [
+            {
+              "de": "Kaaba",
+              "bs": "Kaba"
+            },
+            {
+              "de": "das Haus Allahs in Mekka",
+              "bs": "Allahova kuća u Mekki"
+            }
+          ],
+          [
+            {
+              "de": "Qada",
+              "bs": "Kaza"
+            },
+            {
+              "de": "Nachholen eines verpassten Gebets oder Fastens",
+              "bs": "naklanjavanje ili naposćenje propuštenog"
+            }
+          ],
+          [
+            {
+              "de": "Qunut",
+              "bs": "Kunut"
+            },
+            {
+              "de": "Bittgebet im Witr-Gebet",
+              "bs": "dova u vitr-namazu"
+            }
+          ],
+          [
+            {
+              "de": "Mihrab",
+              "bs": "Mihrab"
+            },
+            {
+              "de": "Gebetsnische in Richtung Qibla",
+              "bs": "niša u pravcu kible"
+            }
+          ],
+          [
+            {
+              "de": "Minbar",
+              "bs": "Minber"
+            },
+            {
+              "de": "Kanzel für die Freitagspredigt",
+              "bs": "mjesto s kojeg se drži hutba"
+            }
+          ],
+          [
+            {
+              "de": "Minarett",
+              "bs": "Munara"
+            },
+            {
+              "de": "Turm der Moschee",
+              "bs": "toranj džamije"
+            }
+          ],
+          [
+            {
+              "de": "Ramadan",
+              "bs": "Ramazan"
+            },
+            {
+              "de": "der Fastenmonat",
+              "bs": "mjesec posta"
+            }
+          ],
+          [
+            {
+              "de": "Takbir",
+              "bs": "Tekbir"
+            },
+            {
+              "de": "„Allahu akbar“ sagen",
+              "bs": "izgovaranje „Allahu ekber“"
+            }
+          ],
+          [
+            {
+              "de": "Witr",
+              "bs": "Vitr"
+            },
+            {
+              "de": "Gebet mit 3 Rak’a nach dem Ischa",
+              "bs": "namaz od 3 rekata nakon jacije"
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}

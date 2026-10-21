@@ -1,0 +1,258 @@
+{
+  "id": "sarti",
+  "level": 1,
+  "icon": "rug",
+  "title": {
+    "de": "Die 12 Pflichten des Gebets",
+    "bs": "12 farzova namaza"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_5b1de9f998",
+        "type": "lead",
+        "lead": {
+          "de": "Damit ein Gebet gültig ist, müssen 12 Pflichten (Fard) erfüllt sein: sechs **vor** dem Gebet (Voraussetzungen) und sechs **im** Gebet (Grundpfeiler). Fehlt eine davon, ist das Gebet ungültig.",
+          "bs": "Da bi namaz bio ispravan, moraju se ispuniti 12 farzova: šest **izvan** namaza (šarti) i šest **unutar** namaza (erkani). Ako nedostaje jedan, namaz nije ispravan."
+        }
+      },
+      {
+        "id": "b_8200dc71b0",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_e78ed1a53b",
+              "type": "h",
+              "h": {
+                "de": "6 Pflichten vor dem Gebet",
+                "bs": "6 farzova izvan namaza"
+              },
+              "icon": "drop"
+            },
+            {
+              "id": "b_e1cb4171a5",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "1. Hadath – Wudu haben",
+                    "bs": "1. Hades – imati abdest"
+                  },
+                  "text": {
+                    "de": "mit Wudu, wenn nötig Ghusl",
+                    "bs": "abdest, a po potrebi gusul"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "2. Nadschasa – Sauberkeit",
+                    "bs": "2. Nedžaset – čistoća"
+                  },
+                  "text": {
+                    "de": "Körper, Kleidung und Platz sauber",
+                    "bs": "čisto tijelo, odjeća i mjesto"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "3. Satr al-’Aura – bedeckt sein",
+                    "bs": "3. Setr-i avret – pokrivenost"
+                  },
+                  "text": {
+                    "de": "Jungen/Männer: vom Bauchnabel bis unter die Knie; Mädchen/Frauen: alles außer Gesicht, Händen und Füßen",
+                    "bs": "muškarci: od pupka do ispod koljena; žene: sve osim lica, šaka i stopala"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "4. Istiqbal al-Qibla – Richtung",
+                    "bs": "4. Istikbal-i kible – kibla"
+                  },
+                  "text": {
+                    "de": "zur Kaaba in Mekka gewandt",
+                    "bs": "okrenut prema Kabi u Mekki"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "5. Waqt – die Zeit",
+                    "bs": "5. Vakat – vrijeme"
+                  },
+                  "text": {
+                    "de": "die Gebetszeit muss begonnen haben",
+                    "bs": "mora nastupiti vrijeme namaza"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "6. Nijja – die Absicht",
+                    "bs": "6. Nijjet – namjera"
+                  },
+                  "text": {
+                    "de": "wissen, welches Gebet man betet",
+                    "bs": "znati koji namaz klanjaš"
+                  }
+                }
+              ],
+              "cols": 1,
+              "compact": true
+            }
+          ],
+          [
+            {
+              "id": "b_1c7ebd83ed",
+              "type": "h",
+              "h": {
+                "de": "6 Pflichten im Gebet",
+                "bs": "6 farzova unutar namaza"
+              },
+              "icon": "rug"
+            },
+            {
+              "id": "b_b34db043b5",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "7. Iftitah-Takbir",
+                    "bs": "7. Početni tekbir"
+                  },
+                  "text": {
+                    "de": "„Allahu akbar“ zu Beginn",
+                    "bs": "„Allahu ekber“ na početku"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "8. Qijam – Stehen",
+                    "bs": "8. Kijam – stajanje"
+                  },
+                  "text": {
+                    "de": "wer kann, betet im Stehen",
+                    "bs": "ko može, klanja stojeći"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "9. Qira’a – Lesen",
+                    "bs": "9. Kiraet – učenje"
+                  },
+                  "text": {
+                    "de": "Koran lesen (mind. ein Vers)",
+                    "bs": "učenje Kur’ana (najmanje jedan ajet)"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "10. Ruku’ – Verbeugung",
+                    "bs": "10. Ruku – pregibanje"
+                  },
+                  "text": {
+                    "de": "sich verbeugen, Hände auf den Knien",
+                    "bs": "pregnuti se, ruke na koljenima"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "11. Sudschud – Niederwerfung",
+                    "bs": "11. Sedžda"
+                  },
+                  "text": {
+                    "de": "zweimal in jeder Rak’a",
+                    "bs": "dva puta u svakom rekatu"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "12. Qa’da achira – letztes Sitzen",
+                    "bs": "12. Ka’de-i ahire – zadnje sjedenje"
+                  },
+                  "text": {
+                    "de": "so lange wie das Taschahhud dauert",
+                    "bs": "koliko traje učenje Ettehijjatu"
+                  }
+                }
+              ],
+              "cols": 1,
+              "compact": true
+            }
+          ],
+          [
+            {
+              "id": "b_e4a83c81cd",
+              "type": "fig",
+              "fig": "qibla"
+            },
+            {
+              "id": "b_5e1b1d4d91",
+              "type": "box",
+              "box": "know",
+              "text": {
+                "de": "Die Qibla findest du mit einem Kompass oder einer App. In Deutschland und Bosnien liegt sie ungefähr Richtung **Südosten**.",
+                "bs": "Kiblu možeš naći kompasom ili aplikacijom. U Njemačkoj i Bosni ona je otprilike prema **jugoistoku**."
+              }
+            },
+            {
+              "id": "b_d81c216f9d",
+              "type": "box",
+              "box": "remember",
+              "text": {
+                "de": "Merke: 6 außen + 6 innen = 12 Farz.",
+                "bs": "Zapamti: 6 izvan + 6 unutar = 12 farzova."
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_42a8041d63",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Pflichten (Fard) hat das Gebet?",
+              "bs": "Koliko farzova ima namaz?"
+            },
+            "a": [
+              {
+                "de": "6",
+                "bs": "6"
+              },
+              {
+                "de": "12",
+                "bs": "12"
+              },
+              {
+                "de": "17",
+                "bs": "17"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Was ist die „Qibla“?",
+              "bs": "Šta je „kibla“?"
+            },
+            "a": [
+              {
+                "de": "Die Richtung zur Kaaba",
+                "bs": "Pravac prema Kabi"
+              },
+              {
+                "de": "Ein Gebetsteppich",
+                "bs": "Serdžada"
+              },
+              {
+                "de": "Die Absicht",
+                "bs": "Nijjet"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

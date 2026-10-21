@@ -1,0 +1,264 @@
+{
+  "id": "hadz",
+  "level": 2,
+  "icon": "kaaba",
+  "title": {
+    "de": "Die Pilgerfahrt – Hadsch (Hadž)",
+    "bs": "Hadž"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_859101dee0",
+        "type": "lead",
+        "lead": {
+          "de": "Jedes Jahr reisen Millionen Muslime aus der ganzen Welt nach Mekka. Sie tragen alle die gleiche einfache Kleidung und beten zusammen an der **Kaaba** – dem ersten Haus, das für die Anbetung Allahs gebaut wurde.",
+          "bs": "Svake godine milioni muslimana iz cijelog svijeta putuju u Mekku. Svi nose istu jednostavnu odjeću i zajedno klanjaju kod **Kabe** – prve kuće sagrađene za ibadet Allahu."
+        }
+      },
+      {
+        "id": "b_bf4026687c",
+        "type": "fig",
+        "fig": "kaabaScene",
+        "w": "78%",
+        "caption": {
+          "de": "Die Kaaba in Mekka – die Pilger umrunden sie siebenmal (Tawaf).",
+          "bs": "Kaba u Mekki – hadžije je obilaze sedam puta (tavaf)."
+        }
+      },
+      {
+        "id": "b_cb161f87fe",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_1b54e38a6a",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Wer muss den Hadsch machen?",
+                "bs": "Ko je dužan obaviti hadž?"
+              },
+              "text": {
+                "de": "Der Hadsch ist **einmal im Leben** Pflicht für jeden erwachsenen Muslim, der **gesund** ist, **genug Geld** für die Reise und seine Familie hat und sicher reisen kann. Er findet im Monat **Dhul-Hiddscha** statt.",
+                "bs": "Hadž je **jednom u životu** obaveza svakom punoljetnom muslimanu koji je **zdrav**, ima **dovoljno novca** za put i za porodicu i može sigurno putovati. Obavlja se u mjesecu **zul-hidždže**."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_31e04f7b7e",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Die 3 Fard des Hadsch",
+                "bs": "3 farza hadža"
+              },
+              "list": [
+                {
+                  "de": "**Ihram** – der Weihezustand mit der Absicht",
+                  "bs": "**Ihram** – stanje posvećenosti s nijjetom"
+                },
+                {
+                  "de": "**Wuquf am ’Arafat** – das Verweilen am Berg ’Arafat am 9. Dhul-Hiddscha",
+                  "bs": "**Vakfa na Arefatu** – boravak na Arefatu 9. zul-hidždže"
+                },
+                {
+                  "de": "**Tawaf al-Ifada** – die Umrundung der Kaaba nach ’Arafat",
+                  "bs": "**Tavaful-ifada** – obilazak Kabe nakon Arefata"
+                }
+              ],
+              "style": "num"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_608b16c564",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Talbija – der Ruf der Pilger",
+            "bs": "Telbija – poziv hadžija"
+          },
+          "ar": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+          "tr": {
+            "de": "Labbaika llahumma labbaik, labbaika la scharika laka labbaik, innal-hamda wan-ni’mata laka wal-mulk, la scharika lak.",
+            "bs": "Lebbejk Allahumme lebbejk, lebbejke la šerike leke lebbejk, innel-hamde ven-ni’mete leke vel-mulk, la šerike lek."
+          },
+          "mean": {
+            "de": "Hier bin ich, o Allah, hier bin ich! Hier bin ich, Du hast keinen Partner, hier bin ich! Alles Lob, alle Gnade und alle Herrschaft gehören Dir. Du hast keinen Partner.",
+            "bs": "Odazivam Ti se, Allahu, odazivam! Odazivam Ti se, Ti nemaš sudruga, odazivam Ti se! Tebi pripada hvala, blagodat i vlast. Ti nemaš sudruga."
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "b_fa445338fc",
+        "type": "lead",
+        "lead": {
+          "de": "Der Hadsch dauert mehrere Tage. Die Pilger folgen den Spuren des Propheten Ibrahim a.s., seiner Frau Hadschar und ihres Sohnes Isma’il a.s.",
+          "bs": "Hadž traje nekoliko dana. Hadžije slijede tragove poslanika Ibrahima a.s., njegove žene Hadžere i njihovog sina Ismaila a.s."
+        }
+      },
+      {
+        "id": "b_a91c061d24",
+        "type": "fig",
+        "fig": "hajjmap",
+        "w": "92%"
+      },
+      {
+        "id": "b_4244c071ec",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "① Ihram & Tawaf",
+              "bs": "① Ihram i tavaf"
+            },
+            "text": {
+              "de": "Weiße Pilgerkleidung anziehen, Talbija rufen, in Mekka die Kaaba 7× umrunden.",
+              "bs": "Obući bijeli ihram, učiti telbiju, u Mekki 7 puta obići Kabu."
+            }
+          },
+          {
+            "title": {
+              "de": "② Mina (8. Tag)",
+              "bs": "② Mina (8. dan)"
+            },
+            "text": {
+              "de": "In der Zeltstadt Mina beten und übernachten.",
+              "bs": "U šatorskom gradu Mini klanjati i prenoćiti."
+            }
+          },
+          {
+            "title": {
+              "de": "③ ’Arafat (9. Tag)",
+              "bs": "③ Arefat (9. dan)"
+            },
+            "text": {
+              "de": "Der wichtigste Tag: bis Sonnenuntergang beten und Allah um Vergebung bitten.",
+              "bs": "Najvažniji dan: do zalaska sunca dovu činiti i tražiti oprost."
+            }
+          },
+          {
+            "title": {
+              "de": "④ Muzdalifa",
+              "bs": "④ Muzdelifa"
+            },
+            "text": {
+              "de": "Unter freiem Himmel übernachten, kleine Steinchen sammeln.",
+              "bs": "Prenoćiti pod vedrim nebom, skupiti kamenčiće."
+            }
+          },
+          {
+            "title": {
+              "de": "⑤ Mina (10. Tag)",
+              "bs": "⑤ Mina (10. dan)"
+            },
+            "text": {
+              "de": "Steinchen auf die Säule werfen, Opfer schlachten, Haare schneiden. Das Fest beginnt!",
+              "bs": "Baciti kamenčiće na džemre, zaklati kurban, ošišati se. Počinje bajram!"
+            }
+          },
+          {
+            "title": {
+              "de": "⑥ Mekka",
+              "bs": "⑥ Mekka"
+            },
+            "text": {
+              "de": "Tawaf al-Ifada und Sa’j: 7× zwischen Safa und Marwa gehen. Danach weitere Tage in Mina.",
+              "bs": "Tavaful-ifada i sa’j: 7 puta proći između Safe i Merve. Zatim još dani u Mini."
+            }
+          }
+        ],
+        "cols": 3
+      },
+      {
+        "id": "b_66dea1f4d2",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_b772f8dd44",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Die ’Umra",
+                "bs": "Umra"
+              },
+              "text": {
+                "de": "Die „kleine Pilgerfahrt“ kann man das ganze Jahr machen: Ihram, Tawaf, Sa’j und Haare schneiden.",
+                "bs": "„Mali hadž“ može se obaviti cijele godine: ihram, tavaf, sa’j i šišanje."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_60439c99ce",
+              "type": "box",
+              "box": "tip",
+              "title": {
+                "de": "Zamzam",
+                "bs": "Zemzem"
+              },
+              "text": {
+                "de": "Das gesegnete Wasser der Zamzam-Quelle sprudelte für Hadschar und Isma’il – bis heute!",
+                "bs": "Blagoslovljena voda izvora Zemzem potekla je za Hadžeru i Ismaila – i teče sve do danas!"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_74adc2299c",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Welcher Tag ist der wichtigste des Hadsch?",
+              "bs": "Koji je najvažniji dan hadža?"
+            },
+            "a": [
+              {
+                "de": "Der Tag von ’Arafat",
+                "bs": "Dan Arefata"
+              },
+              {
+                "de": "Der erste Tag in Mina",
+                "bs": "Prvi dan na Mini"
+              },
+              {
+                "de": "Die Rückreise",
+                "bs": "Povratak kući"
+              }
+            ],
+            "c": 0
+          },
+          {
+            "q": {
+              "de": "Wie oft umrundet man die Kaaba beim Tawaf?",
+              "bs": "Koliko puta se obilazi Kaba u tavafu?"
+            },
+            "a": [
+              {
+                "de": "3×",
+                "bs": "3 puta"
+              },
+              {
+                "de": "7×",
+                "bs": "7 puta"
+              },
+              {
+                "de": "10×",
+                "bs": "10 puta"
+              }
+            ],
+            "c": 1
+          }
+        ]
+      }
+    ]
+  ]
+}

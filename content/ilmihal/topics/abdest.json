@@ -1,0 +1,441 @@
+{
+  "id": "abdest",
+  "level": 1,
+  "icon": "drop",
+  "title": {
+    "de": "Die Gebetswaschung – Wudu (Abdest)",
+    "bs": "Abdest"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_57b12cad18",
+        "type": "lead",
+        "lead": {
+          "de": "Vor dem Gebet und bevor wir den Koran berühren, machen wir die Gebetswaschung. Auf Arabisch heißt sie **Wudu**, auf Bosnisch **Abdest**. Sie reinigt nicht nur den Körper: Der Prophet ﷺ sagte, mit dem Wasser fallen auch die kleinen Sünden ab.",
+          "bs": "Prije namaza i prije nego što dodirnemo Kur’an, uzimamo abdest. Abdest ne čisti samo tijelo: Poslanik ﷺ je rekao da s vodom spadaju i mali grijesi."
+        }
+      },
+      {
+        "id": "b_f4720097ad",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_3051aef6ac",
+              "type": "h",
+              "h": {
+                "de": "Die 4 Pflichtteile (Fard)",
+                "bs": "4 farza abdesta"
+              },
+              "icon": "star"
+            },
+            {
+              "id": "b_57a9d5f7e9",
+              "type": "cards",
+              "cards": [
+                {
+                  "title": {
+                    "de": "1. Gesicht waschen",
+                    "bs": "1. Oprati lice"
+                  },
+                  "text": {
+                    "de": "vom Haaransatz bis unter das Kinn, von Ohr zu Ohr",
+                    "bs": "od početka kose do ispod brade, od uha do uha"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "2. Arme waschen",
+                    "bs": "2. Oprati ruke"
+                  },
+                  "text": {
+                    "de": "bis einschließlich der Ellenbogen",
+                    "bs": "zajedno s laktovima"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "3. Kopf bestreichen (Mesh)",
+                    "bs": "3. Potrati glavu (mesh)"
+                  },
+                  "text": {
+                    "de": "mindestens ein Viertel des Kopfes mit nassen Händen",
+                    "bs": "najmanje četvrtinu glave mokrom rukom"
+                  }
+                },
+                {
+                  "title": {
+                    "de": "4. Füße waschen",
+                    "bs": "4. Oprati noge"
+                  },
+                  "text": {
+                    "de": "bis einschließlich der Knöchel",
+                    "bs": "zajedno sa člancima"
+                  }
+                }
+              ],
+              "cols": 2,
+              "compact": true
+            },
+            {
+              "id": "b_7d7341eb4f",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "O die ihr glaubt, wenn ihr euch zum Gebet aufstellt, dann wascht euer Gesicht und eure Hände bis zu den Ellbogen und streicht euch über den Kopf und (wascht) eure Füße bis zu den Knöcheln.",
+                "bs": "O vjernici, kada hoćete namaz da klanjate, lica svoja i ruke svoje do iza lakata operite, a glave svoje potarite i noge svoje do iza članaka operite."
+              },
+              "src": {
+                "de": "Sure al-Ma’ida 5:6",
+                "bs": "Sura El-Maide 5:6"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_eef603914a",
+              "type": "h",
+              "h": {
+                "de": "Sunna des Wudu",
+                "bs": "Sunneti abdesta"
+              },
+              "icon": "heart"
+            },
+            {
+              "id": "b_4e85ba7846",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Absicht (Nijja) im Herzen fassen",
+                  "bs": "nijjet (namjera) u srcu"
+                },
+                {
+                  "de": "„Bismillah“ sagen",
+                  "bs": "izgovoriti „Bismillah“"
+                },
+                {
+                  "de": "Hände bis zu den Handgelenken waschen",
+                  "bs": "oprati ruke do zglobova"
+                },
+                {
+                  "de": "Zähne putzen (Miswak)",
+                  "bs": "očistiti zube (misvak)"
+                },
+                {
+                  "de": "Mund 3× ausspülen",
+                  "bs": "isprati usta 3 puta"
+                },
+                {
+                  "de": "Nase 3× ausspülen",
+                  "bs": "isprati nos 3 puta"
+                },
+                {
+                  "de": "Jeden Teil 3× waschen",
+                  "bs": "svaki dio oprati 3 puta"
+                },
+                {
+                  "de": "den ganzen Kopf und die Ohren bestreichen",
+                  "bs": "potrati cijelu glavu i uši"
+                },
+                {
+                  "de": "zwischen Fingern und Zehen waschen",
+                  "bs": "oprati između prstiju ruku i nogu"
+                },
+                {
+                  "de": "mit rechts beginnen",
+                  "bs": "počinjati desnom stranom"
+                },
+                {
+                  "de": "die Reihenfolge einhalten, ohne Pause",
+                  "bs": "držati se redoslijeda, bez prekida"
+                }
+              ],
+              "style": "check"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ea7018ab72",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_f37fa3f76a",
+              "type": "box",
+              "box": "warn",
+              "title": {
+                "de": "Das bricht den Wudu",
+                "bs": "Ovo kvari abdest"
+              },
+              "list": [
+                {
+                  "de": "Toilettengang (Urin, Kot) und Blähungen",
+                  "bs": "nužda (mokraća, izmet) i vjetrovi"
+                },
+                {
+                  "de": "Blut oder Eiter, das herausfließt",
+                  "bs": "krv ili gnoj koji poteče"
+                },
+                {
+                  "de": "Erbrechen mit vollem Mund",
+                  "bs": "povraćanje punim ustima"
+                },
+                {
+                  "de": "Schlafen im Liegen oder angelehnt",
+                  "bs": "spavanje ležeći ili naslonjen"
+                },
+                {
+                  "de": "Ohnmacht, Bewusstlosigkeit",
+                  "bs": "nesvjestica, gubitak svijesti"
+                },
+                {
+                  "de": "lautes Lachen im Gebet (bei Erwachsenen)",
+                  "bs": "glasan smijeh u namazu (kod odraslih)"
+                }
+              ],
+              "style": "dot"
+            }
+          ],
+          [
+            {
+              "id": "b_2535ccf835",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Mesh über Ledersocken",
+                "bs": "Mesh po mestvama"
+              },
+              "text": {
+                "de": "Wer Ledersocken (Mest) **mit Wudu** angezogen hat, darf sie beim nächsten Wudu nass bestreichen statt die Füße zu waschen: zu Hause **1 Tag und 1 Nacht**, auf Reisen **3 Tage**.",
+                "bs": "Ko je obuo mestve **s abdestom**, smije ih pri sljedećem abdestu potrati umjesto pranja nogu: kod kuće **dan i noć**, na putovanju **3 dana**."
+              }
+            },
+            {
+              "id": "b_7986c29312",
+              "type": "box",
+              "box": "tip",
+              "text": {
+                "de": "Spare Wasser! Der Prophet ﷺ machte Wudu mit sehr wenig Wasser – auch an einem Fluss soll man nicht verschwenden.",
+                "bs": "Štedi vodu! Poslanik ﷺ je uzimao abdest s vrlo malo vode – ni na rijeci ne treba rasipati."
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "id": "b_b6f9ba4ab2",
+        "type": "lead",
+        "lead": {
+          "de": "So machst du Wudu Schritt für Schritt. Übe es mit deinen Eltern – bald kannst du es ganz allein!",
+          "bs": "Ovako uzimaš abdest korak po korak. Vježbaj s roditeljima – uskoro ćeš to moći sasvim sam!"
+        }
+      },
+      {
+        "id": "b_5f3ec02576",
+        "type": "steps",
+        "steps": [
+          {
+            "fig": "a_niyyah",
+            "title": {
+              "de": "Absicht",
+              "bs": "Nijjet"
+            },
+            "text": {
+              "de": "„Ich mache Wudu für Allah.“ Dann „Bismillah“.",
+              "bs": "„Uzimam abdest radi Allaha.“ Zatim „Bismillah“."
+            }
+          },
+          {
+            "fig": "a_hands",
+            "title": {
+              "de": "Hände",
+              "bs": "Ruke"
+            },
+            "text": {
+              "de": "bis zu den Handgelenken, 3×",
+              "bs": "do zglobova, 3 puta"
+            }
+          },
+          {
+            "fig": "a_mouth",
+            "title": {
+              "de": "Mund",
+              "bs": "Usta"
+            },
+            "text": {
+              "de": "mit der rechten Hand Wasser nehmen, 3× ausspülen",
+              "bs": "desnom rukom zahvatiti vodu, isprati 3 puta"
+            }
+          },
+          {
+            "fig": "a_nose",
+            "title": {
+              "de": "Nase",
+              "bs": "Nos"
+            },
+            "text": {
+              "de": "Wasser einziehen, mit links ausschnäuzen, 3×",
+              "bs": "uvući vodu, lijevom ispuhati, 3 puta"
+            }
+          },
+          {
+            "fig": "a_face",
+            "title": {
+              "de": "Gesicht",
+              "bs": "Lice"
+            },
+            "text": {
+              "de": "ganz waschen, 3×",
+              "bs": "cijelo oprati, 3 puta"
+            }
+          },
+          {
+            "fig": "a_arms",
+            "title": {
+              "de": "Arme",
+              "bs": "Ruke do laktova"
+            },
+            "text": {
+              "de": "zuerst rechts, dann links, mit Ellenbogen, 3×",
+              "bs": "prvo desnu, pa lijevu, s laktom, 3 puta"
+            }
+          },
+          {
+            "fig": "a_head",
+            "title": {
+              "de": "Kopf",
+              "bs": "Mesh glave"
+            },
+            "text": {
+              "de": "mit nassen Händen über den Kopf streichen",
+              "bs": "mokrim rukama potrati glavu"
+            }
+          },
+          {
+            "fig": "a_ears",
+            "title": {
+              "de": "Ohren",
+              "bs": "Uši"
+            },
+            "text": {
+              "de": "innen mit Zeigefingern, außen mit Daumen",
+              "bs": "iznutra kažiprstima, izvana palcima"
+            }
+          },
+          {
+            "fig": "a_neck",
+            "title": {
+              "de": "Nacken",
+              "bs": "Vrat"
+            },
+            "text": {
+              "de": "mit dem Handrücken bestreichen (empfohlen)",
+              "bs": "potrati nadlanicom (mustehab)"
+            }
+          },
+          {
+            "fig": "a_feet",
+            "title": {
+              "de": "Füße",
+              "bs": "Noge"
+            },
+            "text": {
+              "de": "rechts, dann links, mit Knöcheln, auch zwischen den Zehen, 3×",
+              "bs": "desnu, pa lijevu, sa člancima i između prstiju, 3 puta"
+            }
+          },
+          {
+            "fig": "a_dua",
+            "title": {
+              "de": "Bittgebet",
+              "bs": "Dova"
+            },
+            "text": {
+              "de": "Schahada sprechen – fertig!",
+              "bs": "proučiti šehadet – gotovo!"
+            }
+          },
+          {
+            "fig": "rug",
+            "title": {
+              "de": "Bereit!",
+              "bs": "Spreman!"
+            },
+            "text": {
+              "de": "Jetzt darfst du beten und den Koran berühren.",
+              "bs": "Sada smiješ klanjati i dodirnuti Kur’an."
+            }
+          }
+        ],
+        "cols": 4
+      },
+      {
+        "id": "b_443e7140be",
+        "type": "dua",
+        "dua": {
+          "title": {
+            "de": "Bittgebet nach dem Wudu",
+            "bs": "Dova nakon abdesta"
+          },
+          "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+          "tr": {
+            "de": "Asch-hadu an la ilaha illallahu wahdahu la scharika lah, wa asch-hadu anna Muhammadan ’abduhu wa rasuluh. Allahummadsch’alni minat-tawwabina wadsch’alni minal-mutatahhirin.",
+            "bs": "Ešhedu en la ilahe illallahu vahdehu la šerike leh, ve ešhedu enne Muhammeden abduhu ve resuluh. Allahummedž’alni minet-tevvabine vedž’alni minel-mutetahhirin."
+          },
+          "mean": {
+            "de": "Ich bezeuge, dass es keinen Gott gibt außer Allah allein, ohne Partner, und dass Muhammad Sein Diener und Gesandter ist. O Allah, mach mich zu denen, die bereuen, und zu denen, die sich reinigen.",
+            "bs": "Svjedočim da nema boga osim Allaha, Jedinog, Koji nema sudruga, i da je Muhammed Njegov rob i poslanik. Allahu moj, učini me od onih koji se kaju i od onih koji se čiste."
+          }
+        }
+      },
+      {
+        "id": "b_34f7d9b4df",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viele Fard-Teile hat das Wudu?",
+              "bs": "Koliko farzova ima abdest?"
+            },
+            "a": [
+              {
+                "de": "3",
+                "bs": "3"
+              },
+              {
+                "de": "4",
+                "bs": "4"
+              },
+              {
+                "de": "12",
+                "bs": "12"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Womit beginnt man beim Waschen der Arme?",
+              "bs": "Kojom rukom se počinje pranje?"
+            },
+            "a": [
+              {
+                "de": "Mit der rechten",
+                "bs": "Desnom"
+              },
+              {
+                "de": "Mit der linken",
+                "bs": "Lijevom"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

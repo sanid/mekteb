@@ -1,0 +1,173 @@
+{
+  "id": "dzemat",
+  "level": 2,
+  "icon": "people",
+  "title": {
+    "de": "Gemeinschaftsgebet und Freitagsgebet",
+    "bs": "Namaz u džematu i džuma-namaz"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_2024b4d79c",
+        "type": "lead",
+        "lead": {
+          "de": "Gemeinsam zu beten ist viel wertvoller als allein. In der Moschee stehen alle Schulter an Schulter – egal ob reich oder arm, groß oder klein.",
+          "bs": "Klanjati zajedno mnogo je vrednije nego sam. U džamiji svi stoje rame uz rame – bez obzira jesu li bogati ili siromašni, veliki ili mali."
+        }
+      },
+      {
+        "id": "b_f744d4cd70",
+        "type": "box",
+        "box": "hadith",
+        "text": {
+          "de": "„Das Gebet in der Gemeinschaft ist siebenundzwanzig Stufen besser als das Gebet allein.“",
+          "bs": "„Namaz u džematu je dvadeset i sedam stepeni vredniji od namaza koji se klanja sam.“"
+        },
+        "src": {
+          "de": "Buchari und Muslim",
+          "bs": "Buhari i Muslim"
+        }
+      },
+      {
+        "id": "b_f1c9a73c17",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_d0bdd23ae2",
+              "type": "h",
+              "h": {
+                "de": "Regeln für die Gemeinschaft",
+                "bs": "Pravila džemata"
+              },
+              "icon": "people"
+            },
+            {
+              "id": "b_81a0757ca5",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Der **Imam** steht vorne und leitet das Gebet. Die Betenden hinter ihm heißen **Muqtadi** (muktedije).",
+                  "bs": "**Imam** stoji naprijed i predvodi namaz. Oni koji klanjaju za njim zovu se **muktedije**."
+                },
+                {
+                  "de": "Die Reihen (**Saff**) sind gerade und geschlossen, Schulter an Schulter.",
+                  "bs": "Safovi su ravni i zbijeni, rame uz rame."
+                },
+                {
+                  "de": "Man macht alles **nach** dem Imam – nie vor ihm.",
+                  "bs": "Sve se čini **nakon** imama – nikad prije njega."
+                },
+                {
+                  "de": "Wer zu spät kommt (**Masbuq** / mesbuk), steigt ein und betet die fehlenden Rak’a nach dem Salam des Imams nach.",
+                  "bs": "Ko zakasni (**mesbuk**), priključi se i nakon imamovog selama naklanja propuštene rekate."
+                }
+              ],
+              "style": "check"
+            }
+          ],
+          [
+            {
+              "id": "b_ea8c3bc3e3",
+              "type": "h",
+              "h": {
+                "de": "Das Freitagsgebet – Dschum’a",
+                "bs": "Džuma-namaz"
+              },
+              "icon": "calendar"
+            },
+            {
+              "id": "b_bdf57e3c99",
+              "type": "p",
+              "p": {
+                "de": "Der Freitag ist der beste Tag der Woche. Das **Dschum’a-Gebet** ersetzt am Freitag das Mittagsgebet. Es ist **Fard** für erwachsene Männer, die nicht auf Reisen und nicht krank sind. Frauen und Kinder dürfen gerne teilnehmen.",
+                "bs": "Petak je najbolji dan u sedmici. **Džuma-namaz** petkom zamjenjuje podne. On je **farz** za punoljetne muškarce koji nisu na putu i nisu bolesni. Žene i djeca rado mogu prisustvovati."
+              }
+            },
+            {
+              "id": "b_be68057b88",
+              "type": "list",
+              "list": [
+                {
+                  "de": "Ghusl machen, saubere schöne Kleidung, Duft (für Männer)",
+                  "bs": "okupati se, obući čistu lijepu odjeću, namirisati se (muškarci)"
+                },
+                {
+                  "de": "früh in die Moschee gehen",
+                  "bs": "rano otići u džamiju"
+                },
+                {
+                  "de": "der **Chutba** (Predigt) still zuhören",
+                  "bs": "šutke slušati **hutbu**"
+                },
+                {
+                  "de": "4 Sunna – 2 Fard – 4 Sunna",
+                  "bs": "4 sunneta – 2 farza – 4 sunneta"
+                }
+              ],
+              "style": "dot"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_ac02353567",
+        "type": "box",
+        "box": "know",
+        "text": {
+          "de": "Am Freitag ist es Sunna, die Sure al-Kahf (Nr. 18) zu lesen und viele Salawat auf den Propheten ﷺ zu sprechen.",
+          "bs": "Petkom je sunnet proučiti suru El-Kehf (br. 18) i donositi mnogo salavata na Poslanika ﷺ."
+        }
+      },
+      {
+        "id": "b_1330e3d818",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viel wertvoller ist das Gemeinschaftsgebet?",
+              "bs": "Koliko je vredniji namaz u džematu?"
+            },
+            "a": [
+              {
+                "de": "2-mal",
+                "bs": "2 puta"
+              },
+              {
+                "de": "27 Stufen",
+                "bs": "27 stepeni"
+              },
+              {
+                "de": "100-mal",
+                "bs": "100 puta"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Was ersetzt das Dschum’a-Gebet?",
+              "bs": "Šta zamjenjuje džuma-namaz?"
+            },
+            "a": [
+              {
+                "de": "Das Mittagsgebet",
+                "bs": "Podne"
+              },
+              {
+                "de": "Das Morgengebet",
+                "bs": "Sabah"
+              },
+              {
+                "de": "Das Nachtgebet",
+                "bs": "Jaciju"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

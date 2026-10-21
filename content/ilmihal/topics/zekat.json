@@ -1,0 +1,173 @@
+{
+  "id": "zekat",
+  "level": 2,
+  "icon": "coins",
+  "title": {
+    "de": "Zakat, Sadaqat al-Fitr und Sadaqa",
+    "bs": "Zekat, sadekatul-fitr i sadaka"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_d8ec562790",
+        "type": "lead",
+        "lead": {
+          "de": "Alles, was wir besitzen, ist ein Geschenk Allahs. Die **Zakat** ist ein kleiner Teil davon, den wir jedes Jahr den Bedürftigen geben. Das Wort bedeutet „Reinigung“ und „Wachstum“: Die Zakat reinigt unser Vermögen und lässt den Segen wachsen.",
+          "bs": "Sve što posjedujemo dar je od Allaha. **Zekat** je mali dio toga koji svake godine dajemo potrebnima. Riječ znači „čišćenje“ i „rast“: zekat čisti naš imetak i povećava bereket."
+        }
+      },
+      {
+        "id": "b_f46503b675",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_2bf56ac2b9",
+              "type": "h",
+              "h": {
+                "de": "Wer muss Zakat geben?",
+                "bs": "Ko je dužan dati zekat?"
+              },
+              "icon": "coins"
+            },
+            {
+              "id": "b_6dba7027dc",
+              "type": "list",
+              "list": [
+                {
+                  "de": "ein erwachsener Muslim, …",
+                  "bs": "punoljetan musliman …"
+                },
+                {
+                  "de": "… dessen Vermögen über dem **Nisab** liegt (Wert von **85 g Gold**), …",
+                  "bs": "… čiji imetak prelazi **nisab** (vrijednost **85 g zlata**) …"
+                },
+                {
+                  "de": "… nach Abzug von Schulden und Grundbedürfnissen, …",
+                  "bs": "… nakon odbitka duga i osnovnih potreba …"
+                },
+                {
+                  "de": "… wenn er es ein ganzes islamisches Jahr besessen hat.",
+                  "bs": "… i to je posjedovao punu hidžretsku godinu."
+                }
+              ],
+              "style": "check"
+            },
+            {
+              "id": "b_1676909309",
+              "type": "p",
+              "p": {
+                "de": "Dann gibt er **2,5 %** (ein Vierzigstel) von Geld, Gold, Silber und Handelsware. Für Tiere und Ernte gelten besondere Regeln.",
+                "bs": "Tada daje **2,5 %** (četrdeseti dio) od novca, zlata, srebra i trgovačke robe. Za stoku i usjeve važe posebna pravila."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_eb07b94f11",
+              "type": "fig",
+              "fig": "zakat"
+            },
+            {
+              "id": "b_ced30f6d9e",
+              "type": "box",
+              "box": "ayah",
+              "text": {
+                "de": "Die Almosen sind nur für die Armen, die Bedürftigen, die damit Beschäftigten, diejenigen, deren Herzen vertraut gemacht werden sollen, für (den Freikauf von) Sklaven, die Verschuldeten, auf dem Weg Allahs und für den Reisenden.",
+                "bs": "Zekat pripada samo siromasima, ubogima, onima koji ga sakupljaju, onima čija srca treba pridobiti, za otkup iz ropstva, prezaduženima, na Allahovom putu i putniku."
+              },
+              "src": {
+                "de": "Sure at-Tauba 9:60 – die 8 Empfängergruppen",
+                "bs": "Sura Et-Tevbe 9:60 – 8 kategorija"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_adef66394c",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_e1d2aa4a86",
+              "type": "box",
+              "box": "remember",
+              "title": {
+                "de": "Sadaqat al-Fitr (Fitra)",
+                "bs": "Sadekatul-fitr (fitra)"
+              },
+              "text": {
+                "de": "Am Ende des Ramadan gibt das Familienoberhaupt für **jedes Familienmitglied** – auch für Babys – die Fitra. Sie ist **Wadschib** und muss **vor dem Festgebet** gegeben werden, damit auch Arme das Fest feiern können. Den Betrag gibt die Islamische Gemeinschaft jedes Jahr bekannt.",
+                "bs": "Na kraju ramazana domaćin daje fitru za **svakog člana porodice** – i za bebe. Ona je **vadžib** i daje se **prije bajram-namaza**, da i siromašni mogu proslaviti bajram. Iznos svake godine objavljuje Islamska zajednica."
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_002760ad09",
+              "type": "box",
+              "box": "know",
+              "title": {
+                "de": "Sadaqa – jederzeit",
+                "bs": "Sadaka – u svako doba"
+              },
+              "text": {
+                "de": "Sadaqa ist freiwillig und kann alles sein: Geld, Essen, Hilfe – sogar ein Lächeln! Der Prophet ﷺ sagte: „Sadaqa vermindert das Vermögen nicht.“ (Muslim)",
+                "bs": "Sadaka je dobrovoljna i može biti sve: novac, hrana, pomoć – čak i osmijeh! Poslanik ﷺ je rekao: „Sadaka ne umanjuje imetak.“ (Muslim)"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_54ca76b3e1",
+        "type": "quiz",
+        "quiz": [
+          {
+            "q": {
+              "de": "Wie viel Prozent beträgt die Zakat?",
+              "bs": "Koliko posto iznosi zekat?"
+            },
+            "a": [
+              {
+                "de": "10 %",
+                "bs": "10 %"
+              },
+              {
+                "de": "2,5 %",
+                "bs": "2,5 %"
+              },
+              {
+                "de": "50 %",
+                "bs": "50 %"
+              }
+            ],
+            "c": 1
+          },
+          {
+            "q": {
+              "de": "Wann gibt man die Fitra?",
+              "bs": "Kada se daje fitra?"
+            },
+            "a": [
+              {
+                "de": "Vor dem Festgebet",
+                "bs": "Prije bajram-namaza"
+              },
+              {
+                "de": "Im Sommer",
+                "bs": "Ljeti"
+              },
+              {
+                "de": "Nach dem Hadsch",
+                "bs": "Nakon hadža"
+              }
+            ],
+            "c": 0
+          }
+        ]
+      }
+    ]
+  ]
+}

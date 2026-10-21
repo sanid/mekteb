@@ -1,0 +1,171 @@
+{
+  "id": "tesbih",
+  "level": 2,
+  "icon": "tasbih",
+  "title": {
+    "de": "Nach dem Gebet: Tasbih und Du’a",
+    "bs": "Nakon namaza: tesbih i dova"
+  },
+  "pages": [
+    [
+      {
+        "id": "b_77bcba92e0",
+        "type": "lead",
+        "lead": {
+          "de": "Nach dem Salam stehen wir nicht sofort auf. Wir bleiben noch kurz sitzen, gedenken Allahs und machen Du’a. Diese Zeit ist besonders gesegnet.",
+          "bs": "Nakon selama ne ustajemo odmah. Još malo sjedimo, spominjemo Allaha i učimo dovu. To vrijeme je posebno blagoslovljeno."
+        }
+      },
+      {
+        "id": "b_0b521f3951",
+        "type": "steps",
+        "steps": [
+          {
+            "title": {
+              "de": "Astaghfirullah",
+              "bs": "Estagfirullah"
+            },
+            "text": {
+              "de": "3× um Vergebung bitten",
+              "bs": "3 puta tražiti oprost"
+            }
+          },
+          {
+            "title": {
+              "de": "Allahumma antas-salam",
+              "bs": "Allahumme entes-selam"
+            },
+            "text": {
+              "de": "das kurze Bittgebet unten",
+              "bs": "kratka dova ispod"
+            }
+          },
+          {
+            "title": {
+              "de": "Ajat al-Kursi",
+              "bs": "Ajetul-kursija"
+            },
+            "text": {
+              "de": "der Thronvers (Koran 2:255)",
+              "bs": "ajet o Kursiji (Kur’an 2:255)"
+            }
+          },
+          {
+            "title": {
+              "de": "Tasbih",
+              "bs": "Tesbih"
+            },
+            "text": {
+              "de": "je 33× Subhanallah, Al-hamdu lillah, Allahu akbar",
+              "bs": "po 33 puta Subhanallah, Elhamdulillah, Allahu ekber"
+            }
+          },
+          {
+            "title": {
+              "de": "La ilaha illallah …",
+              "bs": "La ilahe illallah …"
+            },
+            "text": {
+              "de": "macht die 100 voll",
+              "bs": "upotpunjuje stotinu"
+            }
+          },
+          {
+            "title": {
+              "de": "Du’a",
+              "bs": "Dova"
+            },
+            "text": {
+              "de": "Hände heben und Allah bitten",
+              "bs": "podići ruke i moliti Allaha"
+            }
+          }
+        ],
+        "cols": 6
+      },
+      {
+        "id": "b_defda42e6e",
+        "type": "dua",
+        "dua": {
+          "small": true,
+          "ar": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+          "tr": {
+            "de": "Allahumma antas-salamu wa minkas-salam, tabarakta ja dhal-dschalali wal-ikram.",
+            "bs": "Allahumme entes-selamu ve minkes-selam, tebarekte ja zel-dželali vel-ikram."
+          },
+          "mean": {
+            "de": "O Allah, Du bist der Friede, und von Dir kommt der Friede. Gesegnet bist Du, o Herr der Majestät und Ehre.",
+            "bs": "Allahu, Ti si Selam i od Tebe je mir. Uzvišen si, o Ti Koji posjeduješ veličanstvo i plemenitost."
+          }
+        }
+      },
+      {
+        "id": "b_1e3867d89f",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_dc60524081",
+              "type": "fig",
+              "fig": "tasbihCount"
+            }
+          ],
+          [
+            {
+              "id": "b_44faf003d3",
+              "type": "dua",
+              "dua": {
+                "small": true,
+                "ar": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+                "tr": {
+                  "de": "La ilaha illallahu wahdahu la scharika lah, lahul-mulku wa lahul-hamdu wa huwa ’ala kulli schai’in qadir.",
+                  "bs": "La ilahe illallahu vahdehu la šerike leh, lehul-mulku ve lehul-hamdu ve huve ala kulli šej’in kadir."
+                },
+                "mean": {
+                  "de": "Es gibt keinen Gott außer Allah allein, ohne Partner. Ihm gehört die Herrschaft und das Lob, und Er hat Macht über alles.",
+                  "bs": "Nema boga osim Allaha, Jedinog, Koji nema sudruga. Njemu pripada vlast i hvala i On je nad svim moćan."
+                }
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "id": "b_d0ff1e9def",
+        "type": "row",
+        "row": [
+          [
+            {
+              "id": "b_a09566bfb6",
+              "type": "box",
+              "box": "hadith",
+              "text": {
+                "de": "„Wer nach jedem Gebet 33× Subhanallah, 33× Al-hamdu lillah und 33× Allahu akbar sagt und die Hundert mit La ilaha illallahu wahdahu … vollmacht, dem werden seine Sünden vergeben, auch wenn sie so viel wären wie der Schaum des Meeres.“",
+                "bs": "„Ko nakon svakog namaza kaže 33 puta Subhanallah, 33 puta Elhamdulillah i 33 puta Allahu ekber, i upotpuni stotinu s La ilahe illallahu vahdehu …, bit će mu oprošteni grijesi, makar ih bilo koliko morske pjene.“"
+              },
+              "src": {
+                "de": "Muslim",
+                "bs": "Muslim"
+              }
+            }
+          ],
+          [
+            {
+              "id": "b_4c2a50ac86",
+              "type": "box",
+              "box": "tip",
+              "title": {
+                "de": "Die Du’a",
+                "bs": "Dova"
+              },
+              "text": {
+                "de": "Hebe die Hände mit den Handflächen nach oben. Beginne mit Lob für Allah und Salawat, bitte dann um alles, was du dir wünschst – in deiner eigenen Sprache. Am Ende sagst du „Amin“ und streichst mit den Händen über das Gesicht.",
+                "bs": "Podigni ruke s dlanovima prema gore. Počni zahvalom Allahu i salavatom, a zatim traži sve što želiš – na svom jeziku. Na kraju kažeš „Amin“ i potareš lice rukama."
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  ]
+}
