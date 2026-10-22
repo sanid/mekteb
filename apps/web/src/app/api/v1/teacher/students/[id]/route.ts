@@ -109,7 +109,7 @@ export async function GET(
     supabase
       .from("parent_student_links")
       .select(
-        "parent_profile_id, parent_profiles(relation, profiles(full_name, display_name, phone))",
+        "parent_profile_id, parent_profiles(relation, profile_id, profiles(full_name, display_name, phone))",
       )
       .eq("student_profile_id", studentProfileId),
     hifzGroupIds.length > 0
@@ -155,9 +155,13 @@ export async function GET(
     parents: (parentLinks ?? []).map((l) => {
       const pp = l.parent_profiles as {
         relation: string | null;
+        profile_id: string;
         profiles: { full_name: string | null; display_name: string | null; phone: string | null } | null;
       } | null;
       return {
+        // The parent's user id, so the app can open a chat with them
+        // (`POST /messages/find-or-create` takes `recipient_id`).
+        profileId: pp?.profile_id ?? null,
         name: pp?.profiles?.display_name ?? pp?.profiles?.full_name ?? null,
         relation: pp?.relation ?? null,
         phone: pp?.profiles?.phone ?? null,
