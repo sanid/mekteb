@@ -59,7 +59,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.90.0
 
       - name: Start Supabase local stack
         run: supabase start
@@ -83,7 +83,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.90.0
 
       - name: Start Supabase local stack
         run: supabase start
