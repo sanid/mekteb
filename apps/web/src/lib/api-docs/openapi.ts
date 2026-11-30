@@ -56,6 +56,7 @@ export const openapiSpec: Json = {
     { name: "Parent", description: "A parent's children and homework acknowledgements." },
     { name: "Student", description: "The signed-in student's own profile, groups, attendance, homework and exams." },
     { name: "Student · Lessons", description: "Lesson listings and content for the signed-in student." },
+    { name: "Public library", description: "The Ilmihal (default curriculum) for readers without an account. No authentication." },
     { name: "Exams · Requests", description: "Students requesting an exam; staff triaging the queue." },
     { name: "Exams · Scheduling", description: "Confirming, scheduling and rescheduling exam sittings." },
     { name: "Exams · Sessions", description: "Running an exam sitting and recording lesson checks." },

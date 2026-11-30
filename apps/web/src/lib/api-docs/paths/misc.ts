@@ -6,6 +6,14 @@ const NOTFOUND = { $ref: "#/components/responses/NotFound" };
 const FORBIDDEN = { $ref: "#/components/responses/Forbidden" };
 const VALIDATION = { $ref: "#/components/responses/ValidationFailed" };
 
+const publicLocaleParam = {
+  name: "locale",
+  in: "query",
+  required: false,
+  schema: { $ref: "#/components/schemas/Locale" },
+  description: "Language of titles and bodies; falls back to German where a translation is missing.",
+};
+
 const memberSecurity = [{ bearerAuth: [] }];
 const teacherSecurity = [{ bearerAuth: [] }];
 
@@ -425,6 +433,83 @@ export const miscPaths: Record<string, Json> = {
           },
         },
         401: UNAUTH,
+      },
+    },
+  },
+  "/api/v1/public/library": {
+    get: {
+      tags: ["Public library"],
+      summary: "Ilmihal topics without login",
+      description: "The global default curriculum (Mein Ilmihal / Moj ilmihal) as topics with lesson titles, same shape as GET /student/lessons. Lesson ids are stable source keys such as `ilmihal:abdest`. Missing languages fall back to German. Publicly cacheable.",
+      security: [],
+      parameters: [publicLocaleParam],
+      responses: {
+        200: {
+          description: "Topics.",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  ok: { type: "boolean", enum: [true] },
+                  data: {
+                    type: "array",
+                    items: {
+                      type: "object",
+                      properties: {
+                        id: { type: "string", example: "ilmihal:uvod" },
+                        title: { type: "string" },
+                        description: { type: "string", nullable: true },
+                        sortOrder: { type: "number" },
+                        lessons: { type: "array", items: { type: "object", properties: { id: { type: "string", example: "ilmihal:abdest" }, title: { type: "string" }, sortOrder: { type: "number" } } } },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        400: VALIDATION,
+        404: NOTFOUND,
+      },
+    },
+  },
+  "/api/v1/public/library/{id}": {
+    get: {
+      tags: ["Public library"],
+      summary: "One Ilmihal lesson without login",
+      description: "Lesson body (BlockNote JSON), same shape as GET /student/lessons/{id} with empty `resources` and `audio`. Images reference /lessons/ilmihal/ on this host.",
+      security: [],
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" }, example: "ilmihal:abdest" }, publicLocaleParam],
+      responses: {
+        200: {
+          description: "Lesson detail.",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  ok: { type: "boolean", enum: [true] },
+                  data: {
+                    type: "object",
+                    properties: {
+                      id: { type: "string" },
+                      title: { type: "string" },
+                      body: { $ref: "#/components/schemas/BlockNoteJson" },
+                      updatedAt: { type: "string", nullable: true },
+                      topic: { type: "object", properties: { id: { type: "string" }, title: { type: "string" } } },
+                      resources: { type: "array", items: { type: "object" } },
+                      audio: { type: "array", items: { type: "object" } },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        400: VALIDATION,
+        404: NOTFOUND,
       },
     },
   },

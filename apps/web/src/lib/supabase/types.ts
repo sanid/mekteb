@@ -4189,6 +4189,10 @@ export type Database = {
           taken: number
         }[]
       }
+      get_default_curriculum: {
+        Args: { p_key?: string }
+        Returns: Json
+      }
       install_default_curriculum: {
         Args: { p_actor?: string; p_mosque_id: string }
         Returns: undefined
