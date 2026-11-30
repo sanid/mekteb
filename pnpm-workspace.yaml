@@ -46,6 +46,8 @@ overrides:
   nanoid@<3.3.18: '>=3.3.18'
   postcss@<=8.5.17: '>=8.5.18'
   postcss@<=8.5.22: '>=8.5.23'
+  # react-native > react-devtools-core > shell-quote (GHSA-pqg4-j6r4-53mv).
+  shell-quote@>=1.8.4 <1.11.0: '>=1.11.0 <2'
   serialize-javascript@<=7.0.2: '>=7.0.3'
   serialize-javascript@>=5.0.0 <7.0.5: '>=7.0.5'
   uuid@<11.1.1: '>=11.1.1'
