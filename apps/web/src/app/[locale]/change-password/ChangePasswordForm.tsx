@@ -4,10 +4,9 @@ import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 
 import { changePassword, type ChangePasswordState } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 export default function ChangePasswordForm({
   firstLogin,
 }: {
@@ -35,33 +34,30 @@ export default function ChangePasswordForm({
 
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("currentPassword")}</span>
-        <input
+        <Input
           type="password"
           name="current_password"
           required
-          className={inputCls}
         />
       </label>
 
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("newPassword")}</span>
-        <input
+        <Input
           type="password"
           name="new_password"
           required
           minLength={8}
-          className={inputCls}
         />
       </label>
 
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("confirmPassword")}</span>
-        <input
+        <Input
           type="password"
           name="confirm_password"
           required
           minLength={8}
-          className={inputCls}
         />
       </label>
 
@@ -71,12 +67,14 @@ export default function ChangePasswordForm({
         </p>
       ) : null}
 
-      <button
+      <Button
         disabled={pending}
-        className={cn(buttonVariants({ size: "xl" }), "w-full")}
+        size="xl"
+        className="w-full"
+        type="submit"
       >
         {pending ? t("updating") : t("updatePassword")}
-      </button>
+      </Button>
     </form>
   );
 }

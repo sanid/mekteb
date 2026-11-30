@@ -5,8 +5,9 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 type Profile = {
   full_name: string | null;
   display_name: string | null;
@@ -86,53 +87,53 @@ export default function ProfileSection() {
         <form onSubmit={save} className="space-y-4">
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("emailLabel")}</span>
-            <input
+            <Input
               type="email"
               value={email}
               disabled
-              className="w-full rounded-lg border border-card-border bg-surface px-3 py-2 text-sm text-muted"
+              className="bg-surface text-muted"
             />
             <span className="text-xs text-muted">{t("emailReadOnly")}</span>
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("fullNameLabel")}</span>
-            <input
+            <Input
               type="text"
               value={profile.full_name ?? ""}
               onChange={(e) => setProfile((p) => ({ ...p, full_name: e.target.value }))}
-              className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+             
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("displayNameLabel")}</span>
-            <input
+            <Input
               type="text"
               value={profile.display_name ?? ""}
               onChange={(e) => setProfile((p) => ({ ...p, display_name: e.target.value }))}
               placeholder={t("displayNamePlaceholder")}
-              className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+             
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("phoneLabel")}</span>
-            <input
+            <Input
               type="tel"
               value={profile.phone ?? ""}
               onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))}
-              className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+             
             />
           </label>
 
-          <button
+          <Button
             type="submit"
             disabled={saving}
-            className={buttonVariants({ size: "xl" })}
+            size="xl"
           >
             {saving ? t("profileSaving") : t("profileSave")}
-          </button>
+          </Button>
         </form>
       )}
     </section>

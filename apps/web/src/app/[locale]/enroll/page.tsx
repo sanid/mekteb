@@ -10,8 +10,8 @@ import { getActivePlugins } from "@/lib/plugins";
 
 import { submitEnrollmentRequest } from "./actions";
 
-const field =
-  "mt-1 w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default async function EnrollPage({
   searchParams,
@@ -77,14 +77,14 @@ export default async function EnrollPage({
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("parentSection")}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block"><span className="text-sm font-medium">{t("parentName")}</span>
-                    <input name="parent_name" required maxLength={120} className={field} />
+                    <Input name="parent_name" required maxLength={120} className="mt-1" />
                   </label>
                   <label className="block"><span className="text-sm font-medium">{t("parentPhone")}</span>
-                    <input name="parent_phone" type="tel" maxLength={40} className={field} />
+                    <Input name="parent_phone" type="tel" maxLength={40} className="mt-1" />
                   </label>
                 </div>
                 <label className="block"><span className="text-sm font-medium">{t("parentEmail")}</span>
-                  <input name="parent_email" type="email" required maxLength={200} className={field} />
+                  <Input name="parent_email" type="email" required maxLength={200} className="mt-1" />
                 </label>
               </div>
 
@@ -92,16 +92,16 @@ export default async function EnrollPage({
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("childSection")}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block"><span className="text-sm font-medium">{t("childName")}</span>
-                    <input name="child_name" required maxLength={120} className={field} />
+                    <Input name="child_name" required maxLength={120} className="mt-1" />
                   </label>
                   <label className="block"><span className="text-sm font-medium">{t("childBirthYear")}</span>
-                    <input name="child_birth_year" type="number" min={1900} max={2100} className={field} />
+                    <Input name="child_birth_year" type="number" min={1900} max={2100} className="mt-1" />
                   </label>
                 </div>
               </div>
 
               <label className="block"><span className="text-sm font-medium">{t("messageLabel")}</span>
-                <textarea name="message" rows={3} maxLength={1000} className={`${field} resize-none`} />
+                <Textarea name="message" rows={3} maxLength={1000} className="mt-1 resize-none" />
               </label>
 
               <p className="text-xs text-muted">{t("privacyNote")}</p>

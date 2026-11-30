@@ -9,7 +9,7 @@
  * `cn()` them with anything extra rather than re-typing the base:
  *   <ul className={cn(listCard, "bg-card")}>
  *
- * Form controls live in `@/components/FormField` (`inputCls`, `selectCls`) —
+ * Form controls live in `@/components/ui` (`Input`, `Textarea`) and `@/components/FormField` (`selectCls`) —
  * this file is only for containers.
  */
 

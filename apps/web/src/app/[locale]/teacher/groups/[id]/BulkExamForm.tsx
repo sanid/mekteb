@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 type Student = { studentId: string; name: string; hasPending: boolean };
 
 export function BulkExamForm({
@@ -85,19 +85,19 @@ export function BulkExamForm({
               </li>
             ))}
           </ul>
-          <textarea
+          <Textarea
             name="notes"
             rows={2}
             placeholder={notesLabel}
-            className={inputCls}
           />
-          <button
+          <Button
             type="submit"
             disabled={selected.size === 0}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            variant="outline"
+            size="sm"
           >
             {submitLabel} ({selected.size})
-          </button>
+          </Button>
         </form>
       </div>
     </details>

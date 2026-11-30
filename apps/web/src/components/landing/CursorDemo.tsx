@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { Button } from "@/components/ui/button";
 /**
  * One scripted move of the fake cursor. `target` is the `data-demo` value of
  * the element to glide to and click; `type` types into the focused field one
@@ -158,17 +159,19 @@ export function CursorDemo({
       ) : null}
 
       {mode === "manual" ? (
-        <button
+        <Button
           type="button"
           onClick={() => {
             resetRef.current();
             setMode("auto");
           }}
-          className="absolute bottom-3 right-3 z-20 inline-flex h-8 items-center gap-1.5 rounded-md border border-card-border bg-card px-2.5 text-xs font-medium text-muted shadow-elevated hover:text-foreground"
+          variant="outline"
+          size="sm"
+          className="absolute bottom-3 right-3 z-20 bg-card text-muted shadow-elevated hover:text-foreground"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           {replayLabel}
-        </button>
+        </Button>
       ) : null}
     </div>
   );

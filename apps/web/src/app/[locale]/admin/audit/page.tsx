@@ -5,11 +5,10 @@ import { ClipboardList } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/format";
 
-import { inputCls } from "@/components/FormField";
-import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 const PAGE_SIZE = 50;
 
 type SearchParams = Promise<{ page?: string; action?: string }>;
@@ -71,18 +70,19 @@ export default async function AuditLogPage({
 
       {/* Filter bar */}
       <form className="flex gap-2">
-        <input
+        <Input
           name="action"
           defaultValue={actionFilter ?? ""}
           placeholder={t("filterByAction")}
-          className={cn(inputCls, "w-64")}
+          className="w-64"
         />
-        <button
+        <Button
           type="submit"
-          className={buttonVariants({ variant: "outline", size: "xl" })}
+          variant="outline"
+          size="xl"
         >
           {t("filter")}
-        </button>
+        </Button>
         {actionFilter ? (
           <a
             href="?"

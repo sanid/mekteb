@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { Printer } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export default function PrintButton({ label }: { label: string }) {
   useEffect(() => {
@@ -9,12 +9,12 @@ export default function PrintButton({ label }: { label: string }) {
   }, []);
 
   return (
-    <button
+    <Button
       onClick={() => window.print()}
-      className={buttonVariants({ size: "xl" })}
+      size="xl"
     >
       <Printer className="h-4 w-4" />
       {label}
-    </button>
+    </Button>
   );
 }

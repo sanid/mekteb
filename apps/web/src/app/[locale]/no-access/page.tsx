@@ -1,6 +1,6 @@
 import { signOut } from "../login/actions";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export default async function NoAccess() {
   const t = await getTranslations("Auth");
@@ -27,9 +27,9 @@ export default async function NoAccess() {
           {t("noAccessDesc")}
         </p>
         <form action={signOut}>
-          <button className={buttonVariants({ variant: "outline", size: "xl" })}>
+          <Button variant="outline" size="xl" type="submit">
             {t("signOut")}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

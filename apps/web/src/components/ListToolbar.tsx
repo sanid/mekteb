@@ -2,9 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import { inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 /**
  * Search field + actions above an admin list. The list's name and total
@@ -32,22 +31,23 @@ export function ListToolbar({
   const filtering = query.trim().length >= 2;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <input
+      <Input
         type="search"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={cn(inputCls, "min-w-48 flex-1")}
+        className="min-w-48 flex-1"
       />
       {query ? (
-        <button
+        <Button
           type="button"
           onClick={() => onQueryChange("")}
-          className={buttonVariants({ variant: "outline", size: "xl" })}
+          variant="outline"
+          size="xl"
         >
           {clearLabel}
-        </button>
+        </Button>
       ) : null}
       {filtering ? (
         <span className="text-sm tabular-nums text-muted" aria-live="polite">

@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { formatDateTime } from "@/lib/format";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/components/ConfirmDialog";
 type Row = {
   id: string;
@@ -195,28 +195,31 @@ export default function GdprAdminTable({ initial }: { initial: Row[] }) {
                   <td className="px-4 py-3 text-right">
                     {isOpen && r.type === "deletion" ? (
                       <div className="flex flex-wrap gap-2 justify-end">
-                        <button
+                        <Button
                           onClick={() => deleteUser(r.id, r.email)}
                           disabled={busyId === r.id}
-                          className={buttonVariants({ variant: "danger", size: "sm" })}
+                          variant="danger"
+                          size="sm"
                           title={t("gdprDeleteUserTooltip")}
                         >
                           {t("gdprDeleteUser")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() => action(r.id, "completed")}
                           disabled={busyId === r.id}
-                          className="rounded-md border border-card-border px-3 py-1 text-xs font-semibold hover:bg-card disabled:opacity-50"
+                          variant="outline"
+                          size="sm"
                         >
                           {t("gdprMarkCompleted")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() => action(r.id, "rejected")}
                           disabled={busyId === r.id}
-                          className="rounded-md border border-card-border px-3 py-1 text-xs font-semibold hover:bg-card disabled:opacity-50"
+                          variant="outline"
+                          size="sm"
                         >
                           {t("gdprReject")}
-                        </button>
+                        </Button>
                       </div>
                     ) : (
                       <span className="text-xs text-muted">—</span>

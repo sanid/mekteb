@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 export function ColorPicker({
   name,
   label,
@@ -53,14 +54,15 @@ export function ColorPicker({
           className="h-9 w-14 cursor-pointer rounded border border-card-border bg-background p-1"
         />
         {value.toLowerCase() !== resetValue.toLowerCase() && (
-          <button
+          <Button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 rounded-md border border-card-border px-2 py-1 text-xs text-muted hover:bg-surface transition-colors"
+            variant="outline"
+            size="xs"
           >
             <RotateCcw className="h-3 w-3" />
             {t("resetToDefault")}
-          </button>
+          </Button>
         )}
       </div>
     </label>

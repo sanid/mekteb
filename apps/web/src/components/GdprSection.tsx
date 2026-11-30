@@ -5,9 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/format";
 
+import { Textarea } from "@/components/ui/textarea";
 type GdprRequest = {
   id: string;
   type: "export" | "deletion";
@@ -162,13 +163,13 @@ export default function GdprSection() {
       <div className="space-y-2">
         <h3 className="text-sm font-medium">{t("gdprExportTitle")}</h3>
         <p className="text-sm text-muted">{t("gdprExportDesc")}</p>
-        <button
+        <Button
           onClick={requestExport}
           disabled={exporting}
-          className={buttonVariants({ size: "xl" })}
+          size="xl"
         >
           {exporting ? t("gdprExporting") : t("gdprExportButton")}
-        </button>
+        </Button>
       </div>
 
       <div className="border-t border-card-border" />
@@ -188,43 +189,43 @@ export default function GdprSection() {
                 {t("gdprDeletePending")}
               </p>
             ) : !confirmingDelete ? (
-              <button
+              <Button
                 onClick={() => setConfirmingDelete(true)}
-                className="rounded-lg border border-danger/30 px-4 py-2 text-sm font-semibold text-danger-fg hover:bg-danger-subtle transition-colors cursor-pointer"
+                variant="destructive"
               >
                 {t("gdprDeleteButton")}
-              </button>
+              </Button>
             ) : (
               <div className="space-y-3 pt-2">
                 <label className="block text-sm font-medium">
                   {t("gdprDeleteReasonLabel")}
                 </label>
-                <textarea
+                <Textarea
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   rows={3}
                   maxLength={2000}
                   placeholder={t("gdprDeleteReasonPlaceholder")}
-                  className="w-full rounded-lg border border-card-border bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                 
                 />
                 <div className="flex gap-2">
-                  <button
+                  <Button
                     onClick={requestDeletion}
                     disabled={deleting}
-                    className={buttonVariants({ variant: "danger" })}
+                    variant="danger"
                   >
                     {deleting ? t("gdprSubmitting") : t("gdprDeleteConfirm")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => {
                       setConfirmingDelete(false);
                       setReason("");
                     }}
                     disabled={deleting}
-                    className="rounded-lg border border-card-border px-4 py-2 text-sm font-semibold hover:bg-card transition-colors cursor-pointer"
+                    variant="outline"
                   >
                     {t("cancel")}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

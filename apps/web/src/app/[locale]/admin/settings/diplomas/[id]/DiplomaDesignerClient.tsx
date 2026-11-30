@@ -7,10 +7,12 @@ import { toast } from "sonner";
 import { Type, Image as ImageIcon, Trash2, Save, FileText, AlignLeft, AlignCenter, AlignRight, Eye, EyeOff, Sparkles, Plus } from "lucide-react";
 
 import { saveDiplomaTemplate, uploadDiplomaAsset } from "../actions";
-import { FormField, inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { FormField } from "@/components/FormField";
+import { Button } from "@/components/ui/button";
 import type { DiplomaElement } from "@/lib/diploma-types";
 import { tempId } from "@/lib/temp-id";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 // Canvas elements always carry an id; the shared type leaves it optional
 // because persisted templates predate it.
@@ -279,48 +281,49 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
       <div className="flex-1 flex flex-col p-4 bg-surface min-h-0 overflow-y-auto">
         <div className="flex items-center gap-3 mb-4 shrink-0 bg-card p-3 rounded-xl border border-card-border">
           <div className="flex items-center gap-1.5 border-r border-card-border pr-3">
-            <button
+            <Button
               onClick={() => setPreviewMode(!previewMode)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold border transition-all ${
-                previewMode
-                  ? "border-accent bg-accent/10 text-accent"
-                  : "border-card-border hover:bg-surface"
-              }`}
+              variant="outline"
+              size="sm"
+              aria-pressed={previewMode}
+              className={previewMode ? "border-accent bg-accent/10 text-accent" : undefined}
             >
               {previewMode ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {previewMode ? t("ddPreviewEnd") : t("ddPreview")}
-            </button>
+            </Button>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
               onClick={handleAddText}
               disabled={previewMode}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
             >
               <Type className="h-3.5 w-3.5 text-muted" />
               {t("ddTextBlock")}
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={handleAddImage}
               disabled={previewMode}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
             >
               <ImageIcon className="h-3.5 w-3.5 text-muted" />
               {t("ddImageBlock")}
-            </button>
+            </Button>
           </div>
 
           <div className="flex-1" />
 
-          <button
+          <Button
             onClick={handleSave}
             disabled={isPending}
-            className={buttonVariants({ size: "sm" })}
+            size="sm"
           >
             <Save className="h-3.5 w-3.5" />
             {t("ddSave")}
-          </button>
+          </Button>
         </div>
 
         {/* The Page Canvas Container */}
@@ -450,10 +453,9 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
         <section className="space-y-3 pb-4 border-b border-card-border">
           <h3 className="text-xs font-semibold text-muted uppercase tracking-wide">{t("ddOptions")}</h3>
           <FormField label={t("ddName")}>
-            <input
+            <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className={inputCls}
               placeholder={t("ddNamePh")}
               disabled={previewMode}
             />
@@ -493,24 +495,26 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
               <h3 className="text-xs font-semibold text-muted uppercase tracking-wide">
                 {t("ddElement")}: {selectedElement.type === "text" ? t("ddElText") : t("ddElImage")}
               </h3>
-              <button
+              <Button
                 type="button"
                 onClick={() => handleDeleteElement(selectedElement.id)}
-                className="text-danger hover:text-danger-fg p-1 transition-colors"
+                variant="ghost"
+                size="icon-xs"
+                className="text-danger hover:bg-danger-subtle hover:text-danger-fg"
                 title={t("ddDelete")}
               >
                 <Trash2 className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
 
             {selectedElement.type === "text" && (
               <div className="space-y-3 flex-1 overflow-y-auto pr-1">
                 <FormField label={t("ddContent")}>
-                  <textarea
+                  <Textarea
                     rows={3}
                     value={selectedElement.text || ""}
                     onChange={(e) => handleUpdateElement(selectedElement.id, { text: e.target.value })}
-                    className={`${inputCls} resize-none font-sans`}
+                    className="resize-none font-sans"
                     placeholder={t("ddContentPh")}
                   />
                   {/* Variables Buttons List */}
@@ -542,7 +546,7 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
 
                 <div className="grid grid-cols-2 gap-2">
                   <FormField label={t("ddFontSize")}>
-                    <input
+                    <Input
                       type="number"
                       min={8}
                       max={96}
@@ -552,7 +556,6 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                           fontSize: parseInt(e.target.value, 10) || 14,
                         })
                       }
-                      className={inputCls}
                     />
                   </FormField>
                   <FormField label={t("ddFont")}>
@@ -636,17 +639,16 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                 </div>
 
                 <FormField label={t("ddImageUrl")}>
-                  <input
+                  <Input
                     value={selectedElement.url || ""}
                     onChange={(e) => handleUpdateElement(selectedElement.id, { url: e.target.value })}
-                    className={inputCls}
                     placeholder="https://..."
                   />
                 </FormField>
 
                 <div className="grid grid-cols-2 gap-2">
                   <FormField label={t("ddWidth")}>
-                    <input
+                    <Input
                       type="number"
                       min={1}
                       max={100}
@@ -656,11 +658,10 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                           width: parseInt(e.target.value, 10) || 10,
                         })
                       }
-                      className={inputCls}
                     />
                   </FormField>
                   <FormField label={t("ddHeight")}>
-                    <input
+                    <Input
                       type="number"
                       min={1}
                       max={100}
@@ -670,7 +671,6 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                           height: parseInt(e.target.value, 10) || 10,
                         })
                       }
-                      className={inputCls}
                     />
                   </FormField>
                 </div>
@@ -682,7 +682,7 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
               <h4 className="text-[11px] font-semibold text-muted uppercase">{t("ddCoords")}</h4>
               <div className="grid grid-cols-2 gap-2">
                 <FormField label="X-Koordinate (%)">
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     max={100}
@@ -692,11 +692,10 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                         x: parseInt(e.target.value, 10) || 0,
                       })
                     }
-                    className={inputCls}
                   />
                 </FormField>
                 <FormField label="Y-Koordinate (%)">
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     max={100}
@@ -706,7 +705,6 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                         y: parseInt(e.target.value, 10) || 0,
                       })
                     }
-                    className={inputCls}
                   />
                 </FormField>
               </div>
@@ -730,15 +728,16 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                 { label: t("ddPExaminer"), key: "examiner" },
                 { label: t("ddPDate"), key: "date" },
               ].map((p) => (
-                <button
+                <Button
                   key={p.key}
                   onClick={() => addPresetText(p.key, p.label)}
                   disabled={previewMode}
-                  className="rounded-lg border border-card-border hover:bg-surface py-1.5 text-[11px] font-semibold text-foreground/80 hover:text-foreground transition-all flex items-center justify-center gap-1.5"
+                  variant="outline"
+                  size="sm"
                 >
                   <Plus className="h-3 w-3 text-muted" />
                   {p.label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>

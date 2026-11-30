@@ -14,8 +14,7 @@ import {
 import { useTranslations, useLocale } from "next-intl";
 import { ArrowLeft, CreditCard } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -72,13 +71,14 @@ function CheckoutForm({ setupIntentId, planId }: { setupIntentId: string; planId
           {error}
         </p>
       )}
-      <button
+      <Button
         type="submit"
         disabled={!stripe || processing}
-        className={cn(buttonVariants({ size: "xl" }), "w-full")}
+        size="xl"
+        className="w-full"
       >
         {processing ? t("processing") : t("subscribe")}
-      </button>
+      </Button>
     </form>
   );
 }

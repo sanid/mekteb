@@ -3,9 +3,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { submitWrittenTest } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
+import { Textarea } from "@/components/ui/textarea";
 type Question = { id: string; question_text: string; order: number };
 
 type Props = {
@@ -78,12 +78,12 @@ export default function TestForm({ token, testTitle, mosqueName, studentName, qu
               <p className="font-semibold text-sm">
                 {i + 1}. {q.question_text}
               </p>
-              <textarea
+              <Textarea
                 rows={4}
                 value={answers[q.id] ?? ""}
                 onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                 placeholder={t("yourAnswer")}
-                className="w-full rounded-lg border border-card-border bg-card px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-accent/50"
+                className="resize-y"
               />
             </div>
           ))}
@@ -92,13 +92,14 @@ export default function TestForm({ token, testTitle, mosqueName, studentName, qu
             <p className="text-sm text-destructive">{error}</p>
           )}
 
-          <button
+          <Button
             type="submit"
             disabled={isPending}
-            className={cn(buttonVariants({ size: "xl" }), "w-full")}
+            size="xl"
+            className="w-full"
           >
             {isPending ? t("submitting") : t("submitTest")}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ActionForm } from "@/components/ActionForm";
 import { deleteDeviceToken } from "../../device-tokens/actions";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 export async function DeviceTokensTab() {
   const locale = await getLocale();
   const ctx = await requireAdmin();
@@ -99,12 +99,13 @@ export async function DeviceTokensTab() {
                       successMessage={t("deviceTokenDeleted")}
                       className="inline-block"
                     >
-                      <button
+                      <Button
                         type="submit"
-                        className={buttonVariants({ variant: "destructive", size: "sm" })}
+                        variant="destructive"
+                        size="sm"
                       >
                         {t("delete")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   </td>
                 </tr>

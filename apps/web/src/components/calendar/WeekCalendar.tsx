@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { panelCard } from "@/components/ui/surfaces";
 
+import { Button } from "@/components/ui/button";
 /**
  * The reader's week, in the same shape the mobile app shows: seven day rows,
  * today outlined, holidays as a band, cancelled lessons struck through.
@@ -128,14 +129,15 @@ export function WeekCalendar({
       {/* Week switcher + scope */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <button
+          <Button
             type="button"
             aria-label={t("previousWeek")}
             onClick={() => go({ week: isoDate(addDays(monday, -7)) })}
-            className="rounded-lg border border-card-border p-2 hover:border-accent/40 hover:text-accent transition-colors"
+            variant="outline"
+            size="icon-sm"
           >
             <ChevronLeft className="h-4 w-4" />
-          </button>
+          </Button>
           <div className="min-w-[13rem] text-center">
             <p className="font-semibold">
               {formatDate(monday, locale, { day: "numeric", month: "short" })} –{" "}
@@ -148,23 +150,26 @@ export function WeekCalendar({
             {weekStart === thisWeekStart ? (
               <p className="text-xs text-muted">{t("thisWeek")}</p>
             ) : (
-              <button
+              <Button
                 type="button"
                 onClick={() => go({ week: thisWeekStart })}
-                className="text-xs font-medium text-accent hover:underline"
+                variant="link"
+                size="xs"
+                className="h-auto px-0"
               >
                 {t("backToToday")}
-              </button>
+              </Button>
             )}
           </div>
-          <button
+          <Button
             type="button"
             aria-label={t("nextWeek")}
             onClick={() => go({ week: isoDate(addDays(monday, 7)) })}
-            className="rounded-lg border border-card-border p-2 hover:border-accent/40 hover:text-accent transition-colors"
+            variant="outline"
+            size="icon-sm"
           >
             <ChevronRight className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         <div

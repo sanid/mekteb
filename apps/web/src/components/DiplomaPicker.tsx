@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 type Variant = "clean" | "fancy" | "islamic";
 
@@ -112,7 +112,7 @@ export default function DiplomaPicker({
 
   return (
     <div ref={ref} className="relative inline-block">
-      <button
+      <Button
         type="button"
         onClick={(e) => {
           e.preventDefault();
@@ -134,10 +134,10 @@ export default function DiplomaPicker({
           }
           setOpen((v) => !v);
         }}
-        className={buttonVariants({ size: "sm" })}
+        size="sm"
       >
         {label}
-      </button>
+      </Button>
 
       {open ? (
         <div

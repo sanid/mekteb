@@ -6,13 +6,11 @@ import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { createMosqueAndAdmin } from "./actions";
 import PublicHeader from "@/components/PublicHeader";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 type PlanId = "starter" | "growth" | "community";
 type Step = "plan" | "mosque" | "admin";
-
-const inputClass = "mt-1 block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20";
 
 const STEP_ORDER: Step[] = ["plan", "mosque", "admin"];
 // Beta: only the free plan can be chosen. Paid plans come back after the beta.
@@ -106,13 +104,15 @@ export default function OnboardingPage() {
           {plans.find((p) => p.id === plan)?.price}
         </span>
       </span>
-      <button
+      <Button
         type="button"
         onClick={() => setStep("plan")}
-        className="shrink-0 font-semibold text-accent hover:underline"
+        variant="link"
+        size="xs"
+        className="h-auto shrink-0 px-0"
       >
         {t("changePlan")}
-      </button>
+      </Button>
     </div>
   );
 
@@ -189,13 +189,14 @@ export default function OnboardingPage() {
                     );
                   })}
                 </div>
-                <button
+                <Button
                   type="button"
                   onClick={() => setStep("mosque")}
-                  className={cn(buttonVariants({ size: "xl" }), "w-full")}
+                  size="xl"
+                  className="w-full"
                 >
                   {t("continue")}
-                </button>
+                </Button>
               </>
             )}
 
@@ -210,13 +211,13 @@ export default function OnboardingPage() {
                 <div className="space-y-4">
                   <label className="block">
                     <span className="text-sm font-medium">{t("mosqueName")}</span>
-                    <input
+                    <Input
                       autoFocus
                       value={mosqueName}
                       onChange={(e) => onMosqueNameChange(e.target.value)}
                       onKeyDown={(e) => { if (e.key === "Enter" && mosqueStepValid) setStep("admin"); }}
                       placeholder={t("mosqueNamePlaceholder")}
-                      className={inputClass}
+                      className="mt-1 block"
                     />
                   </label>
                   <label className="block">
@@ -241,21 +242,23 @@ export default function OnboardingPage() {
                   </label>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <button
+                  <Button
                     type="button"
                     disabled={!mosqueStepValid}
                     onClick={() => setStep("admin")}
-                    className={cn(buttonVariants({ size: "xl" }), "w-full")}
+                    size="xl"
+                    className="w-full"
                   >
                     {t("continue")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     onClick={() => setStep("plan")}
-                    className="w-full rounded-xl px-4 py-2 text-sm text-muted hover:text-foreground transition-colors"
+                    variant="ghost"
+                    className="w-full text-muted"
                   >
                     ← {t("back")}
-                  </button>
+                  </Button>
                 </div>
               </>
             )}
@@ -275,26 +278,26 @@ export default function OnboardingPage() {
                 {planSummary}
                 <label className="block">
                   <span className="text-sm font-medium">{t("email")}</span>
-                  <input
+                  <Input
                     type="email"
                     name="email"
                     required
                     autoFocus
                     autoComplete="email"
                     placeholder="admin@mosque.org"
-                    className={inputClass}
+                    className="mt-1 block"
                   />
                 </label>
                 <label className="block">
                   <span className="text-sm font-medium">{t("password")}</span>
-                  <input
+                  <Input
                     type="password"
                     name="password"
                     required
                     minLength={8}
                     autoComplete="new-password"
                     placeholder={t("passwordPlaceholder")}
-                    className={inputClass}
+                    className="mt-1 block"
                   />
                 </label>
                 {result && "error" in result && (
@@ -303,20 +306,22 @@ export default function OnboardingPage() {
                   </p>
                 )}
                 <div className="flex flex-col gap-2">
-                  <button
+                  <Button
                     type="submit"
                     disabled={pending}
-                    className={cn(buttonVariants({ size: "xl" }), "w-full")}
+                    size="xl"
+                    className="w-full"
                   >
                     {pending ? t("creating") : t("createAccount")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     onClick={() => setStep("mosque")}
-                    className="w-full rounded-xl px-4 py-2 text-sm text-muted hover:text-foreground transition-colors"
+                    variant="ghost"
+                    className="w-full text-muted"
                   >
                     ← {t("back")}
-                  </button>
+                  </Button>
                 </div>
                 <p className="text-xs text-center text-muted">
                   {plan === "starter" ? t("starterNote") : t("paidNote")}

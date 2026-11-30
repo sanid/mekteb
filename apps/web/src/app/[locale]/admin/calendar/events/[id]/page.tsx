@@ -7,11 +7,12 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/format";
 import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 import { addVolunteerSlot, deleteVolunteerSlot } from "./actions";
 
+import { Input } from "@/components/ui/input";
 export default async function AdminEventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const ctx = await requireAdmin();
@@ -113,9 +114,9 @@ export default async function AdminEventPage({ params }: { params: Promise<{ id:
                     ) : null}
                   </div>
                   <ActionForm action={deleteVolunteerSlot.bind(null, s.id)} successMessage={t("volunteerSlotDeleted")}>
-                    <button type="submit" aria-label={tAdmin("delete")} className="rounded-lg border border-card-border p-1.5 text-muted hover:border-danger hover:text-danger-fg">
+                    <Button type="submit" aria-label={tAdmin("delete")} variant="ghost" size="icon-sm" className="text-muted hover:bg-danger-subtle hover:text-danger-fg">
                       <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                    </Button>
                   </ActionForm>
                 </li>
               );
@@ -129,13 +130,13 @@ export default async function AdminEventPage({ params }: { params: Promise<{ id:
         >
           <label className="block min-w-0 flex-1 text-xs">
             <span className="text-muted">{t("volunteerSlotTitle")}</span>
-            <input name="title" required maxLength={120} className="mt-1 w-full rounded-lg border border-card-border bg-background px-3 py-2 text-sm" />
+            <Input name="title" required maxLength={120} className="mt-1" />
           </label>
           <label className="block text-xs">
             <span className="text-muted">{t("volunteerSlotCapacity")}</span>
-            <input name="capacity" type="number" min={1} max={500} defaultValue={2} className="mt-1 w-24 rounded-lg border border-card-border bg-background px-3 py-2 text-sm" />
+            <Input name="capacity" type="number" min={1} max={500} defaultValue={2} className="mt-1 w-24" />
           </label>
-          <button type="submit" className={buttonVariants({ size: "sm" })}>{t("volunteerSlotAdd")}</button>
+          <Button type="submit" size="sm">{t("volunteerSlotAdd")}</Button>
         </ActionForm>
       </section>
     </div>

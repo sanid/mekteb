@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { cancelSubscription, reactivateSubscription } from "./actions";
 import { formatDateShort } from "@/lib/format";
 
+import { Button } from "@/components/ui/button";
 export function CancelButton({ cancelsAt, downgradeToFree }: { cancelsAt: string | null; downgradeToFree: boolean }) {
   const locale = useLocale();
   const t = useTranslations("Billing");
@@ -22,7 +23,7 @@ export function CancelButton({ cancelsAt, downgradeToFree }: { cancelsAt: string
             ? t("downgradesToFreeOn", { date: formatDateShort(cancelsAt, locale) })
             : t("cancelsOn", { date: formatDateShort(cancelsAt, locale) })}
         </span>
-        <button
+        <Button
           type="button"
           onClick={() =>
             startTransition(async () => {
@@ -31,10 +32,11 @@ export function CancelButton({ cancelsAt, downgradeToFree }: { cancelsAt: string
               else toast.success(t("reactivated"));
             })
           }
-          className="text-xs text-accent hover:underline font-medium"
+          variant="outline"
+          size="sm"
         >
           {t("reactivate")}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -43,7 +45,7 @@ export function CancelButton({ cancelsAt, downgradeToFree }: { cancelsAt: string
     return (
       <div className="flex items-center gap-3 flex-wrap">
         <span className="text-xs text-muted">{t("cancelConfirm")}</span>
-        <button
+        <Button
           type="button"
           onClick={() => {
             setConfirming(false);
@@ -53,28 +55,31 @@ export function CancelButton({ cancelsAt, downgradeToFree }: { cancelsAt: string
               else toast.success(t("cancelScheduled"));
             });
           }}
-          className="text-xs text-danger-fg hover:underline font-medium"
+          variant="destructive"
+          size="sm"
         >
           {t("confirmCancel")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           onClick={() => setConfirming(false)}
-          className="text-xs text-muted hover:text-foreground"
+          variant="ghost"
+          size="sm"
         >
           {t("keepPlan")}
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <button
+    <Button
       type="button"
       onClick={() => setConfirming(true)}
-      className="rounded-lg border border-danger/30 px-3 py-1.5 text-xs font-medium text-danger-fg hover:bg-danger-subtle transition-colors"
+      variant="destructive"
+      size="sm"
     >
       {t("cancelSubscription")}
-    </button>
+    </Button>
   );
 }

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
-import { FormField, inputCls, selectCls } from "@/components/FormField";
+import { FormField, selectCls } from "@/components/FormField";
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { archiveGroup, deleteGroup, updateGroupDetails } from "./actions";
+import { Input } from "@/components/ui/input";
 
 export type CategoryOption = {
   id: string;
@@ -139,26 +140,23 @@ export function GroupActions({
             </DialogHeader>
             <div className="max-h-[60vh] overflow-y-auto px-1 -mx-1 py-1 space-y-4">
               <FormField label={t("groupName")} required>
-                <input
+                <Input
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className={inputCls}
                 />
               </FormField>
               <FormField label={t("descriptionOpt")}>
-                <input
+                <Input
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className={inputCls}
                 />
               </FormField>
               <FormField label={t("groupRoom")}>
-                <input
+                <Input
                   value={room}
                   onChange={(e) => setRoom(e.target.value)}
                   placeholder={t("groupRoomPlaceholder")}
-                  className={inputCls}
                 />
               </FormField>
               <FormField label={t("groupCategoryLabel")}>
@@ -205,19 +203,17 @@ export function GroupActions({
 
               <div className="grid grid-cols-2 gap-4">
                 <FormField label={t("startTime")}>
-                  <input
+                  <Input
                     type="time"
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className={inputCls}
                   />
                 </FormField>
                 <FormField label={t("endTime")}>
-                  <input
+                  <Input
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className={inputCls}
                   />
                 </FormField>
               </div>

@@ -8,7 +8,8 @@ import { linkStudentToParent, unlinkStudentFromParent } from "./actions";
 import { tempId } from "@/lib/temp-id";
 import { listCard } from "@/components/ui/surfaces";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 interface LinkedStudent {
   linkId: string;
   studentProfileId: string;
@@ -102,7 +103,7 @@ export function LinkedStudentsClient({
         <div className="relative rounded-xl border border-card-border bg-card p-4 space-y-2">
           <label className="block text-sm font-medium">{t("linkStudent")}</label>
           <div className="relative w-full max-w-md">
-            <input
+            <Input
               type="text"
               placeholder={t("selectStudent")}
               value={searchQuery}
@@ -114,7 +115,6 @@ export function LinkedStudentsClient({
                 setSearchQuery(e.target.value);
                 setIsOpen(true);
               }}
-              className={inputCls}
             />
             {isOpen && (
               <ul className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-lg border border-card-border bg-card shadow-lg divide-y divide-card-border">
@@ -147,14 +147,15 @@ export function LinkedStudentsClient({
           return (
             <li key={link.linkId} className="flex items-center justify-between gap-4 p-4 bg-card">
               <div className="font-medium">{link.name}</div>
-              <button
+              <Button
                 type="button"
                 disabled={isPending}
                 onClick={() => handleUnlink(link.linkId)}
-                className="text-sm text-danger-fg hover:underline disabled:opacity-50"
+                variant="destructive"
+                size="sm"
               >
                 {t("unlink")}
-              </button>
+              </Button>
             </li>
           );
         })}

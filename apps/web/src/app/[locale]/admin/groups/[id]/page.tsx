@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
-import { FormField, FormCard, inputCls, selectCls } from "@/components/FormField";
+import { FormField, FormCard, selectCls } from "@/components/FormField";
 import { Link } from "@/i18n/routing";
 import {
   Users,
@@ -36,12 +36,14 @@ import { TeachersSectionClient } from "./TeachersSectionClient";
 import { CollapsibleAddCard } from "@/components/CollapsibleAddCard";
 import { HifzTracker } from "@/components/HifzTracker";
 import { getActivePlugins } from "@/lib/plugins";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 
 import { PageTabs, resolveTab, type PageTab } from "@/components/PageTabs";
 import { fetchAll } from "@/lib/supabase/fetch-all";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 type PageProps = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ date?: string; tab?: string; topic?: string }>;
@@ -454,18 +456,18 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
           >
             <label className="block text-xs">
               <span className="text-muted">{t("capacityLabel")}</span>
-              <input
+              <Input
                 type="number"
                 name="capacity"
                 min={1}
                 defaultValue={group.capacity ?? ""}
                 placeholder="∞"
-                className={`${inputCls} w-24`}
+                className="w-24"
               />
             </label>
-            <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <Button type="submit" variant="outline" size="sm">
               {t("save")}
-            </button>
+            </Button>
           </ActionForm>
         </div>
         {(waitlist ?? []).length > 0 ? (
@@ -487,9 +489,9 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
                       action={promoteFromWaitlist.bind(null, groupId, w.id)}
                       successMessage={t("waitlistPromoted")}
                     >
-                      <button type="submit" className={buttonVariants({ size: "sm" })}>
+                      <Button type="submit" size="sm">
                         {t("waitlistPromote")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   ) : i === 0 ? (
                     <span className="shrink-0 text-xs text-muted">{t("waitlistNextUp")}</span>
@@ -592,24 +594,23 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label={t("title")} required>
-                <input
+                <Input
                   name="title"
                   required
                   placeholder={t("homeworkTitlePlaceholder")}
-                  className={inputCls}
                 />
               </FormField>
               <FormField label={t("dueDate")}>
-                <input type="date" name="due_date" defaultValue={nextSessionDate} className={inputCls} />
+                <Input type="date" name="due_date" defaultValue={nextSessionDate} />
               </FormField>
             </div>
 
             <FormField label={t("instructionsOpt")}>
-              <textarea
+              <Textarea
                 name="body"
                 rows={3}
                 placeholder={t("instructionsPlaceholder")}
-                className={`${inputCls} resize-none`}
+                className="resize-none"
               />
             </FormField>
 
@@ -669,12 +670,12 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
               )}
             </div>
 
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("publishHomework")}
-            </button>
+            </Button>
           </ActionForm>
         </FormCard>
         </CollapsibleAddCard>

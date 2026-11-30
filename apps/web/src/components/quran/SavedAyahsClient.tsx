@@ -9,7 +9,8 @@ import { Link } from "@/i18n/routing";
 import { useSavedAyahs } from "@/hooks/use-saved-ayahs";
 import { PageHeader } from "@/components/PageHeader";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 export function SavedAyahsClient({ basePath }: { basePath: string }) {
   const t = useTranslations("Quran");
   const { saved, hydrated, removeAyah, updateNote } = useSavedAyahs();
@@ -48,25 +49,29 @@ export function SavedAyahsClient({ basePath }: { basePath: string }) {
                     {ayah.surahName} · {t("ayah")} {ayah.ayahNumber}
                   </Link>
                   <div className="flex items-center gap-1">
-                    <button
+                    <Button
                       type="button"
                       onClick={() => {
                         setEditing(key);
                         setDraft(ayah.note ?? "");
                       }}
-                      className="rounded-lg p-1.5 text-muted hover:bg-accent-subtle hover:text-accent transition-colors"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="text-muted"
                       title={t("addNote")}
                     >
                       <StickyNote className="h-4 w-4" />
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
                       onClick={() => removeAyah(ayah.surahNumber, ayah.ayahNumber)}
-                      className="rounded-lg p-1.5 text-muted hover:bg-danger-subtle hover:text-danger-fg transition-colors"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
                       title={t("removeSaved")}
                     >
                       <BookmarkX className="h-4 w-4" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -79,32 +84,33 @@ export function SavedAyahsClient({ basePath }: { basePath: string }) {
 
                 {editing === key ? (
                   <div className="space-y-2 border-t border-card-border pt-2">
-                    <textarea
+                    <Textarea
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
                       rows={3}
                       placeholder={t("notePlaceholder")}
-                      className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/30 resize-none"
+                      className="resize-none"
                     />
                     <div className="flex gap-2">
-                      <button
+                      <Button
                         type="button"
                         onClick={async () => {
                           await updateNote(ayah.surahNumber, ayah.ayahNumber, draft);
                           setEditing(null);
                           toast.success(t("noteSaved"));
                         }}
-                        className={buttonVariants({ size: "sm" })}
+                        size="sm"
                       >
                         {t("saveNote")}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
                         onClick={() => setEditing(null)}
-                        className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-semibold hover:border-accent/40"
+                        variant="outline"
+                        size="sm"
                       >
                         {t("cancel")}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (

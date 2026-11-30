@@ -2,12 +2,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { HeartPulse, Phone } from "lucide-react";
 
 import { ActionForm } from "@/components/ActionForm";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { saveCareInfo } from "@/lib/care-info";
 import type { CareInfo } from "@/lib/care-info-data";
 
-const field = "w-full rounded-lg border border-card-border bg-background px-3 py-2 text-sm";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 /**
  * Emergency contacts, allergies/medical notes and photo consent for one
@@ -78,19 +79,19 @@ export async function CareInfoSection({
           <legend className="text-sm font-medium">{t("careEmergencyContacts")}</legend>
           {[0, 1, 2].map((i) => (
             <div key={i} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <input name={`contact_name_${i}`} defaultValue={contacts[i]?.name ?? ""} placeholder={t("careContactName")} maxLength={100} className={field} />
-              <input name={`contact_relation_${i}`} defaultValue={contacts[i]?.relation ?? ""} placeholder={t("careContactRelation")} maxLength={50} className={field} />
-              <input name={`contact_phone_${i}`} type="tel" defaultValue={contacts[i]?.phone ?? ""} placeholder={t("careContactPhone")} maxLength={40} className={field} />
+              <Input name={`contact_name_${i}`} defaultValue={contacts[i]?.name ?? ""} placeholder={t("careContactName")} maxLength={100} />
+              <Input name={`contact_relation_${i}`} defaultValue={contacts[i]?.relation ?? ""} placeholder={t("careContactRelation")} maxLength={50} />
+              <Input name={`contact_phone_${i}`} type="tel" defaultValue={contacts[i]?.phone ?? ""} placeholder={t("careContactPhone")} maxLength={40} />
             </div>
           ))}
         </fieldset>
         <label className="block space-y-1 text-sm">
           <span className="font-medium">{t("careAllergies")}</span>
-          <input name="allergies" defaultValue={info?.allergies ?? ""} maxLength={500} className={field} />
+          <Input name="allergies" defaultValue={info?.allergies ?? ""} maxLength={500} />
         </label>
         <label className="block space-y-1 text-sm">
           <span className="font-medium">{t("careMedical")}</span>
-          <textarea name="medical_notes" defaultValue={info?.medical_notes ?? ""} maxLength={1000} rows={3} className={field} />
+          <Textarea name="medical_notes" defaultValue={info?.medical_notes ?? ""} maxLength={1000} rows={3} />
         </label>
         <fieldset className="space-y-1 text-sm">
           <legend className="font-medium">{t("carePhotoConsent")}</legend>
@@ -115,7 +116,7 @@ export async function CareInfoSection({
             </p>
           ) : null}
         </fieldset>
-        <button type="submit" className={buttonVariants({ size: "sm" })}>{t("save")}</button>
+        <Button type="submit" size="sm">{t("save")}</Button>
       </ActionForm>
     </section>
   );

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 import { toCsv } from "@/lib/csv";
@@ -72,9 +72,9 @@ export function StudentImport() {
           <section className="space-y-3 rounded-xl border border-warning/40 bg-warning-subtle p-4">
             <h2 className="text-base font-semibold">{t("importCredentialsTitle")}</h2>
             <p className="text-sm">{t("importCredentialsHint")}</p>
-            <button
+            <Button
               type="button"
-              className={buttonVariants({ size: "sm" })}
+              size="sm"
               onClick={() =>
                 download(
                   "parent-logins.csv",
@@ -87,7 +87,7 @@ export function StudentImport() {
             >
               <Download className="h-4 w-4" />
               {t("importDownloadCredentials")}
-            </button>
+            </Button>
           </section>
         ) : null}
         <ul className={listCard}>
@@ -112,9 +112,9 @@ export function StudentImport() {
             </li>
           ))}
         </ul>
-        <button type="button" className={buttonVariants({ variant: "outline" })} onClick={() => setResult(null)}>
+        <Button type="button" variant="outline" onClick={() => setResult(null)}>
           {t("importAnother")}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -136,14 +136,14 @@ export function StudentImport() {
               }}
             />
           </label>
-          <button
+          <Button
             type="button"
-            className={buttonVariants({ variant: "outline" })}
+            variant="outline"
             onClick={() => download("students-template.csv", toCsv([IMPORT_TEMPLATE_HEADERS, IMPORT_TEMPLATE_EXAMPLE]))}
           >
             <Download className="h-4 w-4" />
             {t("importTemplate")}
-          </button>
+          </Button>
         </div>
       </section>
 
@@ -153,15 +153,14 @@ export function StudentImport() {
             <p className="text-sm">
               {t("importPreviewSummary", { valid: valid.length, invalid: rows.length - valid.length })}
             </p>
-            <button
+            <Button
               type="button"
-              className={buttonVariants()}
               disabled={pending || valid.length === 0}
               onClick={submit}
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {t("importSubmit", { count: valid.length })}
-            </button>
+            </Button>
           </div>
           {unknownHeaders.length > 0 ? (
             <p className="text-xs text-muted">{t("importIgnoredColumns", { columns: unknownHeaders.join(", ") })}</p>

@@ -6,13 +6,15 @@ import { Check, Copy, ExternalLink } from "lucide-react";
 
 import { ActionForm } from "@/components/ActionForm";
 import { SubmitButton } from "@/components/SubmitButton";
-import { inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { selectCls } from "@/components/FormField";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { LIBRARY_FONTS, LIBRARY_THEMES, type LibraryFont, type LibraryTheme } from "@/lib/public-library-config";
 import { cn } from "@/lib/utils";
 import { useIsHydrated } from "@/hooks/use-is-hydrated";
 
 import { savePublicLibrary } from "./actions";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export type PublicLibraryFormValues = {
   isEnabled: boolean;
@@ -118,12 +120,12 @@ export function PublicLibraryForm({
           <div className="space-y-2 border-t border-card-border pt-4">
             <span className="text-sm font-medium">{t("publicLibraryLink")}</span>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <input readOnly value={url} className={cn(inputCls, "font-mono text-xs")} onFocus={(e) => e.target.select()} />
+              <Input readOnly value={url} className="font-mono text-xs" onFocus={(e) => e.target.select()} />
               <div className="flex gap-2">
-                <button type="button" onClick={copy} className={cn(buttonVariants({ variant: "outline" }), "gap-1.5")}>
+                <Button type="button" onClick={copy} variant="outline" className="gap-1.5">
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {copied ? t("publicLibraryCopied") : t("publicLibraryCopy")}
-                </button>
+                </Button>
                 {initial.isEnabled ? (
                   <a href={initial.subdomain ? url : path} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "gap-1.5")}>
                     <ExternalLink className="h-4 w-4" />
@@ -136,13 +138,13 @@ export function PublicLibraryForm({
               <span className="text-sm font-medium">{t("publicLibrarySubdomain")}</span>
               <div className="mt-1 flex items-stretch">
                 <span className="flex items-center rounded-l-lg border border-r-0 border-card-border bg-surface px-3 text-sm text-muted">https://</span>
-                <input
+                <Input
                   name="subdomain"
                   value={subdomain}
                   onChange={(e) => setSubdomain(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
                   placeholder={slug ? `${slug}-bibliothek` : "ilmihal"}
                   maxLength={63}
-                  className={cn(inputCls, "rounded-none font-mono text-sm")}
+                  className="rounded-none font-mono text-sm"
                 />
                 <span className="flex items-center rounded-r-lg border border-l-0 border-card-border bg-surface px-3 text-sm text-muted">.{rootDomain}</span>
               </div>
@@ -158,30 +160,30 @@ export function PublicLibraryForm({
         <div className="space-y-4">
           <label className="block">
             <span className="text-sm font-medium">{t("publicLibraryTitle")}</span>
-            <input
+            <Input
               name="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={mosqueName}
               maxLength={120}
-              className={cn(inputCls, "mt-1")}
+              className="mt-1"
             />
           </label>
           <label className="block">
             <span className="text-sm font-medium">{t("publicLibraryIntro")}</span>
-            <textarea
+            <Textarea
               name="intro"
               rows={3}
               defaultValue={initial.intro}
               maxLength={2000}
               placeholder={t("publicLibraryIntroPlaceholder")}
-              className={cn(inputCls, "mt-1 resize-none")}
+              className="mt-1 resize-none"
             />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium">{t("publicLibraryBaseLocale")}</span>
-            <select name="base_locale" defaultValue={initial.baseLocale} className={cn(inputCls, "mt-1")}>
+            <select name="base_locale" defaultValue={initial.baseLocale} className={cn(selectCls, "mt-1")}>
               <option value="de">Deutsch</option>
               <option value="en">English</option>
               <option value="bs">Bosanski</option>
@@ -237,7 +239,7 @@ export function PublicLibraryForm({
             {useAccent ? (
               <div className="flex items-center gap-2">
                 <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-9 w-12 cursor-pointer rounded border border-card-border bg-transparent" />
-                <input name="accent_color" value={accent} onChange={(e) => setAccent(e.target.value)} pattern="#[0-9a-fA-F]{6}" className={cn(inputCls, "w-32 font-mono text-xs")} />
+                <Input name="accent_color" value={accent} onChange={(e) => setAccent(e.target.value)} pattern="#[0-9a-fA-F]{6}" className="w-32 font-mono text-xs" />
               </div>
             ) : (
               <p className="text-xs text-muted">{t("publicLibraryBrandColorHint")}</p>

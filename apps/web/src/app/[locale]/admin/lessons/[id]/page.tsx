@@ -13,11 +13,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { deleteLessonResource, deleteLesson, uploadLessonResource, toggleLessonPublished, updateLesson, upsertLessonTranslation, deleteLessonTranslation } from "./actions";
 import { LessonEditForm } from "@/components/LessonEditForm";
 import { LessonAudioSection } from "@/components/LessonAudioSection";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 type LessonTranslation = {
   locale: string;
   title: string;
@@ -117,9 +116,9 @@ export default async function LessonDetailPage({
             </ActionForm>
             <form action={deleteLesson}>
               <input type="hidden" name="lesson_id" value={id} />
-              <button className={buttonVariants({ variant: "destructive", size: "sm" })}>
+              <Button variant="destructive" size="sm" type="submit">
                 {t("deleteLesson")}
-              </button>
+              </Button>
             </form>
           </div>
         }
@@ -156,11 +155,10 @@ export default async function LessonDetailPage({
         >
           <input type="hidden" name="lesson_id" value={id} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <input
+            <Input
               name="title"
               required
               placeholder={t("fileName")}
-              className={inputCls}
             />
             <input
               type="file"
@@ -169,9 +167,9 @@ export default async function LessonDetailPage({
               className="rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm file:mr-2 file:rounded file:border-0 file:bg-accent-subtle file:px-2 file:py-1 file:text-xs file:font-medium file:text-accent"
             />
           </div>
-          <button className={cn(buttonVariants({ size: "xl" }), "self-start")}>
+          <Button size="xl" className="self-start" type="submit">
             {t("uploadFile")}
-          </button>
+          </Button>
         </ActionForm>
 
         <ul className={listCard}>
@@ -203,9 +201,9 @@ export default async function LessonDetailPage({
                   <input type="hidden" name="resource_id" value={r.id} />
                   <input type="hidden" name="storage_path" value={r.storage_path} />
                   <input type="hidden" name="lesson_id" value={id} />
-                  <button className={buttonVariants({ variant: "destructive", size: "sm" })}>
+                  <Button variant="destructive" size="sm" type="submit">
                     {t("deleteFile")}
-                  </button>
+                  </Button>
                 </ActionForm>
               </div>
             </li>

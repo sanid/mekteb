@@ -3,9 +3,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { gradeWrittenTest } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
+import { Textarea } from "@/components/ui/textarea";
 type Answer = {
   id: string;
   question_order: number;
@@ -109,12 +109,12 @@ export default function GradeForm({ testId, answers }: Props) {
               <label className="block text-xs font-medium text-muted-foreground mb-1">
                 Kommentar (optional)
               </label>
-              <textarea
+              <Textarea
                 rows={2}
                 value={comments[a.id] ?? ""}
                 onChange={(e) => setComments((prev) => ({ ...prev, [a.id]: e.target.value }))}
                 placeholder={t("feedbackPlaceholder")}
-                className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm resize-none"
+                className="resize-none"
               />
             </div>
           </div>
@@ -149,25 +149,26 @@ export default function GradeForm({ testId, answers }: Props) {
           <label className="block text-xs font-medium text-muted-foreground mb-1">
             Gesamtnotiz (optional)
           </label>
-          <textarea
+          <Textarea
             rows={3}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={t("overallFeedbackPlaceholder")}
-            className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm resize-none"
+            className="resize-none"
           />
         </div>
       </div>
 
       {error && <p className="text-sm text-destructive">{error}</p>}
 
-      <button
+      <Button
         type="submit"
         disabled={isPending}
-        className={cn(buttonVariants({ size: "xl" }), "w-full")}
+        size="xl"
+        className="w-full"
       >
         {isPending ? t("saving") : t("saveGrading")}
-      </button>
+      </Button>
     </form>
   );
 }

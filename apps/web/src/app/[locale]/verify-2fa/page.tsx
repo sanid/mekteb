@@ -6,9 +6,9 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Link } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 export default function Verify2FAPage() {
   const t = useTranslations("Auth");
   const locale = useLocale();
@@ -94,7 +94,7 @@ export default function Verify2FAPage() {
 
         <label className="block space-y-1">
           <span className="text-sm font-medium">{t("mfaCodeLabel")}</span>
-          <input
+          <Input
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
@@ -105,7 +105,7 @@ export default function Verify2FAPage() {
             }
             placeholder="123456"
             autoFocus
-            className="w-full rounded-lg border border-card-border bg-background px-3 py-2.5 text-center text-lg tracking-[0.5em] font-mono transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+            className="text-center font-mono text-lg tracking-[0.5em]"
           />
         </label>
 
@@ -115,14 +115,15 @@ export default function Verify2FAPage() {
           </p>
         )}
 
-        <button
+        <Button
           type="submit"
           disabled={loading || code.length !== 6}
-          className={cn(buttonVariants({ size: "xl" }), "w-full")}
+          size="xl"
+          className="w-full"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           {t("mfaVerifyButton")}
-        </button>
+        </Button>
 
         <div className="flex flex-col items-center gap-2 pt-1">
           <Link

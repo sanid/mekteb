@@ -3,7 +3,7 @@
 import { useTransition, useState } from "react";
 import { resetStudentPassword } from "./actions";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 export function ResetPasswordButton({
   studentId,
   label,
@@ -44,13 +44,13 @@ export function ResetPasswordButton({
       {result?.error ? (
         <p className="text-sm text-danger-fg">{result.error}</p>
       ) : null}
-      <button
+      <Button
         onClick={handleClick}
         disabled={pending}
-        className={buttonVariants({ variant: "destructive" })}
+        variant="destructive"
       >
         {pending ? "…" : label}
-      </button>
+      </Button>
     </div>
   );
 }

@@ -20,7 +20,7 @@ import { HifzProgressMap } from "@/components/HifzProgressMap";
 
 import { acknowledgeHomework, reportAbsence, withdrawAbsenceReport } from "./actions";
 import { acceptExamSchedule, counterExamSchedule, cancelExamSession } from "../../../exam-actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatDateShort } from "@/lib/format";
@@ -309,9 +309,9 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
             <span className="font-medium">{t("absenceReason")}</span>
             <Textarea name="reason" maxLength={500} placeholder={t("absenceReasonPlaceholder")} />
           </label>
-          <button type="submit" className={buttonVariants({ size: "sm" })}>
+          <Button type="submit" size="sm">
             {t("reportAbsenceSubmit")}
-          </button>
+          </Button>
         </ActionForm>
         {(absenceReports ?? []).length > 0 ? (
           <ul className={listCard}>
@@ -332,9 +332,9 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                       action={withdrawAbsenceReport.bind(null, studentId, r.id)}
                       successMessage={t("absenceWithdrawn")}
                     >
-                      <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                      <Button type="submit" variant="outline" size="sm">
                         {t("withdrawAbsence")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   ) : (
                     <span className="shrink-0 rounded-full bg-info-subtle px-2.5 py-0.5 text-xs font-semibold text-info-fg">
@@ -394,9 +394,9 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                       </span>
                     ) : (
                       <ActionForm action={ackAction} successMessage={t("acknowledged")}>
-                        <button className={buttonVariants({ size: "sm" })}>
+                        <Button size="sm" type="submit">
                           {t("acknowledge")}
-                        </button>
+                        </Button>
                       </ActionForm>
                     )}
                   </div>
@@ -465,12 +465,12 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                         action={acceptExamSchedule.bind(null, es.id)}
                         successMessage={t("acknowledged")}
                       >
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ size: "sm" })}
+                          size="sm"
                         >
                           {t("acceptDate")}
-                        </button>
+                        </Button>
                       </ActionForm>
                       <ActionForm
                         action={counterExamSchedule.bind(null, es.id)}
@@ -479,30 +479,32 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                       >
                         <label className="block text-xs">
                           <span className="block text-muted">{t("counterPropose")}</span>
-                          <input
+                          <Input
                             type="date"
                             name="counter_date"
                             required
-                            className="rounded-lg border border-card-border bg-background px-2 py-1 text-xs"
+                            className="w-auto px-2 py-1 text-xs"
                           />
                         </label>
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ variant: "outline", size: "sm" })}
+                          variant="outline"
+                          size="sm"
                         >
                           {t("proposeDifferentDate")}
-                        </button>
+                        </Button>
                       </ActionForm>
                       <ActionForm
                         action={cancelExamSession.bind(null, es.id)}
                         successMessage={t("examCancelled")}
                       >
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ variant: "destructive", size: "sm" })}
+                          variant="destructive"
+                          size="sm"
                         >
                           {t("cancelExam")}
-                        </button>
+                        </Button>
                       </ActionForm>
                     </div>
                   ) : (

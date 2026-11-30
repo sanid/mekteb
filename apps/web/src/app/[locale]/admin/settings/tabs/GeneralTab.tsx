@@ -12,8 +12,11 @@ import { saveBranding, saveMosqueInfo, saveCustomisation, uploadLogo, savePrayer
 import { DeleteAccountSection } from "../DeleteAccountSection";
 import { PRAYER_METHODS } from "@/lib/prayer-times";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { selectCls } from "@/components/FormField";
 const LOCALES = ["de", "en", "bs", "tr"] as const;
 const GERMAN_STATES = [
   "Baden-Württemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen",
@@ -25,8 +28,6 @@ const TIMEZONES = [
   "Europe/Sarajevo","America/New_York","America/Chicago","America/Los_Angeles",
   "Asia/Dubai","Asia/Riyadh","Africa/Cairo",
 ] as const;
-
-const field = "mt-1 block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20";
 
 export async function GeneralTab() {
   const ctx = await requireAdmin();
@@ -51,25 +52,25 @@ export async function GeneralTab() {
       <section className="space-y-3">
         <h2 className="text-base font-semibold">{t("mosqueInfo")}</h2>
         <ActionForm action={saveMosqueInfo} successMessage={t("settingsSaved")} resetOnSuccess={false} className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5">
-          <label className="block"><span className="text-sm font-medium">{t("mosqueName")}</span><input name="name" required defaultValue={mosque?.name ?? ""} className={field} /></label>
+          <label className="block"><span className="text-sm font-medium">{t("mosqueName")}</span><Input name="name" required defaultValue={mosque?.name ?? ""} className="mt-1 block" /></label>
           <div className="grid grid-cols-2 gap-3">
             <label className="block"><span className="text-sm font-medium">{t("locale")}</span>
-              <select name="locale" defaultValue={mosque?.locale ?? "de"} className={field}>{LOCALES.map((l) => <option key={l} value={l}>{l}</option>)}</select>
+              <select name="locale" defaultValue={mosque?.locale ?? "de"} className={cn(selectCls, "mt-1 block")}>{LOCALES.map((l) => <option key={l} value={l}>{l}</option>)}</select>
             </label>
             <label className="block"><span className="text-sm font-medium">{t("timezone")}</span>
-              <select name="timezone" defaultValue={mosque?.timezone ?? "Europe/Berlin"} className={field}>{TIMEZONES.map((tz) => <option key={tz} value={tz}>{tz}</option>)}</select>
+              <select name="timezone" defaultValue={mosque?.timezone ?? "Europe/Berlin"} className={cn(selectCls, "mt-1 block")}>{TIMEZONES.map((tz) => <option key={tz} value={tz}>{tz}</option>)}</select>
             </label>
           </div>
           <label className="block"><span className="text-sm font-medium">{t("schoolYearStart")}</span>
-            <input type="date" name="school_year_start" defaultValue={mosque?.school_year_start ?? ""} className={field} />
+            <Input type="date" name="school_year_start" defaultValue={mosque?.school_year_start ?? ""} className="mt-1 block" />
             <span className="text-xs text-muted mt-1 block">{t("schoolYearStartHint")}</span>
           </label>
           <label className="block"><span className="text-sm font-medium">{t("bundesland")}</span>
-            <select name="state" defaultValue={(mosque as { state?: string | null } | null)?.state ?? "Berlin"} className={field}>{GERMAN_STATES.map((st) => <option key={st} value={st}>{st}</option>)}</select>
+            <select name="state" defaultValue={(mosque as { state?: string | null } | null)?.state ?? "Berlin"} className={cn(selectCls, "mt-1 block")}>{GERMAN_STATES.map((st) => <option key={st} value={st}>{st}</option>)}</select>
             <span className="text-xs text-muted mt-1 block">{t("bundeslandHint")}</span>
           </label>
           <label className="block"><span className="text-sm font-medium">{t("absenceAlertThreshold")}</span>
-            <input type="number" name="absence_alert_threshold" min={0} max={20} defaultValue={(mosque as { absence_alert_threshold?: number } | null)?.absence_alert_threshold ?? 3} className={field} />
+            <Input type="number" name="absence_alert_threshold" min={0} max={20} defaultValue={(mosque as { absence_alert_threshold?: number } | null)?.absence_alert_threshold ?? 3} className="mt-1 block" />
             <span className="text-xs text-muted mt-1 block">{t("absenceAlertThresholdHint")}</span>
           </label>
           <div className="text-xs text-muted font-mono">{t("slug")}: {mosque?.slug}</div>
@@ -86,11 +87,11 @@ export async function GeneralTab() {
             <ActionForm action={savePrayerSettings} successMessage={t("settingsSaved")} resetOnSuccess={false} className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5">
               <p className="text-xs text-muted">{t("prayerTimesHint")}</p>
               <label className="block"><span className="text-sm font-medium">{t("prayerLocation")}</span>
-                <input name="prayer_location" defaultValue={pm?.prayer_location ?? ""} placeholder="Berlin, Germany" className={field} />
+                <Input name="prayer_location" defaultValue={pm?.prayer_location ?? ""} placeholder="Berlin, Germany" className="mt-1 block" />
                 <span className="text-xs text-muted mt-1 block">{t("prayerLocationHint")}</span>
               </label>
               <label className="block"><span className="text-sm font-medium">{t("prayerMethod")}</span>
-                <select name="prayer_method" defaultValue={pm?.prayer_method ?? "MWL"} className={field}>
+                <select name="prayer_method" defaultValue={pm?.prayer_method ?? "MWL"} className={cn(selectCls, "mt-1 block")}>
                   {PRAYER_METHODS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
                 </select>
               </label>
@@ -124,7 +125,7 @@ export async function GeneralTab() {
           <ActionForm action={saveBranding} successMessage={t("settingsSaved")} resetOnSuccess={false} className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5">
             <span className="text-sm font-medium">{t("logoOptions")}</span>
             <label className="block"><span className="text-sm font-medium">{t("logoWidth")}</span>
-              <select name="logo_width" defaultValue={branding?.logo_width ?? 6} className={field}>
+              <select name="logo_width" defaultValue={branding?.logo_width ?? 6} className={cn(selectCls, "mt-1 block")}>
                 <option value="4">16px</option><option value="5">20px</option><option value="6">24px</option>
                 <option value="8">32px</option><option value="10">40px</option><option value="12">48px</option>
               </select>
@@ -149,20 +150,20 @@ export async function GeneralTab() {
         <h2 className="text-base font-semibold">{t("customisation")}</h2>
         <ActionForm action={saveCustomisation} successMessage={t("settingsSaved")} resetOnSuccess={false} className="flex flex-col gap-4 rounded-xl border border-card-border bg-card p-5">
           <label className="block"><span className="text-sm font-medium">{t("appName")}</span>
-            <input name="app_name" defaultValue={branding?.app_name ?? ""} placeholder="Mekteb" className={field} />
+            <Input name="app_name" defaultValue={branding?.app_name ?? ""} placeholder="Mekteb" className="mt-1 block" />
             <span className="text-xs text-muted mt-1 block">{t("appNameHint")}</span>
           </label>
           <label className="block"><span className="text-sm font-medium">{t("welcomeMessage")}</span>
-            <textarea name="welcome_message" rows={3} defaultValue={branding?.welcome_message ?? ""} placeholder={t("welcomeMessagePlaceholder")} className={`${field} resize-none`} />
+            <Textarea name="welcome_message" rows={3} defaultValue={branding?.welcome_message ?? ""} placeholder={t("welcomeMessagePlaceholder")} className="mt-1 block resize-none" />
             <span className="text-xs text-muted mt-1 block">{t("welcomeMessageHint")}</span>
           </label>
           <div className="border-t border-card-border pt-4 space-y-3">
             <span className="text-sm font-medium">{t("contactInfo")}</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="block"><span className="text-xs text-muted">{t("contactAddress")}</span><input name="contact_address" defaultValue={branding?.contact_address ?? ""} placeholder="Musterstraße 1, 10115 Berlin" className={field} /></label>
-              <label className="block"><span className="text-xs text-muted">{t("contactPhone")}</span><input name="contact_phone" type="tel" defaultValue={branding?.contact_phone ?? ""} placeholder="+49 30 12345678" className={field} /></label>
-              <label className="block"><span className="text-xs text-muted">{t("contactEmail")}</span><input name="contact_email" type="email" defaultValue={branding?.contact_email ?? ""} placeholder="info@moschee.de" className={field} /></label>
-              <label className="block"><span className="text-xs text-muted">{t("contactWebsite")}</span><input name="contact_website" type="url" defaultValue={branding?.contact_website ?? ""} placeholder="https://moschee.de" className={field} /></label>
+              <label className="block"><span className="text-xs text-muted">{t("contactAddress")}</span><Input name="contact_address" defaultValue={branding?.contact_address ?? ""} placeholder="Musterstraße 1, 10115 Berlin" className="mt-1 block" /></label>
+              <label className="block"><span className="text-xs text-muted">{t("contactPhone")}</span><Input name="contact_phone" type="tel" defaultValue={branding?.contact_phone ?? ""} placeholder="+49 30 12345678" className="mt-1 block" /></label>
+              <label className="block"><span className="text-xs text-muted">{t("contactEmail")}</span><Input name="contact_email" type="email" defaultValue={branding?.contact_email ?? ""} placeholder="info@moschee.de" className="mt-1 block" /></label>
+              <label className="block"><span className="text-xs text-muted">{t("contactWebsite")}</span><Input name="contact_website" type="url" defaultValue={branding?.contact_website ?? ""} placeholder="https://moschee.de" className="mt-1 block" /></label>
             </div>
           </div>
           <SubmitButton className="self-start">{t("save")}</SubmitButton>
@@ -198,9 +199,9 @@ export async function GeneralTab() {
             ))}
           </div>
           <form method="get" action="/admin/export/csv/attendance" className="flex flex-wrap items-end gap-2">
-            <label className="block"><span className="text-xs text-muted">{t("csvFrom")}</span><input type="date" name="from" className={field} /></label>
-            <label className="block"><span className="text-xs text-muted">{t("csvTo")}</span><input type="date" name="to" className={field} /></label>
-            <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("csvDataset_attendance")}</button>
+            <label className="block"><span className="text-xs text-muted">{t("csvFrom")}</span><Input type="date" name="from" className="mt-1 block" /></label>
+            <label className="block"><span className="text-xs text-muted">{t("csvTo")}</span><Input type="date" name="to" className="mt-1 block" /></label>
+            <Button type="submit" variant="outline" size="sm">{t("csvDataset_attendance")}</Button>
           </form>
         </div>
       </section>

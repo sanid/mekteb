@@ -7,13 +7,14 @@ import { toast } from "sonner";
 import { Layout, Plus, Trash2, Edit3, CheckCircle2, Loader2 } from "lucide-react";
 
 import { saveDiplomaTemplate, deleteDiplomaTemplate, toggleTemplateActive } from "./actions";
-import { FormField, inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { selectCls, FormField } from "@/components/FormField";
+import { Button } from "@/components/ui/button";
 import { formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { Input } from "@/components/ui/input";
 const VARIANT_PREVIEW: Record<string, string> = {
   fancy:   "dtFancy",
   clean:   "dtClean",
@@ -97,14 +98,14 @@ export function TemplatesListClient({
       {confirmDialog}
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold tracking-tight ">{t("dtExisting")}</h2>
-        <button
+        <Button
           type="button"
           onClick={() => setCreateOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           <Plus className="h-3.5 w-3.5" />
           {t("dtCreate")}
-        </button>
+        </Button>
       </div>
 
       {createOpen && (
@@ -112,12 +113,11 @@ export function TemplatesListClient({
           <h3 className="font-semibold text-sm">{t("dtNew")}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label={t("dtName")} required>
-              <input
+              <Input
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("dtNamePh")}
-                className={inputCls}
                 disabled={isPending}
               />
             </FormField>
@@ -125,7 +125,7 @@ export function TemplatesListClient({
               <select
                 value={orientation}
                 onChange={(e) => setOrientation(e.target.value)}
-                className={cn(inputCls, "mt-1")}
+                className={cn(selectCls, "mt-1")}
                 disabled={isPending}
               >
                 <option value="landscape">{t("dtLandscape")}</option>
@@ -134,22 +134,23 @@ export function TemplatesListClient({
             </FormField>
           </div>
           <div className="flex justify-end gap-2">
-            <button
+            <Button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
               disabled={isPending}
             >
               {t("cancel")}
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               disabled={isPending}
-              className={buttonVariants({ size: "sm" })}
+              size="sm"
             >
               {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {t("dtCreateEdit")}
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -198,25 +199,29 @@ export function TemplatesListClient({
                 >
                   {tmpl.is_active ? t("dtDeactivate") : t("dtActivate")}
                 </button>
-                <button
+                <Button
                   type="button"
                   onClick={() => router.push(`/admin/settings/diplomas/${tmpl.id}`)}
-                  className="rounded-lg border border-card-border p-1.5 text-muted hover:text-foreground hover:bg-accent-subtle transition-all"
+                  variant="outline"
+                  size="icon-sm"
+                  className="text-muted"
                   title={t("dtEdit")}
                   disabled={isPending}
                 >
                   <Edit3 className="h-3.5 w-3.5" />
-                </button>
+                </Button>
                 {!tmpl.system_key && (
-                  <button
+                  <Button
                     type="button"
                     onClick={() => handleDelete(tmpl.id)}
-                    className="rounded-lg border border-card-border p-1.5 text-danger hover:text-danger-fg hover:bg-danger-subtle transition-all"
+                    variant="outline"
+                    size="icon-sm"
+                    className="text-danger hover:bg-danger-subtle hover:text-danger-fg"
                     title={t("dtDelete")}
                     disabled={isPending}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  </Button>
                 )}
               </div>
             </li>

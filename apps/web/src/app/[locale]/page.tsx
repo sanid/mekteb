@@ -2,9 +2,9 @@ import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
 import LandingPage from "./LandingPage";
 import { GATE_COOKIE, hasGateAccess } from "@/lib/site-gate";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 export default async function Page({
   searchParams,
 }: {
@@ -28,22 +28,23 @@ export default async function Page({
 
           <form method="POST" action={`/${locale}/gate`} className="space-y-4">
             <input type="hidden" name="redirect" value={`/${locale}`} />
-            <input
+            <Input
               type="password"
               name="password"
               autoFocus
               placeholder="Password"
-              className="w-full rounded-xl border border-card-border bg-background px-4 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+             
             />
             {gate_error && (
               <p className="text-xs text-danger text-center">Incorrect password.</p>
             )}
-            <button
+            <Button
               type="submit"
-              className={cn(buttonVariants({ size: "xl" }), "w-full")}
+              size="xl"
+              className="w-full"
             >
               Continue
-            </button>
+            </Button>
           </form>
         </div>
       </div>

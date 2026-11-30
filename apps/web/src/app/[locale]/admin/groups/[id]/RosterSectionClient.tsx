@@ -9,7 +9,7 @@ import { FormCard } from "@/components/FormField";
 import { MultiSelectList } from "@/components/MultiSelectList";
 import { Link } from "@/i18n/routing";
 import { bulkEnrollStudents, unenrollStudent } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 interface EnrolledStudent {
@@ -107,14 +107,14 @@ export function RosterSectionClient({
         )}
         <div className="flex-1" />
         {candidateStudents.length > 0 ? (
-          <button
+          <Button
             type="button"
             onClick={() => setAddOpen((o) => !o)}
-            className={buttonVariants({ size: "sm" })}
+            size="sm"
           >
             {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             {addOpen ? t("cancel") : t("enrollStudents")}
-          </button>
+          </Button>
         ) : (
           <span className="text-xs text-muted">{t("allStudentsEnrolled")}</span>
         )}
@@ -153,14 +153,16 @@ export function RosterSectionClient({
                   </span>
                 )}
               </Link>
-              <button
+              <Button
                 type="button"
                 disabled={isPending}
                 onClick={() => handleUnenroll(s.enrollmentId)}
-                className="text-xs text-muted hover:text-danger transition-colors disabled:opacity-50"
+                variant="ghost"
+                size="xs"
+                className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
               >
                 {t("unenroll")}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

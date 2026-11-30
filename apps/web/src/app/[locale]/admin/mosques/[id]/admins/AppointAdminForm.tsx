@@ -5,9 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { appointAdmin, createAndAppointAdmin } from "../../actions";
-import { FormField, inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { FormField } from "@/components/FormField";
+import { Button } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/format";
+import { Input } from "@/components/ui/input";
 
 /**
  * Appointing an admin only works on someone who already has an account. When
@@ -86,19 +87,20 @@ export function AppointAdminForm({ mosqueId }: { mosqueId: string }) {
           <p className="mt-1 text-xs text-muted">{t("noAccountCreateOneHint")}</p>
         </div>
         <FormField label={t("fullName")} required>
-          <input name="full_name" required autoFocus className={inputCls} />
+          <Input name="full_name" required autoFocus />
         </FormField>
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className={buttonVariants({ size: "xl" })}>
+          <Button type="submit" size="xl">
             {t("createAndAppointAdmin")}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => setDismissed(appointState)}
-            className={buttonVariants({ variant: "outline", size: "xl" })}
+            variant="outline"
+            size="xl"
           >
             {t("cancel")}
-          </button>
+          </Button>
         </div>
       </form>
     );
@@ -109,18 +111,17 @@ export function AppointAdminForm({ mosqueId }: { mosqueId: string }) {
     <form action={appointFormAction} className="space-y-4">
       <input type="hidden" name="mosque_id" value={mosqueId} />
       <FormField label="Email" required>
-        <input
+        <Input
           name="email"
           type="email"
           required
           autoComplete="email"
           placeholder="admin@mosque.org"
-          className={inputCls}
         />
       </FormField>
-      <button type="submit" className={buttonVariants({ size: "xl" })}>
+      <Button type="submit" size="xl">
         {t("appointAdmin")}
-      </button>
+      </Button>
     </form>
   );
 }

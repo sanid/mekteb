@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowBigUpDash, Eye, EyeOff } from "lucide-react";
 
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 export function PasswordInput({
   className = "",
   onKeyDown,
@@ -22,7 +24,7 @@ export function PasswordInput({
   return (
     <div>
       <div className="relative">
-        <input
+        <Input
           {...props}
           type={visible ? "text" : "password"}
           onKeyDown={(e) => {
@@ -37,7 +39,7 @@ export function PasswordInput({
             setCapsLock(false);
             onBlur?.(e);
           }}
-          className={`w-full rounded-lg border border-card-border bg-background px-3 py-2 pr-10 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 ${className}`}
+          className={cn("pr-10", className)}
         />
         <button
           type="button"

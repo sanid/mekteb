@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ChevronRight, ShieldCheck, HandHelping } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 import { ListToolbar } from "@/components/ListToolbar";
@@ -112,27 +112,29 @@ export function TeacherListClient({ initialTeachers }: { initialTeachers: Teache
           {/* Pagination controls */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between border-t border-card-border pt-4 px-2">
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("prev")}
-              </button>
+              </Button>
 
               <span className="text-xs text-muted">
                 {t("pageOf", { page: currentPage, total: totalPages })}
               </span>
 
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("next")}
-              </button>
+              </Button>
             </div>
           )}
         </div>

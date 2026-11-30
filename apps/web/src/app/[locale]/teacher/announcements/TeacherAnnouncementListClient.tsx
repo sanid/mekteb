@@ -5,17 +5,19 @@ import { useLocale, useTranslations } from "next-intl";
 import { Pencil, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { inputCls, selectCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
 import {
   createAnnouncement,
   deleteAnnouncement,
   publishAnnouncement,
   updateAnnouncement,
 } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 interface Announcement {
   id: string;
@@ -207,36 +209,35 @@ export function TeacherAnnouncementListClient({
           ))}
         </div>
         <div className="flex-1" />
-        <button
+        <Button
           type="button"
           onClick={() => {
             setEditing(null);
             setAddOpen((o) => !o);
           }}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {addOpen ? tAdmin("cancel") : t("newAnnouncement")}
-        </button>
+        </Button>
       </div>
 
       {/* Create form */}
       {addOpen ? (
         <form ref={formRef} action={handleCreate} className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5">
-          <input
+          <Input
             name="title"
             placeholder={t("announcementTitle")}
             required
             disabled={isPending}
-            className={inputCls}
           />
-          <textarea
+          <Textarea
             name="body"
             placeholder={t("announcementBody")}
             required
             rows={3}
             disabled={isPending}
-            className={`${inputCls} resize-none`}
+            className="resize-none"
           />
           <div className="flex flex-wrap gap-2 items-center">
             <select name="audience" disabled={isPending} className={selectCls}>
@@ -252,22 +253,23 @@ export function TeacherAnnouncementListClient({
             ) : null}
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
-            <button
+            <Button
               type="submit"
               disabled={isPending}
               onClick={() => { submitTypeRef.current = "true"; }}
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("postAnnouncement")}
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               disabled={isPending}
               onClick={() => { submitTypeRef.current = "false"; }}
-              className={buttonVariants({ variant: "outline", size: "xl" })}
+              variant="outline"
+              size="xl"
             >
               {t("saveDraft")}
-            </button>
+            </Button>
           </div>
         </form>
       ) : null}
@@ -283,20 +285,19 @@ export function TeacherAnnouncementListClient({
             <Pencil className="h-4 w-4 text-muted" />
             <span className="text-sm font-semibold">{t("editAnnouncement")}</span>
           </div>
-          <input
+          <Input
             name="title"
             defaultValue={editing.title}
             required
             disabled={isPending}
-            className={inputCls}
           />
-          <textarea
+          <Textarea
             name="body"
             defaultValue={editing.body}
             required
             rows={3}
             disabled={isPending}
-            className={`${inputCls} resize-none`}
+            className="resize-none"
           />
           <div className="flex flex-wrap gap-2 items-center">
             <select name="audience" defaultValue={editing.audience} disabled={isPending} className={selectCls}>
@@ -317,17 +318,18 @@ export function TeacherAnnouncementListClient({
             ) : null}
           </div>
           <div className="flex flex-wrap gap-3">
-            <button type="submit" disabled={isPending} className={buttonVariants({ size: "xl" })}>
+            <Button type="submit" disabled={isPending} size="xl">
               {tAdmin("saveChanges")}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               disabled={isPending}
               onClick={() => setEditing(null)}
-              className={buttonVariants({ variant: "outline", size: "xl" })}
+              variant="outline"
+              size="xl"
             >
               {tAdmin("cancel")}
-            </button>
+            </Button>
           </div>
         </form>
       ) : null}
@@ -351,28 +353,30 @@ export function TeacherAnnouncementListClient({
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   {!a.is_published ? (
-                    <button
+                    <Button
                       disabled={isPending}
                       onClick={() => handlePublish(a.id)}
-                      className="text-sm font-medium text-accent hover:underline disabled:opacity-50"
+                      size="sm"
                     >
                       {tAdmin("publish")}
-                    </button>
+                    </Button>
                   ) : null}
-                  <button
+                  <Button
                     disabled={isPending}
                     onClick={() => { setAddOpen(false); setEditing(a); }}
-                    className="text-sm text-muted hover:text-foreground hover:underline disabled:opacity-50"
+                    variant="outline"
+                    size="sm"
                   >
                     {t("edit")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     disabled={isPending}
                     onClick={() => handleDelete(a.id)}
-                    className="text-sm text-danger hover:underline disabled:opacity-50"
+                    variant="destructive"
+                    size="sm"
                   >
                     {tAdmin("delete")}
-                  </button>
+                  </Button>
                 </div>
               </div>
               <p className="mt-1 text-sm text-muted whitespace-pre-line">{a.body}</p>

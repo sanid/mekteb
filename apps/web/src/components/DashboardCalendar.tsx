@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Calendar, AlertCircle, MapPin } from "lucide-react";
 import { dateFormatLocale } from "@/lib/format";
 
+import { Button } from "@/components/ui/button";
 type Session = {
   id: string;
   date: string;
@@ -124,21 +125,23 @@ export function DashboardCalendar({
             <h3 className="font-semibold text-sm text-foreground uppercase tracking-wider">{t("mosqueCalendar")}</h3>
           </div>
           <div className="flex items-center gap-2">
-            <button
+            <Button
               onClick={() => handleMonthChange(-1)}
-              className="p-1 rounded-lg border border-card-border hover:bg-accent-subtle transition-colors cursor-pointer"
+              variant="outline"
+              size="icon-sm"
             >
               <ChevronLeft className="h-4 w-4" />
-            </button>
+            </Button>
             <span className="text-sm font-semibold min-w-[90px] text-center capitalize">
               {monthName} {year}
             </span>
-            <button
+            <Button
               onClick={() => handleMonthChange(1)}
-              className="p-1 rounded-lg border border-card-border hover:bg-accent-subtle transition-colors cursor-pointer"
+              variant="outline"
+              size="icon-sm"
             >
               <ChevronRight className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         </div>
 

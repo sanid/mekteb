@@ -6,11 +6,12 @@ import { toast } from "sonner";
 
 import { DynamicBlockNoteEditor } from "@/components/DynamicBlockNoteEditor";
 import { useTranslations, useLocale } from "next-intl";
-import { FormField, FormCard, inputCls, selectCls } from "@/components/FormField";
+import { FormField, FormCard, selectCls } from "@/components/FormField";
 import { SubmitButton } from "@/components/SubmitButton";
 
 import { createLesson } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface Topic {
   id: string;
@@ -59,14 +60,14 @@ export function LessonCreateForm({
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {addOpen ? t("cancel") : t("addLesson")}
-        </button>
+        </Button>
       </div>
       {addOpen ? (
     <FormCard
@@ -76,11 +77,10 @@ export function LessonCreateForm({
       <form ref={formRef} action={formAction} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField label={t("lessonTitle")} required>
-            <input
+            <Input
               name="title"
               required
               placeholder={t("lessonTitlePlaceholder")}
-              className={inputCls}
             />
           </FormField>
           <FormField label={t("topic")}>

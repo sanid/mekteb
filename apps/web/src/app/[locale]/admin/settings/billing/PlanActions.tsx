@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link } from "@/i18n/routing";
 import { cancelSubscription, switchPlan } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,7 +48,7 @@ export function PlanActions({
         <div className="space-y-2">
           <p className="text-xs text-muted">{t("confirmDowngradeToFree")}</p>
           <div className="flex gap-2">
-            <button
+            <Button
               type="button"
               onClick={() => {
                 setConfirming(false);
@@ -58,29 +58,34 @@ export function PlanActions({
                   else toast.success(t("downgradeScheduled"));
                 });
               }}
-              className={cn(buttonVariants({ size: "xl" }), "w-full")}
+              size="xl"
+              className="w-full"
             >
               {t("confirmDowngrade")}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => setConfirming(false)}
-              className={cn(buttonVariants({ variant: "ghost", size: "xl" }), "w-full")}
+              variant="ghost"
+              size="xl"
+              className="w-full"
             >
               {t("keepPlan")}
-            </button>
+            </Button>
           </div>
         </div>
       );
     }
     return (
-      <button
+      <Button
         type="button"
         onClick={() => setConfirming(true)}
-        className={cn(buttonVariants({ size: "xl", variant: "outline" }), "w-full")}
+        variant="outline"
+        size="xl"
+        className="w-full"
       >
         {t("downgradeToFree")}
-      </button>
+      </Button>
     );
   }
 
@@ -97,7 +102,7 @@ export function PlanActions({
       <div className="space-y-2">
         <p className="text-xs text-muted">{t("confirmPlanSwitch")}</p>
         <div className="flex gap-2">
-          <button
+          <Button
             type="button"
             onClick={() => {
               setConfirming(false);
@@ -107,24 +112,27 @@ export function PlanActions({
                 else toast.success(t("planSwitched"));
               });
             }}
-            className={cn(buttonVariants({ size: "xl" }), "w-full")}
+            size="xl"
+            className="w-full"
           >
             {t("confirmSwitch")}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => setConfirming(false)}
-            className={cn(buttonVariants({ variant: "ghost", size: "xl" }), "w-full")}
+            variant="ghost"
+            size="xl"
+            className="w-full"
           >
             {t("keepPlan")}
-          </button>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <button
+    <Button
       type="button"
       onClick={() => {
         // Upgrades are immediate and harmless; only downgrades confirm.
@@ -138,12 +146,11 @@ export function PlanActions({
           setConfirming(true);
         }
       }}
-      className={cn(
-        buttonVariants({ size: "xl", variant: isUpgrade ? "default" : "outline" }),
-        "w-full",
-      )}
+      variant={isUpgrade ? "default" : "outline"}
+      size="xl"
+      className="w-full"
     >
       {isUpgrade ? t("upgradeTo", { plan: planName }) : t("downgradeTo", { plan: planName })}
-    </button>
+    </Button>
   );
 }

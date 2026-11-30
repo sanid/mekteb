@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { markPresent } from "./actions";
 import { listCard } from "@/components/ui/surfaces";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 type Student = { id: string; name: string; present: boolean };
 
 export function CheckinClient({
@@ -48,14 +48,14 @@ export function CheckinClient({
                 <CheckCircle2 className="h-4 w-4" /> {labels.present}
               </span>
             ) : (
-              <button
+              <Button
                 type="button"
                 onClick={() => mark(s.id, s.name)}
                 disabled={pending}
-                className={buttonVariants({ size: "lg" })}
+                size="lg"
               >
                 <UserCheck className="h-4 w-4" /> {labels.mark}
-              </button>
+              </Button>
             )}
           </li>
         );

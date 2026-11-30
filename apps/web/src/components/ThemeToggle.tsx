@@ -3,6 +3,7 @@
 import { useTheme } from "./ThemeProvider";
 import { useIsHydrated } from "@/hooks/use-is-hydrated";
 
+import { Button } from "@/components/ui/button";
 export default function ThemeToggle() {
     const { theme, toggleTheme } = useTheme();
     const hydrated = useIsHydrated();
@@ -13,12 +14,14 @@ export default function ThemeToggle() {
     const resolvedTheme = hydrated ? theme : "light";
 
     return (
-        <button
+        <Button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
             suppressHydrationWarning
-            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-card-border bg-card text-muted-foreground transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
+            variant="outline"
+            size="icon-sm"
+            className="relative text-muted-foreground"
         >
             {/* Sun icon */}
             <svg
@@ -52,6 +55,6 @@ export default function ThemeToggle() {
                     d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
                 />
             </svg>
-        </button>
+        </Button>
     );
 }

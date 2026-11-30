@@ -1,4 +1,4 @@
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { formatDateShort } from "@/lib/format";
@@ -24,6 +24,10 @@ import {
   proposeRetake,
 } from "./actions";
 
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 type PageProps = { params: Promise<{ id: string }> };
 
 type SessionRow = {
@@ -221,11 +225,11 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
           <h3 className="text-base font-semibold">{t("proposeSchedule")}</h3>
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("proposedDate")}</span>
-            <input
+            <Input
               type="date"
               name="proposed_date"
               required
-              className="block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+             
             />
           </label>
           <div className="space-y-2">
@@ -238,12 +242,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
               <span>{t("writtenPart")}</span>
             </label>
           </div>
-          <button
+          <Button
             type="submit"
-            className={buttonVariants({ size: "xl" })}
+            size="xl"
           >
             {t("proposeSchedule")}
-          </button>
+          </Button>
         </ActionForm>
       ) : null}
 
@@ -260,20 +264,20 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
           >
             <label className="block space-y-1">
               <span className="text-sm font-medium">{t("sendNewProposal")}</span>
-              <input
+              <Input
                 type="date"
                 name="proposed_date"
                 required
                 defaultValue={existingSession.proposed_date ?? ""}
-                className="block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+               
               />
             </label>
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("sendNewProposal")}
-            </button>
+            </Button>
           </ActionForm>
         </section>
       ) : null}
@@ -291,12 +295,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
               action={examinerAcceptCounter.bind(null, existingSession.id)}
               successMessage={t("examSaved")}
             >
-              <button
+              <Button
                 type="submit"
-                className={buttonVariants({ size: "xl" })}
+                size="xl"
               >
                 {t("acceptCounter")}
-              </button>
+              </Button>
             </ActionForm>
           </div>
           <ActionForm
@@ -306,20 +310,20 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
           >
             <label className="block space-y-1">
               <span className="text-sm font-medium">{t("sendNewProposal")}</span>
-              <input
+              <Input
                 type="date"
                 name="proposed_date"
                 required
                 defaultValue={existingSession.proposed_date ?? ""}
-                className="block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+               
               />
             </label>
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("sendNewProposal")}
-            </button>
+            </Button>
           </ActionForm>
         </section>
       ) : null}
@@ -334,12 +338,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
             action={startExamConducting.bind(null, existingSession.id)}
             successMessage={t("examSaved")}
           >
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("startConducting")}
-            </button>
+            </Button>
           </ActionForm>
         </section>
       ) : null}
@@ -353,12 +357,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
         >
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("summary")}</span>
-            <textarea
+            <Textarea
               name="summary"
               rows={4}
               defaultValue={existingSession.summary ?? ""}
               placeholder={t("summaryPlaceholder")}
-              className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+             
             />
           </label>
 
@@ -383,7 +387,7 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
             <select
               name="to_group_id"
               defaultValue=""
-              className="mt-1 block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+              className={cn(selectCls, "mt-1 block")}
             >
               <option value="">{t("selectGroup")}</option>
               {targetGroups.map((g) => (
@@ -392,12 +396,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
             </select>
           </label>
 
-          <button
+          <Button
             type="submit"
-            className={buttonVariants({ size: "xl" })}
+            size="xl"
           >
             {t("saveExam")}
-          </button>
+          </Button>
         </ActionForm>
       ) : null}
 
@@ -420,13 +424,14 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
               action={markDiplomaGenerated.bind(null, existingSession.id)}
               successMessage={t("diplomaGenerated")}
             >
-              <button
+              <Button
                 type="submit"
                 disabled={!!existingSession.diploma_generated_at}
-                className="text-xs text-muted hover:text-foreground disabled:opacity-50"
+                variant="outline"
+                size="sm"
               >
                 {existingSession.diploma_generated_at ? t("diplomaGenerated") : t("generateDiploma")}
-              </button>
+              </Button>
             </ActionForm>
           </div>
         </section>
@@ -456,11 +461,11 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
             <h3 className="text-base font-semibold">{t("proposeRetake")}</h3>
             <label className="block space-y-1">
               <span className="text-sm font-medium">{t("proposedDate")}</span>
-              <input
+              <Input
                 type="date"
                 name="proposed_date"
                 required
-                className="block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm"
+               
               />
             </label>
             <div className="space-y-2">
@@ -481,12 +486,12 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
                 <span>{t("writtenPart")}</span>
               </label>
             </div>
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("proposeRetake")}
-            </button>
+            </Button>
           </ActionForm>
         </>
       ) : null}

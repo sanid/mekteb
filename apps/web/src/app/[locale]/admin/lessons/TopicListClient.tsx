@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ChevronRight, ArrowUp, ArrowDown, Plus, X, RefreshCw } from "lucide-react";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, FormCard, inputCls } from "@/components/FormField";
+import { FormField, FormCard } from "@/components/FormField";
 import { createTopic, reorderTopics, resetCurriculumAction } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
+import { Input } from "@/components/ui/input";
 
 export interface Topic {
   id: string;
@@ -111,24 +112,25 @@ export function TopicListClient({
           cancelLabel={t("cancel")}
           onConfirm={handleResetCurriculum}
           trigger={
-            <button
+            <Button
               type="button"
               disabled={isPendingReset}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isPendingReset ? "animate-spin" : ""}`} />
               {t("curriculumReset")}
-            </button>
+            </Button>
           }
         />
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {addOpen ? t("cancel") : t("addTopic")}
-        </button>
+        </Button>
       </div>
 
 
@@ -140,18 +142,16 @@ export function TopicListClient({
         <form ref={formRef} action={handleCreate} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label={t("topicTitle")} required>
-              <input
+              <Input
                 name="title"
                 required
                 placeholder={t("topicTitlePlaceholder")}
-                className={inputCls}
               />
             </FormField>
             <FormField label={t("descriptionOpt")}>
-              <input
+              <Input
                 name="description"
                 placeholder={t("descriptionPlaceholder")}
-                className={inputCls}
               />
             </FormField>
           </div>
@@ -169,24 +169,28 @@ export function TopicListClient({
             return (
               <li key={tp.id} className="flex items-stretch group">
                 <div className="flex flex-col justify-center shrink-0 border-r border-card-border px-1 gap-0.5 py-1">
-                  <button
+                  <Button
                     type="button"
                     disabled={i === 0 || isPendingReorder}
                     onClick={() => moveUp(i)}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg text-muted hover:text-foreground hover:bg-accent-subtle disabled:opacity-30 transition-colors"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="text-muted"
                     aria-label="Move up"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     disabled={i === optimisticTopics.length - 1 || isPendingReorder}
                     onClick={() => moveDown(i)}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg text-muted hover:text-foreground hover:bg-accent-subtle disabled:opacity-30 transition-colors"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="text-muted"
                     aria-label="Move down"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
-                  </button>
+                  </Button>
                 </div>
                 <Link
                   href={`/admin/lessons/topics/${tp.id}`}

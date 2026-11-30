@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Link } from "@/i18n/routing";
 import { approveEnrollment, rejectEnrollment, deleteEnrollment, setWaitlistGroup } from "./actions";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { StatusBadge, enrollmentStatusTone } from "@/components/StatusBadge";
 export type EnrollmentRequest = {
   id: string;
@@ -156,22 +156,23 @@ export function EnrollmentListClient({
                 <div className="flex shrink-0 items-center gap-1.5">
                   {r.status === "pending" && (
                     <>
-                      <button
+                      <Button
                         type="button"
                         disabled={pending}
                         onClick={() => run(() => approveEnrollment(r.id), labels.approved)}
-                        className={buttonVariants({ size: "sm" })}
+                        size="sm"
                       >
                         <Check className="h-3.5 w-3.5" /> {labels.approve}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
                         disabled={pending}
                         onClick={() => run(() => rejectEnrollment(r.id), labels.rejected)}
-                        className="flex items-center gap-1 rounded-lg border border-card-border px-2.5 py-1.5 text-xs font-semibold hover:border-danger hover:text-danger-fg disabled:opacity-50"
+                        variant="outline"
+                        size="sm"
                       >
                         <X className="h-3.5 w-3.5" /> {labels.reject}
-                      </button>
+                      </Button>
                     </>
                   )}
                   {r.status === "approved" && (
@@ -182,15 +183,17 @@ export function EnrollmentListClient({
                       <UserPlus className="h-3.5 w-3.5" /> {labels.createAccount}
                     </Link>
                   )}
-                  <button
+                  <Button
                     type="button"
                     disabled={pending}
                     onClick={() => run(() => deleteEnrollment(r.id), labels.delete)}
-                    className="rounded-lg border border-card-border p-1.5 text-muted hover:border-danger hover:text-danger-fg disabled:opacity-50"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
                     aria-label={labels.delete}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </li>

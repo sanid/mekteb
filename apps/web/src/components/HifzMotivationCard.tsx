@@ -3,7 +3,7 @@ import { Award, Flame, RotateCcw } from "lucide-react";
 
 import { ActionForm } from "@/components/ActionForm";
 import { Link } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { loadHifzMotivation } from "@/lib/hifz-data";
 import { logPracticeToday, markAyahRevised } from "@/lib/hifz-actions";
@@ -47,7 +47,7 @@ export async function HifzMotivationCard({
             <span className="rounded-full bg-success-subtle px-3 py-1 text-xs font-semibold text-success-fg">{t("practisedToday")}</span>
           ) : (
             <ActionForm action={logPracticeToday} successMessage={t("practiceLogged")}>
-              <button type="submit" className={buttonVariants({ size: "sm" })}>{t("logPractice")}</button>
+              <Button type="submit" size="sm">{t("logPractice")}</Button>
             </ActionForm>
           )
         ) : null}
@@ -79,7 +79,7 @@ export async function HifzMotivationCard({
                     {a.surah_name} {a.surah_number}:{a.ayah_number}
                   </Link>
                   <ActionForm action={markAyahRevised.bind(null, a.id)} successMessage={t("revisedSaved")}>
-                    <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("markRevised")}</button>
+                    <Button type="submit" variant="outline" size="sm">{t("markRevised")}</Button>
                   </ActionForm>
                 </li>
               ))}

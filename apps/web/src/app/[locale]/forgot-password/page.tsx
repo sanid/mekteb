@@ -1,10 +1,9 @@
 import { Link } from "@/i18n/routing";
 import { requestPasswordReset } from "./actions";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 export default async function ForgotPasswordPage({
   searchParams,
 }: {
@@ -39,11 +38,10 @@ export default async function ForgotPasswordPage({
           <form action={requestPasswordReset} className="space-y-4">
             <label className="block space-y-1">
               <span className="text-sm font-medium">{t("email")}</span>
-              <input
+              <Input
                 type="email"
                 name="email"
                 required
-                className={inputCls}
               />
             </label>
 
@@ -53,12 +51,13 @@ export default async function ForgotPasswordPage({
               </p>
             ) : null}
 
-            <button
+            <Button
               type="submit"
-              className={cn(buttonVariants({ size: "xl" }), "w-full")}
+              size="xl"
+              className="w-full"
             >
               {t("sendResetLink")}
-            </button>
+            </Button>
 
             <Link
               href="/login"

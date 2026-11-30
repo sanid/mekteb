@@ -5,12 +5,13 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ChevronRight, GraduationCap, Plus, X } from "lucide-react";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, FormCard, inputCls } from "@/components/FormField";
+import { FormField, FormCard } from "@/components/FormField";
 import { createStudent } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 import { ListToolbar } from "@/components/ListToolbar";
+import { Input } from "@/components/ui/input";
 
 export type StudentType = {
   id: string;
@@ -89,14 +90,15 @@ export function StudentListClient({ initialStudents }: { initialStudents: Studen
         shown={filteredStudents.length}
         total={optimisticStudents.length}
       >
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ variant: "outline", size: "xl" })}
+          variant="outline"
+          size="xl"
         >
           {addOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {addOpen ? t("cancel") : t("addStudentNoLogin")}
-        </button>
+        </Button>
       </ListToolbar>
 
       {/* Create form */}
@@ -108,18 +110,16 @@ export function StudentListClient({ initialStudents }: { initialStudents: Studen
         <form ref={formRef} action={action} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label={t("fullName")} required>
-              <input
+              <Input
                 name="full_name"
                 required
                 placeholder={t("fullNamePlaceholder")}
-                className={inputCls}
               />
             </FormField>
             <FormField label={t("dateOfBirthOpt")}>
-              <input
+              <Input
                 type="date"
                 name="date_of_birth"
-                className={inputCls}
               />
             </FormField>
           </div>
@@ -164,27 +164,29 @@ export function StudentListClient({ initialStudents }: { initialStudents: Studen
           {/* Pagination controls */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between border-t border-card-border pt-4 px-2">
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("prev")}
-              </button>
+              </Button>
 
               <span className="text-xs text-muted">
                 {t("pageOf", { page: currentPage, total: totalPages })}
               </span>
 
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("next")}
-              </button>
+              </Button>
             </div>
           )}
         </div>

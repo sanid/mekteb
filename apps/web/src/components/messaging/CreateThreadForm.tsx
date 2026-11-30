@@ -11,8 +11,10 @@ import {
   type CreateThreadResult,
 } from "@/lib/messaging-actions";
 
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 type Recipient = { id: string; name: string; role: string };
 
 type Props = {
@@ -44,9 +46,9 @@ export function CreateThreadForm({ recipients, rolePrefix }: Props) {
 
       <label className="block">
         <span className="text-xs font-medium text-muted">{t("subjectOpt")}</span>
-        <input
+        <Input
           name="subject"
-          className={cn(inputCls, "mt-1")}
+          className="mt-1"
         />
       </label>
 
@@ -57,7 +59,7 @@ export function CreateThreadForm({ recipients, rolePrefix }: Props) {
           multiple
           required
           size={Math.min(recipients.length, 5)}
-          className={cn(inputCls, "mt-1")}
+          className={cn(selectCls, "mt-1")}
         >
           {recipients.map((r) => (
             <option key={r.id} value={r.id}>
@@ -70,11 +72,11 @@ export function CreateThreadForm({ recipients, rolePrefix }: Props) {
 
       <label className="block">
         <span className="text-xs font-medium text-muted">{t("message")}</span>
-        <textarea
+        <Textarea
           name="body"
           required
           rows={3}
-          className={cn(inputCls, "mt-1")}
+          className="mt-1"
         />
       </label>
 

@@ -3,10 +3,11 @@
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, inputCls } from "@/components/FormField";
+import { FormField } from "@/components/FormField";
 import { OnboardingResultCard } from "@/components/OnboardingResultCard";
 import { Link } from "@/i18n/routing";
 import { createStudentAccount, type OnboardingResult } from "../../onboarding";
+import { Input } from "@/components/ui/input";
 
 export default function NewStudentForm({ qrEnabled }: { qrEnabled: boolean }) {
   const t = useTranslations("Admin");
@@ -38,31 +39,28 @@ export default function NewStudentForm({ qrEnabled }: { qrEnabled: boolean }) {
 
           <form action={formAction} className="space-y-5">
             <FormField label={t("fullName")} required>
-              <input
+              <Input
                 name="full_name"
                 required
                 autoComplete="name"
                 placeholder={t("fullNamePlaceholder")}
-                className={inputCls}
               />
             </FormField>
 
             <FormField label={t("username")} required hint={t("usernameHint")}>
-              <input
+              <Input
                 name="username"
                 required
                 autoComplete="username"
                 placeholder="yusuf_2024"
                 pattern="[a-zA-Z0-9_\-]+"
-                className={inputCls}
               />
             </FormField>
 
             <FormField label={t("dateOfBirthOpt")}>
-              <input
+              <Input
                 type="date"
                 name="date_of_birth"
-                className={inputCls}
               />
             </FormField>
 

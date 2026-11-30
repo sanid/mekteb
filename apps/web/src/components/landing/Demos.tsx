@@ -16,6 +16,9 @@ import { cn } from "@/lib/utils";
 import { listCard } from "@/components/ui/surfaces";
 import { CursorDemo, type DemoStep } from "./CursorDemo";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 /* ── Attendance ───────────────────────────────────────────────────────── */
 
 type Status = "present" | "absent" | "late" | "excused";
@@ -155,14 +158,16 @@ export function AttendanceDemo() {
           >
             <div className="flex items-center justify-between gap-3 border-b border-card-border px-4 py-3">
               <div className="flex items-center gap-2">
-                <button
+                <Button
                   type="button"
                   onClick={() => setView("groups")}
                   aria-label={t("demo_back")}
-                  className="-ml-1.5 inline-flex size-8 items-center justify-center rounded-md text-muted hover:bg-surface hover:text-foreground"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="-ml-1.5 text-muted"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                </button>
+                </Button>
                 <div>
                   <div className="text-sm font-semibold">{t("demo_group")}</div>
                   <div className="text-xs text-muted">{t("demo_when")}</div>
@@ -431,21 +436,21 @@ export function MessagesDemo() {
             send();
           }}
         >
-          <input
+          <Input
             data-demo="input"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={t("demo_placeholder")}
-            className="h-10 min-w-0 flex-1 rounded-lg border border-card-border bg-background px-3 text-sm outline-none focus:border-accent"
+            className="min-w-0 flex-1"
           />
-          <button
+          <Button
             type="submit"
             data-demo="send"
             aria-label={t("demo_send")}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+            size="icon"
           >
             <SendHorizontal className="h-4 w-4" />
-          </button>
+          </Button>
         </form>
       </div>
     </CursorDemo>
@@ -493,12 +498,12 @@ export function HomeworkDemo() {
             publish();
           }}
         >
-          <input
+          <Input
             data-demo="hw-input"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("demo_hwPlaceholder")}
-            className="h-10 w-full rounded-lg border border-card-border bg-background px-3 text-sm outline-none focus:border-accent"
+           
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted">{t("demo_due")}</span>
@@ -516,13 +521,14 @@ export function HomeworkDemo() {
                 {d === "next" ? t("demo_dueNext") : t("demo_dueTwo")}
               </button>
             ))}
-            <button
+            <Button
               type="submit"
               data-demo="hw-publish"
-              className="ml-auto inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+              size="sm"
+              className="ml-auto"
             >
               {t("demo_publish")}
-            </button>
+            </Button>
           </div>
         </form>
         <ul className="mt-4 divide-y divide-card-border rounded-lg border border-card-border">
@@ -585,14 +591,16 @@ export function ExamDemo() {
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 {results[i] === "pass" ? (
-                  <button
+                  <Button
                     type="button"
                     data-demo={`dip-${i}`}
                     onClick={() => setDiploma(i)}
-                    className="h-8 rounded-md border border-card-border px-2 text-xs font-medium text-accent animate-in fade-in hover:bg-accent-subtle"
+                    variant="outline"
+                    size="sm"
+                    className="animate-in fade-in text-accent"
                   >
                     {t("demo_diploma")}
-                  </button>
+                  </Button>
                 ) : null}
                 <div className="flex gap-0.5 rounded-lg bg-surface p-[3px]">
                   {(["pass", "fail"] as const).map((r) => {
@@ -630,13 +638,15 @@ export function ExamDemo() {
               <div className="mt-2 text-lg font-bold">{EXAM_STUDENTS[diploma]}</div>
               <div className="mt-1 text-xs leading-relaxed text-[#5c685f]">{t("demo_certBody")}</div>
               <div className="mx-auto mt-4 h-px w-24 bg-[#e6dfd3]" />
-              <button
+              <Button
                 type="button"
                 onClick={() => setDiploma(null)}
-                className="mt-3 text-xs font-medium text-[#15803d] hover:underline"
+                variant="link"
+                size="xs"
+                className="mt-3 h-auto px-0"
               >
                 {t("demo_close")}
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}
@@ -690,13 +700,13 @@ export function AnnouncementDemo() {
           }}
         >
           <div className="text-sm font-semibold">{t("demo_announcement")}</div>
-          <textarea
+          <Textarea
             data-demo="ann-input"
             rows={3}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("demo_annPlaceholder")}
-            className="w-full resize-none rounded-lg border border-card-border bg-background px-3 py-2 text-sm outline-none focus:border-accent"
+            className="resize-none"
           />
           <div className="flex flex-wrap gap-1.5">
             {(["group", "all"] as const).map((a) => (
@@ -714,13 +724,13 @@ export function AnnouncementDemo() {
               </button>
             ))}
           </div>
-          <button
+          <Button
             type="submit"
             data-demo="ann-publish"
-            className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            className="w-full"
           >
             {t("demo_publish")}
-          </button>
+          </Button>
         </form>
 
         {/* Parent's phone, lock screen */}

@@ -8,11 +8,12 @@ import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
 
 import { acceptExamSchedule, counterExamSchedule, cancelExamSession } from "../../exam-actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 import { formatDateShort } from "@/lib/format";
 import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
+import { Input } from "@/components/ui/input";
 type ExamRow = {
   id: string;
   status: string;
@@ -80,12 +81,12 @@ export default async function StudentExamsPage() {
                         action={acceptExamSchedule.bind(null, es.id)}
                         successMessage="OK"
                       >
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ size: "sm" })}
+                          size="sm"
                         >
                           {t("acceptDate" as never)}
-                        </button>
+                        </Button>
                       </ActionForm>
                       <ActionForm
                         action={counterExamSchedule.bind(null, es.id)}
@@ -94,19 +95,20 @@ export default async function StudentExamsPage() {
                       >
                         <label className="block text-xs">
                           <span className="block text-muted">{t("counterPropose" as never)}</span>
-                          <input
+                          <Input
                             type="date"
                             name="counter_date"
                             required
-                            className="rounded-lg border border-card-border bg-background px-2 py-1 text-xs"
+                            className="w-auto px-2 py-1 text-xs"
                           />
                         </label>
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ variant: "outline", size: "sm" })}
+                          variant="outline"
+                          size="sm"
                         >
                           {t("proposeDifferentDate" as never)}
-                        </button>
+                        </Button>
                       </ActionForm>
                     </>
                   ) : !["passed", "failed"].includes(es.status) ? (
@@ -117,12 +119,13 @@ export default async function StudentExamsPage() {
                       action={cancelExamSession.bind(null, es.id)}
                       successMessage={t("examCancelled" as never)}
                     >
-                      <button
+                      <Button
                         type="submit"
-                        className={buttonVariants({ variant: "destructive", size: "sm" })}
+                        variant="destructive"
+                        size="sm"
                       >
                         {t("cancelExam" as never)}
-                      </button>
+                      </Button>
                     </ActionForm>
                   )}
                 </div>

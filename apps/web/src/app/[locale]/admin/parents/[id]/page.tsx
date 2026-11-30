@@ -12,9 +12,10 @@ import { LinkedStudentsClient } from "./LinkedStudentsClient";
 
 import { updateParentProfile } from "./actions";
 import { ParentActions } from "./ParentActions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 type PageProps = { params: Promise<{ locale: string; id: string }> };
 
 export default async function ParentDetailPage({ params }: PageProps) {
@@ -88,30 +89,27 @@ export default async function ParentDetailPage({ params }: PageProps) {
         >
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("fullName")}</span>
-            <input
+            <Input
               name="full_name"
               required
               defaultValue={profile?.full_name ?? ""}
-              className={inputCls}
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("displayNameOpt")}</span>
-            <input
+            <Input
               name="display_name"
               defaultValue={profile?.display_name ?? ""}
-              className={inputCls}
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("phone")}</span>
-            <input
+            <Input
               type="tel"
               name="phone"
               defaultValue={profile?.phone ?? ""}
-              className={inputCls}
             />
           </label>
 
@@ -120,7 +118,7 @@ export default async function ParentDetailPage({ params }: PageProps) {
             <select
               name="relation"
               defaultValue={parent.relation ?? ""}
-              className={inputCls}
+              className={selectCls}
             >
               <option value="">{t("selectRelation")}</option>
               <option value="father">{getTranslatedRelation("father", locale)}</option>
@@ -136,12 +134,12 @@ export default async function ParentDetailPage({ params }: PageProps) {
           </label>
 
           <div className="flex items-center gap-3 pt-2">
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("saveChanges")}
-            </button>
+            </Button>
           </div>
         </ActionForm>
       </section>

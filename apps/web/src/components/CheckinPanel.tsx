@@ -5,8 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { QrCode, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 type Labels = {
   title: string;
   open: string;
@@ -71,23 +70,26 @@ export function CheckinPanel({
           {labels.title}
         </h3>
         {active ? (
-          <button
+          <Button
             type="button"
             onClick={close}
             disabled={pending}
-            className={cn(buttonVariants({ variant: "destructive", size: "sm" }), "shrink-0")}
+            variant="destructive"
+            size="sm"
+            className="shrink-0"
           >
             <X className="h-3.5 w-3.5" /> {labels.close}
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
             onClick={open}
             disabled={pending}
-            className={cn(buttonVariants({ size: "sm" }), "shrink-0")}
+            size="sm"
+            className="shrink-0"
           >
             {labels.open}
-          </button>
+          </Button>
         )}
       </div>
 

@@ -11,10 +11,11 @@ import GdprSection from "@/components/GdprSection";
 import { NotificationPreferences } from "@/components/NotificationPreferences";
 import ProfileSection from "@/components/ProfileSection";
 import { PageHeader } from "@/components/PageHeader";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDateShort } from "@/lib/format";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { Input } from "@/components/ui/input";
 type EnrollState =
   | { step: "idle" }
   | { step: "scanning"; factorId: string; qrCode: string; secret: string }
@@ -145,24 +146,25 @@ export default function AccountSettings() {
                   {t("mfaAuthApp")} &mdash;{" "}
                   {formatDateShort(f.created_at, locale)}
                 </span>
-                <button
+                <Button
                   onClick={() => unenroll(f.id)}
                   disabled={submitting}
-                  className="text-danger hover:text-danger-fg text-xs font-medium disabled:opacity-50 cursor-pointer"
+                  variant="destructive"
+                  size="xs"
                 >
                   {t("mfaRemove")}
-                </button>
+                </Button>
               </div>
             ))}
           </div>
         ) : enrollState.step === "idle" ? (
-          <button
+          <Button
             onClick={startEnroll}
             disabled={submitting}
-            className={buttonVariants({ size: "xl" })}
+            size="xl"
           >
             {submitting ? t("mfaEnrolling") : t("mfaEnable")}
-          </button>
+          </Button>
         ) : null}
 
         {/* QR Code / verify step */}
@@ -187,7 +189,7 @@ export default function AccountSettings() {
               <label className="block text-sm font-medium">
                 {t("mfaCodeLabel")}
               </label>
-              <input
+              <Input
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
@@ -197,24 +199,24 @@ export default function AccountSettings() {
                   setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
                 }
                 placeholder="123456"
-                className="w-36 rounded-lg border border-card-border bg-surface px-3 py-2 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-36 tracking-widest"
               />
             </div>
             <div className="flex gap-2">
-              <button
+              <Button
                 onClick={verifyEnroll}
                 disabled={submitting || totpCode.length !== 6}
-                className={buttonVariants({ size: "xl" })}
+                size="xl"
               >
                 {submitting ? t("mfaVerifying") : t("mfaVerify")}
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={cancelEnroll}
                 disabled={submitting}
-                className={buttonVariants({ variant: "outline" })}
+                variant="outline"
               >
                 {t("cancel")}
-              </button>
+              </Button>
             </div>
           </div>
         )}

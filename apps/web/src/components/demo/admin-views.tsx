@@ -1,6 +1,5 @@
 "use client";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
@@ -50,7 +49,11 @@ import {
 } from "@/lib/demo-data";
 
 import { DemoWeekCalendar } from "./DemoWeekCalendar";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 function PageHeader({
   title,
   breadcrumbs,
@@ -90,9 +93,6 @@ function PageHeader({
     </div>
   );
 }
-
-const inputCls =
-  "w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20";
 
 export function AdminOverview({ onNavigate }: { onNavigate: (v: DemoView) => void }) {
   const t = useTranslations("Admin");
@@ -407,10 +407,10 @@ export function AdminStudents({ onNavigate }: { onNavigate: (v: DemoView) => voi
       />
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-        <input
+        <Input
           disabled
           placeholder={t("search")}
-          className="w-full rounded-lg border border-card-border bg-background pl-9 pr-3 py-2 text-sm opacity-50 cursor-not-allowed"
+          className="pl-9"
         />
       </div>
       <ul className="divide-y divide-card-border rounded-xl border border-card-border overflow-hidden">
@@ -690,19 +690,19 @@ export function AdminTeacherDetail({
         <div className="space-y-4 rounded-xl border border-card-border bg-card p-6 opacity-50 pointer-events-none">
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("fullName")}</span>
-            <input defaultValue={teacher.fullName} className={inputCls} disabled />
+            <Input defaultValue={teacher.fullName} disabled />
           </label>
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("displayNameOpt")}</span>
-            <input defaultValue={teacher.displayName} className={inputCls} disabled />
+            <Input defaultValue={teacher.displayName} disabled />
           </label>
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("phone")}</span>
-            <input defaultValue={teacher.phone ?? ""} className={inputCls} disabled />
+            <Input defaultValue={teacher.phone ?? ""} disabled />
           </label>
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("bioOpt")}</span>
-            <textarea defaultValue={teacher.bio ?? ""} rows={3} className={inputCls} disabled />
+            <Textarea defaultValue={teacher.bio ?? ""} rows={3} disabled />
           </label>
         </div>
       </section>
@@ -802,11 +802,11 @@ export function AdminParentDetail({
         <div className="space-y-4 rounded-xl border border-card-border bg-card p-6 opacity-50 pointer-events-none">
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("fullName")}</span>
-            <input defaultValue={parent.fullName} className={inputCls} disabled />
+            <Input defaultValue={parent.fullName} disabled />
           </label>
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("relation")}</span>
-            <input defaultValue={parent.relation ? getTranslatedRelation(parent.relation, locale) : ""} className={inputCls} disabled />
+            <Input defaultValue={parent.relation ? getTranslatedRelation(parent.relation, locale) : ""} disabled />
           </label>
         </div>
       </section>
@@ -953,12 +953,14 @@ export function AdminMessages({ onNavigate }: { onNavigate: (v: DemoView) => voi
     return (
       <div className="flex flex-col h-full overflow-hidden">
         <div className="shrink-0 flex items-center gap-3 px-4 py-3 border-b border-card-border bg-background">
-          <button
+          <Button
             onClick={() => setSelectedThread(null)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-accent-subtle hover:text-accent transition-colors"
+            variant="ghost"
+            size="icon-sm"
+            className="text-muted"
           >
             <ChevronRight className="h-4 w-4 rotate-180" />
-          </button>
+          </Button>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent text-sm font-semibold">
             {(otherNames[0] ?? "—").toUpperCase()}
           </div>
@@ -1007,18 +1009,19 @@ export function AdminMessages({ onNavigate }: { onNavigate: (v: DemoView) => voi
         </div>
         <div className="shrink-0 border-t border-card-border bg-background px-3 py-2">
           <div className="flex gap-2 items-end">
-            <textarea
+            <Textarea
               disabled
               rows={1}
               placeholder={t("typeMessage")}
-              className="flex-1 resize-none rounded-xl border border-card-border bg-surface px-3.5 py-2 text-sm opacity-50 cursor-not-allowed"
+              className="flex-1 resize-none rounded-xl bg-surface py-2"
             />
-            <button
+            <Button
               disabled
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-primary-foreground opacity-50 cursor-not-allowed"
+              size="icon"
+              className="rounded-full"
             >
               <SendHorizontal className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -1198,7 +1201,7 @@ export function AdminSettings({ onNavigate }: { onNavigate: (v: DemoView) => voi
         <div className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-4 opacity-50 pointer-events-none">
           <label className="block">
             <span className="text-sm font-medium">{t("mosqueName")}</span>
-            <input defaultValue="Demo-Moschee" className={`mt-1 block ${inputCls}`} disabled />
+            <Input defaultValue="Demo-Moschee" className="mt-1 block" disabled />
           </label>
           <div className="text-xs text-muted font-mono">
             {t("slug")}: demo-mosque
@@ -1206,7 +1209,7 @@ export function AdminSettings({ onNavigate }: { onNavigate: (v: DemoView) => voi
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="text-sm font-medium">{t("locale")}</span>
-              <select defaultValue="en" className={`mt-1 block ${inputCls}`} disabled>
+              <select defaultValue="en" className={cn(selectCls, "mt-1 block")} disabled>
                 {LOCALES.map((l) => (
                   <option key={l} value={l}>{l}</option>
                 ))}
@@ -1214,19 +1217,21 @@ export function AdminSettings({ onNavigate }: { onNavigate: (v: DemoView) => voi
             </label>
             <label className="block">
               <span className="text-sm font-medium">{t("timezone")}</span>
-              <select defaultValue="Europe/Sarajevo" className={`mt-1 block ${inputCls}`} disabled>
+              <select defaultValue="Europe/Sarajevo" className={cn(selectCls, "mt-1 block")} disabled>
                 {TIMEZONES.map((tz) => (
                   <option key={tz} value={tz}>{tz}</option>
                 ))}
               </select>
             </label>
           </div>
-          <button
+          <Button
             disabled
-            className={cn(buttonVariants({ size: "xl" }), "self-start opacity-50 cursor-not-allowed")}
+            size="xl"
+            className="self-start opacity-50 cursor-not-allowed"
+            type="submit"
           >
             {t("save")}
-          </button>
+          </Button>
         </div>
       </section>
     </div>
@@ -1375,13 +1380,15 @@ export function AdminReport({ onNavigate }: { onNavigate: (v: DemoView) => void 
               {new Date(d.periodStart).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })} — {new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}
             </p>
           </div>
-          <button
+          <Button
             disabled
-            className={cn(buttonVariants({ size: "xl" }), "opacity-50 cursor-not-allowed")}
+            size="xl"
+            className="opacity-50 cursor-not-allowed"
+            type="submit"
           >
             <Download className="h-4 w-4" />
             {t("downloadPdf")}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -1775,9 +1782,9 @@ export function AdminWrittenTests({ onNavigate }: { onNavigate: (v: DemoView) =>
       <div className="rounded-xl border border-card-border bg-card p-4 opacity-50 pointer-events-none">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-semibold">{tWt("newTest")}</h3>
-          <button disabled className={cn(buttonVariants({ size: "sm" }), "cursor-not-allowed")}>
+          <Button disabled size="sm" className="cursor-not-allowed" type="submit">
             {tWt("generatePdf")}
-          </button>
+          </Button>
         </div>
         <p className="text-xs text-muted">{tWt("newTestSub")}</p>
       </div>

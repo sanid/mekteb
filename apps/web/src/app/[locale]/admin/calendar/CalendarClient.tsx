@@ -7,12 +7,15 @@ import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, CalendarDays, Info, 
 import { toast } from "sonner";
 
 import { Button, buttonVariants } from "@/components/ui/button";
-import { FormField, inputCls } from "@/components/FormField";
+import { selectCls, FormField } from "@/components/FormField";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { toggleOrSaveGroupSession, deleteSessionsForDates, deleteSessionsDuringHolidays, saveCalendarEvent, deleteCalendarEvent } from "./actions";
 import { GroupScheduleModal } from "./GroupScheduleModal";
 import { Link } from "@/i18n/routing";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 type Category = {
   id: string;
@@ -434,7 +437,7 @@ export function CalendarClient({
                 </label>
                 <div className="flex gap-2">
                   <select
-                    className={`${inputCls} !py-1 text-xs`}
+                    className={cn(selectCls, "!py-1 text-xs")}
                     value={exportDay}
                     onChange={(e) => setExportDay(parseInt(e.target.value, 10))}
                   >
@@ -852,12 +855,11 @@ export function CalendarClient({
               {/* Autocomplete Search input to add a group */}
               <div className="relative">
                 <FormField label={t("addGroup")}>
-                  <input
+                  <Input
                     type="text"
                     value={groupSearchQuery}
                     onChange={(e) => setGroupSearchQuery(e.target.value)}
                     placeholder={t("searchGroup")}
-                    className={inputCls}
                   />
                 </FormField>
                 {groupSearchQuery.trim() !== "" && (
@@ -923,7 +925,7 @@ export function CalendarClient({
                             )}
                           </div>
 
-                          <button
+                          <Button
                             type="button"
                             onClick={() =>
                               setDaySessions((prev) => ({
@@ -931,17 +933,19 @@ export function CalendarClient({
                                 [group.id]: { ...prev[group.id], enabled: false },
                               }))
                             }
-                            className="p-1.5 text-muted hover:text-danger rounded-lg hover:bg-danger-subtle transition-colors cursor-pointer"
+                            variant="ghost"
+                            size="icon-sm"
+                            className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
                             title={t("removeSession")}
                           >
                             <Trash2 className="h-4 w-4" />
-                          </button>
+                          </Button>
                         </div>
 
                         <div className="space-y-2 pt-2 border-t border-card-border/40">
                           <div className="grid grid-cols-2 gap-3">
                             <FormField label={t("start_time")}>
-                              <input
+                              <Input
                                 type="time"
                                 value={values.start_time}
                                 onChange={(e) =>
@@ -950,11 +954,10 @@ export function CalendarClient({
                                     [group.id]: { ...values, start_time: e.target.value },
                                   }))
                                 }
-                                className={inputCls}
                               />
                             </FormField>
                             <FormField label={t("end_time")}>
-                              <input
+                              <Input
                                 type="time"
                                 value={values.end_time}
                                 onChange={(e) =>
@@ -963,7 +966,6 @@ export function CalendarClient({
                                     [group.id]: { ...values, end_time: e.target.value },
                                   }))
                                 }
-                                className={inputCls}
                               />
                             </FormField>
                           </div>
@@ -986,7 +988,7 @@ export function CalendarClient({
 
                             {values.is_cancelled && (
                               <FormField label={t("cancellationNotes")}>
-                                <input
+                                <Input
                                   value={values.notes}
                                   onChange={(e) =>
                                     setDaySessions((prev) => ({
@@ -995,7 +997,6 @@ export function CalendarClient({
                                     }))
                                   }
                                   placeholder="z.B. Feiertag / Ausfall"
-                                  className={inputCls}
                                 />
                               </FormField>
                             )}
@@ -1030,15 +1031,17 @@ export function CalendarClient({
                     <div key={ev.id} className="rounded-xl border border-card-border bg-background p-3.5 space-y-2 relative">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-sm text-foreground">{ev.title}</span>
-                        <button
+                        <Button
                           type="button"
                           onClick={() => handleDeleteEvent(ev.id)}
                           disabled={isPending}
-                          className="p-1.5 text-muted hover:text-danger rounded-lg hover:bg-danger-subtle transition-colors cursor-pointer"
+                          variant="ghost"
+                          size="icon-sm"
+                          className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
                           title={t("eventTitle")}
                         >
                           <Trash2 className="h-4 w-4" />
-                        </button>
+                        </Button>
                       </div>
                       {ev.description && (
                         <p className="text-xs text-muted-foreground leading-relaxed">{ev.description}</p>
@@ -1067,39 +1070,36 @@ export function CalendarClient({
                 </h4>
                 <div className="space-y-3 bg-accent-subtle/10 border border-accent/10 rounded-xl p-4">
                   <FormField label={t("eventTitle")}>
-                    <input
+                    <Input
                       type="text"
                       value={newEvent.title}
                       onChange={(e) => setNewEvent((prev) => ({ ...prev, title: e.target.value }))}
                       placeholder={t("eventTitlePlaceholder")}
-                      className={inputCls}
                     />
                   </FormField>
 
                   <FormField label={t("eventDescription")}>
-                    <textarea
+                    <Textarea
                       value={newEvent.description}
                       onChange={(e) => setNewEvent((prev) => ({ ...prev, description: e.target.value }))}
                       placeholder={t("eventDescriptionPlaceholder")}
-                      className={`${inputCls} resize-none h-16`}
+                      className="resize-none h-16"
                     />
                   </FormField>
 
                   <div className="grid grid-cols-2 gap-3">
                     <FormField label={t("eventStartTime")}>
-                      <input
+                      <Input
                         type="time"
                         value={newEvent.start_time}
                         onChange={(e) => setNewEvent((prev) => ({ ...prev, start_time: e.target.value }))}
-                        className={inputCls}
                       />
                     </FormField>
                     <FormField label={t("eventEndTime")}>
-                      <input
+                      <Input
                         type="time"
                         value={newEvent.end_time}
                         onChange={(e) => setNewEvent((prev) => ({ ...prev, end_time: e.target.value }))}
-                        className={inputCls}
                       />
                     </FormField>
                   </div>
@@ -1135,11 +1135,10 @@ export function CalendarClient({
                   </div>
 
                   <FormField label={t("eventLocation")}>
-                    <input
+                    <Input
                       type="text"
                       value={newEvent.location}
                       onChange={(e) => setNewEvent((prev) => ({ ...prev, location: e.target.value }))}
-                      className={inputCls}
                     />
                   </FormField>
                   <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
@@ -1161,12 +1160,11 @@ export function CalendarClient({
                     {t("eventAnnounce")}
                   </label>
                   <FormField label={t("eventVolunteerSlots")}>
-                    <textarea
+                    <Textarea
                       rows={3}
                       value={newEvent.slots}
                       onChange={(e) => setNewEvent((prev) => ({ ...prev, slots: e.target.value }))}
                       placeholder={t("eventVolunteerSlotsPlaceholder")}
-                      className={inputCls}
                     />
                   </FormField>
 

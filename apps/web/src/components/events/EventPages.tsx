@@ -8,10 +8,11 @@ import { formatDate } from "@/lib/format";
 import { Link } from "@/i18n/routing";
 import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 import { rsvpToEvent, toggleVolunteer } from "@/lib/event-actions";
 
+import { Input } from "@/components/ui/input";
 type Portal = { basePath: string; overviewHref: string; overviewLabel: string; canVolunteer: boolean };
 
 const RSVP_BADGE: Record<string, string> = {
@@ -149,26 +150,26 @@ export async function EventDetailPage({ eventId, portal }: { eventId: string; po
             <label className="flex items-center gap-2 text-sm">
               <Users className="h-4 w-4 text-muted" />
               <span>{t("rsvpGuests")}</span>
-              <input
+              <Input
                 type="number"
                 name="guests"
                 min={0}
                 max={20}
                 defaultValue={rsvp?.guests ?? 0}
-                className="w-20 rounded-lg border border-card-border bg-background px-2 py-1"
+                className="w-20 px-2 py-1"
               />
             </label>
-            <input
+            <Input
               type="text"
               name="note"
               maxLength={300}
               defaultValue={rsvp?.note ?? ""}
               placeholder={t("rsvpNotePlaceholder")}
-              className="w-full rounded-lg border border-card-border bg-background px-3 py-2 text-sm"
+             
             />
-            <button type="submit" className={buttonVariants({ size: "sm" })}>
+            <Button type="submit" size="sm">
               {rsvp ? t("rsvpUpdate") : t("rsvpSubmit")}
-            </button>
+            </Button>
           </ActionForm>
         </section>
       ) : null}
@@ -189,13 +190,13 @@ export async function EventDetailPage({ eventId, portal }: { eventId: string; po
                   </div>
                   {isPast ? null : joined ? (
                     <ActionForm action={toggleVolunteer.bind(null, s.id, false)} successMessage={t("volunteerLeft")}>
-                      <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("volunteerLeave")}</button>
+                      <Button type="submit" variant="outline" size="sm">{t("volunteerLeave")}</Button>
                     </ActionForm>
                   ) : full ? (
                     <span className="text-xs text-muted">{t("volunteerFull")}</span>
                   ) : (
                     <ActionForm action={toggleVolunteer.bind(null, s.id, true)} successMessage={t("volunteerJoined")}>
-                      <button type="submit" className={buttonVariants({ size: "sm" })}>{t("volunteerJoin")}</button>
+                      <Button type="submit" size="sm">{t("volunteerJoin")}</Button>
                     </ActionForm>
                   )}
                 </li>

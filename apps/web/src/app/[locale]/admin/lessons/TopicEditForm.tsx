@@ -7,8 +7,9 @@ import { Languages } from "lucide-react";
 
 import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, inputCls } from "@/components/FormField";
+import { FormField } from "@/components/FormField";
 import { updateTopic } from "./topic-actions";
+import { Input } from "@/components/ui/input";
 
 const ALL_LOCALES = [
   { code: "de", label: "Deutsch" },
@@ -60,20 +61,18 @@ export default function TopicEditForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label={t("topicTitle")} required>
-          <input
+          <Input
             name="title"
             required
             defaultValue={initialTitle}
             placeholder={t("topicTitlePlaceholder")}
-            className={inputCls}
           />
         </FormField>
         <FormField label={t("descriptionOpt")}>
-          <input
+          <Input
             name="description"
             defaultValue={initialDescription ?? ""}
             placeholder={t("descriptionPlaceholder")}
-            className={inputCls}
           />
         </FormField>
       </div>
@@ -94,17 +93,15 @@ export default function TopicEditForm({
                 className="rounded-lg border border-card-border p-3 space-y-3"
               >
                 <p className="text-xs font-semibold text-muted">{locale.label}</p>
-                <input
+                <Input
                   name={`translation_${locale.code}_title`}
                   defaultValue={existing?.title ?? ""}
                   placeholder={t("topicTitle")}
-                  className={inputCls}
                 />
-                <input
+                <Input
                   name={`translation_${locale.code}_description`}
                   defaultValue={existing?.description ?? ""}
                   placeholder={t("descriptionOpt")}
-                  className={inputCls}
                 />
               </div>
             );

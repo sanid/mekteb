@@ -6,9 +6,9 @@ import { Music } from "lucide-react";
 import { ActionForm } from "@/components/ActionForm";
 import { uploadLessonAudio, deleteLessonAudio } from "@/lib/lesson-audio-actions";
 
-import { inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 export type LessonAudioItem = {
   id: string;
   locale: string | null;
@@ -54,15 +54,14 @@ export function LessonAudioSection({
       >
         <input type="hidden" name="lesson_id" value={lessonId} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <input
+          <Input
             name="title"
             required
             placeholder={t("audioTitle")}
-            className={inputCls}
           />
           <select
             name="locale"
-            className={inputCls}
+            className={selectCls}
           >
             <option value="">{t("audioAllLanguages")}</option>
             {(["de", "en", "bs", "tr"] as const).map((code) => (
@@ -79,12 +78,12 @@ export function LessonAudioSection({
           required
           className="text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white"
         />
-        <button
+        <Button
           type="submit"
-          className={cn(buttonVariants(), "self-start")}
+          className="self-start"
         >
           {t("uploadAudio")}
-        </button>
+        </Button>
       </ActionForm>
 
       {audio.length === 0 ? (
@@ -113,12 +112,13 @@ export function LessonAudioSection({
                 <input type="hidden" name="lesson_id" value={lessonId} />
                 <input type="hidden" name="audio_id" value={a.id} />
                 <input type="hidden" name="storage_path" value={a.storagePath} />
-                <button
+                <Button
                   type="submit"
-                  className={buttonVariants({ variant: "destructive", size: "sm" })}
+                  variant="destructive"
+                  size="sm"
                 >
                   {t("delete")}
-                </button>
+                </Button>
               </ActionForm>
             </li>
           ))}

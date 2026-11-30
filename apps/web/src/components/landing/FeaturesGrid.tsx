@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { FeatureIcon, type FeatureIconType } from "./FeatureIcon";
 
 export type Feature = { key: string; icon: FeatureIconType };
@@ -50,11 +50,11 @@ export function FeaturesGrid({
 
       {hasMore ? (
         <div>
-          <button
+          <Button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className={buttonVariants({ variant: "outline" })}
+            variant="outline"
           >
             {expanded ? t("featuresShowLess") : t("featuresShowMore")}
             <svg
@@ -68,7 +68,7 @@ export function FeaturesGrid({
             >
               <path d="M6 9l6 6 6-6" />
             </svg>
-          </button>
+          </Button>
         </div>
       ) : null}
     </div>

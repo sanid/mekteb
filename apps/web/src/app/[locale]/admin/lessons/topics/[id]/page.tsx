@@ -15,7 +15,7 @@ import { LessonCreateForm } from "../../lesson-create-form";
 import { LessonReorderList } from "../../lesson-reorder-list";
 import TopicEditForm from "../../TopicEditForm";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 export default async function TopicDetailPage({
   params,
 }: {
@@ -83,12 +83,13 @@ export default async function TopicDetailPage({
             </ActionForm>
             <form action={deleteTopic}>
               <input type="hidden" name="topic_id" value={id} />
-              <button
+              <Button
                 type="submit"
-                className={buttonVariants({ variant: "destructive", size: "sm" })}
+                variant="destructive"
+                size="sm"
               >
                 {t("deleteTopic")}
-              </button>
+              </Button>
             </form>
           </div>
         }

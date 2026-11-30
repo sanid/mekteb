@@ -4,9 +4,11 @@ import { Link } from "@/i18n/routing";
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, inputCls } from "@/components/FormField";
+import { FormField } from "@/components/FormField";
 import { OnboardingResultCard } from "@/components/OnboardingResultCard";
 import { createTeacherAccount, type OnboardingResult } from "../../onboarding";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function NewTeacherForm({ qrEnabled }: { qrEnabled: boolean }) {
   const t = useTranslations("Admin");
@@ -38,23 +40,21 @@ export default function NewTeacherForm({ qrEnabled }: { qrEnabled: boolean }) {
 
           <form action={formAction} className="space-y-5">
             <FormField label={t("fullName")} required>
-              <input
+              <Input
                 name="full_name"
                 required
                 autoComplete="name"
                 placeholder={t("fullNamePlaceholder")}
-                className={inputCls}
               />
             </FormField>
 
             <FormField label={t("email")} required>
-              <input
+              <Input
                 type="email"
                 name="email"
                 required
                 autoComplete="email"
                 placeholder="name@beispiel.de"
-                className={inputCls}
               />
             </FormField>
 
@@ -62,10 +62,10 @@ export default function NewTeacherForm({ qrEnabled }: { qrEnabled: boolean }) {
               label={t("bioOpt")}
               hint={t("bioHint")}
             >
-              <textarea
+              <Textarea
                 name="bio"
                 rows={3}
-                className={`${inputCls} resize-none`}
+                className="resize-none"
               />
             </FormField>
 

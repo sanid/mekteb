@@ -9,7 +9,8 @@ import { getTranslatedRelation } from "@/lib/relations";
 import { tempId } from "@/lib/temp-id";
 import { listCard } from "@/components/ui/surfaces";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 interface LinkedParent {
   linkId: string;
   parentProfileId: string;
@@ -107,7 +108,7 @@ export function LinkedParentsClient({
         <div className="relative rounded-xl border border-card-border bg-card p-4 space-y-2">
           <label className="block text-sm font-medium">{t("linkParent")}</label>
           <div className="relative w-full max-w-md">
-            <input
+            <Input
               type="text"
               placeholder={t("selectParent")}
               value={searchQuery}
@@ -119,7 +120,6 @@ export function LinkedParentsClient({
                 setSearchQuery(e.target.value);
                 setIsOpen(true);
               }}
-              className={inputCls}
             />
             {isOpen && (
               <ul className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-lg border border-card-border bg-card shadow-lg divide-y divide-card-border">
@@ -161,14 +161,15 @@ export function LinkedParentsClient({
                   </div>
                 ) : null}
               </div>
-              <button
+              <Button
                 type="button"
                 disabled={isPending}
                 onClick={() => handleUnlink(link.linkId)}
-                className="text-sm text-danger-fg hover:underline disabled:opacity-50"
+                variant="destructive"
+                size="sm"
               >
                 {t("unlink")}
-              </button>
+              </Button>
             </li>
           );
         })}

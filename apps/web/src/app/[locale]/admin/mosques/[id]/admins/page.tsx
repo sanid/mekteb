@@ -12,7 +12,7 @@ import { removeAdmin } from "../../actions";
 import { AppointAdminForm } from "./AppointAdminForm";
 import { listCard } from "@/components/ui/surfaces";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 type PageProps = {
   params: Promise<{ id: string }>;
 };
@@ -133,12 +133,13 @@ export default async function MosqueAdminsPage({ params }: PageProps) {
                   >
                     <input type="hidden" name="mosque_id" value={mosqueId} />
                     <input type="hidden" name="user_id" value={admin.userId} />
-                    <button
+                    <Button
                       type="submit"
-                      className={buttonVariants({ variant: "destructive", size: "sm" })}
+                      variant="destructive"
+                      size="sm"
                     >
                       {t("removeAdmin")}
-                    </button>
+                    </Button>
                   </ActionForm>
                 )}
               </li>

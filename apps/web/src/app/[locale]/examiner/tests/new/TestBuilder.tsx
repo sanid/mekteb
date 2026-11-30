@@ -3,8 +3,11 @@
 import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import type { QuestionRow, TopicRow } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 type Props = {
   questions: QuestionRow[];
   topics: TopicRow[];
@@ -137,7 +140,7 @@ export default function TestBuilder({ questions, topics, locale, pdfRoute }: Pro
           <select
             value={filterTopic}
             onChange={(e) => setFilterTopic(e.target.value)}
-            className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+            className={cn(selectCls, "w-auto")}
           >
             <option value="all">{t("allTopics")}</option>
             {topics.map((tp) => (
@@ -149,35 +152,34 @@ export default function TestBuilder({ questions, topics, locale, pdfRoute }: Pro
         {mode === "random" && (
           <div>
             <label className="block text-xs text-muted-foreground mb-1">{t("numberOfQuestions")}</label>
-            <input
+            <Input
               type="number"
               min={1}
               max={filteredByTopic.length}
               value={randomCount}
               onChange={(e) => setRandomCount(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-20 rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+              className="w-20"
             />
           </div>
         )}
 
         {mode === "random" && (
-          <button
+          <Button
             onClick={handleRandomPick}
-            className={buttonVariants()}
           >
             {t("pickRandom")}
-          </button>
+          </Button>
         )}
 
         {mode === "manual" && (
           <div className="flex-1 min-w-48">
             <label className="block text-xs text-muted-foreground mb-1">{t("searchQuestions")}</label>
-            <input
+            <Input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="w-full rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+             
             />
           </div>
         )}
@@ -191,12 +193,12 @@ export default function TestBuilder({ questions, topics, locale, pdfRoute }: Pro
               {searchFiltered.length} {t("questionsFound")}
             </span>
             <div className="flex gap-3">
-              <button onClick={selectAllFiltered} className="text-xs text-accent hover:underline">
+              <Button onClick={selectAllFiltered} variant="link" size="xs" className="h-auto px-0">
                 {t("selectAll")}
-              </button>
-              <button onClick={deselectAllFiltered} className="text-xs text-muted-foreground hover:underline">
+              </Button>
+              <Button onClick={deselectAllFiltered} variant="link" size="xs" className="h-auto px-0">
                 {t("deselectAll")}
-              </button>
+              </Button>
             </div>
           </div>
           <div className="max-h-80 overflow-y-auto divide-y divide-card-border">
@@ -242,12 +244,14 @@ export default function TestBuilder({ questions, topics, locale, pdfRoute }: Pro
                     <li key={q.id} className="text-xs text-muted-foreground flex gap-2">
                       <span className="shrink-0">{i + 1}.</span>
                       <span>{q.question_text}</span>
-                      <button
+                      <Button
                         onClick={() => toggleQuestion(q.id)}
-                        className="ml-auto shrink-0 text-muted-foreground hover:text-destructive"
+                        variant="ghost"
+                        size="icon-xs"
+                        className="ml-auto text-muted-foreground hover:bg-danger-subtle hover:text-danger-fg"
                       >
                         ✕
-                      </button>
+                      </Button>
                     </li>
                   ))}
                 </ul>
@@ -261,21 +265,20 @@ export default function TestBuilder({ questions, topics, locale, pdfRoute }: Pro
       <div className="border-t border-card-border pt-5 flex flex-col sm:flex-row gap-3 items-start sm:items-end">
         <div className="flex-1">
           <label className="block text-sm font-medium mb-1">{t("testTitle")}</label>
-          <input
+          <Input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("testTitlePlaceholder")}
-            className="w-full rounded-md border border-card-border bg-card px-3 py-2 text-sm"
+           
           />
         </div>
-        <button
+        <Button
           onClick={handleGenerate}
           disabled={selected.size === 0 || !title.trim() || generating}
-          className={buttonVariants()}
         >
           {generating ? t("generating") : t("generatePdf")}
-        </button>
+        </Button>
       </div>
       {selected.size === 0 && (
         <p className="text-xs text-muted-foreground">{t("noQuestionsSelected")}</p>

@@ -5,12 +5,13 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ChevronRight, Plus, Users, X } from "lucide-react";
 import { SubmitButton } from "@/components/SubmitButton";
-import { FormField, FormCard, inputCls, selectCls } from "@/components/FormField";
+import { FormField, FormCard, selectCls } from "@/components/FormField";
 import { createGroup } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 import { ListToolbar } from "@/components/ListToolbar";
+import { Input } from "@/components/ui/input";
 
 export type GroupType = {
   id: string;
@@ -108,14 +109,14 @@ export function GroupListClient({
         shown={filteredGroups.length}
         total={optimisticGroups.length}
       >
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "xl" })}
+          size="xl"
         >
           {addOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {addOpen ? t("cancel") : t("addGroup")}
-        </button>
+        </Button>
       </ListToolbar>
 
       {/* Create form */}
@@ -124,18 +125,16 @@ export function GroupListClient({
         <form ref={formRef} action={action} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label={t("groupName")} required>
-              <input
+              <Input
                 name="name"
                 required
                 placeholder={t("groupNamePlaceholder")}
-                className={inputCls}
               />
             </FormField>
             <FormField label={t("descriptionOpt")}>
-              <input
+              <Input
                 name="description"
                 placeholder={t("descriptionPlaceholder")}
-                className={inputCls}
               />
             </FormField>
             <FormField label={t("groupCategoryLabel")}>
@@ -149,10 +148,9 @@ export function GroupListClient({
               </select>
             </FormField>
             <FormField label={t("groupRoom")}>
-              <input
+              <Input
                 name="room"
                 placeholder={t("groupRoomPlaceholder")}
-                className={inputCls}
               />
             </FormField>
           </div>
@@ -205,27 +203,29 @@ export function GroupListClient({
           {/* Pagination controls */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between border-t border-card-border pt-4 px-2">
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("prev")}
-              </button>
+              </Button>
 
               <span className="text-xs text-muted">
                 {t("pageOf", { page: currentPage, total: totalPages })}
               </span>
 
-              <button
+              <Button
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                variant="outline"
+                size="sm"
               >
                 {t("next")}
-              </button>
+              </Button>
             </div>
           )}
         </div>

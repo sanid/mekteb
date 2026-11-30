@@ -12,6 +12,7 @@ import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 
+import { Button } from "@/components/ui/button";
 function urgencyBadge(dueDate: string | null): { label: string; cls: string } | null {
   if (!dueDate) return null;
   const diff = new Date(dueDate).getTime() - Date.now();
@@ -98,12 +99,13 @@ export default async function StudentHomeworkPage() {
             <span className="text-xs text-success-fg font-medium">{t("markedDone")}</span>
           ) : (
             <ActionForm action={acknowledgeHomework.bind(null, h.id)} successMessage="">
-              <button
+              <Button
                 type="submit"
-                className="text-xs rounded-full border border-card-border px-3 py-1 hover:border-accent hover:text-accent transition-colors"
+                variant="outline"
+                size="sm"
               >
                 {t("markDone")}
-              </button>
+              </Button>
             </ActionForm>
           )}
         </div>

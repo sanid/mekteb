@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { switchMosque } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export function MosqueSwitcherForm({
   mosqueId,
@@ -22,13 +22,13 @@ export function MosqueSwitcherForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      <button
+      <Button
         type="submit"
         disabled={isPending}
-        className={buttonVariants({ size: "sm" })}
+        size="sm"
       >
         {label}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -4,9 +4,8 @@ import { useState, useTransition } from "react";
 import { BookHeart } from "lucide-react";
 import { toast } from "sonner";
 
-import { cn } from "@/lib/utils";
-import { inputCls } from "@/components/FormField";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 const TOTAL_PAGES = 604;
 const PAGES_PER_JUZ = TOTAL_PAGES / 30;
 
@@ -114,7 +113,7 @@ export function HifzTracker({ groupId, students, upsertAction, labels }: Props) 
               {/* Edit row */}
               <div className="flex flex-wrap items-end gap-2">
                 <div className="flex items-center gap-1.5">
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     max={604}
@@ -125,11 +124,11 @@ export function HifzTracker({ groupId, students, upsertAction, labels }: Props) 
                         [student.id]: { ...prev[student.id], pages: e.target.value },
                       }))
                     }
-                    className={cn(inputCls, "h-8 w-20 py-1.5 tabular-nums")}
+                    className="h-8 w-20 py-1.5 tabular-nums"
                   />
                   <span className="text-xs text-muted">{labels.outOf} {TOTAL_PAGES}</span>
                 </div>
-                <input
+                <Input
                   type="text"
                   placeholder={labels.notes}
                   value={edit.notes}
@@ -139,15 +138,16 @@ export function HifzTracker({ groupId, students, upsertAction, labels }: Props) 
                       [student.id]: { ...prev[student.id], notes: e.target.value },
                     }))
                   }
-                  className={cn(inputCls, "h-8 w-auto min-w-40 flex-1 py-1.5")}
+                  className="h-8 w-auto min-w-40 flex-1 py-1.5"
                 />
-                <button
+                <Button
                   type="button"
                   onClick={() => handleSave(student)}
-                  className={cn(buttonVariants({ size: "sm" }), "shrink-0")}
+                  size="sm"
+                  className="shrink-0"
                 >
                   {labels.save}
-                </button>
+                </Button>
               </div>
             </li>
           );

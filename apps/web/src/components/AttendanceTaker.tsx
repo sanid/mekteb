@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { listCard } from "@/components/ui/surfaces";
 
+import { Button } from "@/components/ui/button";
 export type AttendanceStatus = "present" | "absent" | "late" | "excused";
 
 type Result = { ok: true } | { error: string };
@@ -174,15 +175,17 @@ export function AttendanceTaker({
           />
         </label>
         {markAllPresentAction && labels.markAllPresent && unset.length > 0 ? (
-          <button
+          <Button
             type="button"
             onClick={markAllPresent}
             disabled={bulkSaving}
-            className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border border-card-border bg-card px-3 text-sm font-medium text-success-fg transition-colors hover:bg-success-subtle disabled:opacity-50"
+            variant="outline"
+            size="sm"
+            className="ml-auto text-success-fg hover:bg-success-subtle hover:text-success-fg"
           >
             {bulkSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCheck className="h-4 w-4" />}
             {labels.markAllPresent} ({unset.length})
-          </button>
+          </Button>
         ) : null}
       </div>
 

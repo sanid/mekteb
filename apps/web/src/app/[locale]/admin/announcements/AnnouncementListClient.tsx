@@ -5,11 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Megaphone, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { FormField, FormCard, inputCls, selectCls } from "@/components/FormField";
+import { FormField, FormCard, selectCls } from "@/components/FormField";
 import { createAnnouncement, deleteAnnouncement, publishAnnouncement } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 interface Announcement {
   id: string;
@@ -154,25 +156,25 @@ export function AnnouncementListClient({
         <Megaphone className="h-5 w-5 text-muted" />
         <h2 className="text-base font-semibold tracking-tight">{t("newAnnouncement")}</h2>
         <div className="flex-1" />
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {addOpen ? t("cancel") : t("newAnnouncement")}
-        </button>
+        </Button>
       </div>
 
       {/* Search */}
       {optimisticAnnouncements.length > 4 && (
         <div className="relative">
-          <input
+          <Input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("search")}
-            className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+           
           />
           {query.length >= 2 && (
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">
@@ -190,22 +192,21 @@ export function AnnouncementListClient({
       >
         <form ref={formRef} action={handleCreate} className="space-y-4">
           <FormField label={t("announcementTitle")} required>
-            <input
+            <Input
               name="title"
               required
               disabled={isPending}
               placeholder={t("announcementTitlePlaceholder")}
-              className={inputCls}
             />
           </FormField>
           <FormField label={t("announcementBody")} required>
-            <textarea
+            <Textarea
               name="body"
               required
               rows={4}
               disabled={isPending}
               placeholder={t("announcementBodyPlaceholder")}
-              className={`${inputCls} resize-none`}
+              className="resize-none"
             />
           </FormField>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -229,7 +230,7 @@ export function AnnouncementListClient({
             ) : null}
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
-            <button
+            <Button
               type="submit"
               name="publish"
               value="true"
@@ -237,11 +238,11 @@ export function AnnouncementListClient({
               onClick={() => {
                 submitTypeRef.current = "true";
               }}
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("postAnnouncement")}
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               name="publish"
               value="false"
@@ -249,10 +250,11 @@ export function AnnouncementListClient({
               onClick={() => {
                 submitTypeRef.current = "false";
               }}
-              className={buttonVariants({ variant: "outline", size: "xl" })}
+              variant="outline"
+              size="xl"
             >
               {t("saveDraft")}
-            </button>
+            </Button>
           </div>
         </form>
       </FormCard>
@@ -276,20 +278,21 @@ export function AnnouncementListClient({
                   <p className="text-sm text-muted whitespace-pre-line">{a.body}</p>
                   <div className="flex items-center gap-3 pt-1">
                     <span className="text-xs text-muted">{groupName ? groupName : t("mosqueWide")}</span>
-                    <button
+                    <Button
                       disabled={isPending}
                       onClick={() => handlePublish(a.id)}
-                      className="text-sm font-medium text-accent hover:underline disabled:opacity-50"
+                      size="sm"
                     >
                       {t("publish")}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       disabled={isPending}
                       onClick={() => handleDelete(a.id)}
-                      className="text-sm text-danger hover:underline disabled:opacity-50"
+                      variant="destructive"
+                      size="sm"
                     >
                       {t("delete")}
-                    </button>
+                    </Button>
                   </div>
                 </li>
               );
@@ -317,13 +320,14 @@ export function AnnouncementListClient({
                   {a.published_at ? (
                     <span className="text-xs text-muted">{formatDateShort(a.published_at, locale)}</span>
                   ) : null}
-                  <button
+                  <Button
                     disabled={isPending}
                     onClick={() => handleDelete(a.id)}
-                    className="text-sm text-danger hover:underline disabled:opacity-50"
+                    variant="destructive"
+                    size="sm"
                   >
                     {t("delete")}
-                  </button>
+                  </Button>
                 </div>
               </li>
             );

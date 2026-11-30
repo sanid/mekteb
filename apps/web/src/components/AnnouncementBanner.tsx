@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { X, ChevronLeft, ChevronRight, Megaphone } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 type BannerAnnouncement = {
   id: string;
   title: string;
@@ -90,32 +91,38 @@ export default function AnnouncementBanner({ mosqueId }: { mosqueId: string }) {
       <div className="flex items-center gap-2 shrink-0">
         {announcements.length > 1 && (
           <div className="flex items-center gap-1 bg-card/60 rounded-lg p-0.5 mr-1 border border-card-border">
-            <button
+            <Button
               onClick={handlePrev}
-              className="p-1 hover:bg-accent/10 rounded cursor-pointer transition-colors"
+              variant="ghost"
+              size="icon-xs"
+              className="hover:bg-accent/10"
               aria-label="Previous announcement"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
-            </button>
+            </Button>
             <span className="text-[11px] px-1 select-none tabular-nums text-muted">
               {currentIndex + 1}/{announcements.length}
             </span>
-            <button
+            <Button
               onClick={handleNext}
-              className="p-1 hover:bg-accent/10 rounded cursor-pointer transition-colors"
+              variant="ghost"
+              size="icon-xs"
+              className="hover:bg-accent/10"
               aria-label="Next announcement"
             >
               <ChevronRight className="h-3.5 w-3.5" />
-            </button>
+            </Button>
           </div>
         )}
-        <button
+        <Button
           onClick={handleDismiss}
-          className="p-1 hover:bg-accent/10 rounded-lg cursor-pointer transition-colors"
+          variant="ghost"
+          size="icon-xs"
+          className="hover:bg-accent/10"
           aria-label="Dismiss announcements"
         >
           <X className="h-4 w-4" />
-        </button>
+        </Button>
       </div>
     </div>
   );

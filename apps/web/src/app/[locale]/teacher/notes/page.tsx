@@ -7,11 +7,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 import { ActionForm } from "@/components/ActionForm";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { updateNote, deleteNote } from "../groups/[id]/actions";
 
-import { inputCls } from "@/components/FormField";
+import { Textarea } from "@/components/ui/textarea";
 export default async function TeacherNotesPage() {
   const locale = await getLocale();
   const ctx = await requireTeacher();
@@ -82,12 +81,11 @@ export default async function TeacherNotesPage() {
                     >
                       <input type="hidden" name="note_id" value={n.id} />
                       <input type="hidden" name="group_id" value={n.group_id} />
-                      <textarea
+                      <Textarea
                         name="body"
                         required
                         rows={2}
                         defaultValue={n.body}
-                        className={inputCls}
                       />
                       <label className="inline-flex items-center gap-2 text-sm">
                         <input
@@ -97,16 +95,16 @@ export default async function TeacherNotesPage() {
                         />
                         {t("visibleToParents")}
                       </label>
-                      <button className={cn(buttonVariants({ size: "sm" }), "self-start")}>
+                      <Button size="sm" className="self-start" type="submit">
                         {tAdmin("saveChanges")}
-                      </button>
+                      </Button>
                     </ActionForm>
                     <ActionForm action={deleteNote} successMessage={t("noteDeleted")}>
                       <input type="hidden" name="note_id" value={n.id} />
                       <input type="hidden" name="group_id" value={n.group_id} />
-                      <button className={buttonVariants({ variant: "destructive", size: "sm" })}>
+                      <Button variant="destructive" size="sm" type="submit">
                         {t("deleteNote")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   </div>
                 </details>

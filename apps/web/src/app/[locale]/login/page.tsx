@@ -10,9 +10,9 @@ import { getMosqueForRequest } from "@/lib/mosque-from-slug";
 import { MosqueIcon } from "@/components/icons";
 import { OpenInApp } from "@/components/OpenInApp";
 
-import { inputCls } from "@/components/FormField";
 import { HeroPattern } from "@/components/landing/HeroPattern";
 import { Check, CircleAlert } from "lucide-react";
+import { Input } from "@/components/ui/input";
 export default async function LoginPage({
   searchParams,
 }: {
@@ -72,13 +72,12 @@ export default async function LoginPage({
                 <span className="text-sm font-medium">
                   {mosque ? t("emailOrUsername") : t("email")}
                 </span>
-                <input
+                <Input
                   name="email"
                   required
                   autoComplete={mosque ? "username" : "email"}
                   autoFocus={!prefillEmail}
                   defaultValue={prefillEmail ?? ""}
-                  className={inputCls}
                 />
               </label>
 

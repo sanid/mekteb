@@ -8,6 +8,8 @@ import { SendHorizontal } from "lucide-react";
 import type { ActionResult } from "@/components/ActionForm";
 import { useLiveMessages } from "./use-live-messages";
 
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 export type ChatMessage = {
   id: string;
   body: string;
@@ -161,7 +163,7 @@ export function ChatWindow({ messages, currentUserId, threadId, sendAction }: Pr
           <p className="text-xs text-danger mb-1.5">{state.error}</p>
         ) : null}
         <form ref={formRef} action={formAction} className="flex gap-2 items-end">
-          <textarea
+          <Textarea
             ref={textareaRef}
             name="body"
             required
@@ -169,16 +171,17 @@ export function ChatWindow({ messages, currentUserId, threadId, sendAction }: Pr
             onChange={adjustHeight}
             onKeyDown={handleKeyDown}
             placeholder={t("typeMessage")}
-            className="flex-1 resize-none rounded-xl border border-card-border bg-surface px-3.5 py-2 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 max-h-28 overflow-y-auto leading-relaxed"
+            className="max-h-28 flex-1 resize-none overflow-y-auto rounded-xl bg-surface py-2 leading-relaxed"
           />
-          <button
+          <Button
             type="submit"
             disabled={pending}
             aria-label={t("send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-primary-foreground transition-all hover:bg-accent-hover disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
+            size="icon"
+            className="rounded-full"
           >
             <SendHorizontal className="h-4 w-4" />
-          </button>
+          </Button>
         </form>
       </div>
     </div>

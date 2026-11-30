@@ -4,8 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const GALLERY: { role: string; files: string[] }[] = [
   {
@@ -117,14 +116,16 @@ export default function ScreenshotsGallery() {
             <p className="mt-3 text-muted">{t("gallerySubtitle")}</p>
           </div>
 
-          <button
+          <Button
             type="button"
             onClick={() => setOpen(true)}
-            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "shrink-0")}
+            variant="outline"
+            size="lg"
+            className="shrink-0"
           >
             <ZoomIn className="h-4 w-4" />
             {t("galleryCta")}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -155,13 +156,14 @@ export default function ScreenshotsGallery() {
 
               <div className="flex items-center gap-2">
                 {viewer !== null && (
-                  <button
+                  <Button
                     type="button"
                     onClick={() => setViewer(null)}
-                    className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                    variant="outline"
+                    size="sm"
                   >
                     {t("galleryGrid")}
-                  </button>
+                  </Button>
                 )}
 
                 <div className="flex items-center gap-1 overflow-x-auto rounded-lg border border-card-border p-1">
@@ -201,14 +203,16 @@ export default function ScreenshotsGallery() {
                   })}
                 </div>
 
-                <button
+                <Button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={t("galleryClose")}
-                  className="rounded-lg p-2 text-muted transition-colors hover:bg-card hover:text-foreground"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-muted"
                 >
                   <X className="h-5 w-5" />
-                </button>
+                </Button>
               </div>
             </header>
 

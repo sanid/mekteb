@@ -10,9 +10,10 @@ import { PageHeader } from "@/components/PageHeader";
 
 import { updateTeacherProfile, toggleExaminerRole, toggleAssistantRole } from "./actions";
 import { TeacherActions } from "./TeacherActions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 type PageProps = { params: Promise<{ id: string }> };
 
 export default async function TeacherDetailPage({ params }: PageProps) {
@@ -107,13 +108,13 @@ export default async function TeacherDetailPage({ params }: PageProps) {
           successMessage={isExaminer ? t("examinerDemoted") : t("examinerPromoted")}
           className="rounded-xl border border-card-border bg-card p-5"
         >
-          <button
+          <Button
             type="submit"
-            className={buttonVariants({ variant: isExaminer ? "outline" : "default" })}
+            variant={isExaminer ? "outline" : "default"}
           >
             <ShieldCheck className="h-4 w-4" />
             {isExaminer ? t("demoteExaminer") : t("promoteToExaminer")}
-          </button>
+          </Button>
         </ActionForm>
 
         <ActionForm
@@ -121,17 +122,13 @@ export default async function TeacherDetailPage({ params }: PageProps) {
           successMessage={isAssistant ? t("assistantDemoted") : t("assistantPromoted")}
           className="rounded-xl border border-card-border bg-card p-5"
         >
-          <button
+          <Button
             type="submit"
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-all focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background ${
-              isAssistant
-                ? "bg-warning hover:bg-warning/90"
-                : "bg-info hover:bg-info/90"
-            }`}
+            className={isAssistant ? "bg-warning text-white hover:bg-warning/90" : "bg-info text-white hover:bg-info/90"}
           >
             <HandHelping className="h-4 w-4" />
             {isAssistant ? t("demoteAssistant") : t("promoteToAssistant")}
-          </button>
+          </Button>
         </ActionForm>
       </div>
 
@@ -144,50 +141,46 @@ export default async function TeacherDetailPage({ params }: PageProps) {
         >
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("fullName")}</span>
-            <input
+            <Input
               name="full_name"
               required
               defaultValue={profile?.full_name ?? ""}
-              className={inputCls}
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("displayNameOpt")}</span>
-            <input
+            <Input
               name="display_name"
               defaultValue={profile?.display_name ?? ""}
-              className={inputCls}
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("phone")}</span>
-            <input
+            <Input
               type="tel"
               name="phone"
               defaultValue={profile?.phone ?? ""}
-              className={inputCls}
             />
           </label>
 
           <label className="block space-y-1">
             <span className="text-sm font-medium">{t("bioOpt")}</span>
-            <textarea
+            <Textarea
               name="bio"
               rows={3}
               defaultValue={teacher.bio ?? ""}
-              className={inputCls}
             />
           </label>
 
           <div className="flex items-center gap-3 pt-2">
-            <button
+            <Button
               type="submit"
-              className={buttonVariants({ size: "xl" })}
+              size="xl"
             >
               {t("saveChanges")}
-            </button>
+            </Button>
           </div>
         </ActionForm>
       </section>

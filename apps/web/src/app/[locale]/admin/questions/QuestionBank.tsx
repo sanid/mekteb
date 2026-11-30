@@ -3,9 +3,13 @@
 import { useState, useMemo, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { createQuestion, updateQuestion, toggleQuestionActive, deleteQuestion } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 type Question = {
   id: string;
   question_text: string;
@@ -90,16 +94,16 @@ export default function QuestionBank({ questions, topics }: Props) {
       {/* Toolbar */}
       <div className="flex flex-wrap gap-2 items-center justify-between">
         <div className="flex flex-wrap gap-2 items-center">
-          <input
+          <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm w-48"
+            className="w-48"
           />
           <select
             value={filterTopic}
             onChange={(e) => setFilterTopic(e.target.value)}
-            className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+            className={cn(selectCls, "w-auto")}
           >
             <option value="all">{t("allTopics")}</option>
             {topics.map((tp) => (
@@ -109,7 +113,7 @@ export default function QuestionBank({ questions, topics }: Props) {
           <select
             value={filterDiff}
             onChange={(e) => setFilterDiff(e.target.value)}
-            className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+            className={cn(selectCls, "w-auto")}
           >
             <option value="all">{t("allDifficulties")}</option>
             <option value="easy">{t("easy")}</option>
@@ -125,12 +129,11 @@ export default function QuestionBank({ questions, topics }: Props) {
             {t("showInactive")}
           </label>
         </div>
-        <button
+        <Button
           onClick={() => setFormState({ mode: "add" })}
-          className={buttonVariants()}
         >
           + {t("addQuestion")}
-        </button>
+        </Button>
       </div>
 
       <p className="text-xs text-muted-foreground">
@@ -183,27 +186,31 @@ export default function QuestionBank({ questions, topics }: Props) {
                   <span className={`text-xs px-1.5 py-0.5 rounded ${DIFF_CLASSES[q.difficulty] ?? ""}`}>
                     {t(q.difficulty as "easy" | "medium" | "hard")}
                   </span>
-                  <button
+                  <Button
                     onClick={() => handleToggle(q)}
                     disabled={isPending}
                     title={q.is_active ? t("deactivate") : t("activate")}
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    variant="ghost"
+                    size="icon-xs"
+                    className="text-muted-foreground"
                   >
                     {q.is_active ? "●" : "○"}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setFormState({ mode: "edit", question: q })}
-                    className="text-xs text-muted-foreground hover:text-accent transition-colors"
+                    variant="outline"
+                    size="xs"
                   >
                     {t("edit")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => handleDelete(q.id)}
                     disabled={isPending}
-                    className="text-xs text-muted-foreground hover:text-destructive transition-colors"
+                    variant="destructive"
+                    size="xs"
                   >
                     {t("delete")}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -233,20 +240,20 @@ function QuestionForm({
 }) {
   return (
     <form onSubmit={onSubmit} className="space-y-3 p-3 bg-accent-subtle rounded-lg">
-      <textarea
+      <Textarea
         name="question_text"
         defaultValue={initial?.question_text}
         required
         minLength={5}
         rows={2}
         placeholder={t("questionTextPlaceholder")}
-        className="w-full rounded-md border border-card-border bg-card px-3 py-2 text-sm resize-none"
+        className="resize-none"
       />
       <div className="flex flex-wrap gap-2">
         <select
           name="topic_id"
           defaultValue={initial?.topic_id ?? ""}
-          className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+          className={cn(selectCls, "w-auto")}
         >
           <option value="">{t("noTopicOption")}</option>
           {topics.map((tp) => (
@@ -256,23 +263,22 @@ function QuestionForm({
         <select
           name="difficulty"
           defaultValue={initial?.difficulty ?? "medium"}
-          className="rounded-md border border-card-border bg-card px-3 py-1.5 text-sm"
+          className={cn(selectCls, "w-auto")}
         >
           <option value="easy">{t("easy")}</option>
           <option value="medium">{t("medium")}</option>
           <option value="hard">{t("hard")}</option>
         </select>
         <div className="flex gap-2 ml-auto">
-          <button type="button" onClick={onCancel} className="px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground">
+          <Button type="button" onClick={onCancel} variant="ghost" size="sm">
             {t("cancel")}
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
             disabled={isPending}
-            className={buttonVariants()}
           >
             {t("saveQuestion")}
-          </button>
+          </Button>
         </div>
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}

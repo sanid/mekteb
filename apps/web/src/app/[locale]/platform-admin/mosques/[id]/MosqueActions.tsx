@@ -4,8 +4,9 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { setSubscriptionStatus, deleteMosque } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 type Status = "active" | "trialing" | "suspended" | "canceled";
 
 export function SubscriptionActions({
@@ -19,10 +20,10 @@ export function SubscriptionActions({
   const [, startTransition] = useTransition();
 
   const actions: { status: Status; labelKey: Parameters<typeof t>[0]; className: string }[] = [
-    { status: "active",    labelKey: "activate",           className: "border-success text-success-fg hover:bg-success-subtle" },
-    { status: "suspended", labelKey: "suspend",            className: "border-warning text-warning-fg hover:bg-warning-subtle" },
-    { status: "canceled",  labelKey: "cancelSubscription", className: "border-danger text-danger-fg hover:bg-danger-subtle" },
-    { status: "trialing",  labelKey: "restoreTrial",       className: "border-info text-info-fg hover:bg-info-subtle" },
+    { status: "active",    labelKey: "activate",           className: "border-success text-success-fg hover:bg-success-subtle hover:text-success-fg" },
+    { status: "suspended", labelKey: "suspend",            className: "border-warning text-warning-fg hover:bg-warning-subtle hover:text-warning-fg" },
+    { status: "canceled",  labelKey: "cancelSubscription", className: "border-danger text-danger-fg hover:bg-danger-subtle hover:text-danger-fg" },
+    { status: "trialing",  labelKey: "restoreTrial",       className: "border-info text-info-fg hover:bg-info-subtle hover:text-info-fg" },
   ];
 
   function handle(status: Status) {
@@ -39,14 +40,16 @@ export function SubscriptionActions({
   return (
     <div className="flex flex-wrap gap-2">
       {actions.filter((a) => a.status !== currentStatus).map((a) => (
-        <button
+        <Button
           key={a.status}
           type="button"
           onClick={() => handle(a.status)}
-          className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${a.className}`}
+          variant="outline"
+          size="sm"
+          className={a.className}
         >
           {t(a.labelKey)}
-        </button>
+        </Button>
       ))}
     </div>
   );
@@ -67,13 +70,14 @@ export function DeleteMosqueSection({
 
   if (!open) {
     return (
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg border border-danger/30 px-3 py-1.5 text-xs font-semibold text-danger-fg hover:bg-danger-subtle transition-colors"
+        variant="destructive"
+        size="sm"
       >
         {t("deleteMosqueTitle")}…
-      </button>
+      </Button>
     );
   }
 
@@ -100,28 +104,30 @@ export function DeleteMosqueSection({
           strong: (chunks) => <strong>{chunks}</strong>,
         })}
       </p>
-      <input
+      <Input
         value={confirmation}
         onChange={(e) => setConfirmation(e.target.value)}
         placeholder={mosqueName}
-        className="block w-full rounded-lg border border-danger/30 bg-background px-3 py-2 text-sm focus:border-danger focus:outline-none"
+        className="border-danger/30 focus:border-danger focus:ring-danger/20"
       />
       <div className="flex gap-2">
-        <button
+        <Button
           type="button"
           disabled={!matches}
           onClick={handleDelete}
-          className={buttonVariants({ variant: "danger", size: "sm" })}
+          variant="danger"
+          size="sm"
         >
           {t("deletePermanently")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           onClick={() => { setOpen(false); setConfirmation(""); }}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          variant="outline"
+          size="sm"
         >
           {t("cancelAction")}
-        </button>
+        </Button>
       </div>
     </div>
   );

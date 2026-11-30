@@ -2,11 +2,11 @@
 
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/format";
 import { CreatedAccountQr } from "@/components/CreatedAccountQr";
 
-import { inputCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 type CreatePersonResult =
   | { ok: true; email: string; full_name: string; tempPassword: string; expires_at: string; username?: string }
   | { ok: false; error: string }
@@ -48,13 +48,14 @@ export function TeacherCreateStudentForm({
             <p className="text-xs text-muted">{t("validUntil")} {formatDateTime(state.expires_at, locale)}</p>
           </div>
         </div>
-        <button
+        <Button
           type="button"
           onClick={() => window.location.reload()}
-          className="text-sm text-accent hover:underline"
+          variant="outline"
+          size="sm"
         >
           {tT("addAnother")}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -63,29 +64,26 @@ export function TeacherCreateStudentForm({
     <form action={formAction} className="space-y-3">
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("fullName")}</span>
-        <input
+        <Input
           name="full_name"
           required
-          className={inputCls}
         />
       </label>
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("username")}</span>
-        <input
+        <Input
           name="username"
           required
           autoComplete="username"
           placeholder="yusuf_2024"
           pattern="[a-zA-Z0-9_\-]+"
-          className={inputCls}
         />
       </label>
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("dateOfBirthOpt")}</span>
-        <input
+        <Input
           type="date"
           name="date_of_birth"
-          className={inputCls}
         />
       </label>
       {state && !state.ok ? (
@@ -93,12 +91,13 @@ export function TeacherCreateStudentForm({
           {state.error}
         </p>
       ) : null}
-      <button
+      <Button
         disabled={pending}
-        className={buttonVariants({ size: "xl" })}
+        size="xl"
+        type="submit"
       >
         {pending ? t("creating") : tT("addStudent")}
-      </button>
+      </Button>
     </form>
   );
 }

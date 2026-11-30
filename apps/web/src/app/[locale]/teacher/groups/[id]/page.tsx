@@ -47,13 +47,15 @@ import { loadGroupCurriculum } from "@/lib/curriculum-progress";
 import { reportedAbsencesOn } from "@/lib/absence-reports";
 import { careFlagsFor } from "@/lib/care-info-data";
 import { AttendanceTaker, type AttendanceStatus } from "@/components/AttendanceTaker";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatDate, formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
 import { PageTabs, resolveTab } from "@/components/PageTabs";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 type PageProps = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ date?: string; tab?: string; template?: string; topic?: string }>;
@@ -548,12 +550,13 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                       </span>
                       <ActionForm action={examCancelAction} successMessage={t("requestCancelled")}>
                         <input type="hidden" name="request_id" value={pendingRequest.id} />
-                        <button
+                        <Button
                           type="submit"
-                          className={buttonVariants({ variant: "destructive", size: "sm" })}
+                          variant="destructive"
+                          size="sm"
                         >
                           {t("cancelRequest")}
-                        </button>
+                        </Button>
                       </ActionForm>
                     </div>
                   ) : (
@@ -568,18 +571,19 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                           className="flex flex-col gap-2"
                         >
                           <input type="hidden" name="student_profile_id" value={s.studentId} />
-                          <textarea
+                          <Textarea
                             name="notes"
                             rows={2}
                             placeholder={t("testReadinessNotes")}
-                            className={inputCls}
                           />
-                          <button
+                          <Button
                             type="submit"
-                            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "self-start")}
+                            variant="outline"
+                            size="sm"
+                            className="self-start"
                           >
                             {t("markTestReady")}
-                          </button>
+                          </Button>
                         </ActionForm>
                       </div>
                     </details>
@@ -682,7 +686,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                 </Link>
                 {tpl.created_by === ctx.userId ? (
                   <ActionForm action={deleteHomeworkTemplate.bind(null, groupId, tpl.id)} successMessage={t("templateDeleted")}>
-                    <button type="submit" aria-label={t("deleteTemplate")} className="text-xs text-muted hover:text-danger-fg">×</button>
+                    <Button type="submit" aria-label={t("deleteTemplate")} variant="ghost" size="xs" className="text-muted hover:bg-danger-subtle hover:text-danger-fg">×</Button>
                   </ActionForm>
                 ) : null}
               </span>
@@ -696,35 +700,32 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <input
+            <Input
               name="title"
               required
               defaultValue={template?.title ?? ""}
               placeholder={tAdmin("title")}
-              className={inputCls}
             />
-            <input
+            <Input
               type="date"
               name="due_date"
               defaultValue={nextSessionDate}
-              className={inputCls}
             />
           </div>
-          <textarea
+          <Textarea
             name="body"
             rows={3}
             defaultValue={template?.body ?? ""}
             placeholder={tAdmin("instructionsOpt")}
-            className={inputCls}
           />
           <label className="block">
             <span className="text-sm font-medium">{t("rubricCriteria")}</span>
-            <textarea
+            <Textarea
               name="rubric"
               rows={2}
               defaultValue={(template?.rubric ?? []).join("\n")}
               placeholder={t("rubricCriteriaPlaceholder")}
-              className={cn(inputCls, "mt-1")}
+              className="mt-1"
             />
             <span className="mt-1 block text-xs text-muted">{t("rubricCriteriaHint")}</span>
           </label>
@@ -733,7 +734,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
             <select
               name="lesson_id"
               defaultValue={template?.lesson_id ?? ""}
-              className={cn(inputCls, "mt-1")}
+              className={cn(selectCls, "mt-1")}
             >
               <option value="">{tAdmin("noneFreeForm")}</option>
               {(lessons ?? []).map((l) => (
@@ -777,9 +778,9 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
               ) : null}
             </div>
           </fieldset>
-          <button className={cn(buttonVariants({ size: "xl" }), "self-start")}>
+          <Button size="xl" className="self-start" type="submit">
             {tAdmin("publishHomework")}
-          </button>
+          </Button>
         </ActionForm>
         </CollapsibleAddCard>
 
@@ -861,9 +862,9 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
 
                 <div className="flex flex-wrap items-center gap-2">
                   <ActionForm action={saveHomeworkAsTemplate.bind(null, groupId, h.id)} successMessage={t("templateSaved")}>
-                    <button type="submit" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-muted")}>
+                    <Button type="submit" variant="ghost" size="sm" className="text-muted">
                       {t("saveAsTemplate")}
-                    </button>
+                    </Button>
                   </ActionForm>
                 </div>
 
@@ -903,16 +904,16 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                                     </select>
                                   </label>
                                 ))}
-                                <input
+                                <Input
                                   name="comment"
                                   defaultValue={existing?.comment ?? ""}
                                   maxLength={500}
                                   placeholder={t("rubricComment")}
-                                  className="min-w-0 flex-1 rounded-md border border-card-border bg-background px-2 py-1 text-xs"
+                                  className="min-w-0 flex-1 px-2 py-1 text-xs"
                                 />
-                                <button type="submit" className={buttonVariants({ size: "sm", variant: existing ? "outline" : "default" })}>
+                                <Button type="submit" variant={existing ? "outline" : "default"} size="sm">
                                   {tAdmin("save")}
-                                </button>
+                                </Button>
                               </ActionForm>
                             </li>
                           );
@@ -937,47 +938,44 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                       <input type="hidden" name="homework_id" value={h.id} />
                       <input type="hidden" name="group_id" value={groupId} />
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <input
+                        <Input
                           name="title"
                           required
                           defaultValue={h.title}
                           placeholder={tAdmin("title")}
-                          className={inputCls}
                         />
-                        <input
+                        <Input
                           type="date"
                           name="due_date"
                           defaultValue={h.due_date ?? ""}
-                          className={inputCls}
                         />
                       </div>
-                      <textarea
+                      <Textarea
                         name="body"
                         rows={2}
                         defaultValue={h.body ?? ""}
                         placeholder={tAdmin("instructionsOpt")}
-                        className={inputCls}
                       />
                       <select
                         name="lesson_id"
                         defaultValue={h.lesson_id ?? ""}
-                        className={inputCls}
+                        className={selectCls}
                       >
                         <option value="">{tAdmin("noneFreeForm")}</option>
                         {(lessons ?? []).map((l) => (
                           <option key={l.id} value={l.id}>{l.title}</option>
                         ))}
                       </select>
-                      <button className={cn(buttonVariants({ size: "sm" }), "self-start")}>
+                      <Button size="sm" className="self-start" type="submit">
                         {tAdmin("saveChanges")}
-                      </button>
+                      </Button>
                     </ActionForm>
                     <ActionForm action={deleteHomework} successMessage={t("homeworkDeleted")}>
                       <input type="hidden" name="homework_id" value={h.id} />
                       <input type="hidden" name="group_id" value={groupId} />
-                      <button className={buttonVariants({ variant: "destructive", size: "sm" })}>
+                      <Button variant="destructive" size="sm" type="submit">
                         {t("deleteHomework")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   </div>
                 </details>
@@ -1009,7 +1007,7 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
               name="student_profile_id"
               required
               defaultValue=""
-              className={cn(inputCls, "mt-1")}
+              className={cn(selectCls, "mt-1")}
             >
               <option value="" disabled>{tAdmin("selectStudent")}</option>
               {enrolledStudents.map((s) => (
@@ -1017,23 +1015,24 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
               ))}
             </select>
           </label>
-          <textarea
+          <Textarea
             name="body"
             required
             rows={3}
             placeholder={t("notePlaceholder")}
-            className={inputCls}
           />
           <label className="inline-flex items-center gap-2 text-sm">
             <input type="checkbox" name="visible_to_parents" defaultChecked />
             {t("visibleToParents")}
           </label>
-          <button
+          <Button
             disabled={enrolledStudents.length === 0}
-            className={cn(buttonVariants({ size: "xl" }), "self-start")}
+            size="xl"
+            className="self-start"
+            type="submit"
           >
             {t("saveNote")}
-          </button>
+          </Button>
         </ActionForm>
         </CollapsibleAddCard>
 
@@ -1068,12 +1067,11 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                       >
                         <input type="hidden" name="note_id" value={n.id} />
                         <input type="hidden" name="group_id" value={groupId} />
-                        <textarea
+                        <Textarea
                           name="body"
                           required
                           rows={2}
                           defaultValue={n.body}
-                          className={inputCls}
                         />
                         <label className="inline-flex items-center gap-2 text-sm">
                           <input
@@ -1083,16 +1081,16 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                           />
                           {t("visibleToParents")}
                         </label>
-                        <button className={cn(buttonVariants({ size: "sm" }), "self-start")}>
+                        <Button size="sm" className="self-start" type="submit">
                           {tAdmin("saveChanges")}
-                        </button>
+                        </Button>
                       </ActionForm>
                       <ActionForm action={deleteNote} successMessage={t("noteDeleted")}>
                         <input type="hidden" name="note_id" value={n.id} />
                         <input type="hidden" name="group_id" value={groupId} />
-                        <button className={buttonVariants({ variant: "destructive", size: "sm" })}>
+                        <Button variant="destructive" size="sm" type="submit">
                           {t("deleteNote")}
-                        </button>
+                        </Button>
                       </ActionForm>
                     </div>
                   </details>
@@ -1119,12 +1117,12 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <label className="block">
               <span className="text-sm font-medium">{t("weekOf")}</span>
-              <input
+              <Input
                 type="date"
                 name="week_start"
                 required
                 defaultValue={today}
-                className={cn(inputCls, "mt-1")}
+                className="mt-1"
               />
             </label>
             <label className="inline-flex items-center gap-2 text-sm self-end pb-2">
@@ -1132,16 +1130,15 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
               {tAdmin("publish")}
             </label>
           </div>
-          <textarea
+          <Textarea
             name="body"
             required
             rows={4}
             placeholder={t("weeklySummaryPlaceholder")}
-            className={inputCls}
           />
-          <button className={cn(buttonVariants({ size: "xl" }), "self-start")}>
+          <Button size="xl" className="self-start" type="submit">
             {t("saveWeeklySummary")}
-          </button>
+          </Button>
         </ActionForm>
         </CollapsibleAddCard>
 
@@ -1199,12 +1196,13 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                       <input type="hidden" name="session_id" value={s.id} />
                       <input type="hidden" name="group_id" value={groupId} />
                       <input type="hidden" name="is_cancelled" value="false" />
-                      <button
+                      <Button
                         type="submit"
-                        className={buttonVariants({ variant: "outline", size: "sm" })}
+                        variant="outline"
+                        size="sm"
                       >
                         {t("restoreLesson")}
-                      </button>
+                      </Button>
                     </ActionForm>
                   ) : (
                     <details className="group/cancel text-right">
@@ -1219,17 +1217,18 @@ export default async function TeacherGroupDetailPage({ params, searchParams }: P
                       <input type="hidden" name="session_id" value={s.id} />
                       <input type="hidden" name="group_id" value={groupId} />
                       <input type="hidden" name="is_cancelled" value="true" />
-                      <input
+                      <Input
                         name="notes"
                         placeholder={t("cancelReason")}
-                        className={cn(inputCls, "h-8 w-auto py-1.5 text-[0.8125rem]")}
+                        className="h-8 w-auto py-1.5 text-[0.8125rem]"
                       />
-                      <button
+                      <Button
                         type="submit"
-                        className={buttonVariants({ variant: "destructive", size: "sm" })}
+                        variant="destructive"
+                        size="sm"
                       >
                         {t("cancelLesson")}
-                      </button>
+                      </Button>
                     </ActionForm>
                     </details>
                   )}

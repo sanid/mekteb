@@ -7,11 +7,13 @@ import { requirePlugin } from "@/lib/plugins";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
 import DiplomaPicker from "@/components/DiplomaPicker";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 import { formatDateShort } from "@/lib/format";
 import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 type PageProps = { searchParams: Promise<{ status?: string; group?: string }> };
 
 export default async function AdminExamsPage({ searchParams }: PageProps) {
@@ -120,7 +122,7 @@ export default async function AdminExamsPage({ searchParams }: PageProps) {
           <select
             name="status"
             defaultValue={filterStatus}
-            className="rounded-lg border border-card-border bg-surface px-3 py-2 text-sm"
+            className={cn(selectCls, "w-auto")}
           >
             <option value="">{t("allStatuses")}</option>
             <option value="proposed">{t("examStatus_proposed")}</option>
@@ -135,7 +137,7 @@ export default async function AdminExamsPage({ searchParams }: PageProps) {
           <select
             name="group"
             defaultValue={filterGroup}
-            className="rounded-lg border border-card-border bg-surface px-3 py-2 text-sm"
+            className={cn(selectCls, "w-auto")}
           >
             <option value="">{t("allGroups")}</option>
             {(groups ?? []).map((g) => (
@@ -145,12 +147,12 @@ export default async function AdminExamsPage({ searchParams }: PageProps) {
             ))}
           </select>
         </div>
-        <button
+        <Button
           type="submit"
-          className={buttonVariants({ size: "xl" })}
+          size="xl"
         >
           {t("filter")}
-        </button>
+        </Button>
         {(filterStatus || filterGroup) && (
           <Link
             href="/admin/exams"

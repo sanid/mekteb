@@ -4,8 +4,9 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { deleteOwnMosque } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
+import { Input } from "@/components/ui/input";
 export function DeleteAccountSection({ mosqueName }: { mosqueName: string }) {
   const t = useTranslations("Admin");
   const [open, setOpen] = useState(false);
@@ -15,13 +16,13 @@ export function DeleteAccountSection({ mosqueName }: { mosqueName: string }) {
 
   if (!open) {
     return (
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg border border-danger/30 px-4 py-2 text-sm font-medium text-danger-fg hover:bg-danger-subtle transition-colors"
+        variant="destructive"
       >
         {t("deleteAccount")}
-      </button>
+      </Button>
     );
   }
 
@@ -46,28 +47,29 @@ export function DeleteAccountSection({ mosqueName }: { mosqueName: string }) {
       <p className="text-xs text-danger-fg">
         {t("deleteAccountTypeToConfirm", { name: mosqueName })}
       </p>
-      <input
+      <Input
         value={confirmation}
         onChange={(e) => setConfirmation(e.target.value)}
         placeholder={mosqueName}
-        className="block w-full rounded-lg border border-danger/30 bg-background px-3 py-2 text-sm focus:border-danger focus:outline-none"
+        className="border-danger/30 focus:border-danger focus:ring-danger/20"
       />
       <div className="flex gap-2">
-        <button
+        <Button
           type="button"
           disabled={!matches}
           onClick={handleDelete}
-          className={buttonVariants({ variant: "danger" })}
+          variant="danger"
         >
           {t("deleteAccountConfirm")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           onClick={() => { setOpen(false); setConfirmation(""); }}
-          className={buttonVariants({ variant: "outline", size: "xl" })}
+          variant="outline"
+          size="xl"
         >
           {t("cancel")}
-        </button>
+        </Button>
       </div>
     </div>
   );

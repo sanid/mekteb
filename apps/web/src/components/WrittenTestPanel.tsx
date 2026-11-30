@@ -5,9 +5,10 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ClipboardList, Copy, Check, ExternalLink } from "lucide-react";
 import { createOnlineWrittenTest } from "@/app/[locale]/examiner/exams/[id]/writtenTestActions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
+import { Input } from "@/components/ui/input";
 
 type Question = { id: string; question_text: string; topic_id: string | null; difficulty: string };
 type Topic = { id: string; title: string };
@@ -115,13 +116,14 @@ export default function WrittenTestPanel({
             <code className="flex-1 truncate rounded bg-accent-subtle px-2 py-1 text-xs font-mono text-muted">
               {testUrl}
             </code>
-            <button
+            <Button
               onClick={copyLink}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
             >
               {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
               {copied ? t("wtCopied") : t("wtCopyLink")}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -159,12 +161,13 @@ export default function WrittenTestPanel({
         <p className="text-sm text-muted">
           {t("wtIntro")}
         </p>
-        <button
+        <Button
           onClick={() => setMode("pick")}
-          className={cn(buttonVariants({ size: "sm" }), "mt-1")}
+          size="sm"
+          className="mt-1"
         >
           {t("wtCreate")}
-        </button>
+        </Button>
       </section>
     );
   }
@@ -174,24 +177,23 @@ export default function WrittenTestPanel({
     <section className="space-y-4 rounded-xl border border-card-border bg-card p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-base font-semibold tracking-tight">{t("wtPick")}</h3>
-        <button onClick={() => setMode("idle")} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        <Button onClick={() => setMode("idle")} variant="ghost" size="sm">
           {t("wtCancel")}
-        </button>
+        </Button>
       </div>
 
       <div>
         <label className="block text-xs font-medium text-muted mb-1">{t("wtTitleLabel")}</label>
-        <input
+        <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className={inputCls}
         />
       </div>
 
       <select
         value={filterTopic}
         onChange={(e) => setFilterTopic(e.target.value)}
-        className={cn(inputCls, "w-auto")}
+        className={cn(selectCls, "w-auto")}
       >
         <option value="all">{t("wtAllTopics")}</option>
         {topics.map((tp) => <option key={tp.id} value={tp.id}>{tp.title}</option>)}
@@ -213,13 +215,13 @@ export default function WrittenTestPanel({
 
       <div className="flex items-center justify-between pt-1">
         <span className="text-xs text-muted">{t("wtSelected", { count: selected.size })}</span>
-        <button
+        <Button
           onClick={handleCreate}
           disabled={isPending || selected.size === 0 || !title.trim()}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {isPending ? t("wtCreating") : t("wtSend")}
-        </button>
+        </Button>
       </div>
       {error && <p className="text-xs text-danger-fg">{error}</p>}
     </section>

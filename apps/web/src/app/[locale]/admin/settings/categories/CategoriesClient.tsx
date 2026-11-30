@@ -7,11 +7,12 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/routing";
 
 import { createCategory, updateCategory, deleteCategory } from "./actions";
-import { FormField, FormCard, inputCls } from "@/components/FormField";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { FormField, FormCard } from "@/components/FormField";
+import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 
 type CategoryType = {
   id: string;
@@ -124,14 +125,14 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
           </span>
         )}
         <div className="flex-1" />
-        <button
+        <Button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {addOpen ? t("cancel") : t("addCategory")}
-        </button>
+        </Button>
       </div>
 
       {/* Create form */}
@@ -140,12 +141,11 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label={t("categoryName")} required>
-              <input
+              <Input
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder={t("categoryNamePlaceholder")}
-                className={inputCls}
               />
             </FormField>
 
@@ -204,11 +204,11 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
                   {isEditing ? (
                     <div className="space-y-3">
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <input
+                        <Input
                           required
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
-                          className={`${inputCls} flex-1`}
+                          className="flex-1"
                         />
                         <div className="flex items-center gap-2">
                           {PRESET_COLORS.map((col) => (

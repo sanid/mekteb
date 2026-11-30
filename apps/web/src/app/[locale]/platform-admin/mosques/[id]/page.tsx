@@ -11,6 +11,9 @@ import { updateMosque, setPlan } from "./actions";
 import { formatDateShort } from "@/lib/format";
 import { StatusBadge, subscriptionStatusTone } from "@/components/StatusBadge";
 
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { selectCls } from "@/components/FormField";
 const TIMEZONES = [
   "Europe/Berlin", "Europe/Vienna", "Europe/Zurich", "Europe/London",
   "Europe/Istanbul", "Europe/Sarajevo", "America/New_York",
@@ -39,8 +42,6 @@ export default async function MosqueDetailPage({
     ]);
 
   if (!mosque) notFound();
-
-  const fieldClass = "mt-1 block w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20";
   const labelClass = "block text-sm font-medium";
 
   return (
@@ -81,16 +82,16 @@ export default async function MosqueDetailPage({
           <input type="hidden" name="mosque_id" value={mosque.id} />
           <label className={labelClass}>
             {t("name")}
-            <input name="name" required defaultValue={mosque.name} className={fieldClass} />
+            <Input name="name" required defaultValue={mosque.name} className="mt-1 block" />
           </label>
           <label className={labelClass}>
             {t("slug")}
-            <input name="slug" required defaultValue={mosque.slug} className={fieldClass} />
+            <Input name="slug" required defaultValue={mosque.slug} className="mt-1 block" />
             <span className="text-xs text-muted mt-1 block">{mosque.slug}.mekteb.de</span>
           </label>
           <label className={labelClass}>
             {t("timezone")}
-            <select name="timezone" defaultValue={mosque.timezone ?? "Europe/Berlin"} className={fieldClass}>
+            <select name="timezone" defaultValue={mosque.timezone ?? "Europe/Berlin"} className={cn(selectCls, "mt-1 block")}>
               {TIMEZONES.map((tz) => <option key={tz} value={tz}>{tz}</option>)}
             </select>
           </label>
@@ -123,7 +124,7 @@ export default async function MosqueDetailPage({
             <input type="hidden" name="mosque_id" value={mosque.id} />
             <label className="flex-1">
               <span className="text-xs font-medium text-muted-foreground">{t("plan")}</span>
-              <select name="plan_id" defaultValue={sub?.plan_id ?? "starter"} className={fieldClass}>
+              <select name="plan_id" defaultValue={sub?.plan_id ?? "starter"} className={cn(selectCls, "mt-1 block")}>
                 {(plans ?? []).map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}

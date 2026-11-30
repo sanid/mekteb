@@ -29,7 +29,8 @@ import { TranslationSelector } from "./TranslationSelector";
 import { HifzProgressMini } from "./HifzProgressMini";
 import { QuranSettingsPanel } from "./QuranSettingsPanel";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 export type HifzProgressData = { pagesMemorized: number } | null;
 
 export type QuranReaderLabels = {
@@ -329,15 +330,17 @@ export function QuranReaderClient({
         </div>
         <div className="flex items-center gap-2">
           <TranslationSelector value={translationEdition} onChange={loadTranslation} label={labels.translation} />
-          <button
+          <Button
             type="button"
             onClick={() => setSettingsOpen((v) => !v)}
-            className={`rounded-lg p-2 transition-colors ${settingsOpen ? "bg-accent text-primary-foreground" : "text-muted hover:bg-accent-subtle hover:text-accent"}`}
+            variant={settingsOpen ? "default" : "ghost"}
+            size="icon"
+            className={settingsOpen ? undefined : "text-muted"}
             title={tq("settings")}
             aria-expanded={settingsOpen}
           >
             <Settings2 className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -428,23 +431,27 @@ export function QuranReaderClient({
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button
+                    <Button
                       type="button"
                       onClick={() => handlePlayPause(idx)}
-                      className="rounded-lg p-1.5 text-muted hover:bg-accent-subtle hover:text-accent transition-colors"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="text-muted"
                       title={playing ? labels.pauseAudio : labels.playAudio}
                     >
                       {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
                       onClick={() => openNote(idx)}
-                      className={`rounded-lg p-1.5 transition-colors ${note ? "text-accent" : "text-muted hover:bg-accent-subtle hover:text-accent"}`}
+                      variant="ghost"
+                      size="icon-sm"
+                      className={note ? "text-accent" : "text-muted"}
                       title={tq("addNote")}
                     >
                       <StickyNote className="h-4 w-4" />
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
                       onClick={() =>
                         toggleAyah({
@@ -456,11 +463,13 @@ export function QuranReaderClient({
                           translationEdition,
                         })
                       }
-                      className={`rounded-lg p-1.5 transition-colors ${ayahSaved ? "text-warning hover:bg-warning-subtle" : "text-muted hover:bg-accent-subtle hover:text-accent"}`}
+                      variant="ghost"
+                      size="icon-sm"
+                      className={ayahSaved ? "text-warning hover:bg-warning-subtle hover:text-warning" : "text-muted"}
                       title={ayahSaved ? labels.removeSaved : labels.saveAyah}
                     >
                       {ayahSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -479,32 +488,33 @@ export function QuranReaderClient({
 
                 {noteEditing === ayah.numberInSurah ? (
                   <div className="space-y-2 border-t border-card-border pt-2">
-                    <textarea
+                    <Textarea
                       value={noteDraft}
                       onChange={(e) => setNoteDraft(e.target.value)}
                       rows={3}
                       placeholder={tq("notePlaceholder")}
-                      className="w-full rounded-lg border border-card-border bg-background px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/30 resize-none"
+                      className="resize-none"
                     />
                     <div className="flex gap-2">
-                      <button
+                      <Button
                         type="button"
                         onClick={async () => {
                           await updateNote(arabic.number, ayah.numberInSurah, noteDraft);
                           setNoteEditing(null);
                           toast.success(tq("noteSaved"));
                         }}
-                        className={buttonVariants({ size: "sm" })}
+                        size="sm"
                       >
                         {tq("saveNote")}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
                         onClick={() => setNoteEditing(null)}
-                        className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-semibold hover:border-accent/40"
+                        variant="outline"
+                        size="sm"
                       >
                         {tq("cancel")}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (
@@ -582,35 +592,40 @@ export function QuranReaderClient({
             </select>
 
             <div className="flex items-center gap-1">
-              <button
+              <Button
                 type="button"
                 onClick={() => playingIndex > 0 && playIndex(playingIndex - 1)}
                 disabled={playingIndex === 0}
-                className="rounded-lg p-1.5 text-muted hover:text-accent disabled:opacity-40"
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted"
                 title={tq("previous")}
               >
                 <SkipBack className="h-4 w-4" />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => handlePlayPause(playingIndex)}
-                className="rounded-full bg-accent p-2 text-primary-foreground hover:bg-accent-hover"
+                size="icon-sm"
+                className="rounded-full"
                 title={isPaused ? labels.playAudio : labels.pauseAudio}
               >
                 {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => playingIndex < arabic.ayahs.length - 1 && playIndex(playingIndex + 1)}
                 disabled={playingIndex >= arabic.ayahs.length - 1}
-                className="rounded-lg p-1.5 text-muted hover:text-accent disabled:opacity-40"
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted"
                 title={tq("next")}
               >
                 <SkipForward className="h-4 w-4" />
-              </button>
-              <button type="button" onClick={stop} className="rounded-lg p-1.5 text-muted hover:text-danger-fg" title={tq("stop")}>
+              </Button>
+              <Button type="button" onClick={stop} variant="ghost" size="icon-sm" className="text-muted hover:bg-danger-subtle hover:text-danger-fg" title={tq("stop")}>
                 <X className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>

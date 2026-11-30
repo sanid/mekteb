@@ -7,6 +7,8 @@ import { PenSquare, X, Search } from "lucide-react";
 
 import { findOrCreateThread } from "@/lib/messaging-actions";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 export type ContactRecipient = { id: string; name: string; role: string };
 
 type Props = {
@@ -48,13 +50,15 @@ export function NewChatButton({ recipients, rolePrefix }: Props) {
 
   return (
     <>
-      <button
+      <Button
         onClick={handleOpen}
         title={t("newChat")}
-        className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-accent-subtle hover:text-accent"
+        variant="ghost"
+        size="icon-sm"
+        className="text-muted"
       >
         <PenSquare className="h-4 w-4" />
-      </button>
+      </Button>
 
       {open ? (
         /* Backdrop */
@@ -70,24 +74,26 @@ export function NewChatButton({ recipients, rolePrefix }: Props) {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-card-border">
               <h3 className="font-semibold text-sm">{t("newChat")}</h3>
-              <button
+              <Button
                 onClick={() => setOpen(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-muted hover:bg-accent-subtle hover:text-accent transition-colors"
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
 
             {/* Search */}
             <div className="px-4 py-3 border-b border-card-border">
               <div className="relative">
                 <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted pointer-events-none" />
-                <input
+                <Input
                   autoFocus
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t("searchContacts")}
-                  className="w-full rounded-lg border border-card-border bg-surface pl-8 pr-3 py-1.5 text-sm focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+                  className="bg-surface py-1.5 pl-8"
                 />
               </div>
             </div>

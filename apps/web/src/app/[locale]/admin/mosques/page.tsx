@@ -6,14 +6,15 @@ import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
 import { ActionForm } from "@/components/ActionForm";
-import { FormField, FormCard, inputCls, selectCls } from "@/components/FormField";
+import { FormField, FormCard, selectCls } from "@/components/FormField";
 // ActionForm still used for createMosque form below
 import { CollapsibleAddCard } from "@/components/CollapsibleAddCard";
 import { createMosque } from "./actions";
 import { MosqueSwitcherForm } from "./MosqueSwitcherForm";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 export default async function ManageMosquesPage() {
   const ctx = await requireAdmin();
   const t = await getTranslations("Admin");
@@ -140,14 +141,14 @@ export default async function ManageMosquesPage() {
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField label={t("mosqueName")} required>
-                    <input name="name" required placeholder="Al-Nour Mosque" className={inputCls} />
+                    <Input name="name" required placeholder="Al-Nour Mosque" />
                   </FormField>
                   <FormField
                     label={t("mosqueSlug")}
                     required
                     hint="Only lowercase letters, numbers, hyphens"
                   >
-                    <input name="slug" required placeholder="al-nour" pattern="[a-z0-9-]+" className={inputCls} />
+                    <Input name="slug" required placeholder="al-nour" pattern="[a-z0-9-]+" />
                   </FormField>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -169,15 +170,15 @@ export default async function ManageMosquesPage() {
                     </select>
                   </FormField>
                   <FormField label={t("mosqueState")}>
-                    <input name="state" placeholder="Berlin" defaultValue="Berlin" className={inputCls} />
+                    <Input name="state" placeholder="Berlin" defaultValue="Berlin" />
                   </FormField>
                 </div>
-                <button
+                <Button
                   type="submit"
-                  className={buttonVariants({ size: "xl" })}
+                  size="xl"
                 >
                   {t("createMosque")}
-                </button>
+                </Button>
               </ActionForm>
             </FormCard>
           </CollapsibleAddCard>

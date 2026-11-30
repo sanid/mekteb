@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,14 +31,14 @@ export function CollapsibleAddCard({
   return (
     <div className={cn("space-y-4", className)}>
       <div className="flex justify-end">
-        <button
+        <Button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {open ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {open ? t("cancel") : buttonLabel}
-        </button>
+        </Button>
       </div>
       {open ? children : null}
     </div>

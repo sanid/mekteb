@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { emailReportCardsAction } from "./actions";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 export function EmailReportCardsButton({
   labels,
 }: {
@@ -29,15 +29,15 @@ export function EmailReportCardsButton({
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <button
+      <Button
         type="button"
         onClick={run}
         disabled={pending}
-        className={buttonVariants({ variant: "outline" })}
+        variant="outline"
       >
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
         {pending ? labels.sending : labels.send}
-      </button>
+      </Button>
       {result && (
         <p className="text-xs text-muted">
           {result.emailed} {labels.emailed} · {result.skipped} {labels.skipped}

@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { inputCls } from "@/components/FormField";
 import { setGroupSchedule } from "../groups/[id]/actions";
+import { Input } from "@/components/ui/input";
 
 // Sun=0..Sat=6 — matches JS getDay() and the existing group detail page convention
 const WEEKDAY_KEYS = [0, 1, 2, 3, 4, 5, 6] as const;
@@ -96,18 +96,18 @@ export function GroupScheduleModal({
         </div>
 
         <div className="flex items-center gap-2">
-          <input
+          <Input
             type="time"
             value={startTime.slice(0, 5)}
             onChange={(e) => setStartTime(e.target.value)}
-            className={`${inputCls} !py-1.5 text-sm`}
+            className="!py-1.5 text-sm"
           />
           <span className="text-muted text-xs">bis</span>
-          <input
+          <Input
             type="time"
             value={endTime.slice(0, 5)}
             onChange={(e) => setEndTime(e.target.value)}
-            className={`${inputCls} !py-1.5 text-sm`}
+            className="!py-1.5 text-sm"
           />
         </div>
 

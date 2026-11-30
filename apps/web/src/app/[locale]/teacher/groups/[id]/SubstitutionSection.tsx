@@ -2,14 +2,16 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRightLeft } from "lucide-react";
 
 import { ActionForm } from "@/components/ActionForm";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
 import { formatDate } from "@/lib/format";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadSubstitutionPanel } from "@/lib/substitutions";
 
 import { endSubstitution, handOverGroup } from "./actions";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 /**
  * "Hand over this group": current and upcoming substitutes, and a form to add
@@ -58,7 +60,7 @@ export async function SubstitutionSection({
                 </div>
               </div>
               <ActionForm action={endSubstitution.bind(null, groupId, l.id)} successMessage={t("handoverEnded")}>
-                <button type="submit" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("handoverEnd")}</button>
+                <Button type="submit" variant="outline" size="sm">{t("handoverEnd")}</Button>
               </ActionForm>
             </li>
           ))}
@@ -73,7 +75,7 @@ export async function SubstitutionSection({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <label className="block text-sm sm:col-span-3">
               <span className="font-medium">{t("handoverTo")}</span>
-              <select name="teacher_profile_id" required className={inputCls}>
+              <select name="teacher_profile_id" required className={selectCls}>
                 {candidates.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
@@ -81,18 +83,18 @@ export async function SubstitutionSection({
             </label>
             <label className="block text-sm">
               <span className="font-medium">{t("handoverFrom")}</span>
-              <input type="date" name="from" required defaultValue={today} className={inputCls} />
+              <Input type="date" name="from" required defaultValue={today} />
             </label>
             <label className="block text-sm">
               <span className="font-medium">{t("handoverUntil")}</span>
-              <input type="date" name="until" required className={inputCls} />
+              <Input type="date" name="until" required />
             </label>
           </div>
           <label className="block text-sm">
             <span className="font-medium">{t("handoverNote")}</span>
-            <textarea name="note" rows={2} maxLength={1000} placeholder={t("handoverNotePlaceholder")} className={inputCls} />
+            <Textarea name="note" rows={2} maxLength={1000} placeholder={t("handoverNotePlaceholder")} />
           </label>
-          <button type="submit" className={buttonVariants({ size: "sm" })}>{t("handoverSubmit")}</button>
+          <Button type="submit" size="sm">{t("handoverSubmit")}</Button>
         </ActionForm>
       ) : null}
     </section>

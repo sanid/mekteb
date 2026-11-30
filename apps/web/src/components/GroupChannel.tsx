@@ -2,13 +2,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ExternalLink, Megaphone } from "lucide-react";
 
 import { ActionForm } from "@/components/ActionForm";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { deleteChannelPost, editChannelPost, postToChannel } from "@/lib/group-channel-actions";
 
-const field = "w-full rounded-lg border border-card-border bg-background px-3 py-2 text-sm";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 /**
  * One group's read-only channel. With `canPost` (the group's teachers,
@@ -54,9 +55,9 @@ export async function GroupChannel({
 
       {canPost ? (
         <ActionForm action={postToChannel.bind(null, groupId)} successMessage={t("channelPosted")} className="space-y-2 rounded-xl border border-card-border bg-card p-4">
-          <textarea name="body" required rows={3} maxLength={4000} placeholder={t("channelPlaceholder")} className={field} />
-          <input name="link_url" type="url" placeholder={t("channelLinkPlaceholder")} className={field} />
-          <button type="submit" className={buttonVariants({ size: "sm" })}>{t("channelPost")}</button>
+          <Textarea name="body" required rows={3} maxLength={4000} placeholder={t("channelPlaceholder")} />
+          <Input name="link_url" type="url" placeholder={t("channelLinkPlaceholder")} />
+          <Button type="submit" size="sm">{t("channelPost")}</Button>
         </ActionForm>
       ) : null}
 
@@ -87,12 +88,12 @@ export async function GroupChannel({
                     <summary className="w-fit cursor-pointer text-muted">{t("channelEdit")}</summary>
                     <div className="mt-2 space-y-2">
                       <ActionForm action={editChannelPost.bind(null, p.id)} successMessage={t("channelSaved")} resetOnSuccess={false} className="space-y-2">
-                        <textarea name="body" required rows={3} maxLength={4000} defaultValue={p.body} className={field} />
-                        <input name="link_url" type="url" defaultValue={p.link_url ?? ""} className={field} />
-                        <button type="submit" className={buttonVariants({ size: "sm", variant: "outline" })}>{t("channelSave")}</button>
+                        <Textarea name="body" required rows={3} maxLength={4000} defaultValue={p.body} />
+                        <Input name="link_url" type="url" defaultValue={p.link_url ?? ""} />
+                        <Button type="submit" variant="outline" size="sm">{t("channelSave")}</Button>
                       </ActionForm>
                       <ActionForm action={deleteChannelPost.bind(null, p.id)} successMessage={t("channelDeleted")}>
-                        <button type="submit" className={buttonVariants({ size: "sm", variant: "destructive" })}>{t("channelDelete")}</button>
+                        <Button type="submit" variant="destructive" size="sm">{t("channelDelete")}</Button>
                       </ActionForm>
                     </div>
                   </details>

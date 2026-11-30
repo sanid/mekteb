@@ -4,7 +4,7 @@ import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { MosqueIcon } from "@/components/icons";
 
 export default function LocaleError({
@@ -29,12 +29,12 @@ export default function LocaleError({
         <p className="font-mono text-xs text-muted mb-6">ID: {error.digest}</p>
       )}
       <div className="flex gap-3">
-        <button
+        <Button
           onClick={reset}
-          className={buttonVariants({ size: "xl" })}
+          size="xl"
         >
           {t("retry")}
-        </button>
+        </Button>
         <Link
           href="/"
           className={buttonVariants({ variant: "outline" })}

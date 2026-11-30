@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useIsHydrated } from "@/hooks/use-is-hydrated";
 
 const STORAGE_KEY = "cookie-notice-dismissed";
@@ -23,15 +23,15 @@ export function CookieNotice() {
         <p className="text-sm text-muted flex-1">
           {t("cookieNotice")}
         </p>
-        <button
+        <Button
           onClick={() => {
             localStorage.setItem(STORAGE_KEY, "1");
             setDismissed(true);
           }}
-          className={buttonVariants({ size: "sm" })}
+          size="sm"
         >
           {t("cookieAccept")}
-        </button>
+        </Button>
       </div>
     </div>
   );

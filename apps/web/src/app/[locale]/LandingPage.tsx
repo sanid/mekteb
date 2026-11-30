@@ -7,7 +7,7 @@ import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { MosqueIcon, GithubIcon } from "@/components/icons";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
 import { FeatureIcon } from "@/components/landing/FeatureIcon";
@@ -186,15 +186,16 @@ export default function Home() {
           ) : null}
 
           <div className="mt-14 flex justify-center">
-            <button
+            <Button
               type="button"
               onClick={() => setShowMore((v) => !v)}
               aria-expanded={showMore}
-              className={buttonVariants({ size: "lg", variant: "outline" })}
+              variant="outline"
+              size="lg"
             >
               {showMore ? t("tourLess") : t("tourMore")}
               <ChevronDown className={cn("transition-transform", showMore && "rotate-180")} />
-            </button>
+            </Button>
           </div>
         </div>
       </section>

@@ -9,11 +9,11 @@ import { DynamicBlockNoteEditor } from "@/components/DynamicBlockNoteEditor";
 import { useTranslations, useLocale } from "next-intl";
 
 import type { ActionResult } from "@/lib/action-result";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
-import { inputCls } from "@/components/FormField";
+import { selectCls } from "@/components/FormField";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { Input } from "@/components/ui/input";
 /**
  * The three server actions this form drives. Injected so the same editor
  * serves the admin portal (admin-scoped actions) and the teacher portal
@@ -122,12 +122,11 @@ function TranslationTab({
       <form ref={formRef} action={formAction} className="flex flex-col gap-3">
         <input type="hidden" name="lesson_id" value={lessonId} />
         <input type="hidden" name="locale" value={locale} />
-        <input
+        <Input
           name="title"
           required
           defaultValue={initialTitle}
           placeholder={t("lessonTitle")}
-          className={inputCls}
         />
         <DynamicBlockNoteEditor
           name="body"
@@ -137,16 +136,17 @@ function TranslationTab({
           lessonId={lessonId}
         />
         <div className="flex items-center gap-3">
-          <button type="submit" className={cn(buttonVariants({ size: "xl" }), "self-start")}>
+          <Button type="submit" size="xl" className="self-start">
             {t("save")}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className={buttonVariants({ variant: "destructive", size: "sm" })}
+            variant="destructive"
+            size="sm"
             onClick={handleDelete}
           >
             {t("deleteTranslation")}
-          </button>
+          </Button>
         </div>
       </form>
     </div>
@@ -216,13 +216,14 @@ export function LessonEditForm({
         <h2 className="text-base font-semibold tracking-tight">{t("editLesson")}</h2>
         {availableToAdd.length > 0 && (
           <div className="relative group">
-            <button
+            <Button
               type="button"
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              variant="outline"
+              size="sm"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("addLanguage")}
-            </button>
+            </Button>
             <div className="absolute right-0 top-full mt-1 z-10 hidden group-focus-within:flex group-hover:flex flex-col min-w-[130px] rounded-xl border border-card-border bg-popover p-1 shadow-elevated overflow-hidden">
               {availableToAdd.map((l) => (
                 <button
@@ -277,17 +278,16 @@ export function LessonEditForm({
         >
           <input type="hidden" name="lesson_id" value={lessonId} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <input
+            <Input
               name="title"
               required
               defaultValue={title}
               placeholder={t("lessonTitle")}
-              className={inputCls}
             />
             <select
               name="topic_id"
               defaultValue={topicId ?? ""}
-              className={inputCls}
+              className={selectCls}
             >
               <option value="">{t("noTopic")}</option>
               {topics.map((topicItem) => (
@@ -304,9 +304,9 @@ export function LessonEditForm({
             mosqueId={mosqueId}
             lessonId={lessonId}
           />
-          <button className={cn(buttonVariants({ size: "xl" }), "self-start")}>
+          <Button size="xl" className="self-start" type="submit">
             {t("save")}
-          </button>
+          </Button>
         </form>
       )}
 

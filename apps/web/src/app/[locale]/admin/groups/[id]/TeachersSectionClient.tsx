@@ -9,7 +9,7 @@ import { FormCard } from "@/components/FormField";
 import { MultiSelectList } from "@/components/MultiSelectList";
 import { Link } from "@/i18n/routing";
 import { bulkAssignTeachers, unassignTeacher } from "./actions";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 interface TeacherLink {
@@ -105,14 +105,14 @@ export function TeachersSectionClient({
         )}
         <div className="flex-1" />
         {candidateTeachers.length > 0 ? (
-          <button
+          <Button
             type="button"
             onClick={() => setAddOpen((o) => !o)}
-            className={buttonVariants({ size: "sm" })}
+            size="sm"
           >
             {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             {addOpen ? t("cancel") : t("assignTeachers")}
-          </button>
+          </Button>
         ) : (
           <span className="text-xs text-muted">{t("allTeachersAssigned")}</span>
         )}
@@ -146,14 +146,16 @@ export function TeachersSectionClient({
                 </div>
                 <span className="text-sm font-medium">{l.name}</span>
               </Link>
-              <button
+              <Button
                 type="button"
                 disabled={isPending}
                 onClick={() => handleUnassign(l.id)}
-                className="text-xs text-muted hover:text-danger transition-colors disabled:opacity-50"
+                variant="ghost"
+                size="xs"
+                className="text-muted hover:bg-danger-subtle hover:text-danger-fg"
               >
                 {t("unassign")}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

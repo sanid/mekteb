@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Loader2, Search, UserPlus } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface Item {
   id: string;
@@ -18,7 +20,7 @@ interface MultiSelectListProps {
   action: (fd: FormData) => Promise<unknown>;
   /** Label shown inside the submit button. */
   submitLabel: string;
-  /** Placeholder for the search input. */
+  /** Placeholder for the search input. Defaults to "Search". */
   searchPlaceholder?: string;
   /** Toast-style success callback. */
   onSuccess?: () => void;
@@ -29,8 +31,9 @@ export function MultiSelectList({
   name,
   action,
   submitLabel,
-  searchPlaceholder = "Suchen…",
+  searchPlaceholder,
 }: MultiSelectListProps) {
+  const t = useTranslations("Admin");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [isPending, startTransition] = useTransition();
@@ -77,11 +80,11 @@ export function MultiSelectList({
       {/* Search */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
-        <input
+        <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={searchPlaceholder}
-          className="w-full rounded-xl border border-card-border bg-background pl-9 pr-3 py-2.5 text-sm placeholder:text-muted focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20"
+          placeholder={searchPlaceholder ?? t("search")}
+          className="pl-9"
         />
       </div>
 
@@ -90,27 +93,31 @@ export function MultiSelectList({
         <div className="flex items-center justify-between text-xs text-muted px-0.5">
           <span>
             {selected.size > 0
-              ? `${selected.size} ausgewählt`
-              : "Keiner ausgewählt"}
+              ? t("selectedCount", { count: selected.size })
+              : t("noneSelected")}
           </span>
           <div className="flex gap-3">
             {selected.size < filtered.length && (
-              <button
+              <Button
                 type="button"
                 onClick={selectAll}
-                className="hover:text-foreground transition-colors"
+                variant="link"
+                size="xs"
+                className="h-auto px-0"
               >
-                Alle auswählen
-              </button>
+                {t("selectAll")}
+              </Button>
             )}
             {selected.size > 0 && (
-              <button
+              <Button
                 type="button"
                 onClick={clearAll}
-                className="hover:text-foreground transition-colors"
+                variant="link"
+                size="xs"
+                className="h-auto px-0"
               >
-                Auswahl aufheben
-              </button>
+                {t("clearSelection")}
+              </Button>
             )}
           </div>
         </div>
@@ -119,7 +126,7 @@ export function MultiSelectList({
       {/* Scrollable checkbox list */}
       <div className="max-h-48 overflow-y-auto rounded-xl border border-card-border divide-y divide-card-border">
         {filtered.length === 0 ? (
-          <p className="p-4 text-sm text-muted text-center">Keine Ergebnisse</p>
+          <p className="p-4 text-sm text-muted text-center">{t("noResults")}</p>
         ) : (
           filtered.map((item) => {
             const checked = selected.has(item.id);
@@ -163,10 +170,10 @@ export function MultiSelectList({
       </div>
 
       {/* Submit */}
-      <button
+      <Button
         type="submit"
         disabled={selected.size === 0 || isPending}
-        className={buttonVariants({ size: "xl" })}
+        size="xl"
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -179,7 +186,7 @@ export function MultiSelectList({
             {selected.size}
           </span>
         )}
-      </button>
+      </Button>
     </form>
   );
 }

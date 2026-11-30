@@ -8,6 +8,7 @@ import type { PublicLibraryTopic } from "@/lib/public-library";
 import { cn } from "@/lib/utils";
 import { LibraryLink } from "./LibraryLink";
 
+import { Button } from "@/components/ui/button";
 export function LibrarySidebar({
   base,
   topics,
@@ -55,15 +56,16 @@ export function LibrarySidebar({
 
   return (
     <>
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(true)}
         aria-label={labels.openMenu}
-        className="lg:hidden inline-flex h-9 items-center gap-2 rounded-lg border border-card-border bg-card px-3 text-sm font-medium"
+        variant="outline"
+        className="lg:hidden"
       >
         <Menu className="h-4 w-4" />
         {labels.contents}
-      </button>
+      </Button>
 
       {/* Desktop */}
       <aside className="hidden lg:block w-72 shrink-0">
@@ -81,14 +83,15 @@ export function LibrarySidebar({
           />
           <div className="absolute inset-y-0 left-0 w-[85%] max-w-xs overflow-y-auto bg-background p-4 shadow-xl">
             <div className="mb-3 flex justify-end">
-              <button
+              <Button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={labels.closeMenu}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-card-border"
+                variant="outline"
+                size="icon"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
             {nav}
           </div>
