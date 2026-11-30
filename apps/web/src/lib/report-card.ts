@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendReportCardEmail } from "@/lib/email";
 import { renderReportCard } from "@/lib/report-card-pdf";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
@@ -93,21 +94,36 @@ export async function sendReportCardsForMosque(
   mosqueId: string,
   since: string,
   locale: string,
-  opts: { force?: boolean; limit?: number } = {},
+  opts: {
+    force?: boolean;
+    limit?: number;
+    /**
+     * Students already handled in this run. Read to skip them and filled in
+     * as students are processed, so a caller can loop batch after batch
+     * without retrying students that were skipped (no parent email) or failed.
+     */
+    handled?: Set<string>;
+  } = {},
 ): Promise<SendSummary> {
   const admin = createAdminClient();
   const summary: SendSummary = { processed: 0, emailed: 0, skipped: 0, failed: 0 };
 
   const [{ data: mosque }, { data: students }, { count: totalLessons }, { data: alreadySent }] = await Promise.all([
     admin.from("mosques").select("name").eq("id", mosqueId).maybeSingle(),
-    admin.from("student_profiles").select("id, full_name").eq("mosque_id", mosqueId).eq("is_active", true),
+    // All of them, not the first 1000 (fetchAll pages past the cap).
+    fetchAll((from, to) =>
+      admin.from("student_profiles").select("id, full_name").eq("mosque_id", mosqueId).eq("is_active", true).order("id").range(from, to),
+    ).then((data) => ({ data })),
     admin.from("lessons").select("*", { count: "exact", head: true }).eq("mosque_id", mosqueId),
-    admin.from("report_card_sends").select("student_profile_id").eq("mosque_id", mosqueId).eq("period_start", since),
+    fetchAll((from, to) =>
+      admin.from("report_card_sends").select("student_profile_id").eq("mosque_id", mosqueId).eq("period_start", since).order("student_profile_id").range(from, to),
+    ).then((data) => ({ data })),
   ]);
 
   const mosqueName = mosque?.name ?? "Mekteb";
   const sentSet = new Set((alreadySent ?? []).map((r) => r.student_profile_id));
   const queue = (students ?? [])
+    .filter((s) => !opts.handled?.has(s.id))
     .filter((s) => opts.force || !sentSet.has(s.id))
     .slice(0, opts.limit ?? 200);
 
@@ -135,6 +151,7 @@ export async function sendReportCardsForMosque(
 
   for (const student of queue) {
     summary.processed++;
+    opts.handled?.add(student.id);
     const recipientEmails = (parentsByStudent.get(student.id) ?? [])
       .map((pid) => emails.get(pid))
       .filter((e): e is string => Boolean(e));

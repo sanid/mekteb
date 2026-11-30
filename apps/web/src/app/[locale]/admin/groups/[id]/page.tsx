@@ -11,7 +11,6 @@ import {
   Users,
   ClipboardCheck,
   BarChart3,
-  CalendarDays,
   ChevronDown,
   MapPin,
 } from "lucide-react";
@@ -42,6 +41,7 @@ import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
 
 import { PageTabs, resolveTab, type PageTab } from "@/components/PageTabs";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 type PageProps = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ date?: string; tab?: string; topic?: string }>;
@@ -81,12 +81,17 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
       .eq("group_id", groupId)
       .eq("is_active", true)
       .order("created_at"),
-    supabase
-      .from("student_profiles")
-      .select("id, full_name")
-      .eq("mosque_id", ctx.mosqueId)
-      .eq("is_active", true)
-      .order("full_name"),
+    // The roster picker offers every student, not the first 1000.
+    fetchAll((from, to) =>
+      supabase
+        .from("student_profiles")
+        .select("id, full_name")
+        .eq("mosque_id", ctx.mosqueId)
+        .eq("is_active", true)
+        .order("full_name")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data })),
     supabase
       .from("teacher_group_links")
       .select("id, is_active, teacher_profile_id, teacher_profiles(id, profiles(display_name, full_name))")
@@ -134,10 +139,6 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
   const enrolledStudents = Array.from(
     new Map(enrolledStudentsAll.map((s) => [s.studentId, s])).values()
   );
-  const enrolledIds = new Set(enrolledStudents.map((s) => s.studentId));
-  const candidateStudents = (allStudents ?? [])
-    .filter((s) => !enrolledIds.has(s.id))
-    .map((s) => ({ id: s.id, label: s.full_name }));
 
   const category = group.group_categories
     ? (group.group_categories as { id: string; name: string; color: string; is_hifz: boolean })
@@ -188,11 +189,16 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
     { data: groupLessonCompletions },
     { data: groupAllLessons },
   ] = enrolledStudents.length > 0 && tabParam === "progress" ? await Promise.all([
-    supabase
-      .from("attendance_records")
-      .select("student_profile_id, status, attendance_sessions!inner(session_date)")
-      .eq("attendance_sessions.group_id", groupId)
-      .gte("attendance_sessions.session_date", since),
+    // 30 students × a year of lessons passes the 1000-row cap.
+    fetchAll((from, to) =>
+      supabase
+        .from("attendance_records")
+        .select("student_profile_id, status, attendance_sessions!inner(session_date)")
+        .eq("attendance_sessions.group_id", groupId)
+        .gte("attendance_sessions.session_date", since)
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data })),
     supabase
       .from("homework_assignments")
       .select("id")
@@ -221,13 +227,6 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
       .eq("mosque_id", ctx.mosqueId),
   ]) : [{ data: null }, { data: null }, { data: null }, { data: null }, { data: null }, { data: null }] as const;
 
-  const assignedTeacherIds = new Set((teacherLinks ?? []).map((l) => l.teacher_profile_id));
-  const candidateTeachers = (allTeachers ?? [])
-    .filter((t) => !assignedTeacherIds.has(t.id))
-    .map((teacherItem) => {
-      const p = teacherItem.profiles as { display_name: string | null; full_name: string | null } | null;
-      return { id: teacherItem.id, label: p?.display_name ?? p?.full_name ?? t("noName") };
-    });
 
   const homeworkAction = createHomework.bind(null, groupId);
   const setAttendanceAction = setAttendance.bind(null, groupId);

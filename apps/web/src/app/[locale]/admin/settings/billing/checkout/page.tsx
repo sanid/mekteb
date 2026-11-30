@@ -55,7 +55,8 @@ function CheckoutForm({ setupIntentId, planId }: { setupIntentId: string; planId
     const data = await res.json() as { ok?: boolean; error?: string };
 
     if (!res.ok || data.error) {
-      setError(data.error ?? t("checkoutError"));
+      // The API returns a code, not a sentence — show the localized message.
+      setError(t("checkoutError"));
       setProcessing(false);
       return;
     }
@@ -102,13 +103,12 @@ export default function BillingCheckoutPage() {
     })
       .then((r) => r.json())
       .then((data: { clientSecret?: string; setupIntentId?: string; error?: string }) => {
-        if (data.error) { setError(data.error); return; }
-        if (!data.clientSecret) { setError("Could not initialise payment. Please try again."); return; }
+        if (data.error || !data.clientSecret) { setError(t("checkoutError")); return; }
         setClientSecret(data.clientSecret);
         setSetupIntentId(data.setupIntentId ?? "");
       })
-      .catch(() => setError("Could not initialise payment. Please try again."));
-  }, [planId]);
+      .catch(() => setError(t("checkoutError")));
+  }, [planId, t]);
 
   const appearance = {
     theme: "stripe" as const,

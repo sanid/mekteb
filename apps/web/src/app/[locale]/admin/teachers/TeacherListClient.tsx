@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { BookOpen, ChevronRight, ShieldCheck, HandHelping } from "lucide-react";
+import { ChevronRight, ShieldCheck, HandHelping } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
+import { ListToolbar } from "@/components/ListToolbar";
 
-import { inputCls } from "@/components/FormField";
 export type TeacherType = {
   id: string;
   profile_id: string;
@@ -54,35 +54,14 @@ export function TeacherListClient({ initialTeachers }: { initialTeachers: Teache
 
   return (
     <div className="space-y-6">
-      {/* Header Stat with Count */}
-      <div className="flex items-center gap-2">
-        <BookOpen className="h-5 w-5 text-muted" />
-        <h2 className="text-base font-semibold tracking-tight">{t("teachers")}</h2>
-        {filteredTeachers.length > 0 && (
-          <span className="rounded-full bg-accent-subtle text-accent text-xs font-semibold px-2.5 py-0.5 ml-1">
-            {searchQuery.trim().length >= 2 ? `${filteredTeachers.length} / ${initialTeachers.length}` : initialTeachers.length}
-          </span>
-        )}
-      </div>
-
-      {/* Interactive Search Bar */}
-      <div className="flex gap-2">
-        <input
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t("search")}
-          className={cn(inputCls, "flex-1")}
-        />
-        {searchQuery ? (
-          <button
-            type="button"
-            onClick={() => setSearchQuery("")}
-            className={buttonVariants({ variant: "outline", size: "xl" })}
-          >
-            {t("clearFilter")}
-          </button>
-        ) : null}
-      </div>
+      <ListToolbar
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        placeholder={t("search")}
+        clearLabel={t("clearFilter")}
+        shown={filteredTeachers.length}
+        total={initialTeachers.length}
+      ></ListToolbar>
 
       {/* List */}
       {paginatedTeachers.length > 0 ? (

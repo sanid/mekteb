@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isCronAuthorized } from "@/lib/cron-auth";
 import { log } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendApns } from "@/lib/push/apns";
@@ -20,10 +21,7 @@ const PUSH_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 // the instant a row lands.
 
 function authorized(request: Request): boolean {
-  const header = request.headers.get("authorization") ?? "";
-  if (!header.startsWith("Bearer ")) return false;
-  const token = header.slice("Bearer ".length);
-  return token === process.env.CRON_SECRET || token === process.env.PUSH_WEBHOOK_SECRET;
+  return isCronAuthorized(request, [process.env.PUSH_WEBHOOK_SECRET]);
 }
 
 // ── Handler ────────────────────────────────────────────────────────────────
@@ -49,7 +47,8 @@ export async function POST(request: Request) {
   const admin = createAdminClient();
 
   // The pg_net trigger posts { notificationId } to deliver exactly that row
-  // the moment it lands. A request without one is the cron batch.
+  // the moment it lands. A request without one (Vercel cron's GET has no
+  // body) is the cron batch.
   let notificationId: string | null = null;
   try {
     const body = (await request.json().catch(() => null)) as {
@@ -181,3 +180,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ processed, pushed, devices: devicesSent, failed });
 }
+
+/** Vercel cron calls with GET — the retry backstop for the webhook. */
+export const GET = POST;

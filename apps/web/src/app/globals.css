@@ -67,6 +67,8 @@
 
 /* ── Dark theme ── */
 .dark {
+  /* Native scrollbars, date pickers and select menus follow the theme. */
+  color-scheme: dark;
   --background: #090e0c;
   --foreground: #f2f7f4;
   --card: #0f1613;
@@ -363,6 +365,74 @@ html {
 .library-font-rounded .bn-container * {
   --bn-font-family: var(--library-font);
   font-family: var(--library-font);
+}
+
+/* Public library lessons: the body is plain page text, not a white editor
+   card. BlockNote's own (unlayered) CSS beats Tailwind utilities, so this
+   has to be a plain rule too. */
+.library-lesson-body .bn-container,
+.library-lesson-body .bn-editor {
+  background-color: transparent;
+}
+.library-lesson-body .bn-editor {
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+/* Coloured boxes in a lesson are runs of blocks sharing one background
+   colour. Pad them inside, round the run's outer corners and keep a gap
+   to whatever comes before and after, so two boxes never touch. */
+.library-lesson-body .bn-block-content[data-background-color] {
+  padding-inline: 1rem;
+}
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="gray"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="gray"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="brown"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="brown"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="red"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="red"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="orange"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="orange"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="yellow"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="yellow"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="green"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="green"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="blue"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="blue"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="purple"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="purple"]) + .bn-block-outer),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="pink"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="pink"]) + .bn-block-outer) {
+  margin-top: 0.75rem;
+}
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="gray"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="gray"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="brown"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="brown"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="red"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="red"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="orange"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="orange"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="yellow"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="yellow"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="green"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="green"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="blue"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="blue"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="purple"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="purple"]) + .bn-block-outer) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="pink"]):not(.bn-block-outer:has(> .bn-block > [data-background-color="pink"]) + .bn-block-outer) > .bn-block > .bn-block-content {
+  padding-top: 0.75rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="gray"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="gray"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="brown"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="brown"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="red"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="red"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="orange"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="orange"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="yellow"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="yellow"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="green"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="green"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="blue"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="blue"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="purple"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="purple"])),
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="pink"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="pink"])) {
+  margin-bottom: 0.75rem;
+}
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="gray"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="gray"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="brown"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="brown"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="red"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="red"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="orange"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="orange"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="yellow"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="yellow"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="green"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="green"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="blue"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="blue"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="purple"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="purple"])) > .bn-block > .bn-block-content,
+.library-lesson-body .bn-block-outer:has(> .bn-block > [data-background-color="pink"]):not(:has(+ .bn-block-outer > .bn-block > [data-background-color="pink"])) > .bn-block > .bn-block-content {
+  padding-bottom: 0.75rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
 }
 
 /* Right-aligned lesson paragraphs carry Arabic (duas and ayat in the default

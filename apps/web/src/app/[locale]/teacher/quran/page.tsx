@@ -6,6 +6,7 @@ import { requireTeacher } from "@/lib/auth";
 export default async function TeacherQuranPage() {
   await requireTeacher();
   const t = await getTranslations("Teacher");
+  const tq = await getTranslations("Quran");
   const surahs = await fetchSurahList();
 
   return (
@@ -16,7 +17,10 @@ export default async function TeacherQuranPage() {
         meccan: t("quranMeccan"),
         median: t("quranMedinan"),
         verses: t("quranVerses"),
+        saved: tq("savedAyahs"),
       }}
+      basePath="/teacher/quran"
+      overviewLabel={t("overview")}
     />
   );
 }

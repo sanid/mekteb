@@ -10,15 +10,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { HifzProgressMap } from "@/components/HifzProgressMap";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { StatusBadge, attendanceStatusTone } from "@/components/StatusBadge";
 
 type PageProps = { params: Promise<{ id: string }> };
 
-const STATUS_CLASS: Record<string, string> = {
-  present: "bg-success-subtle text-success-fg",
-  late: "bg-warning-subtle text-warning-fg",
-  absent: "bg-danger-subtle text-danger-fg",
-  excused: "bg-info-subtle text-info-fg",
-};
 
 export default async function TeacherStudentDetailPage({ params }: PageProps) {
   const locale = await getLocale();
@@ -67,12 +62,8 @@ export default async function TeacherStudentDetailPage({ params }: PageProps) {
 
   if (!student) notFound();
 
-  const sharedGroupIds = (sharedEnrollments ?? [])
-    .filter((l) => {
-      // Only groups where this student is enrolled
-      return true; // narrowed below
-    })
-    .map((l) => l.group_id);
+  // The teacher's groups; the query below keeps the ones this student is in.
+  const sharedGroupIds = (sharedEnrollments ?? []).map((l) => l.group_id);
 
   // Fetch shared groups (with category info for hifz detection)
   const { data: studentGroupEnrollments } = await supabase
@@ -245,9 +236,9 @@ export default async function TeacherStudentDetailPage({ params }: PageProps) {
                       <span className="ml-2 text-xs text-muted">{session.groups.name}</span>
                     )}
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_CLASS[r.status] ?? ""}`}>
+                  <StatusBadge tone={attendanceStatusTone(r.status)}>
                     {tAdmin(r.status as "present" | "absent" | "late" | "excused")}
-                  </span>
+                  </StatusBadge>
                 </li>
               );
             })}

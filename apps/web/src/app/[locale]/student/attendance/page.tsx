@@ -6,13 +6,8 @@ import { AttendanceGrid, type AttendanceDot } from "@/components/AttendanceGrid"
 import { PageHeader } from "@/components/PageHeader";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { StatusBadge, attendanceStatusTone } from "@/components/StatusBadge";
 
-const STATUS_COLORS: Record<string, string> = {
-  present: "bg-success-subtle text-success-fg",
-  absent:  "bg-danger-subtle text-danger-fg",
-  late:    "bg-warning-subtle text-warning-fg",
-  excused: "bg-info-subtle text-info-fg",
-};
 
 export default async function StudentAttendancePage() {
   const locale = await getLocale();
@@ -61,19 +56,11 @@ export default async function StudentAttendancePage() {
       {total > 0 ? (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-medium">{t("attendanceStats")}</span>
-          <span className="rounded-full bg-success-subtle text-success-fg px-2.5 py-0.5">
-            {t("statsAttended")} {attended}
-          </span>
-          <span className="rounded-full bg-warning-subtle text-warning-fg px-2.5 py-0.5">
-            {t("statsLate")} {late}
-          </span>
-          <span className="rounded-full bg-danger-subtle text-danger-fg px-2.5 py-0.5">
-            {t("statsAbsent")} {absent}
-          </span>
+          <StatusBadge tone="success">{t("statsAttended")} {attended}</StatusBadge>
+          <StatusBadge tone="warning">{t("statsLate")} {late}</StatusBadge>
+          <StatusBadge tone="danger">{t("statsAbsent")} {absent}</StatusBadge>
           {excused > 0 ? (
-            <span className="rounded-full bg-info-subtle text-info-fg px-2.5 py-0.5">
-              {t("statsExcused")} {excused}
-            </span>
+            <StatusBadge tone="info">{t("statsExcused")} {excused}</StatusBadge>
           ) : null}
           <span className="text-xs text-muted">
             {t("statsRate", { rate: rate ?? 0 })}
@@ -102,9 +89,9 @@ export default async function StudentAttendancePage() {
                     <div className="text-xs text-muted">{session?.groups?.name}</div>
                     {r.note ? <div className="text-xs text-muted mt-0.5 italic">{r.note}</div> : null}
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[r.status] ?? "bg-card-border text-muted"}`}>
+                  <StatusBadge tone={attendanceStatusTone(r.status)}>
                     {t(`status_${r.status}` as Parameters<typeof t>[0])}
-                  </span>
+                  </StatusBadge>
                 </li>
               );
             })}

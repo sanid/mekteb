@@ -10,6 +10,7 @@ import { DashboardCalendar } from "@/components/DashboardCalendar";
 import { PageHeader } from "@/components/PageHeader";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export default async function AdminOverview() {
   const ctx = await requireAdmin();
@@ -60,17 +61,26 @@ export default async function AdminOverview() {
   const mosqueState = mosqueConfig.state;
 
   const [
-    attendance,
+    attendanceTotal,
+    attendancePresent,
     hwTotal,
     hwAck,
     lessonCompletions,
     holidaysData,
   ] = await Promise.all([
+    // Counted in the database: a school year of records is far past the
+    // 1000 rows a select returns, so counting fetched rows undercounted.
     supabase
       .from("attendance_records")
-      .select("status, attendance_sessions!inner(session_date, mosque_id)")
+      .select("id, attendance_sessions!inner(session_date, mosque_id)", { count: "exact", head: true })
       .eq("attendance_sessions.mosque_id", ctx.mosqueId)
       .gte("attendance_sessions.session_date", since),
+    supabase
+      .from("attendance_records")
+      .select("id, attendance_sessions!inner(session_date, mosque_id)", { count: "exact", head: true })
+      .eq("attendance_sessions.mosque_id", ctx.mosqueId)
+      .gte("attendance_sessions.session_date", since)
+      .in("status", ["present", "late"]),
     supabase.from("homework_assignments").select("*", { count: "exact", head: true }).eq("mosque_id", ctx.mosqueId).eq("is_published", true).gte("created_at", since),
     supabase.from("homework_submissions").select("*", { count: "exact", head: true }).eq("mosque_id", ctx.mosqueId).gte("acknowledged_at", since),
     supabase.from("lesson_completions").select("*", { count: "exact", head: true }).eq("mosque_id", ctx.mosqueId).gte("created_at", since),
@@ -80,9 +90,9 @@ export default async function AdminOverview() {
       .eq("state", mosqueState),
   ]);
 
-  const records = attendance.data ?? [];
-  const presentCount = records.filter((r) => r.status === "present" || r.status === "late").length;
-  const attendanceRate = records.length > 0 ? Math.round((presentCount / records.length) * 100) : null;
+  const recordCount = attendanceTotal.count ?? 0;
+  const presentCount = attendancePresent.count ?? 0;
+  const attendanceRate = recordCount > 0 ? Math.round((presentCount / recordCount) * 100) : null;
 
   const totalHw = hwTotal.count ?? 0;
   const totalAck = hwAck.count ?? 0;
@@ -110,25 +120,34 @@ export default async function AdminOverview() {
     };
   });
 
-  const [{ data: streakData }, { data: studentProfiles }] = await Promise.all([
-    supabase
-    .from("attendance_records")
-    .select("student_profile_id, status, attendance_sessions!inner(session_date, mosque_id, group_id, groups(name))")
-    .eq("attendance_sessions.mosque_id", ctx.mosqueId)
-    .gte("attendance_sessions.session_date", since)
-    .order("attendance_sessions.session_date", { ascending: true }),
-    supabase
-    .from("student_profiles")
-    .select("id, full_name")
-    .eq("mosque_id", ctx.mosqueId)
-    .eq("is_active", true),
+  // Every record of the year (fetchAll pages past the 1000-row cap);
+  // each student's records are put in date order below.
+  const [streakData, studentProfiles] = await Promise.all([
+    fetchAll((from, to) =>
+      supabase
+        .from("attendance_records")
+        .select("student_profile_id, status, attendance_sessions!inner(session_date, mosque_id, group_id, groups(name))")
+        .eq("attendance_sessions.mosque_id", ctx.mosqueId)
+        .gte("attendance_sessions.session_date", since)
+        .order("id")
+        .range(from, to),
+    ),
+    fetchAll((from, to) =>
+      supabase
+        .from("student_profiles")
+        .select("id, full_name")
+        .eq("mosque_id", ctx.mosqueId)
+        .eq("is_active", true)
+        .order("id")
+        .range(from, to),
+    ),
   ]);
 
   const studentNames = new Map<string, string>();
   const studentGroups = new Map<string, string>();
   const studentRecords = new Map<string, Array<{ date: string; status: string }>>();
 
-  for (const r of (streakData ?? [])) {
+  for (const r of streakData) {
     const sid = r.student_profile_id;
     const sess = r.attendance_sessions as { session_date: string; groups: { name: string } | null };
     if (!studentRecords.has(sid)) studentRecords.set(sid, []);
@@ -137,7 +156,8 @@ export default async function AdminOverview() {
   }
 
 
-  for (const s of studentProfiles ?? []) studentNames.set(s.id, s.full_name);
+  for (const recs of studentRecords.values()) recs.sort((a, b) => a.date.localeCompare(b.date));
+  for (const s of studentProfiles) studentNames.set(s.id, s.full_name);
 
   const STREAK_THRESHOLD = 3;
 
@@ -278,7 +298,7 @@ export default async function AdminOverview() {
                 <div className="h-2 rounded-full bg-card-border/60 overflow-hidden">
                   <div className="h-full rounded-full bg-accent" style={{ width: `${attendanceRate}%` }} />
                 </div>
-                <p className="text-xs text-muted">{presentCount} / {records.length} {t("recordsPresent")}</p>
+                <p className="text-xs text-muted">{presentCount} / {recordCount} {t("recordsPresent")}</p>
               </div>
             </>
           ) : (

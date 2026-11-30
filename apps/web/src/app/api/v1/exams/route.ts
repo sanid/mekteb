@@ -115,12 +115,7 @@ export async function POST(request: NextRequest) {
   if (sessionError) return dbErr(sessionError.message);
 
   if (proposedDate) {
-    await notifyExamProposal(
-      session.id,
-      ctx.mosqueId,
-      `Prüfung: vorgeschlagener Termin ${proposedDate}`,
-      `Ein Prüfungstermin am ${proposedDate} wurde vorgeschlagen. Bitte bestätigen oder einen anderen Termin vorschlagen.`,
-    );
+    await notifyExamProposal(session.id, ctx.mosqueId, proposedDate);
   }
 
   return ok(session, 201);
@@ -133,15 +128,18 @@ export async function POST(request: NextRequest) {
 async function notifyExamProposal(
   sessionId: string,
   mosqueId: string,
-  subject: string,
-  body: string,
+  proposedDate: string,
 ): Promise<void> {
-  const { resolveExamRecipients, enqueueExamNotifications } = await import(
+  const { resolveExamRecipients, enqueueExamNotifications, examNotice } = await import(
     "@/lib/exam-notifications"
   );
   const r = await resolveExamRecipients(sessionId);
   const recipients: string[] = [];
   recipients.push(...r.parents);
   if (r.student) recipients.push(r.student);
-  await enqueueExamNotifications({ mosqueId, recipientProfileIds: recipients, subject, body });
+  await enqueueExamNotifications({
+    mosqueId,
+    recipientProfileIds: recipients,
+    ...examNotice({ kind: "proposed", date: proposedDate }),
+  });
 }

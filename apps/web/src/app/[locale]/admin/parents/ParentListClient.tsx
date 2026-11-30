@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { Heart, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getTranslatedRelation } from "@/lib/relations";
 import { buttonVariants } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
+import { ListToolbar } from "@/components/ListToolbar";
 
-import { inputCls } from "@/components/FormField";
 export type ParentType = {
   id: string;
   relation: string | null;
@@ -62,35 +62,14 @@ export function ParentListClient({
 
   return (
     <div className="space-y-6">
-      {/* Header Stat with Count */}
-      <div className="flex items-center gap-2">
-        <Heart className="h-5 w-5 text-muted" />
-        <h2 className="text-base font-semibold tracking-tight">{t("parents")}</h2>
-        {filteredParents.length > 0 && (
-          <span className="rounded-full bg-accent-subtle text-accent text-xs font-semibold px-2.5 py-0.5 ml-1">
-            {searchQuery.trim().length >= 2 ? `${filteredParents.length} / ${initialParents.length}` : initialParents.length}
-          </span>
-        )}
-      </div>
-
-      {/* Interactive Search Bar */}
-      <div className="flex gap-2">
-        <input
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t("search")}
-          className={cn(inputCls, "flex-1")}
-        />
-        {searchQuery ? (
-          <button
-            type="button"
-            onClick={() => setSearchQuery("")}
-            className={buttonVariants({ variant: "outline", size: "xl" })}
-          >
-            {t("clearFilter")}
-          </button>
-        ) : null}
-      </div>
+      <ListToolbar
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        placeholder={t("search")}
+        clearLabel={t("clearFilter")}
+        shown={filteredParents.length}
+        total={initialParents.length}
+      ></ListToolbar>
 
       {/* List */}
       {paginatedParents.length > 0 ? (

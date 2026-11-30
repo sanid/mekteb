@@ -193,6 +193,42 @@ describe("requireApiTeacher", () => {
   });
 });
 
+// A user in two mosques: the guards used to take an arbitrary first row.
+describe("multi-mosque users", () => {
+  const twoMosques = [
+    { mosque_id: MOSQUE, mosques: { name: "First" } },
+    { mosque_id: OTHER_MOSQUE, mosques: { name: "Second" } },
+  ];
+  const withHeader = (mosqueId: string) =>
+    new Request("https://mekteb.de/api/v1/anything", {
+      headers: { authorization: "Bearer valid-token", "x-mosque-id": mosqueId },
+    });
+
+  it("takes the oldest membership, ordered by created_at", async () => {
+    const seen: Filters[] = [];
+    state.resolve = resolver(
+      { profiles: { must_rotate_password: false }, memberships: twoMosques },
+      (table, filters) => {
+        if (table === "memberships") seen.push(filters);
+        return { data: undefined as never };
+      },
+    );
+    const ctx = await requireApiAdmin(authed());
+    expect(ctx?.mosqueId).toBe(MOSQUE);
+    expect(seen[0].some((f) => f.method === "order" && f.args[0] === "created_at")).toBe(true);
+  });
+
+  it("follows X-Mosque-Id to another of the user's mosques", async () => {
+    state.resolve = resolver({ profiles: { must_rotate_password: false }, memberships: twoMosques });
+    expect((await requireApiAdmin(withHeader(OTHER_MOSQUE)))?.mosqueId).toBe(OTHER_MOSQUE);
+  });
+
+  it("ignores X-Mosque-Id for a mosque the user does not belong to", async () => {
+    state.resolve = resolver({ profiles: { must_rotate_password: false }, memberships: twoMosques });
+    expect((await requireApiAdmin(withHeader("mosque-elsewhere")))?.mosqueId).toBe(MOSQUE);
+  });
+});
+
 // Students deliberately hold no memberships row (standing invariant), so the
 // member guard has to reach them through student_profiles or every
 // student-facing route 401s.
@@ -209,12 +245,14 @@ describe("requireApiMember", () => {
     state.resolve = resolver({
       profiles: { must_rotate_password: false },
       memberships: [],
-      student_profiles: {
-        id: "sp-1",
-        mosque_id: MOSQUE,
-        full_name: "Amina",
-        mosques: { name: "Test" },
-      },
+      student_profiles: [
+        {
+          id: "sp-1",
+          mosque_id: MOSQUE,
+          full_name: "Amina",
+          mosques: { name: "Test" },
+        },
+      ],
     });
     expect((await requireApiMember(authed()))?.mosqueId).toBe(MOSQUE);
   });

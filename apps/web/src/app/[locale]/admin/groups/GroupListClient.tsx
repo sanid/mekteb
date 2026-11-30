@@ -10,6 +10,7 @@ import { createGroup } from "./actions";
 import { buttonVariants } from "@/components/ui/button";
 import { emptyCard, listCard } from "@/components/ui/surfaces";
 import { cn } from "@/lib/utils";
+import { ListToolbar } from "@/components/ListToolbar";
 
 export type GroupType = {
   id: string;
@@ -99,43 +100,23 @@ export function GroupListClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2">
-        <Users className="h-5 w-5 text-muted" />
-        <h2 className="text-base font-semibold tracking-tight">{t("groups")}</h2>
-        {filteredGroups.length > 0 && (
-          <span className="rounded-full bg-accent-subtle text-accent text-xs font-semibold px-2.5 py-0.5 ml-1">
-            {searchQuery.trim().length >= 2 ? `${filteredGroups.length} / ${optimisticGroups.length}` : optimisticGroups.length}
-          </span>
-        )}
-        <div className="flex-1" />
+      <ListToolbar
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        placeholder={t("search")}
+        clearLabel={t("clearFilter")}
+        shown={filteredGroups.length}
+        total={optimisticGroups.length}
+      >
         <button
           type="button"
           onClick={() => setAddOpen((o) => !o)}
-          className={buttonVariants({ size: "sm" })}
+          className={buttonVariants({ size: "xl" })}
         >
-          {addOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+          {addOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {addOpen ? t("cancel") : t("addGroup")}
         </button>
-      </div>
-
-      {/* Interactive Search Bar */}
-      <div className="flex gap-2">
-        <input
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t("search")}
-          className={cn(inputCls, "flex-1")}
-        />
-        {searchQuery ? (
-          <button
-            type="button"
-            onClick={() => setSearchQuery("")}
-            className={buttonVariants({ variant: "outline", size: "xl" })}
-          >
-            {t("clearFilter")}
-          </button>
-        ) : null}
-      </div>
+      </ListToolbar>
 
       {/* Create form */}
       {addOpen ? (

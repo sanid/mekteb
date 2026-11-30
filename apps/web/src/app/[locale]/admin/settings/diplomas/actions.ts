@@ -180,9 +180,11 @@ export async function uploadDiplomaAsset(formData: FormData): Promise<ActionResu
   // <script> runs in any browser rendering the template). Raster only.
   if (!IMAGE_MIME_TYPES.has(file.type)) return await actionError("invalid_file_type");
 
+  // The stored name ends in the extension of the checked MIME type, not
+  // whatever the upload was called (a "logo.svg" sent as image/png).
   const ext = EXT_FOR_IMAGE_MIME[file.type] ?? "png";
-  const nameClean = file.name.replace(/[^\w.-]+/g, "_");
-  const path = `${ctx.mosqueId}/${Date.now()}_${nameClean}`;
+  const base = file.name.replace(/\.[^.]*$/, "").replace(/[^\w-]+/g, "_").slice(0, 60) || "image";
+  const path = `${ctx.mosqueId}/${Date.now()}_${base}.${ext}`;
 
   const admin = createAdminClient();
   const { error: uploadErr } = await admin.storage

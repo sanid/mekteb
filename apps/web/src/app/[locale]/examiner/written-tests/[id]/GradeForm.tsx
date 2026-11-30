@@ -83,7 +83,8 @@ export default function GradeForm({ testId, answers }: Props) {
                 onClick={() =>
                   setChecked((prev) => {
                     const next = new Set(prev);
-                    next.has(a.id) ? next.delete(a.id) : next.add(a.id);
+                    if (next.has(a.id)) next.delete(a.id);
+                    else next.add(a.id);
                     return next;
                   })
                 }

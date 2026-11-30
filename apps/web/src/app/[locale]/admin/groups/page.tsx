@@ -30,6 +30,7 @@ export default async function GroupsPage() {
       <PageHeader
         icon={<Users className="h-5 w-5" />}
         title={t("groups")}
+        count={(groups ?? []).length}
         breadcrumbs={[
           { href: "/admin", label: t("overview") },
           { label: t("groups") },

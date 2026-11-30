@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, BookmarkX, Loader2, StickyNote } from "lucide-react";
+import { Bookmark, BookmarkX, Loader2, StickyNote } from "lucide-react";
 import { toast } from "sonner";
 
 import { Link } from "@/i18n/routing";
 import { useSavedAyahs } from "@/hooks/use-saved-ayahs";
+import { PageHeader } from "@/components/PageHeader";
 
 import { buttonVariants } from "@/components/ui/button";
 export function SavedAyahsClient({ basePath }: { basePath: string }) {
@@ -25,12 +26,11 @@ export function SavedAyahsClient({ basePath }: { basePath: string }) {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <Link href={basePath} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent transition-colors">
-        <ChevronLeft className="h-4 w-4" />
-        {t("back")}
-      </Link>
-
-      <h1 className="text-lg font-semibold">{t("savedAyahs")}</h1>
+      <PageHeader
+        icon={<Bookmark className="h-5 w-5" />}
+        title={t("savedAyahs")}
+        breadcrumbs={[{ href: basePath, label: t("title") }, { label: t("savedAyahs") }]}
+      />
 
       {saved.length === 0 ? (
         <p className="text-sm text-muted">{t("noSaved")}</p>

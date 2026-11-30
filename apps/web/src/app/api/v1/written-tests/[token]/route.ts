@@ -4,14 +4,7 @@ import {
   requireApiMember,
   createSupabaseAdmin,
 } from "@/app/api/v1/helpers/api-auth";
-import {
-  ok,
-  err,
-  dbErr,
-  unauthorized,
-  notFound,
-  forbidden,
-} from "@/app/api/v1/helpers/response";
+import { ok, err, unauthorized, notFound, forbidden } from "@/app/api/v1/helpers/response";
 
 /**
  * One written test by its token, as the student sees it: the questions while

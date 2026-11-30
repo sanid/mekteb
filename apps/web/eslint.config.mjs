@@ -17,6 +17,22 @@ const eslintConfig = defineConfig([
     ".claude/**",
   ]),
   {
+    rules: {
+      // `_name` marks a parameter or binding as deliberately unused (a route
+      // handler's request, a destructured key dropped with ...rest), and an
+      // unused `catch (e)` binding is not worth a warning.
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrors: "none",
+          ignoreRestSiblings: true,
+        },
+      ],
+    },
+  },
+  {
     // One-off Node build scripts are plain CommonJS, not app code.
     files: ["supabase/scripts/**/*.js", "scripts/**/*.js"],
     rules: {

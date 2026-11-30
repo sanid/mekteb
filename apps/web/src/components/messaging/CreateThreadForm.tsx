@@ -24,7 +24,7 @@ export function CreateThreadForm({ recipients, rolePrefix }: Props) {
   const t = useTranslations("Messaging");
   const locale = useLocale();
   const router = useRouter();
-  const [state, formAction, pending] = useActionState<
+  const [state, formAction] = useActionState<
     CreateThreadResult | null,
     FormData
   >(createThread, null);

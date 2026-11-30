@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
+import { formatDateShort } from "@/lib/format";
 import { headers } from "next/headers";
 import { ClipboardCheck } from "lucide-react";
 
@@ -48,6 +49,7 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
   const ctx = await requireExaminer();
   await requirePlugin(ctx.mosqueId, "exam_system", "/examiner");
   const t = await getTranslations("Examiner");
+  const tParent = await getTranslations("Parent");
   const locale = await getLocale();
   const supabase = await createClient();
   const hdrs = await headers();
@@ -281,8 +283,8 @@ export default async function ExamWorkflowPage({ params }: PageProps) {
         (existingSession.proposed_by === "parent" || existingSession.proposed_by === "student") ? (
         <section className="space-y-4 rounded-xl border border-card-border bg-card p-6">
           <div className="text-sm">
-            {t("counterProposalFrom")} ({existingSession.proposed_by}):{" "}
-            <strong>{existingSession.proposed_date}</strong>
+            {t("counterProposalFrom")} ({existingSession.proposed_by === "parent" ? tParent("parent") : t("student")}):{" "}
+            <strong>{existingSession.proposed_date ? formatDateShort(existingSession.proposed_date, locale) : "—"}</strong>
           </div>
           <div className="flex gap-3">
             <ActionForm

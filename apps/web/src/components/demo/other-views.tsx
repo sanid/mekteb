@@ -2538,7 +2538,7 @@ export function ExaminerWrittenTests({
 }
 
 export function PlatformAdminOverview({
-  onNavigate,
+  onNavigate: _onNavigate,
 }: {
   onNavigate: (view: DemoView) => void;
 }) {

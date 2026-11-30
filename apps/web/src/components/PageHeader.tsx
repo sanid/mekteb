@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 
 import { Link } from "@/i18n/routing";
+import { StatusBadge } from "@/components/StatusBadge";
 
 export type Crumb = { href?: string; label: string };
 
@@ -11,12 +12,15 @@ export function PageHeader({
   breadcrumbs,
   actions,
   icon,
+  count,
 }: {
   title: ReactNode;
   description?: string;
   breadcrumbs?: Crumb[];
   actions?: ReactNode;
   icon?: ReactNode;
+  /** How many items a list page holds, shown as a badge after the title. */
+  count?: number;
 }) {
   return (
     <header className="space-y-2 border-b border-card-border pb-5">
@@ -53,9 +57,14 @@ export function PageHeader({
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight truncate">
-              {title}
-            </h1>
+            <div className="flex min-w-0 items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight truncate">
+                {title}
+              </h1>
+              {count !== undefined && count > 0 ? (
+                <StatusBadge tone="accent" className="tabular-nums">{count}</StatusBadge>
+              ) : null}
+            </div>
             {description && (
               <p className="mt-1 text-sm text-muted">{description}</p>
             )}

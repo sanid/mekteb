@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { FileText, Download } from "lucide-react";
 
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
 import { getMosqueConfig } from "@/lib/mosque-config";
 import { fetchReportData } from "@/lib/report-data";
 import { PageHeader } from "@/components/PageHeader";
@@ -14,16 +13,10 @@ export default async function ReportPage() {
   const ctx = await requireAdmin();
   const t = await getTranslations("Admin");
   const locale = await getLocale();
-  const supabase = await createClient();
 
   const { schoolYearStart: since } = await getMosqueConfig(ctx.mosqueId);
   const data = await fetchReportData(ctx.mosqueId, since);
 
-  const { data: branding } = await supabase
-    .from("mosque_branding")
-    .select("primary_color")
-    .eq("mosque_id", ctx.mosqueId)
-    .maybeSingle();
 
   return (
     <div className="space-y-6 max-w-4xl">

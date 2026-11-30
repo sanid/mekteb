@@ -198,6 +198,61 @@ export function notificationText(
       };
     }
 
+    // Exam and written-test flows (lib/exam-notifications.ts `examNotice`).
+    case "exam.proposed":
+    case "exam.rescheduled":
+    case "exam.counter":
+    case "exam.retake": {
+      const raw = str(params, "date");
+      const date = raw ? day(raw) : "";
+      const keys = {
+        "exam.proposed": ["tplExamProposedSubject", "tplExamProposedBody"],
+        "exam.rescheduled": ["tplExamRescheduledSubject", "tplExamRescheduledBody"],
+        "exam.counter": ["tplExamCounterSubject", "tplExamCounterBody"],
+        "exam.retake": ["tplExamRetakeSubject", "tplExamRetakeBody"],
+      }[n.template_key];
+      return { subject: t(keys[0], { date }), body: t(keys[1], { date }) };
+    }
+
+    case "exam.confirmed": {
+      const raw = str(params, "date");
+      return {
+        subject: t("tplExamConfirmedSubject"),
+        body: raw
+          ? t("tplExamConfirmedBody", { date: day(raw) })
+          : t("tplExamConfirmedBodyNoDate"),
+      };
+    }
+
+    case "exam.cancelled":
+      return { subject: t("tplExamCancelledSubject"), body: t("tplExamCancelledBody") };
+
+    case "exam.result": {
+      const passed = str(params, "result") === "passed";
+      return {
+        subject: t(passed ? "tplExamResultPassedSubject" : "tplExamResultFailedSubject"),
+        // The examiner's own summary, in whatever language they wrote it.
+        body: str(params, "summary") ?? t("tplExamResultBody"),
+      };
+    }
+
+    case "written_test.submitted": {
+      const title = str(params, "title") ?? "";
+      return {
+        subject: t("tplWrittenTestSubmittedSubject", { title }),
+        body: t("tplWrittenTestSubmittedBody", { title }),
+      };
+    }
+
+    case "written_test.graded": {
+      const title = str(params, "title") ?? "";
+      const passed = str(params, "result") === "passed";
+      return {
+        subject: t("tplWrittenTestGradedSubject", { title }),
+        body: t(passed ? "tplWrittenTestGradedPassed" : "tplWrittenTestGradedFailed", { title }),
+      };
+    }
+
     default:
       return { subject: n.subject ?? noSubjectLabel, body: n.body };
   }

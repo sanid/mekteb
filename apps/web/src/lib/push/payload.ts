@@ -1,5 +1,6 @@
 import { notificationText } from "@/lib/notification-text";
-import { defaultLocale, isLocale, messages, type Locale } from "@mekteb/i18n";
+import type { Locale } from "@mekteb/i18n";
+import { resolveLocale, translatorFor } from "@/lib/notification-locale";
 
 /**
  * Builds a push payload for one notification in one locale.
@@ -23,28 +24,14 @@ export type PushNotification = {
   source_announcement_id?: string | null;
 };
 
-function translateFor(locale: Locale) {
-  const ns = messages[locale].Notifications as Record<string, string>;
-  return (key: string, values?: Record<string, string | number>): string => {
-    let text = ns[key];
-    if (!text) return key;
-    for (const [k, v] of Object.entries(values ?? {})) {
-      text = text.replaceAll(`{${k}}`, String(v));
-    }
-    return text;
-  };
-}
-
 /** The notification row itself has no locale — the device token's does. */
-export function resolveLocale(value: string | null | undefined): Locale {
-  return value && isLocale(value) ? value : defaultLocale;
-}
+export { resolveLocale };
 
 export function buildPushPayload(
   notif: PushNotification,
   locale: Locale,
 ): PushPayload {
-  const t = translateFor(locale);
+  const t = translatorFor(locale, "Notifications");
   const { subject, body } = notificationText(notif, t, locale, t("noSubject"));
   const data: Record<string, string> = {};
   if (notif.thread_id) data.threadId = notif.thread_id;

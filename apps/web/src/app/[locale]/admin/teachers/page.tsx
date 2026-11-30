@@ -7,18 +7,22 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
 import { TeacherListClient } from "./TeacherListClient";
 import { buttonVariants } from "@/components/ui/button";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
-type PageProps = { searchParams: Promise<{ q?: string }> };
-
-export default async function TeachersPage({ searchParams }: PageProps) {
+export default async function TeachersPage() {
   const ctx = await requireAdmin();
   const supabase = await createClient();
   const t = await getTranslations("Admin");
 
-  const { data: teachers } = await supabase
-    .from("teacher_profiles")
-    .select("id, profile_id, bio, is_active, profiles(full_name, display_name)")
-    .eq("mosque_id", ctx.mosqueId);
+  const teachers = await fetchAll((from, to) =>
+    supabase
+      .from("teacher_profiles")
+      .select("id, profile_id, bio, is_active, profiles(full_name, display_name)")
+      .eq("mosque_id", ctx.mosqueId)
+      .order("created_at")
+      .order("id")
+      .range(from, to),
+  );
 
   const { data: extraRoles } = await supabase
     .from("memberships")
@@ -33,7 +37,7 @@ export default async function TeachersPage({ searchParams }: PageProps) {
     rolesByUser.get(m.user_id)!.add(m.role);
   }
 
-  const mappedTeachers = (teachers ?? []).map(row => {
+  const mappedTeachers = teachers.map(row => {
     const roles = rolesByUser.get(row.profile_id) ?? new Set<string>();
     return {
       ...row,
@@ -46,6 +50,7 @@ export default async function TeachersPage({ searchParams }: PageProps) {
       <PageHeader
         icon={<BookOpen className="h-5 w-5" />}
         title={t("teachers")}
+        count={mappedTeachers.length}
         breadcrumbs={[
           { href: "/admin", label: t("overview") },
           { label: t("teachers") },

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, failDb, succeed, type ServiceResult } from "@/lib/service-result";
 import type { Database } from "@/lib/supabase/types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export type CurriculumGrid = {
   topics: { id: string; title: string }[];
@@ -54,14 +55,19 @@ export async function loadGroupCurriculum(
     : { data: [] as { id: string; title: string }[] };
 
   const lessonIds = (lessons ?? []).map((l) => l.id);
-  const { data: completions } =
+  // Lessons × students can pass the 1000-row cap (40 lessons × 30 students).
+  const completions =
     lessonIds.length && studentIds.length
-      ? await supabase
-          .from("lesson_completions")
-          .select("student_profile_id, lesson_id")
-          .in("lesson_id", lessonIds)
-          .in("student_profile_id", studentIds)
-      : { data: [] as { student_profile_id: string; lesson_id: string }[] };
+      ? await fetchAll((from, to) =>
+          supabase
+            .from("lesson_completions")
+            .select("student_profile_id, lesson_id")
+            .in("lesson_id", lessonIds)
+            .in("student_profile_id", studentIds)
+            .order("id")
+            .range(from, to),
+        )
+      : [];
 
   return {
     topics: topics ?? [],

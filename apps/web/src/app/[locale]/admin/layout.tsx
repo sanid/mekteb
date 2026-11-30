@@ -32,24 +32,12 @@ export default async function AdminLayout({
   const t = await getTranslations("Admin");
   const supabase = await createClient();
 
-  const [{ data: adminMemberships }, { data: subscription }] = await Promise.all([
-    supabase
-      .from("memberships")
-      .select("mosque_id, mosques(id, name)")
-      .eq("user_id", ctx.userId)
-      .eq("role", "mosque_admin")
-      .eq("is_active", true),
-    supabase
-      .from("mosque_subscriptions")
-      .select("plan_id")
-      .eq("mosque_id", ctx.mosqueId)
-      .maybeSingle(),
-  ]);
-
-  const adminMosques = (adminMemberships ?? []).map((m) => {
-    const mosque = m.mosques as { id: string; name: string } | null;
-    return { id: m.mosque_id, name: mosque?.name ?? "Unknown" };
-  });
+  const { data: subscription } = await supabase
+    .from("mosque_subscriptions")
+    .select("plan_id")
+    .eq("mosque_id", ctx.mosqueId)
+    .maybeSingle();
+  const adminMosques = ctx.mosques;
 
   const isCommunityPlan = subscription?.plan_id === "community";
 
@@ -85,7 +73,7 @@ export default async function AdminLayout({
       nav={nav}
       aboveNav={
         adminMosques.length > 1 ? (
-          <MosqueSwitcher mosques={adminMosques} activeMosqueId={ctx.mosqueId} />
+          <MosqueSwitcher mosques={adminMosques} activeMosqueId={ctx.mosqueId} portal="admin" />
         ) : undefined
       }
     >

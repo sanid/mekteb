@@ -1,5 +1,6 @@
 {
   "Quran": {
+    "title": "Kuran",
     "settings": "Postavke",
     "audio": "Audio",
     "reciter": "Učač",
@@ -362,6 +363,7 @@
     "lessons": "Lekcije",
     "signOut": "Odjavi se",
     "addStudent": "Dodaj učenika",
+    "addStudentNoLogin": "Dodaj bez prijave",
     "studentLimitReached": "Dostignuto je ograničenje učenika za vaš trenutni plan. Nadogradite plan da biste dodali više učenika.",
     "noStudents": "Još nema učenika.",
     "fullName": "Ime i prezime",
@@ -1219,7 +1221,8 @@
     "careConsentUnset": "Nije odlučeno",
     "careConsentSetAt": "Posljednja izmjena {date}.",
     "careSaved": "Sačuvano.",
-    "careEmpty": "Još ništa nije uneseno."
+    "careEmpty": "Još ništa nije uneseno.",
+    "topic": "Tema"
   },
   "Teacher": {
     "teacher": "Muallim",
@@ -1374,7 +1377,11 @@
     "curriculumStarted": "Zadana zadaća",
     "curriculumNotStarted": "Nije započeto",
     "curriculumEditHint": "Kliknite kvadratić da označite lekciju završenom ili poništite.",
-    "curriculumSaved": "Ažurirano."
+    "curriculumSaved": "Ažurirano.",
+    "hifzProgressLabel": "Napredak",
+    "noLessons": "Još nema dostupnih lekcija.",
+    "attachedFiles": "Priložene datoteke",
+    "download": "Preuzmi"
   },
   "Diploma": {
     "title": "Diploma o završetku",
@@ -1488,7 +1495,8 @@
     "examStatus_proposed": "Predloženo",
     "examDateLabel": "Ispit",
     "topicsGood": "Dobro",
-    "topicsRepeat": "Za ponoviti"
+    "topicsRepeat": "Za ponoviti",
+    "onlineWrittenTest": "Pismeni online test"
   },
   "Parent": {
     "parent": "Roditelj",
@@ -1582,7 +1590,8 @@
     "examFailed": "Nije položeno",
     "examOral": "Usmeni",
     "examWritten": "Pismeni",
-    "downloadDiploma": "Diploma (PDF)"
+    "downloadDiploma": "Diploma (PDF)",
+    "counterProposalFrom": "Protuprijedlog od"
   },
   "Messaging": {
     "messages": "Poruke",
@@ -1666,7 +1675,28 @@
     "tplReminderExamSubject": "Ispit sutra",
     "tplReminderExamBody": "Ispit za {student} je sutra. Sretno!",
     "tplDigestSubject": "Sedmični pregled: {student}",
-    "tplDigestBody": "Zadnjih 7 dana: prisutan/na {attended}, odsutan/na {absent}. Zadaće ove sedmice: {homework}. Nove bilješke nastavnika: {notes}."
+    "tplDigestBody": "Zadnjih 7 dana: prisutan/na {attended}, odsutan/na {absent}. Zadaće ove sedmice: {homework}. Nove bilješke nastavnika: {notes}.",
+    "tplExamProposedSubject": "Ispit: predloženi termin {date}",
+    "tplExamProposedBody": "Predložen je ispit za {date}. Molimo potvrdite ga ili predložite drugi termin.",
+    "tplExamRescheduledSubject": "Ispit: novi prijedlog termina {date}",
+    "tplExamRescheduledBody": "Ispitivač je predložio {date} kao novi termin.",
+    "tplExamConfirmedSubject": "Ispit: termin potvrđen",
+    "tplExamConfirmedBody": "Ispit {date} je potvrđen.",
+    "tplExamConfirmedBodyNoDate": "Predloženi termin ispita je potvrđen.",
+    "tplExamCounterSubject": "Ispit: protuprijedlog {date}",
+    "tplExamCounterBody": "Kao novi termin predložen je {date}.",
+    "tplExamCancelledSubject": "Ispit otkazan",
+    "tplExamCancelledBody": "Termin ispita je otkazan.",
+    "tplExamResultPassedSubject": "Rezultat ispita: položen",
+    "tplExamResultFailedSubject": "Rezultat ispita: nije položen",
+    "tplExamResultBody": "Ispit je ocijenjen.",
+    "tplExamRetakeSubject": "Ispit: popravni predložen za {date}",
+    "tplExamRetakeBody": "Popravni ispit je predložen za {date}.",
+    "tplWrittenTestSubmittedSubject": "Test predan: {title}",
+    "tplWrittenTestSubmittedBody": "Učenik je predao pismeni test „{title}“. Sada ga možete ocijeniti.",
+    "tplWrittenTestGradedSubject": "Rezultat testa: {title}",
+    "tplWrittenTestGradedPassed": "Pismeni test „{title}“ je ocijenjen: položen. Rezultati i komentari ispitivača su sada dostupni.",
+    "tplWrittenTestGradedFailed": "Pismeni test „{title}“ je ocijenjen: nije položen. Rezultati i komentari ispitivača su sada dostupni."
   },
   "Student": {
     "student": "Učenik",
@@ -2933,5 +2963,15 @@
     "previous": "Prethodna",
     "next": "Sljedeća",
     "poweredBy": "{mosque} · pokreće Mekteb"
+  },
+  "Emails": {
+    "ctaMessage": "Otvori poruku",
+    "ctaAnnouncement": "Pročitaj objavu",
+    "ctaHomework": "Pogledaj zadaću",
+    "ctaAttendance": "Pogledaj prisustvo",
+    "ctaExam": "Pogledaj ispit",
+    "ctaDefault": "Otvori u Mektebu",
+    "footerSentFor": "Poslao Mekteb za {mosque}.",
+    "footerManage": "Koje obavijesti primate možete odabrati u postavkama računa."
   }
 }

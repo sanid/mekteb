@@ -5,12 +5,18 @@ import { getLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMosqueCookie } from "@/lib/mosque-session";
 import { getMosqueForRequest } from "@/lib/mosque-from-slug";
+import { chooseMosque, mosqueOptions } from "@/lib/mosque-choice";
+
+/** A mosque the user can switch to in this portal. */
+export type MosqueOption = { id: string; name: string };
 
 export type AdminContext = {
   userId: string;
   email: string;
   mosqueId: string;
   mosqueName: string;
+  /** Every mosque the user administers (more than one → mosque switcher). */
+  mosques: MosqueOption[];
 };
 
 export type UserContext = {
@@ -24,6 +30,8 @@ export type TeacherContext = {
   email: string;
   mosqueId: string;
   mosqueName: string;
+  /** Every mosque the user holds this role in (more than one → switcher). */
+  mosques: MosqueOption[];
   /** Row id from `teacher_profiles` — use for teacher_group_links queries. */
   teacherProfileId: string;
 };
@@ -33,6 +41,8 @@ export type ExaminerContext = {
   email: string;
   mosqueId: string;
   mosqueName: string;
+  /** Every mosque the user holds this role in (more than one → switcher). */
+  mosques: MosqueOption[];
   /** Row id from `teacher_profiles` — examiners are teachers with an examiner membership. */
   teacherProfileId: string;
 };
@@ -42,6 +52,8 @@ export type ParentContext = {
   email: string;
   mosqueId: string;
   mosqueName: string;
+  /** Every mosque the user holds this role in (more than one → switcher). */
+  mosques: MosqueOption[];
   /** Row id from `parent_profiles` — use for parent_student_links queries. */
   parentProfileId: string;
 };
@@ -80,6 +92,15 @@ export function resolvePrimaryRole(
  * (e.g. /change-password). Does NOT redirect on must_rotate_password so the
  * rotation page itself remains reachable.
  */
+/**
+ * The subdomain's mosque (authoritative) and the active-mosque cookie
+ * (the user's last choice) — see `chooseMosque`.
+ */
+export const mosquePrefs = cache(async () => {
+  const [slugMosque, cookieId] = await Promise.all([getMosqueForRequest(), getActiveMosqueCookie()]);
+  return { required: slugMosque?.id ?? null, preferred: cookieId ?? null };
+});
+
 /** One `auth.getUser()` round trip per request, shared by every guard. */
 const getAuthUser = cache(async () => {
   const supabase = await createClient();
@@ -124,7 +145,7 @@ async function loadRole(
 ) {
   const user = await getAuthUser();
   const supabase = await createClient();
-  const [mustRotate, { data: memberships }, { data: roleProfiles }] = await Promise.all([
+  const [mustRotate, { data: memberships }, { data: roleProfiles }, prefs] = await Promise.all([
     getMustRotate(user.id),
     supabase
       .from("memberships")
@@ -132,27 +153,29 @@ async function loadRole(
       .eq("user_id", user.id)
       .in("role", roles)
       .eq("is_active", true)
-      .limit(1),
+      .order("created_at"),
     supabase
       .from(profileTable)
       .select("id, mosque_id")
       .eq("profile_id", user.id)
       .eq("is_active", true),
+    mosquePrefs(),
   ]);
   const locale = await getLocale();
   if (mustRotate) redirect(`/${locale}/change-password`);
-  const membership = memberships?.[0];
+  // Only mosques where the role profile exists too: a membership without
+  // its role-profile row is a data bug, and must not shadow a working one.
+  const profileByMosque = new Map((roleProfiles ?? []).map((r) => [r.mosque_id, r.id]));
+  const usable = (memberships ?? []).filter((m) => profileByMosque.has(m.mosque_id));
+  const membership = chooseMosque(usable, prefs);
   if (!membership) redirect(`/${locale}/no-access`);
-  const roleProfile = (roleProfiles ?? []).find((r) => r.mosque_id === membership.mosque_id);
-  // A membership without its role-profile row is a data bug, not a
-  // user-facing case — send them to /no-access rather than crashing.
-  if (!roleProfile) redirect(`/${locale}/no-access`);
   return {
     userId: user.id,
     email: user.email ?? "",
     mosqueId: membership.mosque_id,
     mosqueName: (membership.mosques as { name: string } | null)?.name ?? "Mosque",
-    roleProfileId: roleProfile.id,
+    mosques: mosqueOptions(usable),
+    roleProfileId: profileByMosque.get(membership.mosque_id)!,
   };
 }
 
@@ -167,28 +190,21 @@ export const requireAdmin = cache(async (): Promise<AdminContext> => {
   if (user.mustRotatePassword) redirect(`/${locale}/change-password`);
 
   const supabase = await createClient();
-  const { data: memberships } = await supabase
-    .from("memberships")
-    .select("mosque_id, mosques(name)")
-    .eq("user_id", user.userId)
-    .eq("role", "mosque_admin")
-    .eq("is_active", true);
+  const [{ data: memberships }, prefs] = await Promise.all([
+    supabase
+      .from("memberships")
+      .select("mosque_id, mosques(name)")
+      .eq("user_id", user.userId)
+      .eq("role", "mosque_admin")
+      .eq("is_active", true)
+      .order("created_at"),
+    mosquePrefs(),
+  ]);
 
-  if (!memberships || memberships.length === 0) redirect(`/${locale}/no-access`);
-
-  // Subdomain is authoritative: if the request arrived via {slug}.mekteb.de,
-  // lock the context to that mosque. Falls back to cookie, then first membership.
-  const slugMosque = await getMosqueForRequest();
-  const activeCookieId = await getActiveMosqueCookie();
-
-  const preferredId = slugMosque?.id ?? activeCookieId;
-  const membership =
-    memberships.find((m) => m.mosque_id === preferredId) ?? memberships[0];
-
-  // If subdomain specifies a mosque the user has no admin access to, block them.
-  if (slugMosque && membership.mosque_id !== slugMosque.id) {
-    redirect(`/${locale}/no-access`);
-  }
+  // Subdomain locks the context to that mosque (no admin access there →
+  // /no-access); otherwise the cookie, then the oldest membership.
+  const membership = chooseMosque(memberships ?? [], prefs);
+  if (!membership) redirect(`/${locale}/no-access`);
 
   const mosqueName =
     (membership.mosques as { name: string } | null)?.name ?? "Mosque";
@@ -198,6 +214,7 @@ export const requireAdmin = cache(async (): Promise<AdminContext> => {
     email: user.email,
     mosqueId: membership.mosque_id,
     mosqueName,
+    mosques: mosqueOptions(memberships ?? []),
   };
 });
 
@@ -242,13 +259,19 @@ export const requireStudent = cache(async (): Promise<StudentContext> => {
   if (user.mustRotatePassword) redirect(`/${locale}/change-password`);
 
   const supabase = await createClient();
-  const { data: studentProfile } = await supabase
-    .from("student_profiles")
-    .select("id, mosque_id, full_name, mosques(name)")
-    .eq("profile_id", user.userId)
-    .eq("is_active", true)
-    .maybeSingle();
+  const [{ data: studentProfiles }, prefs] = await Promise.all([
+    supabase
+      .from("student_profiles")
+      .select("id, mosque_id, full_name, mosques(name)")
+      .eq("profile_id", user.userId)
+      .eq("is_active", true)
+      .order("created_at"),
+    mosquePrefs(),
+  ]);
 
+  // `.maybeSingle()` here used to error — and send the student to
+  // /no-access — the moment they were enrolled in a second mosque.
+  const studentProfile = chooseMosque(studentProfiles ?? [], prefs);
   if (!studentProfile) redirect(`/${locale}/no-access`);
 
   const mosqueName =
@@ -279,14 +302,17 @@ export const requireMember = cache(async (): Promise<MemberContext> => {
   if (user.mustRotatePassword) redirect(`/${locale}/change-password`);
 
   const supabase = await createClient();
-  const { data: memberships } = await supabase
-    .from("memberships")
-    .select("mosque_id")
-    .eq("user_id", user.userId)
-    .eq("is_active", true)
-    .limit(1);
+  const [{ data: memberships }, prefs] = await Promise.all([
+    supabase
+      .from("memberships")
+      .select("mosque_id")
+      .eq("user_id", user.userId)
+      .eq("is_active", true)
+      .order("created_at"),
+    mosquePrefs(),
+  ]);
 
-  const membership = memberships?.[0];
+  const membership = chooseMosque(memberships ?? [], prefs);
   if (!membership) redirect(`/${locale}/no-access`);
 
   return { userId: user.userId, mosqueId: membership.mosque_id };
@@ -304,6 +330,7 @@ export type PlatformOwnerContext = {
  */
 export const requirePlatformOwner = cache(async (): Promise<PlatformOwnerContext> => {
   const user = await requireUser();
+  if (user.mustRotatePassword) redirect(`/${await getLocale()}/change-password`);
   const supabase = await createClient();
 
   const { data } = await supabase

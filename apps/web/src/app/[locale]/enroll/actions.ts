@@ -43,7 +43,9 @@ export async function submitEnrollmentRequest(formData: FormData): Promise<void>
     windowMs: 60 * 60 * 1000,
     maxRequests: 3,
     perIpLimit: 10,
-    key: slugFromForm,
+    // The resolved mosque, not the submitted slug: a sender could vary the
+    // form field to get a fresh bucket on every request.
+    key: mosque.id,
   });
   if (!limit.allowed) redirect(`${base}?status=throttled`);
 

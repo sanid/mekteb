@@ -12,6 +12,7 @@ import { listCard } from "@/components/ui/surfaces";
 import { PrayerTimesSection } from "@/components/PrayerTimesSection";
 
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
 export default async function ExaminerDashboardPage() {
   const ctx = await requireExaminer();
   await requirePlugin(ctx.mosqueId, "exam_system", "/admin");
@@ -39,18 +40,6 @@ export default async function ExaminerDashboardPage() {
       .limit(20),
   ]);
 
-  const statusColor = (status: string) => {
-    switch (status) {
-      case "passed":
-        return "bg-success-subtle text-success-fg";
-      case "failed":
-        return "bg-danger-subtle text-danger-fg";
-      case "in_progress":
-        return "bg-warning-subtle text-warning-fg";
-      default:
-        return "bg-info-subtle text-info-fg";
-    }
-  };
 
   return (
     <div className="space-y-8 max-w-4xl">
@@ -115,9 +104,9 @@ export default async function ExaminerDashboardPage() {
                     <span className="text-sm text-muted">({fromGroup?.name ?? "—"})</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${statusColor(session.status)}`}>
+                    <StatusBadge tone={examStatusTone(session.status)}>
                       {statusLabel}
-                    </span>
+                    </StatusBadge>
                     {detailHref ? (
                       <Link
                         href={detailHref}

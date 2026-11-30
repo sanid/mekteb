@@ -110,9 +110,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, status });
   } catch (err) {
     log.error("[checkout/activate]", { error: err instanceof Error ? err.message : String(err) });
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : String(err) },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "activation_failed" }, { status: 500 });
   }
 }

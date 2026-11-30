@@ -5,7 +5,7 @@ import {
   requireApiMember,
   createSupabaseForUser,
 } from "@/app/api/v1/helpers/api-auth";
-import { ok, err, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
+import { ok, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
 import { parseJson, parseQuery } from "@/app/api/v1/helpers/validate";
 import { writeAuditLog } from "@/lib/audit";
 

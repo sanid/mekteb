@@ -22,7 +22,6 @@ export default async function PlatformAdminPage() {
   ]);
 
   const trialing = (subscriptions ?? []).filter((s) => s.status === "trialing").length;
-  const active   = (subscriptions ?? []).filter((s) => s.status === "active").length;
   const paying   = (subscriptions ?? []).filter((s) => s.status === "active" && s.plan_id !== "starter").length;
 
   const stats = [

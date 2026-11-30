@@ -280,6 +280,7 @@ export function buildPrayerCalendarDoc(i: PrayerCalendarInput) {
               <Text style={s.mosqueLine}>{i.appName || i.mosqueName}</Text>
             </View>
             <View style={s.marks}>
+              {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf's Image has no alt prop */}
               {i.logoUrl ? <Image src={i.logoUrl} style={s.logo} /> : null}
               {i.appName && i.appName !== i.mosqueName ? (
                 <Text style={s.markName}>{i.mosqueName}</Text>

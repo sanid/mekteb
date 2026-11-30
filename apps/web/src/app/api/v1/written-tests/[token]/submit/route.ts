@@ -133,12 +133,11 @@ export async function POST(
     test.teacher_profiles as { profile_id: string | null } | null
   )?.profile_id;
   if (examinerProfileId) {
-    const { enqueueExamNotifications } = await import("@/lib/exam-notifications");
+    const { enqueueExamNotifications, examNotice } = await import("@/lib/exam-notifications");
     await enqueueExamNotifications({
       mosqueId: test.mosque_id,
       recipientProfileIds: [examinerProfileId],
-      subject: `Test eingereicht: ${test.title}`,
-      body: `Ein Schüler hat den schriftlichen Test "${test.title}" eingereicht. Sie können ihn jetzt bewerten.`,
+      ...examNotice({ kind: "written_test_submitted", title: test.title }),
     });
   }
 

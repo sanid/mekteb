@@ -5,7 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireExaminer } from "@/lib/auth";
-import { enqueueExamNotifications } from "@/lib/exam-notifications";
+import { enqueueExamNotifications, examNotice } from "@/lib/exam-notifications";
 
 const GradeSchema = z.object({
   overall_result: z.enum(["passed", "failed"]),
@@ -78,12 +78,14 @@ export async function gradeWrittenTest(testId: string, raw: z.infer<typeof Grade
     .filter((id): id is string => !!id);
 
   if (parentIds.length > 0) {
-    const resultLabel = parsed.overall_result === "passed" ? "Bestanden" : "Nicht bestanden";
     await enqueueExamNotifications({
       mosqueId: test.mosque_id,
       recipientProfileIds: parentIds,
-      subject: `Testergebnis: ${test.title}`,
-      body: `Der schriftliche Test "${test.title}" wurde bewertet: ${resultLabel}.\n\nDie Ergebnisse und Kommentare des Prüfers sind jetzt verfügbar.`,
+      ...examNotice({
+        kind: "written_test_graded",
+        title: test.title,
+        passed: parsed.overall_result === "passed",
+      }),
     });
   }
 

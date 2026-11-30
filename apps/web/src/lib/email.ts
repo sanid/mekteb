@@ -1,5 +1,7 @@
 import { Resend } from "resend";
 
+import { escapeHtml } from "@/emails/layout";
+
 const apiKey = process.env.RESEND_API_KEY;
 if (!apiKey && process.env.NODE_ENV === "production") {
   throw new Error("RESEND_API_KEY is not set");
@@ -149,8 +151,8 @@ export async function sendGdprDeletionConfirmation({
             <tr><td style="padding:20px 24px;">
               <p style="margin:0 0 12px;font-size:13px;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.05em;">${tx.summaryTitle}</p>
               <table width="100%" cellpadding="4" cellspacing="0" style="font-size:14px;color:#374151;">
-                <tr><td style="color:#6b7280;width:180px;">${tx.labelName}</td><td><strong>${mosqueName}</strong></td></tr>
-                <tr><td style="color:#6b7280;">${tx.labelSlug}</td><td><code style="background:#e5e7eb;padding:1px 6px;border-radius:4px;font-size:13px;">${mosqueSlug}</code></td></tr>
+                <tr><td style="color:#6b7280;width:180px;">${tx.labelName}</td><td><strong>${escapeHtml(mosqueName)}</strong></td></tr>
+                <tr><td style="color:#6b7280;">${tx.labelSlug}</td><td><code style="background:#e5e7eb;padding:1px 6px;border-radius:4px;font-size:13px;">${escapeHtml(mosqueSlug)}</code></td></tr>
                 <tr><td style="color:#6b7280;">${tx.labelDeletedAt}</td><td>${dateStr}</td></tr>
                 <tr><td style="color:#6b7280;">${tx.labelDatabase}</td><td>${tx.labelDatabaseValue}</td></tr>
                 <tr><td style="color:#6b7280;">Storage</td><td>${tx.labelStorage(storageFilesDeleted)}</td></tr>
@@ -164,7 +166,7 @@ export async function sendGdprDeletionConfirmation({
           <p style="margin:0 0 24px;color:#374151;font-size:14px;">${tx.keepEmail}</p>
 
           <p style="margin:0;color:#6b7280;font-size:12px;border-top:1px solid #e5e7eb;padding-top:20px;">
-            ${tx.reference}: ${mosqueSlug} · ${dateStr}
+            ${tx.reference}: ${escapeHtml(mosqueSlug)} · ${dateStr}
           </p>
         </td></tr>
 
@@ -258,12 +260,10 @@ const ONBOARDING_TRANSLATIONS: Record<SupportedLocale, {
 export async function sendOnboardingEmail({
   to,
   mosqueName,
-  mosqueSlug,
   locale,
 }: {
   to: string;
   mosqueName: string;
-  mosqueSlug: string;
   locale: string;
 }) {
   const lang = (["de", "en", "bs", "tr"].includes(locale) ? locale : "de") as SupportedLocale;
@@ -289,7 +289,7 @@ export async function sendOnboardingEmail({
         </td></tr>
 
         <tr><td style="padding:36px 40px 24px;">
-          <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">${tx.heading(mosqueName)}</h1>
+          <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">${tx.heading(escapeHtml(mosqueName))}</h1>
           <p style="margin:0 0 28px;color:#6b7280;font-size:15px;line-height:1.6;">${tx.intro}</p>
 
           <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;margin-bottom:28px;">
@@ -418,8 +418,8 @@ export async function sendAdminAppointedEmail({
         </td></tr>
 
         <tr><td style="padding:36px 40px 24px;">
-          <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">${tx.heading(mosqueName)}</h1>
-          <p style="margin:0 0 28px;color:#6b7280;font-size:15px;line-height:1.6;">${tx.intro(mosqueName)}</p>
+          <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">${tx.heading(escapeHtml(mosqueName))}</h1>
+          <p style="margin:0 0 28px;color:#6b7280;font-size:15px;line-height:1.6;">${tx.intro(escapeHtml(mosqueName))}</p>
 
           <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;margin-bottom:28px;">
             <tr><td style="padding:20px 24px;">
@@ -513,11 +513,11 @@ export async function sendReportCardEmail({
     <tr><td align="center">
       <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;max-width:560px;">
         <tr><td style="background:#16a34a;padding:28px 40px;">
-          <p style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">🕌 ${mosqueName}</p>
+          <p style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">🕌 ${escapeHtml(mosqueName)}</p>
         </td></tr>
         <tr><td style="padding:36px 40px 28px;">
           <h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#111827;">${tx.heading}</h1>
-          <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.6;">${tx.intro(childName, mosqueName)}</p>
+          <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.6;">${tx.intro(escapeHtml(childName), escapeHtml(mosqueName))}</p>
           <p style="margin:0;color:#6b7280;font-size:14px;">${tx.attached}</p>
         </td></tr>
         <tr><td style="padding:16px 40px 24px;border-top:1px solid #f3f4f6;">
@@ -617,7 +617,7 @@ export async function sendPasswordResetEmail({
           <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">${tx.heading}</h1>
           <p style="margin:0 0 28px;color:#6b7280;font-size:15px;line-height:1.6;">${tx.intro}</p>
 
-          <a href="${resetLink}"
+          <a href="${escapeHtml(resetLink)}"
              style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 28px;border-radius:10px;margin-bottom:24px;">
             ${tx.ctaLabel} →
           </a>
@@ -627,7 +627,7 @@ export async function sendPasswordResetEmail({
 
           <div style="border-top:1px solid #f3f4f6;padding-top:20px;">
             <p style="margin:0;font-size:12px;color:#d1d5db;word-break:break-all;">
-              ${resetLink}
+              ${escapeHtml(resetLink)}
             </p>
           </div>
         </td></tr>

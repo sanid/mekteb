@@ -70,7 +70,7 @@ export async function POST(
   if (error) return dbErr(error.message);
 
   if (inserted?.id) {
-    const { enqueueExamNotifications, resolveExamRecipients } = await import(
+    const { enqueueExamNotifications, examNotice, resolveExamRecipients } = await import(
       "@/lib/exam-notifications"
     );
     const r = await resolveExamRecipients(inserted.id);
@@ -78,8 +78,7 @@ export async function POST(
     await enqueueExamNotifications({
       mosqueId: ctx.mosqueId,
       recipientProfileIds: recipients,
-      subject: `Prüfung: Nachprüfung vorgeschlagen am ${proposedDate}`,
-      body: `Eine Nachprüfung wurde für ${proposedDate} vorgeschlagen.`,
+      ...examNotice({ kind: "retake", date: proposedDate }),
     });
   }
 

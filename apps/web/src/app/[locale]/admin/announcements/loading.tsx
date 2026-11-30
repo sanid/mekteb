@@ -1,4 +1,4 @@
-import { Skeleton, PageHeaderSkeleton, TableSkeleton } from "@/components/Skeleton";
+import { Skeleton, PageHeaderSkeleton } from "@/components/Skeleton";
 
 export default function AdminAnnouncementsLoading() {
   return (

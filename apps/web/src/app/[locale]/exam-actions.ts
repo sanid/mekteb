@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import {
   enqueueExamNotifications,
+  examNotice,
   resolveExamRecipients,
 } from "@/lib/exam-notifications";
 import { dbActionErr, type ActionResult } from "@/lib/action-result";
@@ -47,8 +48,7 @@ export async function acceptExamSchedule(
     await enqueueExamNotifications({
       mosqueId,
       recipientProfileIds: [r.examiner].filter((v): v is string => !!v),
-      subject: "Prüfung: Termin bestätigt",
-      body: "Der vorgeschlagene Prüfungstermin wurde bestätigt.",
+      ...examNotice({ kind: "confirmed" }),
     });
   }
 
@@ -82,8 +82,7 @@ export async function counterExamSchedule(
     await enqueueExamNotifications({
       mosqueId,
       recipientProfileIds: recipients,
-      subject: `Prüfung: Gegenvorschlag ${counterDate}`,
-      body: `Ein neuer Terminvorschlag ${counterDate} wurde gemacht.`,
+      ...examNotice({ kind: "counter", date: counterDate }),
     });
   }
 
@@ -94,7 +93,7 @@ export async function counterExamSchedule(
 export async function cancelExamSession(
   sessionId: string,
 ): Promise<ActionResult> {
-  const user = await requireUser();
+  await requireUser();
   const supabase = await createClient();
 
   const { data: session } = await supabase
@@ -130,8 +129,7 @@ export async function cancelExamSession(
   await enqueueExamNotifications({
     mosqueId: session.mosque_id,
     recipientProfileIds: recipients,
-    subject: "Prüfung: Termin storniert",
-    body: "Der Prüfungstermin wurde storniert.",
+    ...examNotice({ kind: "cancelled" }),
   });
 
   revalidatePath("/", "layout");

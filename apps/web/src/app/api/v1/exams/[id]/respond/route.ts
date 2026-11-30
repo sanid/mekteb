@@ -9,6 +9,7 @@ import { ok, err, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
 import { parseJson } from "@/app/api/v1/helpers/validate";
 import {
   enqueueExamNotifications,
+  examNotice,
   resolveExamRecipients,
 } from "@/lib/exam-notifications";
 import { writeAuditLog } from "@/lib/audit";
@@ -115,26 +116,16 @@ async function notify(
         ? [r.examiner, r.requestingTeacher]
         : [r.examiner, r.requestingTeacher, ...r.parents, r.student];
 
-  const { subject, body } =
+  const notice =
     action === "accept"
-      ? {
-          subject: "Prüfung: Termin bestätigt",
-          body: "Der vorgeschlagene Prüfungstermin wurde bestätigt.",
-        }
+      ? examNotice({ kind: "confirmed" })
       : action === "counter"
-        ? {
-            subject: `Prüfung: Gegenvorschlag ${counterDate}`,
-            body: `Ein neuer Terminvorschlag ${counterDate} wurde gemacht.`,
-          }
-        : {
-            subject: "Prüfung: Termin storniert",
-            body: "Der Prüfungstermin wurde storniert.",
-          };
+        ? examNotice({ kind: "counter", date: counterDate ?? "" })
+        : examNotice({ kind: "cancelled" });
 
   await enqueueExamNotifications({
     mosqueId,
     recipientProfileIds: recipients.filter((v): v is string => !!v),
-    subject,
-    body,
+    ...notice,
   });
 }

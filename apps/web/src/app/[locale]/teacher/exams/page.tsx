@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
 import { formatDate, formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
 
 export default async function TeacherExamsPage() {
   const ctx = await requireTeacher();
@@ -65,18 +66,6 @@ export default async function TeacherExamsPage() {
     checksBySession.set(c.exam_session_id, list);
   }
 
-  const statusColor = (s: string) => {
-    switch (s) {
-      case "passed":    return "bg-success-subtle text-success-fg";
-      case "failed":    return "bg-danger-subtle text-danger-fg";
-      case "in_progress": return "bg-info-subtle text-info-fg";
-      case "scheduled": return "bg-accent-subtle text-accent";
-      case "accepted":  return "bg-accent-subtle text-accent";
-      case "pending":   return "bg-card-border text-muted";
-      case "cancelled": return "bg-surface text-muted";
-      default:          return "bg-card-border text-muted";
-    }
-  };
 
   const statusLabel = (s: string) => {
     const map: Record<string, string> = {
@@ -119,14 +108,14 @@ export default async function TeacherExamsPage() {
       {grouped.active.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-base font-semibold">Aktive Anfragen</h2>
-          <ExamList rows={grouped.active} statusColor={statusColor} statusLabel={statusLabel} locale={locale} checksBySession={checksBySession} titleById={titleById} />
+          <ExamList rows={grouped.active} statusLabel={statusLabel} locale={locale} checksBySession={checksBySession} titleById={titleById} />
         </section>
       )}
 
       {grouped.done.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-base font-semibold">Abgeschlossene Prüfungen</h2>
-          <ExamList rows={grouped.done} statusColor={statusColor} statusLabel={statusLabel} locale={locale} checksBySession={checksBySession} titleById={titleById} />
+          <ExamList rows={grouped.done} statusLabel={statusLabel} locale={locale} checksBySession={checksBySession} titleById={titleById} />
         </section>
       )}
     </div>
@@ -143,9 +132,8 @@ type Row = {
   exam_sessions: Array<{ id: string; status: string; exam_date: string; oral_passed: boolean | null; written_passed: boolean | null; summary: string | null }> | null;
 };
 
-function ExamList({ rows, statusColor, statusLabel, locale, checksBySession, titleById }: {
+function ExamList({ rows, statusLabel, locale, checksBySession, titleById }: {
   rows: Row[];
-  statusColor: (s: string) => string;
   statusLabel: (s: string) => string;
   locale: string;
   checksBySession: Map<string, string[]>;
@@ -208,9 +196,9 @@ function ExamList({ rows, statusColor, statusLabel, locale, checksBySession, tit
                   </div>
                 ) : null}
               </div>
-              <span className={`shrink-0 text-xs rounded-full px-2.5 py-0.5 font-medium ${statusColor(displayStatus)}`}>
+              <StatusBadge tone={examStatusTone(displayStatus)}>
                 {statusLabel(displayStatus)}
-              </span>
+              </StatusBadge>
             </div>
           </li>
         );

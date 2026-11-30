@@ -1,5 +1,6 @@
 {
   "Quran": {
+    "title": "Kuran",
     "settings": "Ayarlar",
     "audio": "Ses",
     "reciter": "Kari",
@@ -362,6 +363,7 @@
     "lessons": "Dersler",
     "signOut": "Çıkış yap",
     "addStudent": "Öğrenci ekle",
+    "addStudentNoLogin": "Girişsiz ekle",
     "studentLimitReached": "Mevcut planınızın öğrenci sınırına ulaşıldı. Daha fazla öğrenci eklemek için planınızı yükseltin.",
     "noStudents": "Henüz öğrenci yok.",
     "fullName": "Ad Soyad",
@@ -1219,7 +1221,8 @@
     "careConsentUnset": "Belirtilmedi",
     "careConsentSetAt": "Son değişiklik: {date}.",
     "careSaved": "Kaydedildi.",
-    "careEmpty": "Henüz bir şey girilmedi."
+    "careEmpty": "Henüz bir şey girilmedi.",
+    "topic": "Konu"
   },
   "Teacher": {
     "teacher": "Öğretmen",
@@ -1374,7 +1377,11 @@
     "curriculumStarted": "Ödev verildi",
     "curriculumNotStarted": "Başlanmadı",
     "curriculumEditHint": "Bir dersi tamamlandı olarak işaretlemek veya geri almak için kareye tıklayın.",
-    "curriculumSaved": "Güncellendi."
+    "curriculumSaved": "Güncellendi.",
+    "hifzProgressLabel": "İlerleme",
+    "noLessons": "Henüz ders mevcut değil.",
+    "attachedFiles": "Ekli dosyalar",
+    "download": "İndir"
   },
   "Diploma": {
     "title": "Bitirme Belgesi",
@@ -1488,7 +1495,8 @@
     "examStatus_proposed": "Önerildi",
     "examDateLabel": "Sınav",
     "topicsGood": "İyi",
-    "topicsRepeat": "Tekrar edilecek"
+    "topicsRepeat": "Tekrar edilecek",
+    "onlineWrittenTest": "Çevrimiçi yazılı test"
   },
   "Parent": {
     "parent": "Veli",
@@ -1582,7 +1590,8 @@
     "examFailed": "Geçemedi",
     "examOral": "Sözlü",
     "examWritten": "Yazılı",
-    "downloadDiploma": "Diploma (PDF)"
+    "downloadDiploma": "Diploma (PDF)",
+    "counterProposalFrom": "Karşı teklif"
   },
   "Messaging": {
     "messages": "Mesajlar",
@@ -1666,7 +1675,28 @@
     "tplReminderExamSubject": "Sınav yarın",
     "tplReminderExamBody": "{student} için sınav yarın. Başarılar!",
     "tplDigestSubject": "Bu hafta: {student}",
-    "tplDigestBody": "Son 7 gün: katıldı {attended}, gelmedi {absent}. Bu hafta teslim edilecek ödev: {homework}. Yeni öğretmen notu: {notes}."
+    "tplDigestBody": "Son 7 gün: katıldı {attended}, gelmedi {absent}. Bu hafta teslim edilecek ödev: {homework}. Yeni öğretmen notu: {notes}.",
+    "tplExamProposedSubject": "Sınav: önerilen tarih {date}",
+    "tplExamProposedBody": "{date} tarihinde bir sınav önerildi. Lütfen onaylayın veya başka bir tarih önerin.",
+    "tplExamRescheduledSubject": "Sınav: yeni tarih önerisi {date}",
+    "tplExamRescheduledBody": "Sınav görevlisi yeni tarih olarak {date} önerdi.",
+    "tplExamConfirmedSubject": "Sınav tarihi onaylandı",
+    "tplExamConfirmedBody": "{date} tarihli sınav onaylandı.",
+    "tplExamConfirmedBodyNoDate": "Önerilen sınav tarihi onaylandı.",
+    "tplExamCounterSubject": "Sınav: karşı öneri {date}",
+    "tplExamCounterBody": "Yeni tarih olarak {date} önerildi.",
+    "tplExamCancelledSubject": "Sınav iptal edildi",
+    "tplExamCancelledBody": "Sınav randevusu iptal edildi.",
+    "tplExamResultPassedSubject": "Sınav sonucu: geçti",
+    "tplExamResultFailedSubject": "Sınav sonucu: geçemedi",
+    "tplExamResultBody": "Sınav değerlendirildi.",
+    "tplExamRetakeSubject": "Sınav: {date} için bütünleme önerildi",
+    "tplExamRetakeBody": "{date} için bir bütünleme sınavı önerildi.",
+    "tplWrittenTestSubmittedSubject": "Test teslim edildi: {title}",
+    "tplWrittenTestSubmittedBody": "Bir öğrenci “{title}” yazılı testini teslim etti. Artık değerlendirebilirsiniz.",
+    "tplWrittenTestGradedSubject": "Test sonucu: {title}",
+    "tplWrittenTestGradedPassed": "“{title}” yazılı testi değerlendirildi: geçti. Sınav görevlisinin sonuçları ve yorumları artık görüntülenebilir.",
+    "tplWrittenTestGradedFailed": "“{title}” yazılı testi değerlendirildi: geçemedi. Sınav görevlisinin sonuçları ve yorumları artık görüntülenebilir."
   },
   "Student": {
     "student": "Öğrenci",
@@ -2933,5 +2963,15 @@
     "previous": "Önceki",
     "next": "Sonraki",
     "poweredBy": "{mosque} · Mekteb ile"
+  },
+  "Emails": {
+    "ctaMessage": "Mesajı aç",
+    "ctaAnnouncement": "Duyuruyu oku",
+    "ctaHomework": "Ödevi görüntüle",
+    "ctaAttendance": "Devamsızlığı görüntüle",
+    "ctaExam": "Sınavı görüntüle",
+    "ctaDefault": "Mekteb'de aç",
+    "footerSentFor": "{mosque} adına Mekteb tarafından gönderildi.",
+    "footerManage": "Hangi bildirimleri alacağınızı hesap ayarlarınızdan seçebilirsiniz."
   }
 }

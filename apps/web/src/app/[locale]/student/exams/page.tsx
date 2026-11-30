@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
 type ExamRow = {
   id: string;
   status: string;
@@ -141,21 +142,13 @@ export default async function StudentExamsPage() {
                   <span className="text-sm font-medium">
                     {formatDateShort(es.exam_date, locale)}
                   </span>
-                  <span
-                    className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${
-                      es.status === "passed"
-                        ? "bg-success-subtle text-success-fg"
-                        : es.status === "cancelled"
-                        ? "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-                        : "bg-danger-subtle text-danger-fg"
-                    }`}
-                  >
+                  <StatusBadge tone={examStatusTone(es.status === "cancelled" ? "cancelled" : es.status === "passed" ? "passed" : "failed")}>
                     {es.status === "passed"
                       ? "✔"
                       : es.status === "cancelled"
                       ? t("examCancelled" as never)
                       : "✗"}
-                  </span>
+                  </StatusBadge>
                 </div>
                 {es.summary ? (
                   <p className="text-xs text-muted mt-1 whitespace-pre-wrap">{es.summary}</p>

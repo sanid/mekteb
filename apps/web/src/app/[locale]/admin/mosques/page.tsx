@@ -57,7 +57,7 @@ export default async function ManageMosquesPage() {
       return "bg-accent-subtle text-accent";
     if (planId === "growth")
       return "bg-info-subtle text-info-fg";
-    return "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+    return "bg-surface text-muted";
   };
 
   return (

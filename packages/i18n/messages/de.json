@@ -1,5 +1,6 @@
 {
   "Quran": {
+    "title": "Koran",
     "settings": "Einstellungen",
     "audio": "Audio",
     "reciter": "Rezitator",
@@ -362,6 +363,7 @@
     "lessons": "Lektionen",
     "signOut": "Abmelden",
     "addStudent": "Schüler hinzufügen",
+    "addStudentNoLogin": "Ohne Login anlegen",
     "studentLimitReached": "Das Schülerlimit Ihres aktuellen Plans ist erreicht. Bitte upgraden Sie, um weitere Schüler hinzuzufügen.",
     "noStudents": "Noch keine Schüler.",
     "fullName": "Vollständiger Name",
@@ -1219,7 +1221,8 @@
     "careConsentUnset": "Nicht angegeben",
     "careConsentSetAt": "Zuletzt geändert am {date}.",
     "careSaved": "Gespeichert.",
-    "careEmpty": "Noch nichts eingetragen."
+    "careEmpty": "Noch nichts eingetragen.",
+    "topic": "Thema"
   },
   "Teacher": {
     "teacher": "Lehrer",
@@ -1374,7 +1377,11 @@
     "curriculumStarted": "Hausaufgabe gegeben",
     "curriculumNotStarted": "Nicht begonnen",
     "curriculumEditHint": "Auf ein Kästchen klicken, um eine Lektion abzuhaken oder zurückzusetzen.",
-    "curriculumSaved": "Aktualisiert."
+    "curriculumSaved": "Aktualisiert.",
+    "hifzProgressLabel": "Fortschritt",
+    "noLessons": "Noch keine Lektionen verfügbar.",
+    "attachedFiles": "Angehängte Dateien",
+    "download": "Herunterladen"
   },
   "Diploma": {
     "title": "Abschlusszeugnis",
@@ -1488,7 +1495,8 @@
     "examStatus_proposed": "Vorgeschlagen",
     "examDateLabel": "Prüfung",
     "topicsGood": "Gut",
-    "topicsRepeat": "Zu wiederholen"
+    "topicsRepeat": "Zu wiederholen",
+    "onlineWrittenTest": "Schriftlicher Online-Test"
   },
   "Parent": {
     "parent": "Elternteil",
@@ -1582,7 +1590,8 @@
     "examFailed": "Nicht bestanden",
     "examOral": "Mündlich",
     "examWritten": "Schriftlich",
-    "downloadDiploma": "Urkunde (PDF)"
+    "downloadDiploma": "Urkunde (PDF)",
+    "counterProposalFrom": "Gegenvorschlag von"
   },
   "Messaging": {
     "messages": "Nachrichten",
@@ -1666,7 +1675,28 @@
     "tplReminderExamSubject": "Prüfung morgen",
     "tplReminderExamBody": "Die Prüfung von {student} ist morgen. Viel Erfolg!",
     "tplDigestSubject": "Wochenrückblick: {student}",
-    "tplDigestBody": "Letzte 7 Tage: anwesend {attended}, abwesend {absent}. Diese Woche fällige Hausaufgaben: {homework}. Neue Notizen der Lehrkräfte: {notes}."
+    "tplDigestBody": "Letzte 7 Tage: anwesend {attended}, abwesend {absent}. Diese Woche fällige Hausaufgaben: {homework}. Neue Notizen der Lehrkräfte: {notes}.",
+    "tplExamProposedSubject": "Prüfung: vorgeschlagener Termin {date}",
+    "tplExamProposedBody": "Ein Prüfungstermin am {date} wurde vorgeschlagen. Bitte bestätigen Sie ihn oder schlagen Sie einen anderen Termin vor.",
+    "tplExamRescheduledSubject": "Prüfung: neuer Terminvorschlag {date}",
+    "tplExamRescheduledBody": "Der Prüfer hat den {date} als neuen Termin vorgeschlagen.",
+    "tplExamConfirmedSubject": "Prüfung: Termin bestätigt",
+    "tplExamConfirmedBody": "Der Prüfungstermin am {date} ist bestätigt.",
+    "tplExamConfirmedBodyNoDate": "Der vorgeschlagene Prüfungstermin wurde bestätigt.",
+    "tplExamCounterSubject": "Prüfung: Gegenvorschlag {date}",
+    "tplExamCounterBody": "Als neuer Termin wurde der {date} vorgeschlagen.",
+    "tplExamCancelledSubject": "Prüfung: Termin storniert",
+    "tplExamCancelledBody": "Der Prüfungstermin wurde storniert.",
+    "tplExamResultPassedSubject": "Prüfung: bestanden",
+    "tplExamResultFailedSubject": "Prüfung: nicht bestanden",
+    "tplExamResultBody": "Die Prüfung wurde bewertet.",
+    "tplExamRetakeSubject": "Prüfung: Nachprüfung am {date} vorgeschlagen",
+    "tplExamRetakeBody": "Für den {date} wurde eine Nachprüfung vorgeschlagen.",
+    "tplWrittenTestSubmittedSubject": "Test eingereicht: {title}",
+    "tplWrittenTestSubmittedBody": "Ein Schüler hat den schriftlichen Test „{title}“ eingereicht. Sie können ihn jetzt bewerten.",
+    "tplWrittenTestGradedSubject": "Testergebnis: {title}",
+    "tplWrittenTestGradedPassed": "Der schriftliche Test „{title}“ wurde bewertet: bestanden. Die Ergebnisse und Kommentare des Prüfers sind jetzt verfügbar.",
+    "tplWrittenTestGradedFailed": "Der schriftliche Test „{title}“ wurde bewertet: nicht bestanden. Die Ergebnisse und Kommentare des Prüfers sind jetzt verfügbar."
   },
   "Student": {
     "student": "Schüler",
@@ -2933,5 +2963,15 @@
     "previous": "Zurück",
     "next": "Weiter",
     "poweredBy": "{mosque} · bereitgestellt mit Mekteb"
+  },
+  "Emails": {
+    "ctaMessage": "Nachricht öffnen",
+    "ctaAnnouncement": "Ankündigung lesen",
+    "ctaHomework": "Hausaufgabe ansehen",
+    "ctaAttendance": "Anwesenheit ansehen",
+    "ctaExam": "Prüfung ansehen",
+    "ctaDefault": "In Mekteb öffnen",
+    "footerSentFor": "Gesendet von Mekteb für {mosque}.",
+    "footerManage": "Welche Benachrichtigungen Sie erhalten, legen Sie in Ihren Kontoeinstellungen fest."
   }
 }

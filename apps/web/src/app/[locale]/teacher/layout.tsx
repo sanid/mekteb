@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { requireTeacher } from "@/lib/auth";
+import { MosqueSwitcher } from "@/components/MosqueSwitcher";
 import { PortalShell, type PortalNavItem } from "@/components/PortalShell";
 
 export default async function TeacherLayout({
@@ -48,6 +49,11 @@ export default async function TeacherLayout({
       mosqueId={ctx.mosqueId}
       mosqueName={ctx.mosqueName}
       nav={nav}
+      aboveNav={
+        ctx.mosques.length > 1 ? (
+          <MosqueSwitcher mosques={ctx.mosques} activeMosqueId={ctx.mosqueId} portal="teacher" />
+        ) : undefined
+      }
     >
       {children}
     </PortalShell>

@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/lib/supabase/types";
+import { chooseMosque } from "@/lib/mosque-choice";
 
 export type ApiUserContext = {
   userId: string;
@@ -78,6 +79,16 @@ const REQ_CACHE = new WeakMap<Request, Cache>();
 function bearer(request: Request): string {
   const h = request.headers.get("authorization");
   return h?.startsWith("Bearer ") ? h.slice(7) : "";
+}
+
+/**
+ * A user in several mosques picks one per request with `X-Mosque-Id`; it is
+ * only a preference — `chooseMosque` ignores a mosque the user has no
+ * membership in. Without it the oldest membership wins, so the answer is the
+ * same on every request.
+ */
+function mosquePreference(request: Request) {
+  return { preferred: request.headers.get("x-mosque-id") };
 }
 
 function getCache(request: Request): Cache {
@@ -167,8 +178,8 @@ async function loadAdminMembership(request: Request) {
     .eq("user_id", user.userId)
     .eq("role", "mosque_admin")
     .eq("is_active", true)
-    .limit(1);
-  const m = data?.[0];
+    .order("created_at");
+  const m = chooseMosque(data ?? [], mosquePreference(request));
   c.adminMembership = m
     ? {
         mosqueId: m.mosque_id,
@@ -198,8 +209,8 @@ async function loadTeacherProfile(request: Request) {
     .eq("user_id", user.userId)
     .in("role", ["teacher", "assistant"])
     .eq("is_active", true)
-    .limit(1);
-  const m = memberships?.[0];
+    .order("created_at");
+  const m = chooseMosque(memberships ?? [], mosquePreference(request));
   if (!m) {
     c.teacherMembership = null;
     c.teacherProfileId = null;
@@ -244,8 +255,8 @@ async function loadExaminerProfile(request: Request) {
     .eq("user_id", user.userId)
     .eq("role", "examiner")
     .eq("is_active", true)
-    .limit(1);
-  const m = memberships?.[0];
+    .order("created_at");
+  const m = chooseMosque(memberships ?? [], mosquePreference(request));
   if (!m) {
     c.examinerMembership = null;
     c.examinerProfileId = null;
@@ -290,8 +301,8 @@ async function loadParentProfile(request: Request) {
     .eq("user_id", user.userId)
     .eq("role", "parent")
     .eq("is_active", true)
-    .limit(1);
-  const m = memberships?.[0];
+    .order("created_at");
+  const m = chooseMosque(memberships ?? [], mosquePreference(request));
   if (!m) {
     c.parentMembership = null;
     c.parentProfileId = null;
@@ -326,12 +337,13 @@ async function loadStudentProfile(request: Request) {
     return null;
   }
   const supabase = createSupabaseForUser(request);
-  const { data: sp } = await supabase
+  const { data: profiles } = await supabase
     .from("student_profiles")
     .select("id, mosque_id, full_name, mosques(name)")
     .eq("profile_id", user.userId)
     .eq("is_active", true)
-    .maybeSingle();
+    .order("created_at");
+  const sp = chooseMosque(profiles ?? [], mosquePreference(request));
   c.studentProfile = sp
     ? {
         id: sp.id,
@@ -428,8 +440,9 @@ export async function requireApiMember(
       .select("mosque_id")
       .eq("user_id", user.userId)
       .eq("is_active", true)
-      .limit(1);
-    c.anyMembership = data?.[0] ? { mosqueId: data[0].mosque_id } : null;
+      .order("created_at");
+    const m = chooseMosque(data ?? [], mosquePreference(request));
+    c.anyMembership = m ? { mosqueId: m.mosque_id } : null;
   }
   if (!c.anyMembership) {
     // Students aren't in memberships; fall back to student profile.

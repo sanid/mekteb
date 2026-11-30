@@ -4,19 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/lib/auth";
 import { toCsv } from "@/lib/csv";
 import { createClient } from "@/lib/supabase/server";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
-/** Supabase caps a select at 1000 rows; exports page through everything. */
-const PAGE = 1000;
-
-async function fetchAll<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
-  const rows: T[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await page(from, from + PAGE - 1);
-    if (error) throw error;
-    rows.push(...(data ?? []));
-    if (!data || data.length < PAGE) return rows;
-  }
-}
 
 const DATASETS = ["students", "attendance", "homework", "exams"] as const;
 type Dataset = (typeof DATASETS)[number];
@@ -47,6 +36,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           .select("full_name, username, date_of_birth, created_at, group_enrollments(is_active, groups(name)), parent_student_links(parent_profiles(relation, profiles(full_name, phone)))")
           .eq("mosque_id", ctx.mosqueId)
           .order("full_name")
+          .order("id")
           .range(a, b),
       );
       rows = [
@@ -77,7 +67,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           .eq("mosque_id", ctx.mosqueId);
         if (from && ISO_DATE.test(from)) q = q.gte("attendance_sessions.session_date", from);
         if (to && ISO_DATE.test(to)) q = q.lte("attendance_sessions.session_date", to);
-        return q.order("created_at", { ascending: false }).range(a, b);
+        return q.order("created_at", { ascending: false }).order("id").range(a, b);
       });
       rows = [
         [t("csvDate"), t("csvGroup"), t("csvStudent"), t("csvStatus"), t("csvNote")],
@@ -103,6 +93,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           .select("title, due_date, audience, is_published, created_at, groups(name), homework_submissions(id)")
           .eq("mosque_id", ctx.mosqueId)
           .order("created_at", { ascending: false })
+          .order("id")
           .range(a, b),
       );
       rows = [
@@ -125,6 +116,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           .select("exam_date, status, summary, student_profiles(full_name), groups!exam_sessions_from_group_id_fkey(name)")
           .eq("mosque_id", ctx.mosqueId)
           .order("exam_date", { ascending: false })
+          .order("id")
           .range(a, b),
       );
       rows = [

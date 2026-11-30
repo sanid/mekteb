@@ -5,6 +5,8 @@ import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 
+import { isLocale } from "@mekteb/i18n";
+
 import { resolvePrimaryRole } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { sanitizeDbCode } from "@/lib/db-error";
@@ -146,7 +148,14 @@ export async function signIn(formData: FormData) {
     cookieWrite = setActiveMosqueCookie(mosqueId);
   }
 
-  await cookieWrite;
+  // First sign-in on the web: remember the language it happened in, so
+  // emails reach this user in it. A later choice in the language switcher
+  // (rememberLocale) overrides it; this never does.
+  const localeWrite = isLocale(locale)
+    ? supabase.from("profiles").update({ locale }).eq("id", data.user.id).is("locale", null)
+    : Promise.resolve();
+
+  await Promise.all([cookieWrite, localeWrite]);
 
   if (profileResult.data?.must_rotate_password) {
     redirect(`/${locale}/change-password`);

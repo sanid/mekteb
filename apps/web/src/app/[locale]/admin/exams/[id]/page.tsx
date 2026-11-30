@@ -11,6 +11,7 @@ import DiplomaPicker from "@/components/DiplomaPicker";
 import { buttonVariants } from "@/components/ui/button";
 
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
 type Props = { params: Promise<{ id: string }> };
 
 export default async function AdminExamDetailPage({ params }: Props) {
@@ -59,16 +60,6 @@ export default async function AdminExamDetailPage({ params }: Props) {
         .order("question_order")
     : { data: null };
 
-  const statusColor = (s: string) => {
-    switch (s) {
-      case "passed": return "bg-success-subtle text-success-fg";
-      case "failed": return "bg-danger-subtle text-danger-fg";
-      case "in_progress": return "bg-info-subtle text-info-fg";
-      case "scheduled": return "bg-accent-subtle text-accent";
-      case "cancelled": return "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400";
-      default: return "bg-card-border text-muted-foreground";
-    }
-  };
 
   const statusLabel = (s: string) => {
     const map: Record<string, string> = {
@@ -94,9 +85,9 @@ export default async function AdminExamDetailPage({ params }: Props) {
       <section className="rounded-xl border border-card-border bg-card p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold">{t("examDetail")}</h2>
-          <span className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${statusColor(session.status)}`}>
+          <StatusBadge tone={examStatusTone(session.status)}>
             {statusLabel(session.status)}
-          </span>
+          </StatusBadge>
         </div>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
@@ -131,13 +122,13 @@ export default async function AdminExamDetailPage({ params }: Props) {
         <div className="flex gap-4 pt-1 text-sm">
           {session.oral_required && (
             <div className="flex items-center gap-1.5">
-              <span className={`h-2 w-2 rounded-full ${session.oral_passed ? "bg-success" : "bg-gray-300"}`} />
+              <span className={`h-2 w-2 rounded-full ${session.oral_passed ? "bg-success" : "bg-card-border"}`} />
               <span>{t("oralPart")}: {session.oral_passed ? t("passed") : session.oral_passed === false ? t("failed") : "–"}</span>
             </div>
           )}
           {session.written_required && (
             <div className="flex items-center gap-1.5">
-              <span className={`h-2 w-2 rounded-full ${session.written_passed ? "bg-success" : "bg-gray-300"}`} />
+              <span className={`h-2 w-2 rounded-full ${session.written_passed ? "bg-success" : "bg-card-border"}`} />
               <span>{t("writtenPart")}: {session.written_passed ? t("passed") : session.written_passed === false ? t("failed") : "–"}</span>
             </div>
           )}
@@ -160,21 +151,19 @@ export default async function AdminExamDetailPage({ params }: Props) {
       {writtenTest && (
         <section className="rounded-xl border border-card-border bg-card p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold">Schriftlicher Online-Test</h2>
-            <span className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${
-              writtenTest.status === "graded"
-                ? writtenTest.overall_result === "passed"
-                  ? "bg-success-subtle text-success-fg"
-                  : "bg-danger-subtle text-danger-fg"
-                : writtenTest.status === "submitted"
-                ? "bg-warning-subtle text-warning-fg"
-                : "bg-card-border text-muted-foreground"
-            }`}>
-              {writtenTest.status === "pending" ? "Ausstehend"
-                : writtenTest.status === "submitted" ? "Eingereicht"
-                : writtenTest.overall_result === "passed" ? "Bestanden"
-                : "Nicht bestanden"}
-            </span>
+            <h2 className="text-base font-semibold">{t("onlineWrittenTest")}</h2>
+            <StatusBadge
+              tone={
+                writtenTest.status === "graded"
+                  ? writtenTest.overall_result === "passed" ? "success" : "danger"
+                  : writtenTest.status === "submitted" ? "warning" : "neutral"
+              }
+            >
+              {writtenTest.status === "pending" ? t("wtPending")
+                : writtenTest.status === "submitted" ? t("wtSubmitted")
+                : writtenTest.overall_result === "passed" ? t("examStatus_passed")
+                : t("examStatus_failed")}
+            </StatusBadge>
           </div>
 
           <p className="text-sm font-medium">{writtenTest.title}</p>

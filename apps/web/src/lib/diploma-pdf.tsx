@@ -362,6 +362,7 @@ export function buildCustomDiplomaDoc(template: Database["public"]["Tables"]["di
     <Document title={`${i.i18n.title} — ${i.studentName}`}>
       <Page size="A4" orientation={isLandscape ? "landscape" : "portrait"} style={styles.page}>
         {template.background_image_url && (
+          // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf's Image has no alt prop
           <Image
             src={template.background_image_url}
             style={{
@@ -397,6 +398,7 @@ export function buildCustomDiplomaDoc(template: Database["public"]["Tables"]["di
           } else if (el.type === "image") {
             if (!el.url) return null;
             return (
+              // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf's Image has no alt prop
               <Image
                 key={el.id || index}
                 src={el.url}

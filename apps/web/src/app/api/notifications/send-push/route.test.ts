@@ -70,8 +70,6 @@ function row(overrides: Record<string, unknown> = {}) {
   };
 }
 
-const now = new Date().toISOString();
-
 beforeEach(() => {
   vi.stubEnv("CRON_SECRET", "cron-secret");
   vi.stubEnv("PUSH_WEBHOOK_SECRET", "webhook-secret");

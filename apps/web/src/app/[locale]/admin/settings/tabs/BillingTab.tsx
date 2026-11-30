@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CancelButton } from "../billing/CancelButton";
 import { PlanActions } from "../billing/PlanActions";
+import { StatusBadge, subscriptionStatusTone } from "@/components/StatusBadge";
 
 type PlanId = "starter" | "growth" | "community";
 
@@ -16,13 +17,6 @@ function getPlanFeatureKeys(planId: string): string[] {
   return map[planId as PlanId] ?? [];
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  active:    "bg-success-subtle text-success-fg",
-  trialing:  "bg-info-subtle text-info-fg",
-  past_due:  "bg-warning-subtle text-warning-fg",
-  suspended: "bg-warning-subtle text-warning-fg",
-  canceled:  "bg-danger-subtle text-danger-fg",
-};
 
 export async function BillingTab({ success, canceled }: { success?: string; canceled?: string }) {
   const ctx   = await requireAdmin();
@@ -39,7 +33,6 @@ export async function BillingTab({ success, canceled }: { success?: string; canc
 
   const currentPlanId = sub?.plan_id ?? "starter";
   const currentSortOrder = (plans ?? []).find((p) => p.id === currentPlanId)?.sort_order ?? 0;
-  const currentPrice = (plans ?? []).find((p) => p.id === currentPlanId)?.price_monthly_eur ?? 0;
   const hasPaidSub =
     !!sub?.stripe_subscription_id &&
     sub.status !== "canceled" &&
@@ -70,9 +63,9 @@ export async function BillingTab({ success, canceled }: { success?: string; canc
             <p className="font-semibold capitalize">{currentPlanId}</p>
             <div className="flex items-center gap-3 flex-wrap">
               {sub?.status && (
-                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLORS[sub.status] ?? ""}`}>
+                <StatusBadge tone={subscriptionStatusTone(sub.status)}>
                   {t(`status_${sub.status}` as Parameters<typeof t>[0], { defaultValue: sub.status })}
-                </span>
+                </StatusBadge>
               )}
               {sub?.stripe_subscription_id && sub.status === "active" && (
                 <CancelButton

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 type RouteParams = { params: Promise<{ locale: string }> };
 
-export async function GET(_req: Request, { params }: RouteParams) {
+export async function GET(_req: Request, _ctx: RouteParams) {
   const ctx = await requireAdmin();
   const locale = await getLocale();
   const t = await getTranslations("Admin");
@@ -49,7 +49,6 @@ export async function GET(_req: Request, { params }: RouteParams) {
     footerText: { fontSize: 8, color: "#999" },
   });
 
-  const col3 = "33.3%";
   const col4 = "25%";
   const col20 = "20%";
 

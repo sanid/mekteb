@@ -8,6 +8,7 @@ import { Link } from "@/i18n/routing";
 import { approveEnrollment, rejectEnrollment, deleteEnrollment, setWaitlistGroup } from "./actions";
 
 import { buttonVariants } from "@/components/ui/button";
+import { StatusBadge, enrollmentStatusTone } from "@/components/StatusBadge";
 export type EnrollmentRequest = {
   id: string;
   parent_name: string;
@@ -40,11 +41,6 @@ type Labels = {
   saved: string;
 };
 
-const STATUS_BADGE: Record<EnrollmentRequest["status"], string> = {
-  pending: "bg-warning-subtle text-warning-fg",
-  approved: "bg-success-subtle text-success-fg",
-  rejected: "bg-danger-subtle text-danger-fg",
-};
 
 export function EnrollmentListClient({
   requests,
@@ -114,9 +110,9 @@ export function EnrollmentListClient({
                     {r.child_birth_year && (
                       <span className="text-xs text-muted">· {labels.born} {r.child_birth_year}</span>
                     )}
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${STATUS_BADGE[r.status]}`}>
+                    <StatusBadge tone={enrollmentStatusTone(r.status)}>
                       {statusLabel[r.status]}
-                    </span>
+                    </StatusBadge>
                   </div>
                   <p className="text-sm text-muted">{r.parent_name}</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">

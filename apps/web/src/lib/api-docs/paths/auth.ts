@@ -428,7 +428,7 @@ export const authPaths: Record<string, Json> = {
     patch: {
       tags: ["Account"],
       summary: "Update the caller's own profile",
-      description: "Partial update of `fullName`, `displayName` and `phone`. Only explicitly-provided fields are changed; an empty `phone` is coerced to `null`.",
+      description: "Partial update of `fullName`, `displayName`, `phone` and `locale`. Only explicitly-provided fields are changed; an empty `phone` is coerced to `null`. `locale` is the language notification emails are written in.",
       requestBody: {
         content: {
           "application/json": {
@@ -438,6 +438,7 @@ export const authPaths: Record<string, Json> = {
                 fullName: { type: "string", minLength: 1, maxLength: 120 },
                 displayName: { type: "string", minLength: 1, maxLength: 120 },
                 phone: { type: "string", maxLength: 40, nullable: true },
+                locale: { type: "string", enum: ["de", "en", "bs", "tr"] },
               },
             },
           },
@@ -459,6 +460,7 @@ export const authPaths: Record<string, Json> = {
                       display_name: { type: "string", nullable: true },
                       phone: { type: "string", nullable: true },
                       avatar_url: { type: "string", nullable: true },
+                      locale: { type: "string", nullable: true, enum: ["de", "en", "bs", "tr"] },
                     },
                   },
                 },

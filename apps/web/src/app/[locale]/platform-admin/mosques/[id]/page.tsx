@@ -9,6 +9,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { SubscriptionActions, DeleteMosqueSection } from "./MosqueActions";
 import { updateMosque, setPlan } from "./actions";
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, subscriptionStatusTone } from "@/components/StatusBadge";
 
 const TIMEZONES = [
   "Europe/Berlin", "Europe/Vienna", "Europe/Zurich", "Europe/London",
@@ -16,13 +17,6 @@ const TIMEZONES = [
   "America/Chicago", "America/Los_Angeles", "Asia/Dubai", "Asia/Riyadh",
 ];
 
-const STATUS_COLORS: Record<string, string> = {
-  active:    "bg-success-subtle text-success-fg",
-  trialing:  "bg-info-subtle text-info-fg",
-  past_due:  "bg-warning-subtle text-warning-fg",
-  suspended: "bg-warning-subtle text-warning-fg",
-  canceled:  "bg-danger-subtle text-danger-fg",
-};
 
 export default async function MosqueDetailPage({
   params,
@@ -109,9 +103,9 @@ export default async function MosqueDetailPage({
         <h2 className="text-base font-semibold">{t("subscription")}</h2>
         <div className="rounded-xl border border-card-border bg-card p-5 space-y-4">
           <div className="flex items-center gap-3">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLORS[sub?.status ?? ""] ?? "bg-card-border text-muted-foreground"}`}>
+            <StatusBadge tone={subscriptionStatusTone(sub?.status)}>
               {sub?.status ?? "none"}
-            </span>
+            </StatusBadge>
             {sub?.trial_ends_at && (
               <span className="text-xs text-muted">
                 Trial ends {formatDateShort(sub.trial_ends_at, locale)}

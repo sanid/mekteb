@@ -5,10 +5,12 @@ import { createClient } from "@/lib/supabase/client";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { Factor } from "@supabase/supabase-js";
+import { UserCog } from "lucide-react";
 
 import GdprSection from "@/components/GdprSection";
 import { NotificationPreferences } from "@/components/NotificationPreferences";
 import ProfileSection from "@/components/ProfileSection";
+import { PageHeader } from "@/components/PageHeader";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDateShort } from "@/lib/format";
 
@@ -111,9 +113,7 @@ export default function AccountSettings() {
   return (
     <div className="space-y-6 max-w-4xl">
       {confirmDialog}
-      <h1 className="text-2xl font-semibold tracking-tight">
-        {t("security")}
-      </h1>
+      <PageHeader icon={<UserCog className="h-5 w-5" />} title={t("security")} />
 
       <ProfileSection />
 

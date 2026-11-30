@@ -8,7 +8,7 @@ import {
   createSupabaseForUser,
   assertGroupInMosque,
 } from "@/app/api/v1/helpers/api-auth";
-import { ok, err, dbErr, unauthorized, forbidden } from "@/app/api/v1/helpers/response";
+import { ok, dbErr, unauthorized, forbidden } from "@/app/api/v1/helpers/response";
 import { parseJson } from "@/app/api/v1/helpers/validate";
 import { writeAuditLog } from "@/lib/audit";
 import { isTeacherOfGroup as assertTeacherOfGroup } from "@/app/api/v1/helpers/teacher-group";

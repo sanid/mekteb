@@ -200,6 +200,61 @@ export function notificationText(n: NotificationItem): {
       };
     }
 
+    // Exam and written-test flows (lib/exam-notifications.ts `examNotice`).
+    case "exam.proposed":
+    case "exam.rescheduled":
+    case "exam.counter":
+    case "exam.retake": {
+      const raw = str(params, "date");
+      const date = raw ? formatDate(raw, { day: "numeric", month: "long" }) : "";
+      const keys = {
+        "exam.proposed": ["tplExamProposedSubject", "tplExamProposedBody"],
+        "exam.rescheduled": ["tplExamRescheduledSubject", "tplExamRescheduledBody"],
+        "exam.counter": ["tplExamCounterSubject", "tplExamCounterBody"],
+        "exam.retake": ["tplExamRetakeSubject", "tplExamRetakeBody"],
+      }[key];
+      return { subject: tn(keys[0], { date }), body: tn(keys[1], { date }) };
+    }
+
+    case "exam.confirmed": {
+      const raw = str(params, "date");
+      return {
+        subject: tn("tplExamConfirmedSubject"),
+        body: raw
+          ? tn("tplExamConfirmedBody", { date: formatDate(raw, { day: "numeric", month: "long" }) })
+          : tn("tplExamConfirmedBodyNoDate"),
+      };
+    }
+
+    case "exam.cancelled":
+      return { subject: tn("tplExamCancelledSubject"), body: tn("tplExamCancelledBody") };
+
+    case "exam.result": {
+      const passed = str(params, "result") === "passed";
+      return {
+        subject: tn(passed ? "tplExamResultPassedSubject" : "tplExamResultFailedSubject"),
+        // The examiner's own summary, in whatever language they wrote it.
+        body: str(params, "summary") ?? tn("tplExamResultBody"),
+      };
+    }
+
+    case "written_test.submitted": {
+      const title = str(params, "title") ?? "";
+      return {
+        subject: tn("tplWrittenTestSubmittedSubject", { title }),
+        body: tn("tplWrittenTestSubmittedBody", { title }),
+      };
+    }
+
+    case "written_test.graded": {
+      const title = str(params, "title") ?? "";
+      const passed = str(params, "result") === "passed";
+      return {
+        subject: tn("tplWrittenTestGradedSubject", { title }),
+        body: tn(passed ? "tplWrittenTestGradedPassed" : "tplWrittenTestGradedFailed", { title }),
+      };
+    }
+
     default:
       return {
         subject: n.subject || t("Notifications", "noSubject"),

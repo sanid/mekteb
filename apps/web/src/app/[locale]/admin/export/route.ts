@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 /** HTML-escapes a value for the export document (names come from user input). */
 function esc(v: unknown): string {
@@ -32,10 +33,12 @@ export async function GET() {
   ] = await Promise.all([
     supabase.from("mosques").select("name, slug, locale, timezone, school_year_start, state").eq("id", ctx.mosqueId).single(),
     supabase.from("groups").select("id, name, is_active, group_categories(name, color), teaching_schedules(day_of_week, start_time, end_time)").eq("mosque_id", ctx.mosqueId).order("name"),
-    supabase.from("student_profiles").select("id, full_name, date_of_birth, created_at").eq("mosque_id", ctx.mosqueId).order("full_name"),
-    supabase.from("teacher_profiles").select("id, bio, is_active, created_at, profiles(full_name, phone)").eq("mosque_id", ctx.mosqueId).order("created_at"),
-    supabase.from("parent_profiles").select("id, relation, is_active, created_at, profiles(full_name, phone), parent_student_links(student_profiles(full_name))").eq("mosque_id", ctx.mosqueId).order("created_at"),
-    supabase.from("lessons").select("id, title, is_published, created_at, topics(title)").eq("mosque_id", ctx.mosqueId).order("created_at", { ascending: false }),
+    // People and lessons in full (fetchAll pages past the 1000-row cap);
+    // the activity sections below are deliberately the most recent only.
+    fetchAll((a, b) => supabase.from("student_profiles").select("id, full_name, date_of_birth, created_at").eq("mosque_id", ctx.mosqueId).order("full_name").order("id").range(a, b)).then((data) => ({ data })),
+    fetchAll((a, b) => supabase.from("teacher_profiles").select("id, bio, is_active, created_at, profiles(full_name, phone)").eq("mosque_id", ctx.mosqueId).order("created_at").order("id").range(a, b)).then((data) => ({ data })),
+    fetchAll((a, b) => supabase.from("parent_profiles").select("id, relation, is_active, created_at, profiles(full_name, phone), parent_student_links(student_profiles(full_name))").eq("mosque_id", ctx.mosqueId).order("created_at").order("id").range(a, b)).then((data) => ({ data })),
+    fetchAll((a, b) => supabase.from("lessons").select("id, title, is_published, created_at, topics(title)").eq("mosque_id", ctx.mosqueId).order("created_at", { ascending: false }).order("id").range(a, b)).then((data) => ({ data })),
     supabase.from("attendance_sessions").select("id, session_date, groups(name), attendance_records(status, student_profiles(full_name))").eq("mosque_id", ctx.mosqueId).order("session_date", { ascending: false }).limit(500),
     supabase.from("exam_sessions").select("id, exam_date, status, summary, student_profiles(full_name), groups!exam_sessions_from_group_id_fkey(name)").eq("mosque_id", ctx.mosqueId).order("exam_date", { ascending: false }).limit(500),
     supabase.from("homework_assignments").select("id, title, due_date, groups(name), created_at").eq("mosque_id", ctx.mosqueId).order("created_at", { ascending: false }).limit(500),

@@ -4,6 +4,8 @@ import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { ChangeEvent, useTransition } from "react";
 
+import { rememberLocale } from "@/lib/locale-actions";
+
 const LANGUAGES = [
   { code: "de", label: "Deutsch" },
   { code: "en", label: "English" },
@@ -26,11 +28,17 @@ export default function LanguageSwitcher({
 
   const onSelectChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const nextLocale = event.target.value;
-    if (fullReload) {
-      window.location.assign(`/${nextLocale}${pathname === "/" ? "" : pathname}`);
-      return;
-    }
-    startTransition(() => {
+    startTransition(async () => {
+      // Saved before navigating so a full reload cannot cancel the request;
+      // a failure only means emails keep the old language.
+      await rememberLocale(nextLocale).catch(() => {});
+      if (fullReload) {
+        // A full page load on purpose (`fullReload`): the caller needs the
+        // server to render the new language from scratch.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.assign(`/${nextLocale}${pathname === "/" ? "" : pathname}`);
+        return;
+      }
       router.replace(pathname, { locale: nextLocale });
     });
   };
@@ -40,7 +48,7 @@ export default function LanguageSwitcher({
       defaultValue={locale}
       disabled={isPending}
       onChange={onSelectChange}
-      className="h-8 w-full bg-card hover:bg-neutral-100 dark:hover:bg-neutral-800 text-sm border border-card-border rounded-lg px-2.5 outline-none transition-colors cursor-pointer text-muted-foreground hover:text-foreground font-medium"
+      className="h-8 w-full bg-card hover:bg-surface text-sm border border-card-border rounded-lg px-2.5 outline-none transition-colors cursor-pointer text-muted-foreground hover:text-foreground font-medium"
     >
       {LANGUAGES.filter((l) => !locales || locales.includes(l.code)).map((l) => (
         <option key={l.code} value={l.code} className="bg-card text-foreground">

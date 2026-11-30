@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 
 import { requireApiAdmin, createSupabaseForUser } from "@/app/api/v1/helpers/api-auth";
-import { ok, err, dbErr, unauthorized, notFound } from "@/app/api/v1/helpers/response";
+import { ok, dbErr, unauthorized, notFound } from "@/app/api/v1/helpers/response";
 import { writeAuditLog } from "@/lib/audit";
 
 export async function GET(

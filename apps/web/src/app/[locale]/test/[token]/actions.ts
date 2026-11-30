@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { enqueueExamNotifications } from "@/lib/exam-notifications";
+import { enqueueExamNotifications, examNotice } from "@/lib/exam-notifications";
 
 const SubmitSchema = z.object({
   token: z.string().min(1),
@@ -75,8 +75,7 @@ export async function submitWrittenTest(raw: z.infer<typeof SubmitSchema>) {
     await enqueueExamNotifications({
       mosqueId: test.mosque_id,
       recipientProfileIds: [examinerProfileId],
-      subject: `Test eingereicht: ${test.title}`,
-      body: `Ein Schüler hat den schriftlichen Test "${test.title}" eingereicht. Sie können ihn jetzt bewerten.`,
+      ...examNotice({ kind: "written_test_submitted", title: test.title }),
     });
   }
 }

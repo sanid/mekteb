@@ -6,12 +6,7 @@ import {
   requireApiMember,
   createSupabaseForUser,
 } from "@/app/api/v1/helpers/api-auth";
-import {
-  okNoStore,
-  err,
-  dbErr,
-  unauthorized,
-} from "@/app/api/v1/helpers/response";
+import { okNoStore, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
 import { parseJson } from "@/app/api/v1/helpers/validate";
 
 const registerSchema = z.object({

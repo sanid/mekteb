@@ -18,7 +18,7 @@ export default function ThemeToggle() {
             onClick={toggleTheme}
             aria-label="Toggle theme"
             suppressHydrationWarning
-            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-card-border bg-card text-muted-foreground transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-foreground cursor-pointer"
+            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-card-border bg-card text-muted-foreground transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
         >
             {/* Sun icon */}
             <svg

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isCronAuthorized } from "@/lib/cron-auth";
 import { log } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -8,17 +9,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * tomorrow; on Sundays also the weekly parent digest. Both database functions
  * are idempotent, so a retried or doubled invocation sends nothing twice.
  */
-function authorized(request: Request): boolean {
-  const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret) {
-    log.error("[cron] CRON_SECRET not set — rejecting request");
-    return false;
-  }
-  return request.headers.get("authorization") === `Bearer ${cronSecret}`;
-}
-
 export async function GET(request: Request) {
-  if (!authorized(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!isCronAuthorized(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const admin = createAdminClient();
   const { data: reminders, error } = await admin.rpc("send_due_reminders");

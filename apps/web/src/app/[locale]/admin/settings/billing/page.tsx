@@ -6,14 +6,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { CancelButton } from "./CancelButton";
 import { PlanActions } from "./PlanActions";
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, subscriptionStatusTone } from "@/components/StatusBadge";
 
-const STATUS_COLORS: Record<string, string> = {
-  active:    "bg-success-subtle text-success-fg",
-  trialing:  "bg-info-subtle text-info-fg",
-  past_due:  "bg-warning-subtle text-warning-fg",
-  suspended: "bg-warning-subtle text-warning-fg",
-  canceled:  "bg-danger-subtle text-danger-fg",
-};
 
 export default async function AdminBillingPage({
   searchParams,
@@ -80,9 +74,9 @@ export default async function AdminBillingPage({
           <div className="space-y-1.5">
             <p className="font-semibold capitalize">{currentPlanId}</p>
             {sub?.status && (
-              <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLORS[sub.status] ?? ""}`}>
+              <StatusBadge tone={subscriptionStatusTone(sub.status)}>
                 {t(`status_${sub.status}` as Parameters<typeof t>[0], { defaultValue: sub.status })}
-              </span>
+              </StatusBadge>
             )}
             {sub?.trial_ends_at && sub.status === "trialing" && (
               <p className="text-xs text-muted">

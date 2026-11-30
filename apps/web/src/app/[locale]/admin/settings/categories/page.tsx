@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Settings, Tag } from "lucide-react";
+import { Tag } from "lucide-react";
 
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";

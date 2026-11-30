@@ -19,7 +19,9 @@ function buildCsp(nonce: string): string {
     "font-src 'self' data: https://fonts.scalar.com",
     // Quran recitation audio is streamed from the islamic.network CDN.
     `media-src 'self' blob: https://cdn.islamic.network ${supabaseOrigin}`,
-    `connect-src 'self' https: wss: ${supabaseOrigin}`,
+    // The ws(s) twin of the Supabase origin is Realtime; locally that is a
+    // plain ws:// URL, which the `wss:` scheme source does not cover.
+    `connect-src 'self' https: wss: ${supabaseOrigin} ${supabaseOrigin.replace(/^http/, "ws")}`,
     "frame-src https://js.stripe.com https://hooks.stripe.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",

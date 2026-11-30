@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export type GroupReport = {
   id: string;
@@ -62,28 +63,37 @@ export async function fetchReportData(
     { count: totalTeachers },
     { data: allAttendance },
     { data: allGroupsRaw },
-    { data: allLessons },
+    { count: lessonCount },
     { data: allExamSessions },
   ] = await Promise.all([
     supabase.from("student_profiles").select("*", { count: "exact", head: true }).eq("mosque_id", mosqueId).eq("is_active", true),
     supabase.from("groups").select("*", { count: "exact", head: true }).eq("mosque_id", mosqueId).eq("is_active", true),
     supabase.from("teacher_profiles").select("*", { count: "exact", head: true }).eq("mosque_id", mosqueId).eq("is_active", true),
-    supabase
-      .from("attendance_records")
-      .select("student_profile_id, status, attendance_sessions!inner(session_date, mosque_id, group_id)")
-      .eq("attendance_sessions.mosque_id", mosqueId)
-      .gte("attendance_sessions.session_date", since),
+    // A year of attendance is thousands of rows — past the 1000-row cap.
+    fetchAll((from, to) =>
+      supabase
+        .from("attendance_records")
+        .select("student_profile_id, status, attendance_sessions!inner(session_date, mosque_id, group_id)")
+        .eq("attendance_sessions.mosque_id", mosqueId)
+        .gte("attendance_sessions.session_date", since)
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data })),
     supabase
       .from("groups")
       .select("id, name, group_enrollments!group_enrollments_group_id_fkey(student_profile_id)")
       .eq("mosque_id", mosqueId)
       .eq("is_active", true),
-    supabase.from("lessons").select("id").eq("mosque_id", mosqueId),
-    supabase
-      .from("exam_sessions")
-      .select("student_profile_id, from_group_id, status")
-      .eq("mosque_id", mosqueId)
-      .in("status", ["passed", "failed"]),
+    supabase.from("lessons").select("*", { count: "exact", head: true }).eq("mosque_id", mosqueId),
+    fetchAll((from, to) =>
+      supabase
+        .from("exam_sessions")
+        .select("student_profile_id, from_group_id, status")
+        .eq("mosque_id", mosqueId)
+        .in("status", ["passed", "failed"])
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data })),
   ]);
 
   const attRecords = allAttendance ?? [];
@@ -123,20 +133,24 @@ export async function fetchReportData(
     groupExamMap.set(gid, cur);
   }
 
-  const totalLessonCount = (allLessons ?? []).length;
+  const totalLessonCount = lessonCount ?? 0;
 
-  const { data: completions } = await supabase
-    .from("lesson_completions")
-    .select("student_profile_id")
-    .eq("mosque_id", mosqueId)
-    .gte("created_at", since);
+  const completions = await fetchAll((from, to) =>
+    supabase
+      .from("lesson_completions")
+      .select("student_profile_id")
+      .eq("mosque_id", mosqueId)
+      .gte("created_at", since)
+      .order("id")
+      .range(from, to),
+  );
 
   const studentCompletionMap = new Map<string, number>();
-  for (const c of completions ?? []) {
+  for (const c of completions) {
     studentCompletionMap.set(c.student_profile_id, (studentCompletionMap.get(c.student_profile_id) ?? 0) + 1);
   }
 
-  const totalCompletions = (completions ?? []).length;
+  const totalCompletions = completions.length;
   const activeStudentCount = totalStudents ?? 0;
   const overallLessonRate = (totalLessonCount > 0 && activeStudentCount > 0)
     ? Math.round((totalCompletions / (totalLessonCount * activeStudentCount)) * 100)
@@ -184,15 +198,19 @@ export async function fetchReportData(
     };
   });
 
-  const { data: allStudentProfiles } = await supabase
-    .from("student_profiles")
-    .select("id, full_name")
-    .eq("mosque_id", mosqueId)
-    .eq("is_active", true);
+  const allStudentProfiles = await fetchAll((from, to) =>
+    supabase
+      .from("student_profiles")
+      .select("id, full_name")
+      .eq("mosque_id", mosqueId)
+      .eq("is_active", true)
+      .order("id")
+      .range(from, to),
+  );
 
   type ScoredStudent = StudentReport & { _score: number };
 
-  const students: ScoredStudent[] = (allStudentProfiles ?? []).map((s) => {
+  const students: ScoredStudent[] = allStudentProfiles.map((s) => {
     const att = studentAttMap.get(s.id);
     const attendanceRate = att && att.total > 0 ? Math.round((att.present / att.total) * 100) : null;
 

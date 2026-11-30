@@ -23,6 +23,8 @@ const badgeVariants = cva(
         warning: "bg-warning-subtle text-warning-fg font-semibold",
         danger: "bg-danger-subtle text-danger-fg font-semibold",
         info: "bg-info-subtle text-info-fg font-semibold",
+        accent: "bg-accent-subtle text-accent font-semibold",
+        neutral: "bg-surface text-muted font-semibold",
       },
     },
     defaultVariants: {

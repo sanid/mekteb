@@ -3,20 +3,24 @@ import { stripe, PLAN_PRICES } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { log } from "@/lib/logger";
+import { mosquePrefs } from "@/lib/auth";
+import { chooseMosque } from "@/lib/mosque-choice";
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { data: membership } = await supabase
+  // The mosque the admin is working in (subdomain, then switcher cookie) —
+  // not whichever admin membership a query happens to return first.
+  const { data: memberships } = await supabase
     .from("memberships")
     .select("mosque_id")
     .eq("user_id", user.id)
     .eq("role", "mosque_admin")
     .eq("is_active", true)
-    .limit(1)
-    .maybeSingle();
+    .order("created_at");
+  const membership = chooseMosque(memberships ?? [], await mosquePrefs());
   if (!membership) return NextResponse.json({ error: "No mosque admin membership" }, { status: 403 });
 
   const { planId } = await req.json() as { planId: string };
@@ -60,9 +64,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     log.error("[checkout]", { error: err instanceof Error ? err.message : String(err) });
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : String(err) },
-      { status: 500 },
-    );
+    // Stripe's message stays in the log; the browser gets a generic one.
+    return NextResponse.json({ error: "checkout_failed" }, { status: 500 });
   }
 }

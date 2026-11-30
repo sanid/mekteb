@@ -137,7 +137,12 @@ export default async function RootLayout({
         {/* Inline blocking scripts — defined here (not in sub-components) so
             React 19 hoists them to <head> without the component-script warning. */}
         <script
-          // eslint-disable-next-line react/no-danger
+          // The CSP (proxy.ts) only runs inline scripts that carry the
+          // request's nonce — without it this pre-paint theme script was
+          // blocked and the page flashed the wrong theme. Browsers hide the
+          // nonce value from the DOM, so hydration would see a mismatch.
+          nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark")}else if(t==="dark"){document.documentElement.classList.add("dark")}else if(window.matchMedia("(prefers-color-scheme:dark)").matches){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()` }}
         />
         {(primaryColor || secondaryColor) && (

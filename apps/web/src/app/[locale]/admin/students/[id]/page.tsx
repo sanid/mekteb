@@ -8,7 +8,6 @@ import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { CareInfoSection } from "@/components/CareInfoSection";
 import { getCareInfo } from "@/lib/care-info-data";
-import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
 import { HifzProgressMap } from "@/components/HifzProgressMap";
 import { getMosqueConfig } from "@/lib/mosque-config";
@@ -19,6 +18,7 @@ import { DeleteStudentButton } from "./DeleteStudentButton";
 import { LinkedParentsClient } from "./LinkedParentsClient";
 import { formatDate } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -70,10 +70,16 @@ export default async function StudentDetailPage({ params }: PageProps) {
       .select("id, parent_profile_id, parent_profiles(id, relation, profiles(full_name, display_name))")
       .eq("student_profile_id", studentId)
       .eq("mosque_id", ctx.mosqueId),
-    supabase
-      .from("parent_profiles")
-      .select("id, relation, profiles(full_name, display_name)")
-      .eq("mosque_id", ctx.mosqueId),
+    // The parent-link picker offers every parent, not the first 1000.
+    fetchAll((from, to) =>
+      supabase
+        .from("parent_profiles")
+        .select("id, relation, profiles(full_name, display_name)")
+        .eq("mosque_id", ctx.mosqueId)
+        .order("created_at")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data })),
     supabase
       .from("topics")
       .select("id, title")
@@ -131,13 +137,6 @@ export default async function StudentDetailPage({ params }: PageProps) {
         .eq("mosque_id", ctx.mosqueId)
         .in("group_id", hifzGroupIds)
     : { data: null };
-
-  const linkedParentIds = new Set(
-    (parentLinks ?? []).map((l) => l.parent_profile_id),
-  );
-  const candidateParents = (allParents ?? []).filter(
-    (p) => !linkedParentIds.has(p.id),
-  );
 
   const completedSet = new Set(
     (completions ?? []).map((c) => c.lesson_id),

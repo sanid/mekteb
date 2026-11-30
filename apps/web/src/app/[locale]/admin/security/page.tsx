@@ -4,6 +4,7 @@ import { Shield } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/PageHeader";
+import { StatusBadge, otpStatusTone } from "@/components/StatusBadge";
 
 type SearchParams = Promise<{ tab?: string }>;
 
@@ -154,19 +155,13 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
                     <tr><td colSpan={4} className="px-4 py-6 text-center text-muted-foreground text-xs">{tSec("noEntries")}</td></tr>
                   )}
                   {(otps ?? []).map((o) => {
-                    const statusColor: Record<string, string> = {
-                      pending:   "bg-warning-subtle text-warning-fg",
-                      activated: "bg-success-subtle text-success-fg",
-                      expired:   "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
-                      revoked:   "bg-danger-subtle text-danger-fg",
-                    };
                     return (
                       <tr key={o.id} className="hover:bg-surface">
                         <td className="px-4 py-2.5 font-mono text-xs">{o.user_id.slice(0, 8)}…</td>
                         <td className="px-4 py-2.5">
-                          <span className={`text-xs rounded-full px-2 py-0.5 font-medium ${statusColor[o.status] ?? ""}`}>
+                          <StatusBadge tone={otpStatusTone(o.status)}>
                             {otpStatusLabel(o.status)}
-                          </span>
+                          </StatusBadge>
                         </td>
                         <td className="px-4 py-2.5 text-xs text-muted-foreground hidden sm:table-cell whitespace-nowrap">
                           {new Date(o.expires_at).toLocaleString(locale)}

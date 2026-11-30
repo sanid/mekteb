@@ -4,7 +4,7 @@ import {
   requireApiMember,
   createSupabaseForUser,
 } from "@/app/api/v1/helpers/api-auth";
-import { ok, err, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
+import { ok, dbErr, unauthorized } from "@/app/api/v1/helpers/response";
 
 export async function GET(request: NextRequest) {
   const ctx = await requireApiMember(request);

@@ -13,6 +13,8 @@ const patchSchema = z.object({
   fullName: z.string().trim().min(1).max(120).optional(),
   displayName: z.string().trim().min(1).max(120).optional(),
   phone: z.string().trim().max(40).nullable().optional(),
+  /** The language the user reads; emails are written in it. */
+  locale: z.enum(["de", "en", "bs", "tr"]).optional(),
 });
 
 export async function PATCH(request: NextRequest) {
@@ -21,7 +23,7 @@ export async function PATCH(request: NextRequest) {
 
   const parsed = await parseJson(request, patchSchema);
   if (!parsed.ok) return parsed.response;
-  const { fullName, displayName, phone } = parsed.data;
+  const { fullName, displayName, phone, locale } = parsed.data;
 
   const update: Database["public"]["Tables"]["profiles"]["Update"] = {
     updated_at: new Date().toISOString(),
@@ -29,13 +31,14 @@ export async function PATCH(request: NextRequest) {
   if (fullName !== undefined) update.full_name = fullName;
   if (displayName !== undefined) update.display_name = displayName;
   if (phone !== undefined) update.phone = phone === "" ? null : phone;
+  if (locale !== undefined) update.locale = locale;
 
   const supabase = createSupabaseForUser(request);
   const { data, error } = await supabase
     .from("profiles")
     .update(update)
     .eq("id", user.userId)
-    .select("full_name, display_name, phone, avatar_url")
+    .select("full_name, display_name, phone, avatar_url, locale")
     .single();
 
   if (error) return dbErr(error.message);

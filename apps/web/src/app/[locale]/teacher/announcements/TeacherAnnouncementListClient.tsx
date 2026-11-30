@@ -2,10 +2,10 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Megaphone, Pencil, Plus, X } from "lucide-react";
+import { Pencil, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { FormField, inputCls, selectCls } from "@/components/FormField";
+import { inputCls, selectCls } from "@/components/FormField";
 import {
   createAnnouncement,
   deleteAnnouncement,

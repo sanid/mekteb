@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { requireExaminer } from "@/lib/auth";
+import { MosqueSwitcher } from "@/components/MosqueSwitcher";
 import { PortalShell, type PortalNavItem } from "@/components/PortalShell";
 
 export default async function ExaminerLayout({
@@ -39,6 +40,11 @@ export default async function ExaminerLayout({
       mosqueId={ctx.mosqueId}
       mosqueName={ctx.mosqueName}
       nav={nav}
+      aboveNav={
+        ctx.mosques.length > 1 ? (
+          <MosqueSwitcher mosques={ctx.mosques} activeMosqueId={ctx.mosqueId} portal="examiner" />
+        ) : undefined
+      }
     >
       {children}
     </PortalShell>

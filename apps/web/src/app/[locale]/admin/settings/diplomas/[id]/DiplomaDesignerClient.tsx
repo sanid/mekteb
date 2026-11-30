@@ -4,22 +4,7 @@ import { useState, useRef, useEffect, useTransition } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import {
-  Type,
-  Image as ImageIcon,
-  Trash2,
-  Save,
-  RotateCcw,
-  Maximize2,
-  FileText,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  Eye,
-  EyeOff,
-  Sparkles,
-  Plus,
-} from "lucide-react";
+import { Type, Image as ImageIcon, Trash2, Save, FileText, AlignLeft, AlignCenter, AlignRight, Eye, EyeOff, Sparkles, Plus } from "lucide-react";
 
 import { saveDiplomaTemplate, uploadDiplomaAsset } from "../actions";
 import { FormField, inputCls } from "@/components/FormField";
@@ -117,7 +102,9 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
   };
 
   const handleUpdateElement = (id: string, updates: Partial<CanvasElement>) => {
-    setElements(elements.map((el) => (el.id === id ? { ...el, ...updates } : el)));
+    // Functional update: the drag listener below keeps the handler from the
+    // render the drag started in, so it must not read `elements` directly.
+    setElements((prev) => prev.map((el) => (el.id === id ? { ...el, ...updates } : el)));
   };
 
   const handleCanvasBgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -349,6 +336,9 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
           >
             {/* Background image cover */}
             {bgUrl ? (
+              // A positioned, user-uploaded editor layer: next/image needs
+              // known dimensions and adds nothing here.
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={bgUrl}
                 alt="Template Background"
@@ -422,6 +412,7 @@ export function DiplomaDesignerClient({ template }: { template: TemplateData }) 
                     }}
                   >
                     {el.url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={el.url}
                         alt="Overlay Asset"

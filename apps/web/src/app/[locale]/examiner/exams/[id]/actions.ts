@@ -8,6 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 import { computeExamResult, parseExamDate } from "@/lib/exam-scheduling";
 import {
   enqueueExamNotifications,
+  examNotice,
+  type ExamNotice,
   resolveExamRecipients,
 } from "@/lib/exam-notifications";
 import { dbActionErr, type ActionResult } from "@/lib/action-result";
@@ -32,8 +34,7 @@ type ExamSessionRow = {
 async function notify(
   sessionId: string,
   mosqueId: string,
-  subject: string,
-  body: string,
+  notice: ExamNotice,
   audience: Array<"parents" | "student" | "examiner" | "requestingTeacher">,
 ): Promise<void> {
   const r = await resolveExamRecipients(sessionId);
@@ -48,8 +49,7 @@ async function notify(
   await enqueueExamNotifications({
     mosqueId,
     recipientProfileIds: recipients,
-    subject,
-    body,
+    ...examNotice(notice),
   });
 }
 
@@ -115,8 +115,7 @@ export async function proposeExamSchedule(
     await notify(
       inserted.id,
       ctx.mosqueId,
-      `Prüfung: vorgeschlagener Termin ${proposedDate}`,
-      `Ein Prüfungstermin am ${proposedDate} wurde vorgeschlagen. Bitte bestätigen oder einen anderen Termin vorschlagen.`,
+      { kind: "proposed", date: proposedDate },
       ["parents", "student"],
     );
   }
@@ -157,8 +156,7 @@ export async function examinerCounterDate(
   await notify(
     sessionId,
     ctx.mosqueId,
-    `Prüfung: neuer Terminvorschlag ${proposedDate}`,
-    `Der Prüfer hat den Termin ${proposedDate} vorgeschlagen.`,
+    { kind: "rescheduled", date: proposedDate },
     ["parents", "student"],
   );
 
@@ -203,8 +201,7 @@ export async function examinerAcceptCounter(
   await notify(
     sessionId,
     ctx.mosqueId,
-    `Prüfung bestätigt: ${date}`,
-    `Der Prüfungstermin ${date} wurde bestätigt.`,
+    { kind: "confirmed", date },
     ["parents", "student"],
   );
 
@@ -362,8 +359,7 @@ export async function completeExamSession(
   await notify(
     sessionId,
     ctx.mosqueId,
-    `Prüfung: Ergebnis ${result === "passed" ? "bestanden" : "nicht bestanden"}`,
-    summary ?? "",
+    { kind: "result", passed: result === "passed", summary },
     ["parents", "student", "requestingTeacher"],
   );
 
@@ -441,8 +437,7 @@ export async function proposeRetake(
     await notify(
       inserted.id,
       ctx.mosqueId,
-      `Prüfung: Nachprüfung vorgeschlagen am ${proposedDate}`,
-      `Eine Nachprüfung wurde für ${proposedDate} vorgeschlagen.`,
+      { kind: "retake", date: proposedDate },
       ["parents", "student"],
     );
   }

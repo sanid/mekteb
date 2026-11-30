@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 export default async function AdminQuranPage() {
   await requireAdmin();
   const t = await getTranslations("Admin");
+  const tq = await getTranslations("Quran");
   const surahs = await fetchSurahList();
 
   return (
@@ -16,7 +17,10 @@ export default async function AdminQuranPage() {
         meccan: t("quranMeccan"),
         median: t("quranMedinan"),
         verses: t("quranVerses"),
+        saved: tq("savedAyahs"),
       }}
+      basePath="/admin/quran"
+      overviewLabel={t("overview")}
     />
   );
 }

@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/routing";
 
 import { createCategory, updateCategory, deleteCategory } from "./actions";
-import { SubmitButton } from "@/components/SubmitButton";
 import { FormField, FormCard, inputCls } from "@/components/FormField";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";

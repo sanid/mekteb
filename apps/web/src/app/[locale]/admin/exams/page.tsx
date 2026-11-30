@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { listCard } from "@/components/ui/surfaces";
 
 import { formatDateShort } from "@/lib/format";
+import { StatusBadge, examStatusTone } from "@/components/StatusBadge";
 type PageProps = { searchParams: Promise<{ status?: string; group?: string }> };
 
 export default async function AdminExamsPage({ searchParams }: PageProps) {
@@ -63,20 +64,6 @@ export default async function AdminExamsPage({ searchParams }: PageProps) {
     });
   }
 
-  const statusColor = (status: string) => {
-    switch (status) {
-      case "passed":
-        return "bg-success-subtle text-success-fg";
-      case "failed":
-        return "bg-danger-subtle text-danger-fg";
-      case "in_progress":
-        return "bg-warning-subtle text-warning-fg";
-      case "scheduled":
-        return "bg-accent-subtle text-accent";
-      default:
-        return "bg-info-subtle text-info-fg";
-    }
-  };
 
   const statusLabel = (status: string) => {
     switch (status) {
@@ -232,11 +219,9 @@ export default async function AdminExamsPage({ searchParams }: PageProps) {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span
-                        className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${statusColor(session.status)}`}
-                      >
+                      <StatusBadge tone={examStatusTone(session.status)}>
                         {statusLabel(session.status)}
-                      </span>
+                      </StatusBadge>
                       {session.status === "passed" && (
                         <DiplomaPicker
                           sessionId={session.id}

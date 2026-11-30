@@ -1,5 +1,6 @@
 {
   "Quran": {
+    "title": "Quran",
     "settings": "Settings",
     "audio": "Audio",
     "reciter": "Reciter",
@@ -362,6 +363,7 @@
     "lessons": "Lessons",
     "signOut": "Sign out",
     "addStudent": "Add student",
+    "addStudentNoLogin": "Add without login",
     "studentLimitReached": "Student limit reached for your current plan. Please upgrade to add more students.",
     "noStudents": "No students yet.",
     "fullName": "Full name",
@@ -1219,7 +1221,8 @@
     "careConsentUnset": "Not decided",
     "careConsentSetAt": "Last changed on {date}.",
     "careSaved": "Saved.",
-    "careEmpty": "Nothing entered yet."
+    "careEmpty": "Nothing entered yet.",
+    "topic": "Topic"
   },
   "Teacher": {
     "teacher": "Teacher",
@@ -1374,7 +1377,11 @@
     "curriculumStarted": "Homework given",
     "curriculumNotStarted": "Not started",
     "curriculumEditHint": "Click a square to mark a lesson done or undo it.",
-    "curriculumSaved": "Updated."
+    "curriculumSaved": "Updated.",
+    "hifzProgressLabel": "Progress",
+    "noLessons": "No lessons available yet.",
+    "attachedFiles": "Attached files",
+    "download": "Download"
   },
   "Diploma": {
     "title": "Certificate of Completion",
@@ -1488,7 +1495,8 @@
     "examStatus_proposed": "Proposed",
     "examDateLabel": "Exam",
     "topicsGood": "Good",
-    "topicsRepeat": "To review"
+    "topicsRepeat": "To review",
+    "onlineWrittenTest": "Online written test"
   },
   "Parent": {
     "parent": "Parent",
@@ -1582,7 +1590,8 @@
     "examFailed": "Not passed",
     "examOral": "Oral",
     "examWritten": "Written",
-    "downloadDiploma": "Diploma (PDF)"
+    "downloadDiploma": "Diploma (PDF)",
+    "counterProposalFrom": "Counter-proposal from"
   },
   "Messaging": {
     "messages": "Messages",
@@ -1666,7 +1675,28 @@
     "tplReminderExamSubject": "Exam tomorrow",
     "tplReminderExamBody": "{student}'s exam is tomorrow. Good luck!",
     "tplDigestSubject": "This week: {student}",
-    "tplDigestBody": "Last 7 days: attended {attended}, absent {absent}. Homework due this week: {homework}. New teacher notes: {notes}."
+    "tplDigestBody": "Last 7 days: attended {attended}, absent {absent}. Homework due this week: {homework}. New teacher notes: {notes}.",
+    "tplExamProposedSubject": "Exam date proposed: {date}",
+    "tplExamProposedBody": "An exam on {date} has been proposed. Please confirm it or suggest another date.",
+    "tplExamRescheduledSubject": "Exam: new date proposed for {date}",
+    "tplExamRescheduledBody": "The examiner has proposed {date} as the new date.",
+    "tplExamConfirmedSubject": "Exam date confirmed",
+    "tplExamConfirmedBody": "The exam on {date} is confirmed.",
+    "tplExamConfirmedBodyNoDate": "The proposed exam date has been confirmed.",
+    "tplExamCounterSubject": "Exam: another date suggested ({date})",
+    "tplExamCounterBody": "{date} has been suggested as a new date.",
+    "tplExamCancelledSubject": "Exam cancelled",
+    "tplExamCancelledBody": "The exam appointment has been cancelled.",
+    "tplExamResultPassedSubject": "Exam result: passed",
+    "tplExamResultFailedSubject": "Exam result: not passed",
+    "tplExamResultBody": "The exam has been graded.",
+    "tplExamRetakeSubject": "Exam: retake proposed for {date}",
+    "tplExamRetakeBody": "A retake has been proposed for {date}.",
+    "tplWrittenTestSubmittedSubject": "Test submitted: {title}",
+    "tplWrittenTestSubmittedBody": "A student has submitted the written test “{title}”. You can grade it now.",
+    "tplWrittenTestGradedSubject": "Test result: {title}",
+    "tplWrittenTestGradedPassed": "The written test “{title}” has been graded: passed. The examiner’s results and comments are now available.",
+    "tplWrittenTestGradedFailed": "The written test “{title}” has been graded: not passed. The examiner’s results and comments are now available."
   },
   "Student": {
     "student": "Student",
@@ -2933,5 +2963,15 @@
     "previous": "Previous",
     "next": "Next",
     "poweredBy": "{mosque} · powered by Mekteb"
+  },
+  "Emails": {
+    "ctaMessage": "Open message",
+    "ctaAnnouncement": "Read announcement",
+    "ctaHomework": "View homework",
+    "ctaAttendance": "View attendance",
+    "ctaExam": "View exam",
+    "ctaDefault": "Open in Mekteb",
+    "footerSentFor": "Sent by Mekteb for {mosque}.",
+    "footerManage": "You can choose which notifications you receive in your account settings."
   }
 }

@@ -58,7 +58,7 @@ export async function POST(
     .eq("id", sessionId);
   if (error) return dbErr(error.message);
 
-  const { enqueueExamNotifications, resolveExamRecipients } = await import(
+  const { enqueueExamNotifications, examNotice, resolveExamRecipients } = await import(
     "@/lib/exam-notifications"
   );
   const r = await resolveExamRecipients(sessionId);
@@ -66,8 +66,7 @@ export async function POST(
   await enqueueExamNotifications({
     mosqueId: ctx.mosqueId,
     recipientProfileIds: recipients,
-    subject: `Prüfung: neuer Terminvorschlag ${proposedDate}`,
-    body: `Der Prüfer hat den Termin ${proposedDate} vorgeschlagen.`,
+    ...examNotice({ kind: "rescheduled", date: proposedDate }),
   });
 
   return ok({ updated: true });

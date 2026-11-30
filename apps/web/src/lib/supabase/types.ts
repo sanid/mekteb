@@ -3074,6 +3074,7 @@ export type Database = {
           display_name: string | null
           full_name: string | null
           id: string
+          locale: string | null
           must_rotate_password: boolean
           phone: string | null
           updated_at: string
@@ -3084,6 +3085,7 @@ export type Database = {
           display_name?: string | null
           full_name?: string | null
           id: string
+          locale?: string | null
           must_rotate_password?: boolean
           phone?: string | null
           updated_at?: string
@@ -3094,6 +3096,7 @@ export type Database = {
           display_name?: string | null
           full_name?: string | null
           id?: string
+          locale?: string | null
           must_rotate_password?: boolean
           phone?: string | null
           updated_at?: string

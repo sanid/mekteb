@@ -107,7 +107,7 @@ export async function createMosqueAndAdmin(_prev: unknown, formData: FormData): 
   const locale = await getLocale();
 
   // Send welcome email in the user's language (fire-and-forget — don't block redirect)
-  sendOnboardingEmail({ to: email, mosqueName, mosqueSlug, locale }).catch(() => {});
+  sendOnboardingEmail({ to: email, mosqueName, locale }).catch(() => {});
 
   if (PAID_PLANS.includes(plan)) {
     redirect(`/${locale}/admin/settings/billing/checkout?plan=${plan}`);

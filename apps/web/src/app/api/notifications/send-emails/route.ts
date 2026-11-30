@@ -1,298 +1,264 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
+import { isCronAuthorized } from "@/lib/cron-auth";
 import { log } from "@/lib/logger";
 import { resend, EMAIL_FROM } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
-import {
-  NewMessageEmail,
-  AnnouncementEmail,
-  HomeworkEmail,
-  AbsentEmail,
-} from "@/emails/notification-emails";
+import { notificationText } from "@/lib/notification-text";
+import { resolveLocale, translatorFor } from "@/lib/notification-locale";
+import { notificationEmailHtml } from "@/emails/notification-email";
 
-const BATCH_SIZE = 20;
+/**
+ * Sends the email copy of in-app notifications (Vercel cron, see vercel.json;
+ * Vercel calls with GET, POST stays for manual runs).
+ *
+ * Each run drains everything pending within the window, in batches sent
+ * through Resend's batch API — one request per batch keeps well under the
+ * provider's per-second limit. Text comes from `notificationText`, the
+ * renderer the inbox and push use, in the recipient's own language.
+ */
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 300;
+
+/** Resend's batch endpoint takes up to 100 emails per request. */
+const BATCH_SIZE = 100;
+/** Stop starting new batches well before the function's 300 s limit. */
+const TIME_BUDGET_MS = 240_000;
+/**
+ * Only recent rows. A notification that could not be delivered for two days
+ * is stale, and a first run after an outage must not mail months of history.
+ */
+const EMAIL_WINDOW_MS = 2 * 24 * 60 * 60 * 1000;
 const APP_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-/** Default locale — users land here and next-intl redirects to their preference. */
-const DEFAULT_LOCALE = "de";
 
-// ── Auth ───────────────────────────────────────────────────────────────────
+type Admin = ReturnType<typeof createAdminClient>;
 
-function authorized(request: Request): boolean {
-  const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret) {
-    log.error("[cron] CRON_SECRET not set — rejecting request");
-    return false;
-  }
-  const header = request.headers.get("authorization");
-  return header === `Bearer ${cronSecret}`;
-}
-
-// ── Notification type detection ────────────────────────────────────────────
-// Infer template from source IDs and subject prefix — more reliable than
-// scanning the body for English keywords.
-
-type NotifType = "message" | "announcement" | "homework" | "absence" | "lesson" | "generic";
-
-function detectType(notif: {
+type Row = {
+  id: string;
+  mosque_id: string;
+  recipient_profile_id: string;
+  subject: string | null;
+  body: string;
+  created_at: string;
+  template_key: string | null;
+  template_params: Record<string, unknown> | null;
   source_message_id: string | null;
   source_announcement_id: string | null;
-  subject: string | null;
-}): NotifType {
-  if (notif.source_message_id) return "message";
-  if (notif.source_announcement_id) return "announcement";
-  const sub = notif.subject ?? "";
-  if (sub.startsWith("New homework:")) return "homework";
-  if (sub.endsWith(" was absent") || sub.includes("absent")) return "absence";
-  if (sub.startsWith("Lesson cancelled:")) return "lesson";
-  return "generic";
+};
+
+/** Which button the email gets — the same split the inbox uses for icons. */
+function ctaKey(row: Row): string {
+  if (row.source_message_id || row.template_key === "message.new") return "ctaMessage";
+  if (row.source_announcement_id) return "ctaAnnouncement";
+  const key = row.template_key ?? "";
+  if (key.startsWith("homework.") || key === "reminder.homework") return "ctaHomework";
+  if (key.startsWith("attendance.") || key.startsWith("absence.")) return "ctaAttendance";
+  if (key.startsWith("exam.") || key.startsWith("written_test.") || key === "reminder.exam") return "ctaExam";
+  return "ctaDefault";
 }
 
-// ── Build typed email ──────────────────────────────────────────────────────
-
-// Extract a name from the notification body using simple heuristics.
-// Bodies are plain text written by our own code, so patterns are predictable.
-function extractStudentName(body: string): string {
-  // e.g. "Amina Demirović hat die Hausaufgabe..." or "Test für Amina Demirović"
-  const m = body.match(/(?:für|von|:\s*)([A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+)/);
-  return m?.[1] ?? "";
-}
-
-function extractDate(body: string): string {
-  // ISO date or localised date in body
-  const m = body.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}\.\d{1,2}\.\d{4})\b/);
-  return m?.[1] ?? "";
-}
-
-async function buildEmail(
-  notif: {
-    subject: string | null;
-    body: string;
-    source_message_id: string | null;
-    source_announcement_id: string | null;
-  },
-  senderNameMap: Map<string, string>,
-): Promise<{ react: React.ReactNode; subject: string }> {
-  const url = `${APP_URL}/${DEFAULT_LOCALE}/notifications`;
-  const type = detectType(notif);
-
-  switch (type) {
-    case "message": {
-      const senderName = notif.source_message_id
-        ? (senderNameMap.get(notif.source_message_id) ?? "")
-        : "";
-      return {
-        subject: notif.subject ?? "Neue Nachricht",
-        react: NewMessageEmail({
-          senderName,
-          subject: notif.subject ?? "",
-          preview: notif.body,
-          url,
-        }),
-      };
-    }
-
-    case "announcement":
-      return {
-        subject: notif.subject ?? "Neue Ankündigung",
-        react: AnnouncementEmail({
-          title: notif.subject ?? "Ankündigung",
-          preview: notif.body,
-          url,
-        }),
-      };
-
-    case "homework":
-      return {
-        subject: notif.subject ?? "Neue Hausaufgabe",
-        react: HomeworkEmail({
-          studentName: extractStudentName(notif.body),
-          title: notif.subject?.replace(/^New homework:\s*/i, "").replace(/^Neue Hausaufgabe:\s*/i, "") ?? "Neue Hausaufgabe",
-          dueDate: extractDate(notif.body) || null,
-          url,
-        }),
-      };
-
-    case "absence":
-      return {
-        subject: notif.subject ?? "Abwesenheit",
-        react: AbsentEmail({
-          studentName: extractStudentName(notif.body),
-          sessionDate: extractDate(notif.body),
-          url,
-        }),
-      };
-
-    case "lesson":
-      return {
-        subject: "Lektion abgesagt",
-        react: AnnouncementEmail({
-          title: "Lektion abgesagt",
-          preview: notif.body,
-          url,
-        }),
-      };
-
-    default:
-      return {
-        subject: notif.subject ?? "Neue Benachrichtigung",
-        react: AnnouncementEmail({
-          title: notif.subject ?? "Benachrichtigung",
-          preview: notif.body,
-          url,
-        }),
-      };
-  }
-}
-
-// ── Paginated user list ────────────────────────────────────────────────────
-
-async function fetchEmailMap(
-  admin: ReturnType<typeof createAdminClient>,
-  userIds: string[],
-): Promise<Map<string, string>> {
+/** Every auth user's email, read once per run (the admin API pages by 1000). */
+async function loadEmails(admin: Admin): Promise<Map<string, string>> {
   const map = new Map<string, string>();
-  const target = new Set(userIds);
   const PER_PAGE = 1000;
-  let page = 1;
-
-  // eslint-disable-next-line no-constant-condition
-  while (true) {
-    const { data, error } = await admin.auth.admin.listUsers({
-      page,
-      perPage: PER_PAGE,
-    });
-    if (error || !data) break;
-    for (const u of data.users) {
-      if (target.has(u.id) && u.email) {
-        map.set(u.id, u.email);
-      }
+  for (let page = 1; ; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: PER_PAGE });
+    if (error || !data) {
+      if (error) log.error("[send-emails] listUsers failed", { error: error.message });
+      break;
     }
-    // Stop when all target users are found or we've exhausted all pages.
-    if (data.users.length < PER_PAGE || map.size >= target.size) break;
-    page++;
+    for (const u of data.users) if (u.email) map.set(u.id, u.email);
+    if (data.users.length < PER_PAGE) break;
   }
-
   return map;
 }
 
-// ── Handler ────────────────────────────────────────────────────────────────
+/**
+ * The language to write in: what the user chose on the web
+ * (`profiles.locale`), else their phone's language (newest device token),
+ * else the mosque's language.
+ */
+async function loadLocales(admin: Admin, rows: Row[]) {
+  const userIds = [...new Set(rows.map((r) => r.recipient_profile_id))];
+  const mosqueIds = [...new Set(rows.map((r) => r.mosque_id))];
+  const [{ data: profiles }, { data: devices }, { data: mosques }] = await Promise.all([
+    admin.from("profiles").select("id, locale").in("id", userIds),
+    admin
+      .from("device_tokens")
+      .select("user_id, locale, last_seen_at")
+      .in("user_id", userIds)
+      .order("last_seen_at", { ascending: false, nullsFirst: false }),
+    admin.from("mosques").select("id, name, locale").in("id", mosqueIds),
+  ]);
 
-export async function POST(request: Request) {
-  if (!authorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const profileLocale = new Map((profiles ?? []).map((p) => [p.id, p.locale]));
+  const deviceLocale = new Map<string, string | null>();
+  for (const d of devices ?? []) {
+    if (!deviceLocale.has(d.user_id) && d.locale) deviceLocale.set(d.user_id, d.locale);
   }
+  const mosque = new Map((mosques ?? []).map((m) => [m.id, m]));
 
-  const admin = createAdminClient();
+  return {
+    localeFor: (row: Row) =>
+      resolveLocale(
+        profileLocale.get(row.recipient_profile_id),
+        deviceLocale.get(row.recipient_profile_id),
+        mosque.get(row.mosque_id)?.locale,
+      ),
+    mosqueName: (row: Row) => mosque.get(row.mosque_id)?.name ?? "Mekteb",
+  };
+}
 
-  const { data: notifications, error: fetchErr } = await admin
+async function markRows(admin: Admin, ids: string[], fields: { email_sent_at?: string; error: string | null }) {
+  if (ids.length === 0) return;
+  await admin
     .from("notification_queue")
-    .select(
-      "id, mosque_id, recipient_profile_id, channel, subject, body, source_message_id, source_announcement_id",
-    )
-    .eq("channel", "email")
-    .is("email_sent_at", null)
-    .eq("status", "sent")
-    .order("created_at", { ascending: true })
-    .limit(BATCH_SIZE);
+    .update({ ...fields, updated_at: new Date().toISOString() })
+    .in("id", ids);
+}
 
-  if (fetchErr) {
-    return NextResponse.json({ error: fetchErr.message }, { status: 500 });
-  }
-
-  if (!notifications || notifications.length === 0) {
-    return NextResponse.json({ processed: 0, failed: 0 });
-  }
-
-  // Only send to active members — deactivated accounts don't get emails.
-  const recipientIds = [...new Set(notifications.map((n) => n.recipient_profile_id))];
-
+async function sendBatch(admin: Admin, rows: Row[], emails: Map<string, string>) {
+  // Only active members get email — deactivated accounts don't.
+  const recipientIds = [...new Set(rows.map((r) => r.recipient_profile_id))];
   const { data: members } = await admin
     .from("memberships")
     .select("user_id")
     .in("user_id", recipientIds)
     .eq("is_active", true);
+  const active = new Set((members ?? []).map((m) => m.user_id));
 
-  const activeUserIds = new Set((members ?? []).map((m) => m.user_id));
-  const activeRecipients = recipientIds.filter((id) => activeUserIds.has(id));
-
-  const profileWithEmail = await fetchEmailMap(admin, activeRecipients);
-
-  // Prefetch all message senders in one query to avoid N+1.
-  const messageIds = notifications
-    .filter((n) => n.source_message_id)
-    .map((n) => n.source_message_id as string);
-  const senderNameMap = new Map<string, string>();
-  if (messageIds.length > 0) {
-    const { data: messages } = await admin
-      .from("messages")
-      .select("id, profiles(full_name, display_name)")
-      .in("id", messageIds);
-    for (const msg of messages ?? []) {
-      const prof = msg.profiles as { full_name: string | null; display_name: string | null } | null;
-      senderNameMap.set(msg.id, prof?.display_name ?? prof?.full_name ?? "");
+  const deliverable: Row[] = [];
+  const skipped: string[] = [];
+  for (const row of rows) {
+    if (active.has(row.recipient_profile_id) && emails.has(row.recipient_profile_id)) {
+      deliverable.push(row);
+    } else {
+      skipped.push(row.id);
     }
   }
+  // Inactive or no address: settle the row so it never re-enters the queue.
+  const now = new Date().toISOString();
+  await markRows(admin, skipped, { email_sent_at: now, error: "no_active_email" });
+  if (deliverable.length === 0) return { sent: 0, failed: 0, skipped: skipped.length };
 
-  let processed = 0;
-  let failed = 0;
+  const { localeFor, mosqueName } = await loadLocales(admin, deliverable);
 
-  for (const notif of notifications) {
-    const email = profileWithEmail.get(notif.recipient_profile_id);
-    if (!email) {
-      // Inactive or unknown user — mark as sent to skip forever.
-      await admin
-        .from("notification_queue")
-        .update({
-          email_sent_at: new Date().toISOString(),
-          error: "no_active_email",
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", notif.id);
-      failed++;
-      continue;
-    }
-
-    const { react, subject } = await buildEmail(notif, senderNameMap);
-
-    const { error: sendErr } = await resend.emails.send({
+  const payload = deliverable.map((row) => {
+    const locale = localeFor(row);
+    const tn = translatorFor(locale, "Notifications");
+    const te = translatorFor(locale, "Emails");
+    const { subject, body } = notificationText(row, tn, locale, tn("noSubject"));
+    return {
       from: EMAIL_FROM,
-      to: email,
+      to: emails.get(row.recipient_profile_id)!,
       subject,
-      react,
+      html: notificationEmailHtml({
+        lang: locale,
+        title: subject,
+        body,
+        ctaLabel: te(ctaKey(row)),
+        // Resolves to the reader's own portal (app/[locale]/notifications).
+        url: `${APP_URL}/${locale}/notifications`,
+        footerLines: [te("footerSentFor", { mosque: mosqueName(row) }), te("footerManage")],
+      }),
       tags: [
-        { name: "notification_id", value: notif.id },
-        { name: "mosque_id", value: notif.mosque_id },
+        { name: "notification_id", value: row.id },
+        { name: "mosque_id", value: row.mosque_id },
       ],
-    });
+    };
+  });
 
-    if (sendErr) {
-      await admin
-        .from("notification_queue")
-        .update({
-          error: sendErr.message,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", notif.id);
-      failed++;
-      continue;
-    }
+  // Same rows → same key, so a retried request after a timeout is not sent twice.
+  const idempotencyKey = `notifications/${createHash("sha256")
+    .update(deliverable.map((r) => r.id).join(","))
+    .digest("hex")}`;
 
-    await admin
-      .from("notification_queue")
-      .update({
-        email_sent_at: new Date().toISOString(),
-        error: null,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", notif.id);
+  const { data, error } = await resend.batch.send(payload, {
+    batchValidation: "permissive",
+    idempotencyKey,
+  });
 
-    processed++;
+  if (error) {
+    // The whole request failed (provider down, rate limit): leave every row
+    // pending for the next run and record why.
+    log.warn("[send-emails] batch failed", { error: error.message, count: deliverable.length });
+    await markRows(admin, deliverable.map((r) => r.id), { error: error.message });
+    return { sent: 0, failed: deliverable.length, skipped: skipped.length, aborted: true };
   }
 
-  return NextResponse.json({
-    processed,
-    failed,
-    total: notifications.length,
-    remaining: notifications.length === BATCH_SIZE ? "more" : "none",
-  });
+  // Permissive mode: per-email validation errors come back by index; the
+  // rest were accepted.
+  const failedAt = new Map((data?.errors ?? []).map((e) => [e.index, e.message]));
+  const sentIds = deliverable.filter((_, i) => !failedAt.has(i)).map((r) => r.id);
+  await markRows(admin, sentIds, { email_sent_at: new Date().toISOString(), error: null });
+  for (const [index, message] of failedAt) {
+    // A rejected address will not get better: settle it rather than retry.
+    await markRows(admin, [deliverable[index].id], {
+      email_sent_at: new Date().toISOString(),
+      error: message.slice(0, 500),
+    });
+  }
+  return { sent: sentIds.length, failed: failedAt.size, skipped: skipped.length };
 }
+
+export async function POST(request: Request) {
+  if (!isCronAuthorized(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const admin = createAdminClient();
+  const startedAt = Date.now();
+  const since = new Date(startedAt - EMAIL_WINDOW_MS).toISOString();
+
+  let emails: Map<string, string> | null = null;
+  // Keyset on id: rows that fail stay pending, and paging past them keeps one
+  // bad batch from being fetched again and again within a run.
+  let afterId: string | null = null;
+  const totals = { sent: 0, failed: 0, skipped: 0, batches: 0 };
+  let more = false;
+
+  while (Date.now() - startedAt < TIME_BUDGET_MS) {
+    let query = admin
+      .from("notification_queue")
+      .select(
+        "id, mosque_id, recipient_profile_id, subject, body, created_at, template_key, template_params, source_message_id, source_announcement_id",
+      )
+      .eq("channel", "email")
+      .eq("status", "sent")
+      .is("email_sent_at", null)
+      .gt("created_at", since)
+      .order("id", { ascending: true })
+      .limit(BATCH_SIZE);
+    if (afterId) query = query.gt("id", afterId);
+
+    const { data, error } = await query;
+    if (error) {
+      log.error("[send-emails] fetch failed", { error: error.message });
+      return NextResponse.json({ error: "fetch failed", ...totals }, { status: 500 });
+    }
+    const rows = (data ?? []) as Row[];
+    if (rows.length === 0) {
+      more = false;
+      break;
+    }
+
+    emails ??= await loadEmails(admin);
+    const result = await sendBatch(admin, rows, emails);
+    totals.sent += result.sent;
+    totals.failed += result.failed;
+    totals.skipped += result.skipped;
+    totals.batches++;
+    afterId = rows[rows.length - 1].id;
+    more = rows.length === BATCH_SIZE;
+
+    // The provider refused the whole request: stop, the next run retries.
+    if ("aborted" in result && result.aborted) break;
+    if (!more) break;
+  }
+
+  return NextResponse.json({ ...totals, remaining: more ? "more" : "none" });
+}
+
+export const GET = POST;

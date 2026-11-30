@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatDateShort } from "@/lib/format";
 import { listCard } from "@/components/ui/surfaces";
+import { StatusBadge, attendanceStatusTone, examStatusTone } from "@/components/StatusBadge";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -246,6 +247,8 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
   const careInfo = await getCareInfo(supabase, studentId);
   const scoreBy = new Map((rubricScores ?? []).map((r) => [r.homework_id, r]));
   const tTeacher = await getTranslations("Teacher");
+  const tStudent = await getTranslations("Student");
+  const tExaminer = await getTranslations("Examiner");
   const tMsg = await getTranslations("Messaging");
   const levelLabels: [string, string, string] = [tTeacher("rubricLevel1"), tTeacher("rubricLevel2"), tTeacher("rubricLevel3")];
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -447,9 +450,11 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                           {t("proposedFor")}: {(es.proposed_date ? formatDateShort(es.proposed_date, locale) : "—")}
                         </div>
                       )}
-                      {es.proposed_by ? (
+                      {/* Only a counter-proposal is worth naming: the examiner's own
+                          proposal is the normal case, not a counter. */}
+                      {es.proposed_by === "parent" || es.proposed_by === "student" ? (
                         <div className="text-xs text-muted">
-                          {t("counterProposalFrom")}: {es.proposed_by}
+                          {t("counterProposalFrom")}: {es.proposed_by === "parent" ? t("parent") : tExaminer("student")}
                         </div>
                       ) : null}
                     </div>
@@ -519,21 +524,13 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
               <li key={es.id} className="p-4">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium">{formatDateShort(es.exam_date, locale)}</span>
-                  <span
-                    className={`text-xs rounded-full px-2.5 py-0.5 font-medium ${
-                      es.status === "passed"
-                        ? "bg-success-subtle text-success-fg"
-                        : es.status === "cancelled"
-                        ? "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-                        : "bg-danger-subtle text-danger-fg"
-                    }`}
-                  >
+                  <StatusBadge tone={examStatusTone(es.status === "cancelled" ? "cancelled" : es.status === "passed" ? "passed" : "failed")}>
                     {es.status === "passed"
                       ? t("examPassed")
                       : es.status === "cancelled"
                       ? t("examCancelled")
                       : t("examFailed")}
-                  </span>
+                  </StatusBadge>
                   {es.status === "passed" && es.diploma_generated_at ? (
                     <a
                       href={`/${locale}/parent/children/${studentId}/diploma/${es.id}`}
@@ -602,6 +599,19 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
       {/* Attendance */}
       <section className="space-y-3">
         <h2 className="text-base font-semibold tracking-tight">{t("attendance")}</h2>
+        {/* Totals over every record (the list below shows the latest 20) —
+            the same strip students see on their own attendance page. */}
+        {statsTotal > 0 ? (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <StatusBadge tone="success">{tStudent("statsAttended")} {statsAttended}</StatusBadge>
+            <StatusBadge tone="warning">{tStudent("statsLate")} {statsLate}</StatusBadge>
+            <StatusBadge tone="danger">{tStudent("statsAbsent")} {statsAbsent}</StatusBadge>
+            {statsExcused > 0 ? (
+              <StatusBadge tone="info">{tStudent("statsExcused")} {statsExcused}</StatusBadge>
+            ) : null}
+            <span className="text-xs text-muted">{tStudent("statsRate", { rate: statsRate ?? 0 })}</span>
+          </div>
+        ) : null}
         {dots.length > 0 ? (
           <>
             <AttendanceGrid dots={dots} locale={locale} />
@@ -609,12 +619,6 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
             <ul className={listCard}>
               {(attendanceRaw ?? []).slice(0, 20).map((r) => {
                 const session = r.attendance_sessions as { id: string; session_date: string; group_id: string; groups: { name: string } | null } | null;
-                const statusClass: Record<string, string> = {
-                  present: "bg-success-subtle text-success-fg",
-                  absent:  "bg-danger-subtle text-danger-fg",
-                  late:    "bg-warning-subtle text-warning-fg",
-                  excused: "bg-info-subtle text-info-fg",
-                };
                 return (
                   <li key={r.id} className="flex items-center justify-between gap-4 px-4 py-3">
                     <div className="min-w-0">
@@ -626,9 +630,9 @@ export default async function ParentChildDetail({ params, searchParams }: PagePr
                       <div className="text-xs text-muted">{session?.groups?.name}</div>
                       {r.note ? <div className="text-xs text-muted mt-0.5 italic">{r.note}</div> : null}
                     </div>
-                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusClass[r.status] ?? "bg-card-border text-muted"}`}>
+                    <StatusBadge tone={attendanceStatusTone(r.status)}>
                       {tAdmin(r.status)}
-                    </span>
+                    </StatusBadge>
                   </li>
                 );
               })}

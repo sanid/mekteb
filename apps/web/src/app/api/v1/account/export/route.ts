@@ -15,7 +15,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { buildUserExport } from "@/lib/gdpr-export";
 import { renderUserExportHtml } from "@/lib/gdpr-export-html";
 import { resend, EMAIL_FROM } from "@/lib/email";
-import { GdprExportEmail } from "@/emails/gdpr-export-email";
+import { gdprExportEmailHtml } from "@/emails/gdpr-export-email";
 import { writeAuditLog } from "@/lib/audit";
 
 /**
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
       from: EMAIL_FROM,
       to: user.email,
       subject: "Ihr Mekteb-Datenexport",
-      react: GdprExportEmail({ mosqueName }),
+      html: gdprExportEmailHtml({ mosqueName }),
       attachments: [
         {
           filename: "mekteb-export.html",
