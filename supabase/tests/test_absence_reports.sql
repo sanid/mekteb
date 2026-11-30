@@ -26,9 +26,13 @@ BEGIN
   SELECT id INTO v_amina FROM public.student_profiles WHERE full_name = 'Amina Demirović';
   SELECT id INTO v_group_a FROM public.groups WHERE mosque_id = v_mosque_id AND name = 'Group A';
 
+  -- The seed promotes Amina out of Group A, leaving an inactive row dated
+  -- the seed day. On a database seeded today (as in CI) a new enrolment
+  -- collides with that row, so reactivate it rather than skip it.
   INSERT INTO public.group_enrollments (mosque_id, group_id, student_profile_id)
   VALUES (v_mosque_id, v_group_a, v_amina)
-  ON CONFLICT DO NOTHING;
+  ON CONFLICT (group_id, student_profile_id, enrolled_at)
+  DO UPDATE SET is_active = true, ended_at = NULL;
 
   INSERT INTO public.attendance_sessions (id, mosque_id, group_id, session_date)
   VALUES ('ab000001-0000-0000-0000-000000000001', v_mosque_id, v_group_a, current_date - 1);
